@@ -65,6 +65,8 @@ export default function SignUpPage({ searchParams }: { searchParams: { role?: st
         ? t({ uk: 'Домашка, словник від учителя та ігри з твоїми словами.', ru: 'Домашка, словарь от учителя и игры с твоими словами.', en: 'Homework, words from your teacher and games with them.' })
         : t({ uk: 'Учні, розклад, словники і оплати в одному місці.', ru: 'Ученики, расписание, словари и оплаты в одном месте.', en: 'Students, schedule, word lists and payments in one place.' })}
       points={role === 'student' ? student : teacher}
+      pinLink={role === 'student'}
+      aside={role === 'teacher' ? <p className="auth-free">{t({ uk: 'Зараз усе безкоштовно. Картка не потрібна.', ru: 'Сейчас всё бесплатно. Карта не нужна.', en: 'Everything is free right now. No card needed.' })}</p> : undefined}
     >
       <SignUp appearance={clerkLook} signInUrl={signIn} forceRedirectUrl={back} fallbackRedirectUrl="/dashboard"
         unsafeMetadata={{ role, plan: searchParams.plan }} />
