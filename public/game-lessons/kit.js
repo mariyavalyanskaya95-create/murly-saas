@@ -38,6 +38,25 @@
   const INFO = SECS.map((s, i) => ({ id: s.id, n: secNum(s, i), title: secTitle(s), min: +(s.dataset.min || 0), el: s }));
   const info = (id) => INFO.find((x) => x.id === id);
 
+  // Відповіді для пульта: нотатки «Відповіді: …» стають блоком відповідей (кнопка «Показати відповіді учню» теж працює);
+  // якщо в розділі є завдання, а відповідей немає, збираємо їх із самих завдань (data-a)
+  (function answerKeys() {
+    const isAns = (t) => /^(Відповіді|Відповідь|Ответы|Ответ|Answers?|Key)\s*:/i.test(t);
+    INFO.forEach((sx) => {
+      sx.el.querySelectorAll('p.lk-tnote').forEach((p) => {
+        const t = p.textContent.replace(/\s+/g, ' ').trim(); if (!isAns(t)) return;
+        p.className = 'lk-ans'; p.removeAttribute('data-ru'); p.textContent = 'Answers: ' + t.replace(/^[^:]*:\s*/, '');
+      });
+      if (sx.el.querySelector('.lk-ans')) return;
+      const vals = [...sx.el.querySelectorAll('.ch[data-a], .ty[data-a], [data-a]')].filter((el, i, a) => a.indexOf(el) === i && !el.closest('.lk-ans, .mk-tools'))
+        .map((el) => String(el.dataset.a || '').split('|')[0].replace(/[\[\]{}]/g, '').trim()).filter((v) => v && v.length < 160);
+      if (!vals.length) return;
+      const p = document.createElement('p'); p.className = 'lk-ans mk-auto';
+      p.textContent = 'Answers: ' + vals.map((v, i) => `${i + 1}) ${v}`).join(' · ');
+      sx.el.appendChild(p);
+    });
+  })();
+
   // Домашка з уроку = ВСІ вправи розділу, зібрані прямо зі сторінки (а не лише кілька прикладів з налаштувань)
   (function autoHW() {
     const txt = (el) => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('[data-tr-uk]').forEach((x) => { x.textContent = x.getAttribute(LANG === 'ru' ? 'data-tr-ru' : 'data-tr-uk') || x.textContent; }); return c.textContent.replace(/\s+/g, ' ').trim(); };
@@ -45,8 +64,13 @@
     INFO.forEach((sx) => {
       const out = []; let cur = null; let head = '';
       const push = (type, line) => { if (!cur || cur.type !== type || cur.head !== head) { cur = { type, head, lines: [] }; out.push(cur); } cur.lines.push(line); };
-      sx.el.querySelectorAll('h3.lk-sub, .ty, .ch, textarea').forEach((el) => {
+      sx.el.querySelectorAll('h3.lk-sub, .ty, .ch, textarea, [data-mt]').forEach((el) => {
         if (el.matches('h3.lk-sub')) { head = txt(el).replace(/\(\d+\)\s*$/, '').trim(); return; }
+        if (el.matches('[data-mt]')) {
+          let pairs = []; try { pairs = JSON.parse(el.dataset.pairs || el.getAttribute('data-pairs-' + LANG) || el.getAttribute('data-pairs-uk') || '[]'); } catch (e) { pairs = []; }
+          pairs.filter((p) => p && p[0] && p[1]).forEach((p) => push('match', `${clean(p[0])} = ${clean(p[1])}`));
+          return;
+        }
         if (el.matches('.ty')) {
           const alts = String(el.dataset.a || '').split('|').map(clean).filter((x) => x && !x.startsWith("'") && !x.includes('/'));
           if (!alts.length) return;
@@ -69,7 +93,7 @@
         }
       });
       if (!out.length) return;
-      const auto = out.map((b) => ({ type: b.type, instruction: b.head || (b.type === 'choice' ? 'Choose the correct option.' : b.type === 'open' ? 'Write your answer.' : 'Fill in the gaps.'), text: b.lines.join('\n') }));
+      const auto = out.map((b) => ({ type: b.type, instruction: b.head || (b.type === 'choice' ? 'Choose the correct option.' : b.type === 'open' ? 'Write your answer.' : b.type === 'match' ? 'Match the pairs.' : 'Fill in the gaps.'), text: b.lines.join('\n') }));
       const autoN = auto.reduce((n, b) => n + b.text.split('\n').length, 0);
       const cfg = HW[sx.id] || []; const cfgN = cfg.reduce((n, b) => n + String(b.text || '').split('\n').filter((x) => x.trim()).length, 0);
       if (autoN >= cfgN) HW[sx.id] = auto.concat(cfg.filter((b) => b.type !== 'gap' && b.type !== 'choice' && !auto.some((a) => a.type === b.type)));
