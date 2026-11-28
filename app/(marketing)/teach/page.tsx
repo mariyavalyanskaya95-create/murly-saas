@@ -29,11 +29,7 @@ const FEATURES: { img: string; w: number; h: number; tag: T; title: T; text: T; 
     tag: { uk: 'Готові уроки', ru: 'Готовые уроки', en: 'Ready lessons' },
     title: { uk: 'Урок на 60 хвилин без підготовки', ru: 'Урок на 60 минут без подготовки', en: 'A 60-minute lesson with no prep' },
     text: { uk: 'Відкриваєте урок, вмикаєте демонстрацію вкладки в Zoom чи Meet і ведете. Лексика з фото, читання, аудіювання, граматика й розмова вже на одній сторінці.', ru: 'Открываете урок, включаете демонстрацию вкладки в Zoom или Meet и ведёте. Лексика с фото, чтение, аудирование, грамматика и разговор уже на одной странице.', en: 'Open a lesson, share the tab in Zoom or Meet and teach. Vocabulary with photos, reading, listening, grammar and speaking are all on one page.' },
-    pts: [
-      { uk: '112 уроків A1-C1 для дітей, підлітків і дорослих', ru: '112 уроков A1-C1 для детей, подростков и взрослых', en: '112 lessons A1-C1 for kids, teens and adults' },
-      { uk: 'Фото «Опиши картинку» і питання для розмови', ru: 'Фото «Опиши картинку» и вопросы для разговора', en: '“Describe the picture” photos and speaking questions' },
-      { uk: 'Уроки за іграми, піснями й підготовка до НМТ', ru: 'Уроки по играм, песням и подготовка к НМТ', en: 'Lessons on games and songs, plus NMT prep' },
-    ],
+    pts: [],
   },
   {
     img: '/teach/pult.webp', w: 700, h: 1189,
@@ -105,13 +101,7 @@ export default function TeachLanding() {
         <div className="tl-hero__text">
           <span className="tl-free"><Icon id="d-heart" />{t({ uk: 'Зараз усе безкоштовно', ru: 'Сейчас всё бесплатно', en: 'Everything is free right now' })}</span>
           <h1>{t({ uk: 'Готові уроки, пульт і домашка', ru: 'Готовые уроки, пульт и домашка', en: 'Ready lessons, a teacher panel and homework' })} <em>{t({ uk: 'для вчителя англійської.', ru: 'для учителя английского.', en: 'for English teachers.' })}</em></h1>
-          <p className="tl-lead">{t({ uk: 'Відкрили урок, провели, задали домашку однією кнопкою. Вправи перевіряються самі, а ви бачите кожну відповідь учня.', ru: 'Открыли урок, провели, задали домашку одной кнопкой. Упражнения проверяются сами, а вы видите каждый ответ ученика.', en: 'Open a lesson, teach it, set homework with one button. Exercises check themselves and you see every answer.' })}</p>
-          <div className="tl-cta">{cta()}<small>{t({ uk: 'Реєстрація за хвилину, без картки', ru: 'Регистрация за минуту, без карты', en: 'Sign up in a minute, no card' })}</small></div>
-          <ul className="tl-nums">
-            <li><b>112</b><span>{t({ uk: 'готових уроків', ru: 'готовых уроков', en: 'ready lessons' })}</span></li>
-            <li><b>A1-C1</b><span>{t({ uk: 'діти, підлітки, дорослі', ru: 'дети, подростки, взрослые', en: 'kids, teens, adults' })}</span></li>
-            <li><b>0 ₴</b><span>{t({ uk: 'зараз за все', ru: 'сейчас за всё', en: 'right now for everything' })}</span></li>
-          </ul>
+          <div className="tl-cta">{cta()}</div>
         </div>
         <div className="tl-hero__pic">
           <img src="/teach/lesson.webp" width={1100} height={831} alt={t({ uk: 'Сторінка уроку Murly з фото для опису', ru: 'Страница урока Murly с фото для описания', en: 'A Murly lesson page with a photo to describe' })} />
@@ -125,8 +115,7 @@ export default function TeachLanding() {
           <div className="tl-feat__text">
             <span className="tl-tag">{t(f.tag)}</span>
             <h2>{t(f.title)}</h2>
-            <p>{t(f.text)}</p>
-            <ul className="mu-ticks">{f.pts.map((p) => <li key={p.uk}>{t(p)}</li>)}</ul>
+            {f.pts.length ? <ul className="mu-ticks">{f.pts.map((p) => <li key={p.uk}>{t(p)}</li>)}</ul> : <p>{t(f.text)}</p>}
           </div>
         </section>
       ))}
@@ -147,7 +136,6 @@ export default function TeachLanding() {
       <section className="tl-final">
         <Kit id="il-cat-teacher" className="tl-final__cat" />
         <h2>{t({ uk: 'Спробуйте на одному учні вже сьогодні', ru: 'Попробуйте на одном ученике уже сегодня', en: 'Try it with one student today' })}</h2>
-        <p>{t({ uk: 'Зараз усе безкоштовно, тож ви нічого не втрачаєте.', ru: 'Сейчас всё бесплатно, так что вы ничего не теряете.', en: 'Everything is free right now, so you have nothing to lose.' })}</p>
         {cta('mu-btn--tomato')}
       </section>
 
