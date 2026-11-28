@@ -84,10 +84,8 @@ async function seedDemo(userId: string): Promise<boolean> {
     await cc.users.updateUserMetadata(userId, { privateMetadata: { ...(u.privateMetadata ?? {}), demoSeeded: true } });
     const d = demoRows(userId, getLang(), await demoId(userId));
     await db.insert('students', [d.student]);
-    for (const h of d.homework) await db.insert('homework', [h]);
-    await db.insert('words', d.words);
-    await db.insert('lessons', d.lessons);
-    await db.insert('notes', d.notes);
+    // решта паралельно: домашки по одній (різні поля), слова, заняття, нотатка
+    await Promise.all([...d.homework.map((h) => db.insert('homework', [h])), db.insert('words', d.words), db.insert('lessons', d.lessons), db.insert('notes', d.notes)]);
     return true;
   } catch (e) { console.error('demo seed', e); return false; }
 }
