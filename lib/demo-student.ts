@@ -4,9 +4,10 @@ import { grade, parseSection, type Answers, type Section } from './exercise';
 import type { Lang, T } from './i18n';
 
 const pick = (x: T, lang: Lang) => x[lang] ?? x.uk;
+// h, m: київський час (сервер працює в UTC, взимку Київ = UTC+2)
 const iso = (dayOffset: number, h = 0, m = 0) => {
-  const d = new Date(); d.setDate(d.getDate() + dayOffset);
-  if (h || m) d.setHours(h, m, 0, 0);
+  const d = new Date(); d.setUTCDate(d.getUTCDate() + dayOffset);
+  if (h || m) d.setUTCHours(h - 2, m, 0, 0);
   return d.toISOString();
 };
 
