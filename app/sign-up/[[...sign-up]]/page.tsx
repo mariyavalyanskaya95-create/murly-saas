@@ -68,7 +68,7 @@ export default function SignUpPage({ searchParams }: { searchParams: { role?: st
       pinLink={role === 'student'}
       aside={role === 'teacher' ? <p className="auth-free">{t({ uk: 'Зараз усе безкоштовно. Картка не потрібна.', ru: 'Сейчас всё бесплатно. Карта не нужна.', en: 'Everything is free right now. No card needed.' })}</p> : undefined}
     >
-      <SignUp appearance={clerkLook} signInUrl={signIn} forceRedirectUrl={back} fallbackRedirectUrl="/dashboard"
+      <SignUp appearance={clerkLook} signInUrl={signIn} forceRedirectUrl={back} fallbackRedirectUrl={role === 'teacher' ? '/teacher' : '/dashboard'}
         unsafeMetadata={{ role, plan: searchParams.plan }} />
       <p className="auth-alt"><Link href={keep(role === 'student' ? 'teacher' : 'student')}>{role === 'student'
         ? t({ uk: 'Я вчитель, а не учень', ru: 'Я учитель, а не ученик', en: 'I’m a teacher, not a student' })
