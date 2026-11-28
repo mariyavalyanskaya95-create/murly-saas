@@ -5026,3 +5026,5 @@ textarea.t-parent__url { width: 300px; font: inherit; font-size: 13px; }
 .ex-attach .t-muted{font-size:14px}
 /* відповідь учня зі списку: у вчителя показуємо повністю, без обрізання */
 .ex-chosen{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:6px 10px;font-weight:600}
+/* посилання на урок у тексті домашки */
+.t-hw__link{display:inline-flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap}
