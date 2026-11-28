@@ -125,7 +125,7 @@
     }
     trBusy = false;
   }
-  function setLang(l, fromCh) { LANG = l; ls.set('murly:tlang', l); try { document.cookie = 'murly_lang=' + l + '; path=/; max-age=31536000; samesite=lax'; } catch (e) { /* */ } applyLang(); autoRu(); if (!fromCh && ch) ch.postMessage({ t: 'lang', l }); if (PULT) renderPult(); else renderBanner(); }
+  function setLang(l, fromCh) { LANG = l; ls.set('murly:tlang', l); try { document.cookie = 'murly_lang=' + l + '; path=/; max-age=31536000; samesite=lax'; } catch (e) { /* */ } applyLang(); if (PULT) autoRu().then(() => renderPult()); else autoRu(); if (!fromCh && ch) ch.postMessage({ t: 'lang', l }); if (PULT) renderPult(); else renderBanner(); }
   const langSw = () => `<span class="mk-lang"><button type="button" data-mk-lang="uk">УКР</button><button type="button" data-mk-lang="ru">РУС</button></span>`;
   const bindLang = (root) => root.querySelectorAll('[data-mk-lang]').forEach((b) => (b.onclick = () => setLang(b.dataset.mkLang)));
 
@@ -569,6 +569,8 @@ ${langSw()}`;
       D = await load();
       if (!D) { pultRoot.innerHTML = `<header>${LOGO}<b>Murly</b></header><p class="tip">${T('Увійдіть у Murly як учитель, щоб користуватися пультом.', 'Войдите в Murly как учитель, чтобы пользоваться пультом.')}</p>`; return; }
       renderPult(); if (ch) ch.postMessage({ t: 'hello' });
+      // підказки, яких ще немає російською, перекладаємо і в пульті
+      if (LANG === 'ru') setTimeout(async () => { await autoRu(); renderPult(); }, 600);
       setInterval(tick, 1000);
       return;
     }
