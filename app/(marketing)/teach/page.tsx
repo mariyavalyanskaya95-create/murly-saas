@@ -133,8 +133,7 @@ export default function TeachLanding() {
       </section>
 
       <section className="tl-final">
-        <Kit id="il-cat-teacher" className="tl-final__cat" />
-        <h2>{t({ uk: 'Спробуйте на одному учні вже сьогодні', ru: 'Попробуйте на одном ученике уже сегодня', en: 'Try it with one student today' })}</h2>
+        <Kit id="il-cat-teacher" className="tl-final__cat" style={{ marginBottom: 22 }} />
         {cta('mu-btn--tomato')}
       </section>
 
