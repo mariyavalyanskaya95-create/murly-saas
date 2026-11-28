@@ -65,6 +65,9 @@ const COLORS = ['lime', 'mustard', 'sky', 'tomato', 'lilac', 'mint'];
 const uid = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : Math.random().toString(36).slice(2));
 const now = () => new Date().toISOString();
 
+// демо-учень (створюється новому вчителю автоматично)
+export const isDemo = (s: { profile?: unknown }) => !!(s.profile as { demo?: boolean } | undefined)?.demo;
+
 export type SyncMode = 'loading' | 'cloud' | 'local';
 
 function useStore(userId: string) {
