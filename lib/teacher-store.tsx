@@ -107,6 +107,25 @@ function useStore(userId: string) {
     return () => { cancelled = true; };
   }, [key, readLocal]);
 
+  // Домашку, задану з уроку (пульт), і здані учнями роботи підтягуємо, коли вчитель повертається на вкладку кабінету
+  useEffect(() => {
+    let last = Date.now();
+    const pull = async () => {
+      if (modeRef.current !== 'cloud' || document.visibilityState !== 'visible' || Date.now() - last < 15000) return;
+      last = Date.now();
+      await queue.current.catch(() => {});
+      try {
+        const res = await fetch('/api/teacher', { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = (await res.json()) as Partial<Data>;
+        setData((d) => ({ ...d, homework: remote.homework ?? d.homework, notes: remote.notes ?? d.notes, words: remote.words ?? d.words, students: remote.students ?? d.students }));
+      } catch { /* офлайн: спробуємо наступного разу */ }
+    };
+    document.addEventListener('visibilitychange', pull); window.addEventListener('focus', pull);
+    const iv = window.setInterval(pull, 60000);
+    return () => { document.removeEventListener('visibilitychange', pull); window.removeEventListener('focus', pull); window.clearInterval(iv); };
+  }, []);
+
   const update = useCallback((fn: (d: Data) => Data) => {
     setData((d) => {
       const next = fn(d);
