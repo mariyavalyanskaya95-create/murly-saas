@@ -306,14 +306,24 @@
 
   // ---------- дані вчителя ----------
   let D = null; // { students, notes }
+  function refreshSession() {
+    return new Promise((res) => {
+      const f = document.createElement('iframe'); f.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
+      const done = () => { clearTimeout(tm); setTimeout(() => { f.remove(); res(); }, 2500); };
+      const tm = setTimeout(done, 8000);
+      f.onload = done; f.src = '/about?mk-refresh=1'; document.body.appendChild(f);
+    });
+  }
   async function load() {
     if (!ON_SITE) return { students: [], notes: [], local: true };
     try {
-      const r = await fetch('/api/teacher', { credentials: 'same-origin' });
+      let r = await fetch('/api/teacher', { credentials: 'same-origin' });
+      // сесія Clerk живе хвилину і оновлюється лише на сторінках сайту: якщо вчитель увійшов, оновлюємо її в прихованому вікні і пробуємо ще раз
+      if (r.status === 401 && /(?:^|; )__client_uat=[1-9]/.test(document.cookie)) { await refreshSession(); r = await fetch('/api/teacher', { credentials: 'same-origin' }); }
       if (!r.ok) return null;
       const d = await r.json();
       const students = (d.students || []).filter((s) => !s.archived);
-      if (!students.length) return null; // учень або новий акаунт без учнів
+      if (!students.length && !d.teacher) return null; // учень або гість
       return { students, notes: d.notes || [] };
     } catch (e) { return null; }
   }
