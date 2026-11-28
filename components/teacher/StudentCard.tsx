@@ -1,5 +1,6 @@
 'use client';
 import StudentColor from './StudentColor';
+import LinkText from '../LinkText';
 import TzSelect from '@/components/TzSelect';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -944,7 +945,7 @@ export function HomeworkItem({ hwId, showStudent }: { hwId: string; showStudent?
         </div>
       )}
       {h.passUsed && <p className="t-muted" style={{ fontSize: 13 }}>{t({ uk: 'Учень узяв пропуск за монетки: +1 день.', ru: 'Ученик взял пропуск за монетки: +1 день.', en: 'The student used a coin pass: +1 day.' })}</p>}
-      {h.instructions && <p className="t-hw__text">{h.instructions}</p>}
+      {h.instructions && <p className="t-hw__text"><LinkText text={h.instructions} /></p>}
       {h.files?.length ? <HwFileList files={h.files} /> : null}
       {h.wordList?.length ? <p className="t-muted" style={{ fontSize: 13 }}>{t({ uk: 'Слова в грі', ru: 'Слова в игре', en: 'Words in the game' })}: {h.wordList.map((w) => w.en).join(', ')}</p> : null}
       {h.studentFiles?.length ? <div className="t-hw__answer"><small>{t({ uk: 'Фото й файли від учня', ru: 'Фото и файлы от ученика', en: 'Photos and files from the student' })}</small><HwFileList files={h.studentFiles} /></div> : null}
