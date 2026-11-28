@@ -118,10 +118,11 @@ export default function ExerciseView({ sections: raw, answers, onChange, marks, 
                       );
                       if (p.options.length > 4 || p.options.some((o) => o.length > 18)) return (
                         <span key={pi} className="ex-slot">
+                          {ro ? <span className={`ex-input ex-chosen ${cls(k)}`}>{answers[k] || '…'}</span> : (
                           <select className={`ex-input ex-select ${cls(k)}`} disabled={ro} value={answers[k] ?? ''} onChange={(e) => onChange?.(k, e.target.value)} aria-label={tx({ uk: 'Обери відповідь', ru: 'Выбери ответ', en: 'Choose an answer' })}>
                             <option value="" disabled>{tx({ uk: 'Обери…', ru: 'Выбери…', en: 'Choose…' })}</option>
                             {(order[k] ?? p.options).map((opt) => <option key={opt} value={opt}>{opt}</option>)}
-                          </select>
+                          </select>)}
                           {showFix(k) && <span className="ex-correct">{p.options[0]}</span>}
                           {ov(k)}
                         </span>
