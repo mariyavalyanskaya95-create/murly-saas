@@ -1,8 +1,16 @@
 'use client';
-import { useMemo } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 import { SCALE, normalizeSections, type Answers, type Section } from '@/lib/exercise';
 import VoiceRecorder from './VoiceRecorder';
 import { useT } from '@/components/LangProvider';
+
+// Письмове завдання («Напиши 3-4 речення», лист, розповідь): велике поле, лічильник слів і фото зошита
+const WRITE_VERB = /напиш|write|опиш|describe|розкаж|расскаж|tell/i;
+const WRITE_SIZE = /речен|предлож|sentence|слів|слов|words|лист|письм|letter|e-?mail|essay|твір|сочинен|абзац|paragraph|пост|post|відгук|отзыв|review|розповід|рассказ|story|блог|blog|щоденник|дневник|diary|листівк|открытк|postcard/i;
+export const isWriting = (s: Section) => s.type === 'open' && WRITE_VERB.test(s.instruction ?? '') && WRITE_SIZE.test(`${s.instruction ?? ''} ${s.tasks.map((x) => x.prompt ?? '').join(' ')}`);
+const words = (v: string) => (v.trim() ? v.trim().split(/\s+/).length : 0);
+// У домашці під письмовим завданням можна одразу прикріпити фото зошита (дає HomeworkList)
+export const WritingAttach = createContext<(() => React.ReactNode) | null>(null);
 
 // Показ вправи: учень заповнює (onChange), або вчитель/учень бачать перевірку (marks)
 export default function ExerciseView({ sections: raw, answers, onChange, marks, showCorrect, overrides, onOverride, aiNotes, offset = 0, numbered = true }: {
@@ -13,6 +21,7 @@ export default function ExerciseView({ sections: raw, answers, onChange, marks, 
   numbered?: boolean;
 }) {
   const tx = useT();
+  const attach = useContext(WritingAttach);
   // старі й «криві» секції (переклад без пропусків, пропуски ____ у питаннях) показуємо правильно скрізь, і в уроках теж
   const sections = useMemo(() => normalizeSections(raw) ?? raw, [raw]);
   // Варіанти для вибору перемішуємо один раз, щоб правильний не був завжди першим
@@ -80,10 +89,11 @@ export default function ExerciseView({ sections: raw, answers, onChange, marks, 
                 ) : s.type === 'translate' || s.type === 'open' || (t.parts?.length && t.parts.every((p) => p.t === 'text')) ? (
                   <div className="ex-qa">
                     <div className="ex-prompt">{t.prompt ?? (t.parts ?? []).map((p) => (p.t === 'text' ? p.v : '')).join('')}</div>
-                    <textarea className={`ex-input ex-input--wide ex-grow ${cls(`${si}.${ti}.0`)}`} rows={1} readOnly={ro} value={answers[`${si}.${ti}.0`] ?? ''}
+                    <textarea className={`ex-input ex-input--wide ex-grow ${isWriting(s) ? 'ex-write' : ''} ${cls(`${si}.${ti}.0`)}`} rows={isWriting(s) ? 5 : 1} readOnly={ro} value={answers[`${si}.${ti}.0`] ?? ''}
                       ref={grow} onInput={(e) => grow(e.currentTarget)} onChange={(e) => onChange?.(`${si}.${ti}.0`, e.target.value)}
                       placeholder={ro ? '' : s.type === 'open' && !/[а-яіїєґё]/i.test(t.prompt ?? '') ? tx({ uk: 'Твоя відповідь', ru: 'Твой ответ', en: 'Your answer' }) : tx({ uk: 'Переклад англійською', ru: 'Перевод на английский', en: 'Translation in English' })}
                       autoCapitalize="sentences" spellCheck={false} />
+                    {isWriting(s) && !ro && <span className="ex-words">{tx({ uk: 'Слів', ru: 'Слов', en: 'Words' })}: {words(answers[`${si}.${ti}.0`] ?? '')}</span>}
                     {showFix(`${si}.${ti}.0`) && t.answers?.length ? <span className="ex-correct">{t.answers[0]}</span> : null}
                     {ov(`${si}.${ti}.0`, s.type !== 'translate' || !(t.answers ?? []).length)}
                   </div>
@@ -134,6 +144,12 @@ export default function ExerciseView({ sections: raw, answers, onChange, marks, 
               </li>
             ))}
           </ol>
+          {attach && isWriting(s) && !ro && (
+            <div className="ex-attach">
+              <span className="t-muted">{tx({ uk: 'Писав у зошиті? Сфотографуй сторінку і додай сюди.', ru: 'Писал в тетради? Сфотографируй страницу и добавь сюда.', en: 'Wrote it in your notebook? Take a photo of the page and add it here.' })}</span>
+              {attach()}
+            </div>
+          )}
         </div>
       ); })}
     </div>
