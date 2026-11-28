@@ -11,7 +11,7 @@ import SpellGame from '../games/SpellGame';
 import MemoryGame from '../games/MemoryGame';
 import ListenGame from '../games/ListenGame';
 import { GameFinishContext } from '../games/finish';
-import ExerciseView from '../exercise/ExerciseView';
+import ExerciseView, { WritingAttach } from '../exercise/ExerciseView';
 import { grade, type Answers, type Section } from '@/lib/exercise';
 import LessonView from '../lesson/LessonView';
 import { lessonSections, type Block } from '@/lib/lesson';
@@ -112,6 +112,7 @@ function HomeworkRow({ h, words, open, onToggle, onPatch, passOk = false }: {
             <p><a className="mu-btn mu-btn--lime" href={`/nmt/mock/${h.game}?hw=${encodeURIComponent(h.id)}`}>{h.status === 'assigned' ? t({ uk: 'Пройти тест', ru: 'Пройти тест', en: 'Take the test' }) : t({ uk: 'Пройти ще раз', ru: 'Пройти ещё раз', en: 'Take it again' })}</a>
               <span className="t-muted" style={{ display: 'block', marginTop: 8 }}>{t({ uk: 'Коли завершиш тест, бал сам потрапить у домашку.', ru: 'Когда завершишь тест, балл сам попадёт в домашку.', en: 'When you finish, your score is saved here automatically.' })}</span></p>
           )}
+          <WritingAttach.Provider value={() => <InlineFiles h={h} onPatch={onPatch} />}>
           {h.kind === 'exercise' && h.items && <ExercisePlayer h={h} onPatch={onPatch} />}
           {h.kind === 'lesson' && h.items && (
             <div className="s-lesson">
@@ -124,9 +125,10 @@ function HomeworkRow({ h, words, open, onToggle, onPatch, passOk = false }: {
                 }} />
             </div>
           )}
+          </WritingAttach.Provider>
           {h.kind === 'text' && (
             <form className="t-note-form" onSubmit={submitText}>
-              <textarea rows={5} value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder={t({ uk: 'Пиши відповідь тут', ru: 'Пиши ответ здесь', en: 'Write your answer here' })} />
+              <textarea className="ex-write" rows={8} value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder={t({ uk: 'Пиши відповідь тут', ru: 'Пиши ответ здесь', en: 'Write your answer here' })} />
               <button className="mu-btn mu-btn--lime" type="submit" disabled={saving}>{saving ? t({ uk: 'Надсилаю…', ru: 'Отправляю…', en: 'Sending…' }) : h.answer ? t({ uk: 'Оновити відповідь', ru: 'Обновить ответ', en: 'Update answer' }) : t({ uk: 'Здати', ru: 'Сдать', en: 'Hand in' })}</button>
             </form>
           )}
@@ -243,8 +245,7 @@ function PassButton({ h, onPatch }: { h: StudentHomework; onPatch: (p: Partial<S
 }
 
 // Фото чи файли від учня: сфотографував зошит, прикріпив документ. Зберігається одразу
-function StudentFiles({ h, onPatch }: { h: StudentHomework; onPatch: (p: Partial<StudentHomework>) => void }) {
-  const t = useT();
+function useStudentFiles(h: StudentHomework, onPatch: (p: Partial<StudentHomework>) => void) {
   const [err, setErr] = useState(false);
   const save = async (files: HwFile[]) => {
     setErr(false);
@@ -253,7 +254,25 @@ function StudentFiles({ h, onPatch }: { h: StudentHomework; onPatch: (p: Partial
     if (!r?.ok) { setErr(true); return; }
     onPatch({ studentFiles: d.files, status: d.status ?? h.status });
   };
-  const list = h.studentFiles ?? [];
+  return { list: h.studentFiles ?? [], save, err };
+}
+
+// Фото зошита просто під письмовим завданням (той самий список, що й унизу домашки)
+function InlineFiles({ h, onPatch }: { h: StudentHomework; onPatch: (p: Partial<StudentHomework>) => void }) {
+  const t = useT();
+  const { list, save, err } = useStudentFiles(h, onPatch);
+  return (
+    <>
+      <HwFileList files={list} onRemove={(i) => void save(list.filter((_, k) => k !== i))} />
+      <HwUpload count={list.length} onAdd={(f) => void save([...list, ...f])} />
+      {err && <p className="t-neg">{t({ uk: 'Не вдалося зберегти. Спробуй ще раз.', ru: 'Не удалось сохранить. Попробуй ещё раз.', en: 'Could not save. Please try again.' })}</p>}
+    </>
+  );
+}
+
+function StudentFiles({ h, onPatch }: { h: StudentHomework; onPatch: (p: Partial<StudentHomework>) => void }) {
+  const t = useT();
+  const { list, save, err } = useStudentFiles(h, onPatch);
   return (
     <div className="hw-attach hw-attach--student">
       <b>{t({ uk: 'Фото чи файл з відповіддю', ru: 'Фото или файл с ответом', en: 'Photo or file with your answer' })}</b>
