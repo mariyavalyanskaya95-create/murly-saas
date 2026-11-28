@@ -5024,3 +5024,5 @@ textarea.t-parent__url { width: 300px; font: inherit; font-size: 13px; }
 .ex-words{display:block;margin-top:4px;font-size:13px;color:var(--muted, #6b6f8a);text-align:right}
 .ex-attach{margin:10px 0 4px;padding:12px 14px;border:2px dashed var(--line, #d9dcef);border-radius:14px;display:grid;gap:8px}
 .ex-attach .t-muted{font-size:14px}
+/* відповідь учня зі списку: у вчителя показуємо повністю, без обрізання */
+.ex-chosen{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:6px 10px;font-weight:600}
