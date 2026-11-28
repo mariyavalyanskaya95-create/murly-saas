@@ -10,6 +10,8 @@ import { aiCheck, aiReady, isOwnerTeacher } from '@/lib/ai-check';
 import { lessonSections, type Block } from '@/lib/lesson';
 
 import { uniqLessons } from '@/lib/lesson-dedupe';
+import { demoId, demoRows } from '@/lib/demo-student';
+import { getLang } from '@/lib/i18n-server';
 export const dynamic = 'force-dynamic';
 
 // Через ~10 хв після призначення чи перенесення заняття бот пише учневі (див. /api/cron/lesson-notify).
@@ -70,7 +72,29 @@ const fromDb = {
   homework: (r: Row) => ({ passUsed: Boolean(r.pass_used_at), id: r.id, studentId: r.student_id, title: r.title, instructions: und(r.instructions), kind: r.kind, game: und(r.game), direction: und(r.direction), due: und(r.due), status: r.status, score: und(r.score), total: und(r.total), answer: und(r.answer), items: r.kind === 'exercise' ? normalizeSections(r.items as Section[] | null) : und(r.items), answers: und(r.answers), overrides: und(r.overrides), aiNotes: und(r.ai_notes), feedback: und(r.feedback), note: und(r.student_note), files: und(r.files), studentFiles: und(r.student_files), wordList: und(r.word_list), createdAt: r.created_at, doneAt: und(r.done_at), groupId: und(r.group_id) }),
 };
 
-export async function GET() {
+// Новому вчителю без жодного учня один раз створюємо демо-ученика з домашкою, відповідями й словами
+async function seedDemo(userId: string): Promise<boolean> {
+  try {
+    const cc = await clerkClient();
+    const u = await cc.users.getUser(userId);
+    if ((u.privateMetadata as { demoSeeded?: boolean } | undefined)?.demoSeeded) return false;
+    const role = (u.unsafeMetadata as { role?: string } | undefined)?.role;
+    const pupil = (await db.query(`students?user_id=eq.${encodeURIComponent(userId)}&select=id&limit=1`).catch(() => [])).length > 0;
+    if (role === 'student' || pupil) return false;
+    await cc.users.updateUserMetadata(userId, { privateMetadata: { ...(u.privateMetadata ?? {}), demoSeeded: true } });
+    const d = demoRows(userId, getLang(), await demoId(userId));
+    await db.insert('students', [d.student]);
+    for (const h of d.homework) await db.insert('homework', [h]);
+    await db.insert('words', d.words);
+    await db.insert('lessons', d.lessons);
+    await db.insert('notes', d.notes);
+    return true;
+  } catch (e) { console.error('demo seed', e); return false; }
+}
+
+export async function GET() { return load(false); }
+
+async function load(seeded: boolean): Promise<Response> {
   const { userId } = await auth();
   if (!userId) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   if (!dbReady()) return NextResponse.json({ error: 'db_not_configured' }, { status: 503 });
@@ -90,6 +114,7 @@ export async function GET() {
     // чи це вчитель: є учні, налаштування або роль «вчитель» (новий вчитель без учнів теж бачить пульт і відповіді в уроках)
     let teacher: boolean = students.length > 0 || !!s;
     if (!teacher) { const u = await currentUser().catch(() => null); teacher = (u?.unsafeMetadata as { role?: string } | undefined)?.role === 'teacher'; }
+    if (teacher && !seeded && students.length === 0 && (await seedDemo(userId))) return load(true);
     // нік і аватар учнів, які вже приєдналися (з їхнього профілю Clerk)
     const prof: Record<string, { nick?: string; avatar?: string; image?: string; selfSong?: string; selfSongUrl?: string; selfAbout?: string }> = {};
     const uids = students.map((x) => x.user_id).filter(Boolean).map(String);
@@ -132,7 +157,7 @@ export async function POST(req: Request) {
       case 'addStudent': {
         if (PAID_ENABLED) {
           const [st, ts] = await Promise.all([db.select('students', t, '&archived=is.false').catch(() => db.select('students', t)), db.query(`teacher_settings?teacher_id=eq.${encodeURIComponent(t)}&select=trial_started_at,pro_until`).catch(() => [])]);
-          if (teacherPlan(ts[0]) === 'start' && st.length >= START_ACTIVE_STUDENTS) return NextResponse.json({ error: 'plan_limit' }, { status: 402 });
+          if (teacherPlan(ts[0]) === 'start' && st.filter((x) => !(x.profile as { demo?: boolean } | null)?.demo).length >= START_ACTIVE_STUDENTS) return NextResponse.json({ error: 'plan_limit' }, { status: 402 });
         }
         await db.insert('students', [toDb.student(p, t)]); break;
       }
