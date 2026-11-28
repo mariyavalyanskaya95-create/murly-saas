@@ -3,6 +3,7 @@ import { HwFileList, HwUpload, type HwFile } from '../HwFiles';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Icon from '../Icon';
+import LinkText from '../LinkText';
 import QuizGame from '../games/QuizGame';
 import MatchGame from '../games/MatchGame';
 import AnagramGame from '../games/AnagramGame';
@@ -103,7 +104,7 @@ function HomeworkRow({ h, words, open, onToggle, onPatch, passOk = false }: {
       </button>
       {open && (
         <div className="s-hw__body">
-          {h.instructions && <p className="t-hw__text">{h.instructions.split(/(https:\/\/murly\.com\.ua\/[^\s]+)/).map((x, i) => (i % 2 ? <a key={i} href={x} target="_blank" rel="noopener">{x.replace('https://murly.com.ua', 'murly.com.ua')}</a> : x))}</p>}
+          {h.instructions && <p className="t-hw__text"><LinkText text={h.instructions} /></p>}
           {h.files?.length ? <HwFileList files={h.files} /> : null}
           {passOk && h.status === 'assigned' && !h.passUsed && <PassButton h={h} onPatch={onPatch} />}
           {h.feedback && <div className="s-hw__fb"><small>{t({ uk: 'Коментар учителя', ru: 'Комментарий учителя', en: 'Teacher’s comment' })}</small><p>{h.feedback}</p></div>}
