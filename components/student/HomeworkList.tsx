@@ -1,6 +1,7 @@
 'use client';
 import { HwFileList, HwUpload, type HwFile } from '../HwFiles';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Icon from '../Icon';
 import QuizGame from '../games/QuizGame';
 import MatchGame from '../games/MatchGame';
@@ -35,6 +36,16 @@ export default function HomeworkList({ homework, words, passOk = false }: { home
   const t = useT();
   const [list, setList] = useState(homework);
   const [openId, setOpenId] = useState<string | null>(null);
+  // нова домашка від учителя з'являється без перезавантаження: коли учень повертається на вкладку (не частіше ніж раз на 20 с) і щохвилини
+  const router = useRouter();
+  const last = useRef(Date.now());
+  useEffect(() => { setList(homework); }, [homework]);
+  useEffect(() => {
+    const pull = () => { if (document.visibilityState !== 'visible' || Date.now() - last.current < 20000) return; last.current = Date.now(); router.refresh(); };
+    document.addEventListener('visibilitychange', pull); window.addEventListener('focus', pull);
+    const iv = window.setInterval(pull, 60000);
+    return () => { document.removeEventListener('visibilitychange', pull); window.removeEventListener('focus', pull); window.clearInterval(iv); };
+  }, [router]);
   // спочатку те, що здати найближчим часом
   const todo = list.filter((h) => h.status === 'assigned').sort((a, b) => (a.due ? +new Date(a.due) : Infinity) - (b.due ? +new Date(b.due) : Infinity));
   const done = list.filter((h) => h.status !== 'assigned');
