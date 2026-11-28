@@ -20,7 +20,7 @@ import { billedUnits } from '@/lib/billing';
 import { HwFileList, HwUpload, type HwFile } from '../HwFiles';
 import { grade, manualKeys, type Section } from '@/lib/exercise';
 import { lessonSections, type Block } from '@/lib/lesson';
-import { balanceOf, fmtDate, fmtMoney, plural, useTeacher } from '@/lib/teacher-store';
+import { balanceOf, fmtDate, fmtMoney, plural, useTeacher, isDemo } from '@/lib/teacher-store';
 import { useT } from '../LangProvider';
 import { fmtPhone, randomPin } from '@/lib/pin-login';
 import { useLessonMode } from '@/lib/lesson-mode';
@@ -87,8 +87,20 @@ export default function StudentCard({ id }: { id: string }) {
       </div>
 
       {/* поки учень не увійшов, найважливіше: як дати йому доступ */}
-      {!s.joined && <InviteBox id={s.id} />}
-      {!s.joined && !s.loginPin && <LoginBox id={s.id} />}
+      {isDemo(s) ? (
+        <div className="t-card t-demo">
+          <p><b>{tt({ uk: 'Це демо-учень.', ru: 'Это демо-ученик.', en: 'This is a demo student.' })}</b> {tt({ uk: 'У «Домашці» вже є здані вправи й письмо: так ви бачитимете відповіді своїх учнів.', ru: 'В «Домашке» уже есть сданные упражнения и письмо: так вы будете видеть ответы своих учеников.', en: 'Homework already has submitted exercises and writing: this is how you will see your students’ answers.' })}</p>
+          <div className="t-demo__act">
+            {tab !== 'hw' && <button type="button" className="mu-btn mu-btn--lime t-btn-sm" onClick={() => setTab('hw')}>{tt({ uk: 'Відкрити домашку', ru: 'Открыть домашку', en: 'Open homework' })}</button>}
+            <button type="button" className="mu-btn t-btn-sm" onClick={() => { t.removeStudent(s.id); router.push('/teacher'); }}>{tt({ uk: 'Видалити демо', ru: 'Удалить демо', en: 'Delete demo' })}</button>
+          </div>
+        </div>
+      ) : (
+        <>
+          {!s.joined && <InviteBox id={s.id} />}
+          {!s.joined && !s.loginPin && <LoginBox id={s.id} />}
+        </>
+      )}
 
       <StudentStats id={s.id} />
 
