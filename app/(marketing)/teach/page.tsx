@@ -99,7 +99,6 @@ export default function TeachLanding() {
 
       <section className="tl-hero">
         <div className="tl-hero__text">
-          <span className="tl-free"><Icon id="d-heart" />{t({ uk: 'Зараз усе безкоштовно', ru: 'Сейчас всё бесплатно', en: 'Everything is free right now' })}</span>
           <h1>{t({ uk: 'Усе, що потрібно вчителю', ru: 'Всё, что нужно учителю', en: 'Everything a teacher needs' })} <em>{t({ uk: 'для викладання англійської мови.', ru: 'для преподавания английского языка.', en: 'to teach English.' })}</em></h1>
           <div className="tl-cta">{cta()}</div>
         </div>
