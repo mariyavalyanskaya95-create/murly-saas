@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { validTz } from '@/lib/tz';
 import { PAID_ENABLED, START_ACTIVE_STUDENTS, teacherPlan } from '@/lib/plans';
-import { auth, clerkClient } from '@clerk/nextjs/server';
+import { auth, clerkClient, currentUser } from '@clerk/nextjs/server';
 import { db, dbReady } from '@/lib/db';
 import { normPhone, validPhone, validPin } from '@/lib/pin-login';
 import { L, SITE, esc, notifyParent, notifyStudent } from '@/lib/telegram';
@@ -87,6 +87,9 @@ export async function GET() {
       db.select('groups', userId, '&order=created_at.asc').catch(() => []),
     ]);
     const s = settings[0];
+    // чи це вчитель: є учні, налаштування або роль «вчитель» (новий вчитель без учнів теж бачить пульт і відповіді в уроках)
+    let teacher: boolean = students.length > 0 || !!s;
+    if (!teacher) { const u = await currentUser().catch(() => null); teacher = (u?.unsafeMetadata as { role?: string } | undefined)?.role === 'teacher'; }
     // нік і аватар учнів, які вже приєдналися (з їхнього профілю Clerk)
     const prof: Record<string, { nick?: string; avatar?: string; image?: string; selfSong?: string; selfSongUrl?: string; selfAbout?: string }> = {};
     const uids = students.map((x) => x.user_id).filter(Boolean).map(String);
@@ -97,6 +100,7 @@ export async function GET() {
       } catch (e) { console.error(e); }
     }
     return NextResponse.json({
+      teacher,
       students: students.map((r) => ({ ...fromDb.student(r), ...(r.user_id ? prof[String(r.user_id)] ?? {} : {}) })),
       groups: groups.map(fromDb.group),
       lessons: uniqLessons(lessons).map(fromDb.lesson),
