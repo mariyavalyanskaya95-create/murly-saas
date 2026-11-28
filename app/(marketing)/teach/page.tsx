@@ -25,7 +25,7 @@ const SIGNUP = '/sign-up?role=teacher';
 
 const FEATURES: { img: string; w: number; h: number; tag: T; title: T; text: T; pts: T[] }[] = [
   {
-    img: '/teach/lesson.webp', w: 1100, h: 831,
+    img: '/teach/animals.webp', w: 1024, h: 648,
     tag: { uk: 'Готові уроки', ru: 'Готовые уроки', en: 'Ready lessons' },
     title: { uk: 'Урок на 60 хвилин без підготовки', ru: 'Урок на 60 минут без подготовки', en: 'A 60-minute lesson with no prep' },
     text: { uk: 'Відкриваєте урок, вмикаєте демонстрацію вкладки в Zoom чи Meet і ведете. Лексика з фото, читання, аудіювання, граматика й розмова вже на одній сторінці.', ru: 'Открываете урок, включаете демонстрацию вкладки в Zoom или Meet и ведёте. Лексика с фото, чтение, аудирование, грамматика и разговор уже на одной странице.', en: 'Open a lesson, share the tab in Zoom or Meet and teach. Vocabulary with photos, reading, listening, grammar and speaking are all on one page.' },
@@ -100,7 +100,7 @@ export default function TeachLanding() {
       <section className="tl-hero">
         <div className="tl-hero__text">
           <span className="tl-free"><Icon id="d-heart" />{t({ uk: 'Зараз усе безкоштовно', ru: 'Сейчас всё бесплатно', en: 'Everything is free right now' })}</span>
-          <h1>{t({ uk: 'Готові уроки, пульт і домашка', ru: 'Готовые уроки, пульт и домашка', en: 'Ready lessons, a teacher panel and homework' })} <em>{t({ uk: 'для вчителя англійської.', ru: 'для учителя английского.', en: 'for English teachers.' })}</em></h1>
+          <h1>{t({ uk: 'Усе, що потрібно вчителю', ru: 'Всё, что нужно учителю', en: 'Everything a teacher needs' })} <em>{t({ uk: 'для викладання англійської мови.', ru: 'для преподавания английского языка.', en: 'to teach English.' })}</em></h1>
           <div className="tl-cta">{cta()}</div>
         </div>
         <div className="tl-hero__pic">
