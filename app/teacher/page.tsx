@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Icon from '@/components/Icon';
 import LessonRow from '@/components/teacher/LessonRow';
 import { LessonForm, StudentForm } from '@/components/teacher/forms';
-import { balanceOf, balanceText, fmtMoney, localeOf, plural, sameDay, useTeacher , isBilled } from '@/lib/teacher-store';
+import { balanceOf, balanceText, fmtMoney, localeOf, plural, sameDay, useTeacher , isBilled, isDemo } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
 import Onboarding from '@/components/teacher/Onboarding';
 import { birthdayInfo } from '@/components/teacher/StudentDossier';
@@ -16,6 +16,8 @@ export default function TeacherToday() {
   // з листа «Додайте першого учня» (?start=student) одразу відкриваємо форму
   useEffect(() => { try { if (new URLSearchParams(window.location.search).get('start') === 'student') setOpen('student'); } catch { /* */ } }, []);
   if (!ready) return null;
+  const demo = data.students.find((s) => isDemo(s));
+  const realCount = data.students.length - (demo ? 1 : 0);
 
   const today = new Date();
   const weekEnd = new Date(); weekEnd.setDate(weekEnd.getDate() + 7);
@@ -58,11 +60,12 @@ export default function TeacherToday() {
       {open === 'student' && <div className="t-card"><h2>{t({ uk: 'Новий учень', ru: 'Новый ученик', en: 'New student' })}</h2><StudentForm onDone={() => setOpen(null)} /></div>}
       {open === 'lesson' && <div className="t-card"><h2>{t({ uk: 'Нове заняття', ru: 'Новое занятие', en: 'New lesson' })}</h2><LessonForm onDone={() => setOpen(null)} /></div>}
 
-      {data.students.length === 0 && open !== 'student' && (
+      {realCount === 0 && open !== 'student' && (
         <section className="t-card t-first">
           <h2>{t({ uk: 'Почніть з одного учня', ru: 'Начните с одного ученика', en: 'Start with one student' })}</h2>
           <p>{t({ uk: 'Це займе хвилину: потрібне лише ім’я. Учень одразу отримає свій кабінет з домашкою, словником та іграми, а у вас з’являться розклад, оплати й статистика.', ru: 'Это займёт минуту: нужно только имя. Ученик сразу получит свой кабинет с домашкой, словарём и играми, а у вас появятся расписание, оплаты и статистика.', en: 'It takes a minute: you only need a name. Your student gets their own space with homework, words and games, and you get a schedule, payments and progress.' })}</p>
           <button type="button" className="mu-btn mu-btn--lime t-first__go" onClick={() => setOpen('student')}>{t({ uk: '+ Додати першого учня', ru: '+ Добавить первого ученика', en: '+ Add your first student' })}</button>
+          {demo && <p className="t-first__demo">{t({ uk: 'Хочете спершу подивитися, як це виглядає? ', ru: 'Хотите сначала посмотреть, как это выглядит? ', en: 'Want to see how it looks first? ' })}<Link href={`/teacher/students/${demo.id}?tab=hw`}>{t({ uk: 'Відкрийте домашку демо-учня', ru: 'Откройте домашку демо-ученика', en: 'Open the demo student’s homework' })}</Link>.</p>}
           <p className="t-first__alt">{t({ uk: 'Або спершу подивіться ', ru: 'Или сначала посмотрите ', en: 'Or first look at ' })}<Link href="/teacher/lessons">{t({ uk: 'готові уроки', ru: 'готовые уроки', en: 'ready-made lessons' })}</Link>{t({ uk: ' чи ', ru: ' или ', en: ' or ' })}<Link href="/teacher/games">{t({ uk: 'ігри для заняття', ru: 'игры для занятия', en: 'games for class' })}</Link>. <Link href="/teacher/guide">{t({ uk: 'Чому Murly і як почати', ru: 'Почему Murly и как начать', en: 'Why Murly and how to start' })}</Link></p>
         </section>
       )}
