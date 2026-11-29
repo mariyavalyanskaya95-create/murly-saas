@@ -12,7 +12,10 @@ export function generateMetadata(): Metadata {
   return { title: t({ uk: 'Реєстрація | Murly', ru: 'Регистрация | Murly', en: 'Sign up | Murly' }), robots: { index: false } };
 }
 
-export default function SignUpPage({ searchParams }: { searchParams: { role?: string; plan?: string; redirect_url?: string } }) {
+export default function SignUpPage({ params, searchParams }: { params: { 'sign-up'?: string[] }; searchParams: { role?: string; plan?: string; redirect_url?: string } }) {
+  // /sign-up/sso-callback, /sign-up/continue, /sign-up/verify-…: це кроки Clerk без ?role, тут завжди потрібна сама форма,
+  // інакше після Google показувався вибір «Хто ти?» і реєстрація зависала
+  const step = (params['sign-up'] ?? []).length > 0;
   const t = tr();
   const back = safe(searchParams.redirect_url);
   const role = searchParams.role === 'student' ? 'student' : searchParams.role === 'teacher' ? 'teacher' : null;
@@ -31,7 +34,7 @@ export default function SignUpPage({ searchParams }: { searchParams: { role?: st
   ];
 
   // Спершу питаємо, хто реєструється: від цього залежить кабінет
-  if (!role) {
+  if (!role && !step) {
     return (
       <AuthShell
         title={<>{t({ uk: 'Ласкаво просимо в', ru: 'Добро пожаловать в', en: 'Welcome to' })} <em>Murly</em></>}
