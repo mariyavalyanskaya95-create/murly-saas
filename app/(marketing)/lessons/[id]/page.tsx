@@ -15,6 +15,7 @@ import { BATCH_6 } from '@/lib/lessons/batch-6';
 import { BATCH_7 } from '@/lib/lessons/batch-7';
 import { BATCH_8 } from '@/lib/lessons/batch-8';
 import { BATCH_9 } from '@/lib/lessons/batch-9';
+import { BATCH_10 } from '@/lib/lessons/batch-10';
 import { localizeLesson } from '@/lib/content/lessons';
 import { getLang } from '@/lib/i18n-server';
 import { isTeacher } from '@/lib/student-data';
@@ -22,7 +23,7 @@ import SeoGuide from '@/components/SeoGuide';
 import { guideFor } from '@/lib/seo-guides';
 
 export const dynamic = 'force-dynamic';
-const LESSONS = [...BATCH_1, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7, ...BATCH_8, ...BATCH_9];
+const LESSONS = [...BATCH_1, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7, ...BATCH_8, ...BATCH_9, ...BATCH_10];
 const find = (slug: string) => { const p = LESSONS.find((x) => x.id === `lib-${slug}`); return p ? localizeLesson(p, getLang()) : undefined; };
 
 // Сторінки, які вже мають покази в Google: заголовок, опис і короткий вступ під реальні запити
