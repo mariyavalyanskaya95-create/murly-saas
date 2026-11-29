@@ -50,13 +50,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...QUEST_LIST.map((q) => [`/play/quest/${q.id}`, 0.5] as [string, number]),
     ...QUIZZES.map((q) => [`/quiz/${q.slug}`, 0.6] as [string, number]),
     ...SERIES.flatMap((s) => [[`/series/${s.slug}`, 0.6] as [string, number], ...s.episodes.map((e) => [`/series/${s.slug}/${e.n}`, 0.5] as [string, number])]),
-    ...SKILLS.map((s) => [`/learn/${s.id}`, 0.6] as [string, number]),
+    ...SKILLS.filter((s) => s.id !== 'nmt').map((s) => [`/learn/${s.id}`, 0.6] as [string, number]),
     ...lessons.map((l) => [`/lessons/${l.id.replace(/^lib-/, '')}`, 0.6] as [string, number]),
   ];
   const now = new Date();
   const u = (p: string, l?: string) => `${SITE_URL}${p}${l ? `?lang=${l}` : ''}`;
   // статті блогу: тільки uk і ru
-  const blog = BLOG.map((b) => ({ url: u(`/blog/${b.slug}`), lastModified: new Date(b.date), changeFrequency: 'monthly' as const, priority: 0.8,
+  const blog = BLOG.filter((b) => b.slug !== 'tablycya-nepravylnyh-diyesliv').map((b) => ({ url: u(`/blog/${b.slug}`), lastModified: new Date(b.date), changeFrequency: 'monthly' as const, priority: 0.8,
     alternates: { languages: { 'uk-UA': u(`/blog/${b.slug}`), 'ru-UA': u(`/blog/${b.slug}`, 'ru') } } }));
   // уроки за іграми: окремі англомовні сторінки
   const games = GAME_LESSONS.filter((g) => g.ready).map((g) => ({ url: `${SITE_URL}/game-lessons/${g.id}.html`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 }));
