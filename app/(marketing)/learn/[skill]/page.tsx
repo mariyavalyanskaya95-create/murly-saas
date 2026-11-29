@@ -56,8 +56,8 @@ export default function SkillPage({ params, searchParams }: { params: { skill: s
       </nav>
       <section className="mu-page-hero" style={{ paddingBottom: 12 }} data-stickers="4">
         <div className="mu-container">
-          <h1>{t(s.label)}{level && <em> {level}.</em>}</h1>
-          <p>{t(s.text)}</p>
+          <h1>{s.id === 'listening' && level ? 'Listening' : t(s.label)}{level && <em> {level}.</em>}</h1>
+          <p>{s.id === 'listening' && level ? t({ uk: `Аудіювання ${level} онлайн: діалоги й оголошення із завданнями і відповідями`, ru: `Аудирование ${level} онлайн: диалоги и объявления с заданиями и ответами`, en: `${level} listening online: dialogues and announcements with tasks and answers` }) : t(s.text)}</p>
         </div>
       </section>
       <section className="mu-section" style={{ paddingTop: 0 }}>
