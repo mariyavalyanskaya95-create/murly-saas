@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { HOME_ITEMS } from './home-items';
+import { findOf } from './island-life';
 import { ADDRS, CODE_FURN, CAFE_MENU, CARS, DISHES, FUR, HOME, HOME_SIZE, HOUSES, PLACES, PRODUCTS, SHELVES, SHOP, SPEED, STYLE, type HomeRooms, type Outfit, type RoomItem, type Spot, ROOM_TYPES } from './island-data';
 import { makeHuman, dressHuman } from './island-human';
 import type { HumanLook } from './island-data';
@@ -398,6 +399,44 @@ function codeItem(f: string): THREE.Group {
   return g;
 }
 
+// знахідки: черепашки, квіти, комахи, шишки (маленькі, яскраві, щоб діти помітили)
+export function findMesh(id: string): THREE.Group {
+  const g = new THREE.Group(); const f = findOf(id); if (!f) return g; const c = f.c, c2 = f.c2 ?? f.c;
+  const add = (o: THREE.Object3D, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); g.add(o); return o; };
+  switch (id) {
+    case 'shell': case 'scallop': { for (let i = 0; i < 7; i++) { const a = -0.9 + i * 0.3; const r0 = add(mesh(new THREE.CapsuleGeometry(0.035, 0.22, 4, 8), toon(i % 2 ? c : c2)), Math.sin(a) * 0.1, 0.06, -Math.cos(a) * 0.02); r0.rotation.set(Math.PI / 2 - 0.25, 0, -a); } add(box(0.1, 0.05, 0.06, c2), 0, 0.04, 0.12); break; }
+    case 'pebble': { const p0 = add(sph(0.13, c, 12), 0, 0.07); p0.scale.set(1.3, 0.55, 1); const p1 = add(sph(0.08, c2, 10), 0.16, 0.05, 0.05); p1.scale.set(1.2, 0.6, 1); break; }
+    case 'starfish': { for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; const arm = add(mesh(new THREE.ConeGeometry(0.06, 0.2, 6), toon(c)), Math.sin(a) * 0.09, 0.04, Math.cos(a) * 0.09); arm.rotation.set(Math.PI / 2, 0, 0); arm.rotation.order = 'YXZ'; arm.rotation.y = a; } add(sph(0.07, c, 10), 0, 0.04).scale.y = 0.5; for (let i = 0; i < 5; i++) add(sph(0.015, c2, 6), Math.sin(i * 1.26) * 0.06, 0.07, Math.cos(i * 1.26) * 0.06); break; }
+    case 'conch': { const sp = add(mesh(new THREE.ConeGeometry(0.12, 0.32, 10), toon(c)), 0, 0.1); sp.rotation.z = Math.PI / 2; for (let i = 0; i < 3; i++) { const t0 = add(mesh(new THREE.TorusGeometry(0.1 - i * 0.03, 0.02, 6, 14), toon(c2)), -0.05 + i * 0.08, 0.1); t0.rotation.y = Math.PI / 2; } break; }
+    case 'seaglass': { [[0, 0, c], [0.12, 0.05, c2], [-0.1, 0.06, c]].forEach(([x, z, cc]) => { const gm = add(mesh(new THREE.DodecahedronGeometry(0.07), new THREE.MeshPhysicalMaterial({ color: cc as string, transparent: true, opacity: 0.75, roughness: 0.2 })), x as number, 0.05, z as number); gm.scale.y = 0.5; }); break; }
+    case 'pearl': { const sh = add(sph(0.14, '#E8DCEB', 14), 0, 0.04); sh.scale.set(1, 0.3, 1); const top = add(sph(0.14, '#E8DCEB', 14), -0.02, 0.16, -0.09); top.scale.set(1, 0.3, 1); top.rotation.x = -0.9; const pr = add(mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.15, metalness: 0.3, emissive: '#FFF6FF', emissiveIntensity: 0.3 })), 0, 0.1, 0.02); pr.name = 'pearl'; break; }
+    case 'daisy': case 'tulip': case 'bluebell': case 'poppy': case 'sunflower': case 'rose': {
+      const H = id === 'sunflower' ? 0.55 : 0.35; add(cyl(0.012, 0.015, H, '#30A46C', 5), 0, H / 2); const lf = add(sph(0.05, '#3E9B4F', 8), 0.05, H * 0.35); lf.scale.set(1.6, 0.3, 0.8); lf.rotation.z = -0.5;
+      if (id === 'tulip') { const b = add(lathe([[0, 0], [0.06, 0.02], [0.07, 0.08], [0.05, 0.13], [0, 0.11]], c, 10), 0, H); b.scale.setScalar(1.2); }
+      else if (id === 'bluebell') { for (let i = 0; i < 3; i++) { const bl = add(mesh(new THREE.ConeGeometry(0.04, 0.07, 8, 1, true), toon(c)), 0.04 * (i - 1), H - i * 0.07, 0.03); bl.rotation.x = Math.PI; } }
+      else if (id === 'rose') { for (let i = 0; i < 6; i++) { const pt = add(sph(0.045 - i * 0.004, c, 8), Math.cos(i * 2.2) * 0.025, H + 0.02 + i * 0.008, Math.sin(i * 2.2) * 0.025); pt.scale.set(1, 0.8, 0.6); pt.rotation.y = i; } }
+      else { const n = id === 'sunflower' ? 12 : id === 'poppy' ? 5 : 10; const R = id === 'sunflower' ? 0.1 : 0.06; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; const pt = add(sph(id === 'poppy' ? 0.05 : 0.03, c, 8), Math.cos(a) * R, H, Math.sin(a) * R); pt.scale.set(id === 'poppy' ? 1 : 1.6, 0.35, 0.8); pt.rotation.y = -a; } add(sph(id === 'sunflower' ? 0.07 : 0.03, c2, 10), 0, H + 0.01).scale.y = 0.5; }
+      break; }
+    case 'ladybird': { const b = add(sph(0.1, c, 14), 0, 0.06); b.scale.set(1, 0.6, 1.2); add(sph(0.05, c2, 10), 0, 0.05, 0.12); add(box(0.005, 0.03, 0.2, c2), 0, 0.12, 0); [[0.05, 0.03], [-0.05, 0.03], [0.04, -0.06], [-0.04, -0.06]].forEach(([x, z]) => add(sph(0.022, c2, 6), x, 0.11, z)); break; }
+    case 'snail': { const sh = add(mesh(new THREE.TorusGeometry(0.07, 0.04, 8, 16), toon(c)), 0, 0.12); sh.rotation.y = Math.PI / 2; add(sph(0.045, c, 10), 0, 0.12); const bd = add(mesh(new THREE.CapsuleGeometry(0.035, 0.18, 4, 8), toon(c2)), 0, 0.035, 0.03); bd.rotation.x = Math.PI / 2; [-1, 1].forEach((d) => { const an = add(cyl(0.006, 0.006, 0.08, c2, 4), d * 0.02, 0.1, 0.15); an.rotation.x = 0.4; add(sph(0.012, '#1A1A1A', 6), d * 0.02, 0.14, 0.17); }); break; }
+    case 'bee': case 'butterfly': {
+      const fly = new THREE.Group(); fly.position.y = 0.35; g.add(fly);
+      if (id === 'bee') { const b = sph(0.07, c, 12); b.scale.set(1, 0.9, 1.4); fly.add(b); [-0.03, 0.03].forEach((z) => { const st = mesh(new THREE.TorusGeometry(0.066, 0.012, 6, 16), toon(c2)); st.position.z = z; fly.add(st); }); }
+      else { const b = mesh(new THREE.CapsuleGeometry(0.018, 0.12, 4, 8), toon('#1A1A1A')); b.rotation.x = Math.PI / 2; fly.add(b); }
+      [-1, 1].forEach((d) => { const w = new THREE.Group(); const wm = mesh(new THREE.CircleGeometry(id === 'bee' ? 0.06 : 0.11, 14), id === 'bee' ? new THREE.MeshBasicMaterial({ color: '#E8F6FF', transparent: true, opacity: 0.8, side: THREE.DoubleSide }) : new THREE.MeshToonMaterial({ color: c, side: THREE.DoubleSide }), false); wm.position.x = d * (id === 'bee' ? 0.06 : 0.1); wm.rotation.x = -Math.PI / 2; w.add(wm); if (id === 'butterfly') { const sp = mesh(new THREE.CircleGeometry(0.035, 10), new THREE.MeshBasicMaterial({ color: c2, side: THREE.DoubleSide }), false); sp.position.set(d * 0.12, 0.002, 0.02); sp.rotation.x = -Math.PI / 2; w.add(sp); } w.position.y = 0.03; const ph = d; w.onBeforeRender = () => { w.rotation.z = ph * Math.sin(performance.now() / (id === 'bee' ? 40 : 160)) * 0.7; }; fly.add(w); });
+      fly.onBeforeRender = () => { const t0 = performance.now() / 600; fly.position.set(Math.sin(t0) * 0.12, 0.35 + Math.sin(t0 * 2.3) * 0.08, Math.cos(t0 * 0.8) * 0.1); };
+      if (id === 'butterfly') { const fl = add(sph(0.05, '#F76AA8', 8), 0, 0.2); fl.scale.y = 0.4; add(cyl(0.01, 0.01, 0.2, '#30A46C', 4), 0, 0.1); }
+      break; }
+    case 'caterpillar': { for (let i = 0; i < 6; i++) add(sph(0.045, i % 2 ? c : c2, 10), 0, 0.045 + Math.sin(i * 1.1) * 0.02, -0.15 + i * 0.06); [-1, 1].forEach((d) => add(sph(0.012, '#1A1A1A', 6), d * 0.02, 0.09, 0.19)); const lf = add(sph(0.16, '#7BC86C', 10), 0, 0.005, 0); lf.scale.set(1, 0.05, 1.6); break; }
+    case 'acorn': { const n0 = add(sph(0.07, c, 12), 0, 0.08); n0.scale.y = 1.3; const cap = add(sph(0.075, c2, 12), 0, 0.15); cap.scale.y = 0.5; add(cyl(0.01, 0.01, 0.05, c2, 5), 0, 0.2); break; }
+    case 'pinecone': { for (let i = 0; i < 5; i++) { const r = 0.08 - Math.abs(i - 1.5) * 0.012; for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + i; const sc = add(mesh(new THREE.ConeGeometry(0.03, 0.05, 4), toon(i % 2 ? c : c2)), Math.cos(a) * r, 0.04 + i * 0.045, Math.sin(a) * r); sc.rotation.z = Math.PI; } } break; }
+    case 'feather': { const sp = add(cyl(0.006, 0.006, 0.32, '#FFFFFF', 4), 0, 0.03); sp.rotation.x = Math.PI / 2; const v = add(sph(0.08, c, 12), 0, 0.03, 0.03); v.scale.set(0.5, 0.08, 1.7); add(sph(0.04, c2, 8), 0, 0.035, -0.08).scale.set(0.5, 0.08, 1.5); break; }
+    case 'mushroom': { add(cyl(0.04, 0.05, 0.14, c2, 10), 0, 0.07); const cp = add(sph(0.11, c, 14), 0, 0.15); cp.scale.y = 0.6; for (let i = 0; i < 5; i++) add(sph(0.018, c2, 6), Math.cos(i * 1.3) * 0.07, 0.2, Math.sin(i * 1.3) * 0.07); break; }
+    case 'clover': { add(cyl(0.008, 0.008, 0.2, c, 4), 0, 0.1); for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2; [-0.3, 0.3].forEach((o) => { const l = add(sph(0.04, c, 8), Math.cos(a + o) * 0.05, 0.2, Math.sin(a + o) * 0.05); l.scale.y = 0.25; }); } break; }
+  }
+  return g;
+}
+
 // продукт або страва: справжня модель з набору, а якщо її нема, то намальована кодом
 // ---- продукти й страви: кожен намальований так, щоб його легко впізнати ----
 const labelCache = new Map<string, THREE.Texture>();
@@ -594,6 +633,7 @@ async function thumbObj(id: string): Promise<THREE.Object3D | null> {
   }
   if (id.startsWith('yard-')) return yardItem(id);
   if (id.startsWith('x-')) return codeItem(id);
+  if (id.startsWith('find-')) { const g = findMesh(id.slice(5)); g.scale.setScalar(3); return g; }
   const it = SHOP.find((x) => x.id === id);
   const part = id.split('-')[0];
   const o: Outfit = { fur: 'fur-ginger' };
@@ -622,7 +662,7 @@ async function renderThumb(id: string) {
 }
 
 // ---------- сцена ----------
-export type IslandEvents = { onPoseEnd?: () => void; onNear: (spot: Spot | null) => void; onFps?: (low: boolean) => void; onStar?: (id: string) => void; onClock?: (hour: number, rain: boolean) => void; onPlace?: (x: number, z: number) => void; onPick?: (i: number) => void; onPickup?: () => void; onProp?: (i: number) => void; onPut?: (x: number, y: number, z: number) => void };
+export type IslandEvents = { onPoseEnd?: () => void; onNear: (spot: Spot | null) => void; onFps?: (low: boolean) => void; onStar?: (id: string) => void; onClock?: (hour: number, rain: boolean) => void; onPlace?: (x: number, z: number) => void; onPick?: (i: number) => void; onPickup?: () => void; onProp?: (i: number) => void; onPut?: (x: number, y: number, z: number) => void; onFind?: (i: number, id: string) => void };
 export const ROOM = { x: 400, z: 0, w: 14, d: 11 };
 // що можна робити з предметом
 export const USE: Record<string, string> = {
@@ -664,6 +704,13 @@ export type UseMeta = { kind: string; x: number; z: number; y: number; rot: numb
 // назви предметів англійською: для табличок над речами і словничка
 const NAMES: Record<string, string> = Object.fromEntries([...HOME_ITEMS.map((h) => [h.file, h.en]), ...CODE_FURN.map((c) => [c.f, c.en])]);
 export const itemName = (f: string) => NAMES[f] ?? null;
+let sparkT: THREE.CanvasTexture | null = null;
+function sparkleTex() {
+  if (sparkT) return sparkT; const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d')!;
+  const gr = x.createRadialGradient(32, 32, 0, 32, 32, 30); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.3, 'rgba(255,240,180,.8)'); gr.addColorStop(1, 'rgba(255,240,180,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+  x.fillStyle = '#FFFFFF'; x.beginPath(); x.moveTo(32, 2); x.lineTo(36, 28); x.lineTo(62, 32); x.lineTo(36, 36); x.lineTo(32, 62); x.lineTo(28, 36); x.lineTo(2, 32); x.lineTo(28, 28); x.closePath(); x.fill();
+  sparkT = new THREE.CanvasTexture(cv); return sparkT;
+}
 const wordTexCache = new Map<string, THREE.CanvasTexture>();
 function wordTag(text: string) {
   let t = wordTexCache.get(text);
@@ -794,6 +841,7 @@ export class IslandScene {
   followers = new Set<number>(); npcDanceT: number[] = []; npcBubbles: (THREE.Sprite | null)[] = [];
   placing: string | null = null; decorate = false; roomList: RoomItem[] = []; roomSeq = 0;
   stars: { id: string; obj: THREE.Group }[] = []; got = new Set<string>();
+  finds: { i: number; id: string; obj: THREE.Group; y: number }[] = []; findGroup = new THREE.Group();
   ray = new THREE.Raycaster(); ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 
   constructor(el: HTMLElement, ev: IslandEvents) {
@@ -1818,6 +1866,24 @@ export class IslandScene {
     if (id) { this.pet = makePet(id); this.petPos.copy(this.heroPos).add(new THREE.Vector3(1.5, 0, -1.5)); this.pet.position.copy(this.petPos); this.scene.add(this.pet); }
   }
   setCarry(on: boolean) { this.carry.visible = on; }
+  // денні знахідки: розкладаємо по пляжу, траві й під деревами, оминаючи будинки
+  spawnFinds(list: { id: string; set: string }[], got: number[], seed: string) {
+    this.findGroup.clear(); this.finds = []; if (!this.findGroup.parent) this.scene.add(this.findGroup);
+    let h = 7; for (const ch of seed) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return (h >>> 8) / 16777216; };
+    const free = (x: number, z: number) => this.colliders.every((c) => Math.hypot(c.x - x, c.z - z) > c.r + 1.6) && Math.hypot(x - HOME.x, z - HOME.z) > 9 && !(Math.abs(x) < 4 && z < -55);
+    list.forEach((f, i) => {
+      let x = 0, z = 0;
+      for (let k = 0; k < 40; k++) {
+        const a = rnd() * Math.PI * 2; const r = f.set === 'beach' ? 70 + rnd() * 5 : f.set === 'nature' ? 20 + rnd() * 42 : 12 + rnd() * 50;
+        x = Math.cos(a) * r; z = Math.sin(a) * r; if (free(x, z)) break;
+      }
+      const g = new THREE.Group(); const m = findMesh(f.id); m.scale.setScalar(1.7); g.add(m);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sparkleTex(), transparent: true, depthWrite: false })); sp.scale.set(0.55, 0.55, 1); sp.position.y = 0.9; g.add(sp);
+      const y = 0; g.position.set(x, y, z); g.visible = !got.includes(i); this.findGroup.add(g);
+      this.finds.push({ i, id: f.id, obj: g, y });
+    });
+  }
   setGot(ids: string[]) { ids.forEach((id) => this.got.add(id)); this.stars.forEach((s) => { s.obj.visible = !this.got.has(s.id); }); }
   npcName(i: number) { return NPC_NAMES[i % NPC_NAMES.length]; }
   setMarker(x: number | null, z = 0) { this.markerOn = x !== null; this.marker.visible = this.markerOn; if (x !== null) this.marker.position.set(x, 0, z); }
@@ -1964,6 +2030,7 @@ export class IslandScene {
     if (h.root.userData.holding && this.danceT <= 0) { h.armR.rotation.x = -0.7; h.armR.rotation.z = 0.25; }
     if (this.danceT > 0) { this.danceT -= dt; h.armL.rotation.z = -2.4 + Math.sin(t * 12) * 0.5; h.armR.rotation.z = 2.4 + Math.sin(t * 12 + 1) * 0.5; h.body.rotation.y = Math.sin(t * 6) * 0.5; h.body.position.y += Math.abs(Math.sin(t * 12)) * 0.15; } else h.body.rotation.y = 0;
     // зірки: обертаються і збираються
+    for (const fd of this.finds) { if (!fd.obj.visible) continue; const sp = fd.obj.children[1]; if (sp) { sp.position.y = 0.85 + Math.sin(t * 3 + fd.i) * 0.12; (sp as THREE.Sprite).material.rotation = t; } if (!this.inside && Math.hypot(fd.obj.position.x - this.heroPos.x, fd.obj.position.z - this.heroPos.z) < 1.3) { fd.obj.visible = false; this.ev.onFind?.(fd.i, fd.id); } }
     for (const st of this.stars) { if (this.got.has(st.id)) continue; st.obj.rotation.y = t * 2; st.obj.position.y = 1 + Math.sin(t * 3 + st.obj.position.x) * 0.2; if (Math.hypot(st.obj.position.x - this.heroPos.x, st.obj.position.z - this.heroPos.z) < 1.3) { this.got.add(st.id); st.obj.visible = false; this.ev.onStar?.(st.id); } }
     if (this.lostObj && !this.inside) {
       const sp = this.lostObj.getObjectByName('spark'); if (sp) sp.scale.setScalar(1 + Math.sin(t * 5) * 0.25);

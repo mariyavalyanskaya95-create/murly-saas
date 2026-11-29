@@ -6,7 +6,9 @@ import { PRODUCTS } from './island-data';
 export type Need = 'food' | 'energy' | 'fun';
 // ev: події, які виконують бажання. 'eat' підходить до 'eat:apple' (префікс до двокрапки).
 // home: предмет такого типу має стояти вдома. pic: k:<kenney>, p:<product>, x:<code item>.
-export type Wish = { id: string; en: string; word: string; uk: string; ev: string[]; tip: string; coins: number; need?: Need; home?: string; pet?: boolean; pic?: string; topic: Topic };
+export type When = 'night' | 'day' | 'rain' | 'dry' | 'winter';
+export type Wish = { id: string; en: string; word: string; uk: string; ev: string[]; tip: string; coins: number; need?: Need; home?: string; pet?: boolean; pic?: string; topic: Topic; when?: When };
+export type Ctx = { night: boolean; rain: boolean; winter: boolean };
 export type Topic = 'home' | 'food' | 'fun' | 'places' | 'people' | 'actions' | 'clothes';
 export const TOPICS: { id: Topic; en: string }[] = [
   { id: 'home', en: 'At home' }, { id: 'food', en: 'Food' }, { id: 'fun', en: 'Fun and hobbies' }, { id: 'places', en: 'Places and jobs' },
@@ -22,7 +24,7 @@ export const WISHES: Wish[] = [
   // ---- втома ----
   W('nap', 'I want to have a nap in my bed.', 'bed', 'ліжко', ['use:sleep'], 'Go home and walk to your bed.', 'home', { need: 'energy', home: 'sleep', pic: 'k:bedSingle' }),
   W('rest', 'I want to sit on a sofa and rest.', 'sofa', 'диван', ['use:sit'], 'Walk to a sofa, a chair or a bench.', 'home', { need: 'energy', pic: 'k:loungeSofa', coins: 2 }),
-  W('sun', 'I want to lie in the sun on the beach.', 'beach', 'пляж', ['use:sunbathe'], 'Go to the beach and lie on a sun lounger.', 'places', { need: 'energy' }),
+  W('sun', 'I want to lie in the sun on the beach.', 'beach', 'пляж', ['use:sunbathe'], 'Go to the beach and lie on a sun lounger.', 'places', { need: 'energy', when: 'dry' }),
   W('bath', 'I want to have a bubble bath.', 'bath', 'ванна', ['use:bath'], 'Go home and walk to the bath.', 'home', { need: 'energy', home: 'bath', pic: 'k:bathtub' }),
   W('shower', 'I want to have a shower.', 'shower', 'душ', ['use:shower'], 'Go home and walk to the shower.', 'home', { need: 'energy', home: 'shower', pic: 'k:showerRound' }),
   W('fire', 'I want to warm up by the fireplace.', 'fireplace', 'камін', ['use:fire'], 'Go home and walk to your fireplace.', 'home', { need: 'energy', home: 'fire', pic: 'x:x-fireplace' }),
@@ -33,7 +35,7 @@ export const WISHES: Wish[] = [
   W('toast', 'I want some toast for breakfast.', 'toaster', 'тостер', ['use:toast'], 'Go home and use the toaster.', 'home', { need: 'food', home: 'toast', pic: 'k:toaster' }),
   W('cocoa', 'I want a cup of hot chocolate.', 'hot chocolate', 'гарячий шоколад', ['use:coffee', 'eat:cocoa', 'eat:cafe-cocoa'], 'Use the coffee machine at home or buy one at the Cat Cafe.', 'food', { need: 'food', pic: 'p:cocoa' }),
   W('icecream', 'I want to eat an ice cream.', 'ice cream', 'морозиво', ['eat:icecream'], 'Buy an ice cream at the supermarket (frozen food) and eat it.', 'food', { need: 'food', pic: 'p:icecream' }),
-  W('picnic', 'I want to have a picnic in the park.', 'picnic', 'пікнік', ['use:picnic'], 'Find the picnic blanket in the park.', 'food', { need: 'food' }),
+  W('picnic', 'I want to have a picnic in the park.', 'picnic', 'пікнік', ['use:picnic'], 'Find the picnic blanket in the park.', 'food', { need: 'food', when: 'dry' }),
   W('marsh', 'I want to roast marshmallows.', 'campfire', 'багаття', ['use:marsh'], 'Find the campfire near the tent.', 'fun', { need: 'food' }),
   W('soup', 'I want to heat up some soup.', 'microwave', 'мікрохвильовка', ['use:micro', 'cook:stew'], 'Use the microwave at home or cook a vegetable stew.', 'home', { need: 'food', pic: 'k:kitchenMicrowave' }),
   W('veg', 'I need some vegetables.', 'vegetables', 'овочі', VEG, 'Go to the supermarket and buy tomatoes, carrots or potatoes.', 'food', { need: 'food', pic: 'p:carrots' }),
@@ -46,8 +48,8 @@ export const WISHES: Wish[] = [
   W('read', 'I want to read a book.', 'bookcase', 'книжкова шафа', ['use:read'], 'Walk to a bookcase at home.', 'home', { need: 'fun', home: 'read', pic: 'k:bookcaseOpen' }),
   W('music', 'I want to listen to music.', 'radio', 'радіо', ['use:music'], 'Turn on the radio at home.', 'home', { need: 'fun', home: 'music', pic: 'k:radio' }),
   W('swing', 'I want to go on the swings.', 'swing', 'гойдалка', ['use:swing'], 'Find the swings in the park.', 'fun', { need: 'fun', coins: 2 }),
-  W('swim', 'I want to swim in the pool.', 'swimming pool', 'басейн', ['use:swim'], 'Find the swimming pool and jump in.', 'fun', { need: 'fun' }),
-  W('sand', 'I want to build a sandcastle.', 'sandcastle', 'замок з піску', ['use:sand'], 'Go to the beach and find the sandpit.', 'fun', { need: 'fun' }),
+  W('swim', 'I want to swim in the pool.', 'swimming pool', 'басейн', ['use:swim'], 'Find the swimming pool and jump in.', 'fun', { need: 'fun', when: 'dry' }),
+  W('sand', 'I want to build a sandcastle.', 'sandcastle', 'замок з піску', ['use:sand'], 'Go to the beach and find the sandpit.', 'fun', { need: 'fun', when: 'dry' }),
   W('hoops', 'I want to play basketball.', 'basketball', 'баскетбол', ['use:hoops'], 'Find the basketball hoop in the park.', 'fun', { need: 'fun' }),
   W('fountain', 'I want to make a wish at the fountain.', 'fountain', 'фонтан', ['use:wish'], 'Walk to the fountain in the middle of the island.', 'places', { need: 'fun', coins: 2 }),
   W('dance', 'I want to dance!', 'dance', 'танцювати', ['emote:dance'], 'Press Do, then Dance. Or press Q.', 'actions', { need: 'fun', coins: 2 }),
@@ -59,7 +61,7 @@ export const WISHES: Wish[] = [
   W('garden', 'I want to grow vegetables in my garden.', 'garden', 'город', ['garden'], 'Walk to your vegetable garden near your house.', 'home', { need: 'fun' }),
   W('teddy', 'I want to hug my teddy bear.', 'teddy bear', 'плюшевий ведмедик', ['use:hug'], 'Go home and hug the teddy bear.', 'home', { need: 'fun', home: 'hug', pic: 'k:bear', coins: 2 }),
   W('computer', 'I want to play a word game.', 'computer', "комп'ютер", ['use:computer'], 'Go home and use the computer.', 'home', { need: 'fun', home: 'computer', pic: 'k:computerScreen' }),
-  W('telescope', 'I want to look at the stars.', 'telescope', 'телескоп', ['use:telescope'], 'Go home and look through your telescope.', 'fun', { need: 'fun', home: 'telescope', pic: 'x:x-telescope' }),
+  W('telescope', 'I want to look at the stars.', 'telescope', 'телескоп', ['use:telescope'], 'Go home and look through your telescope.', 'fun', { need: 'fun', home: 'telescope', pic: 'x:x-telescope', when: 'night' }),
   W('tree', 'I want to decorate the Christmas tree.', 'Christmas tree', 'ялинка', ['use:tree'], 'Go home and walk to your Christmas tree.', 'home', { need: 'fun', home: 'tree', pic: 'x:x-xmastree' }),
   W('toys', 'I want to play with my toys.', 'toy box', 'скриня з іграшками', ['use:toys'], 'Go home and open the toy box.', 'home', { need: 'fun', home: 'toys', pic: 'x:x-toybox' }),
   W('sew', 'I want to make a new scarf.', 'sewing machine', 'швейна машинка', ['use:sew'], 'Go home and use your sewing machine.', 'clothes', { need: 'fun', home: 'sew', pic: 'x:x-sewing' }),
@@ -83,6 +85,13 @@ export const WISHES: Wish[] = [
   // ---- одяг і покупки ----
   W('look', 'I want to try on new clothes.', 'mirror', 'дзеркало', ['wear', 'use:mirror', 'use:wardrobe'], 'Press Me, then My look.', 'clothes', { pic: 'k:bathroomMirror', coins: 2 }),
   W('buy', 'I want to buy something new.', 'shop', 'магазин', ['buy'], 'Press Shop and choose something nice.', 'places', { coins: 2 }),
+  W('umbrella', 'It\u2019s raining! I need my umbrella.', 'umbrella', 'парасолька', ['wear:hold:hold-umbrella'], 'Press Me, then My look. Hold an umbrella (you can buy one there).', 'clothes', { when: 'rain' }),
+  W('latenap', 'It\u2019s late. I want to go to bed.', 'night', 'ніч', ['use:sleep'], 'Go home and sleep in your bed.', 'home', { need: 'energy', home: 'sleep', when: 'night', pic: 'k:bedDouble' }),
+  W('morning', 'Good morning! I want breakfast.', 'breakfast', 'сніданок', ['use:toast', 'use:coffee', 'cook', 'eat'], 'Make toast, cook something or eat food from your bag.', 'food', { need: 'food', when: 'day' }),
+  W('shells', 'I want to find a seashell on the beach.', 'seashell', 'черепашка', ['find:beach'], 'Walk along the beach and look for shiny things in the sand.', 'fun', { when: 'dry' }),
+  W('flowers', 'I want to pick a flower.', 'flower', 'квітка', ['find:flowers'], 'Look for flowers in the grass.', 'fun'),
+  W('bugs', 'I want to find a little bug.', 'insect', 'комаха', ['find:bugs'], 'Look for ladybirds, bees and butterflies in the grass.', 'fun', { when: 'dry' }),
+  W('pinecone', 'I want to find a pine cone.', 'pine cone', 'шишка', ['find:nature'], 'Look under the trees.', 'fun', { when: 'winter' }),
   W('wash', 'I want to wash my hands.', 'soap', 'мило', ['use:wash'], 'Go home and walk to the sink.', 'home', { home: 'wash', pic: 'k:bathroomSink', coins: 2 }),
   W('laundry', 'I want to wash my clothes.', 'washing machine', 'пральна машина', ['use:washer'], 'Go home and use the washing machine.', 'home', { home: 'washer', pic: 'k:washer', coins: 2 }),
 ];
@@ -126,19 +135,22 @@ export const STORIES: Story[] = [
 ];
 
 // ---------- збереження ----------
-export type Life = { wishes: string[]; done: number; story?: { id: string; step: number } | null; stories: string[]; words: Record<string, number>; names?: boolean; skip?: number };
+export type Life = { wishes: string[]; done: number; story?: { id: string; step: number } | null; stories: string[]; words: Record<string, number>; names?: boolean; skip?: number; album?: Record<string, number>; finds?: { date: string; got: number[] } };
 export const LIFE0: Life = { wishes: [], done: 0, story: null, stories: [], words: {} };
 
 // які бажання зараз можна виконати
-export function wishOk(w: Wish, homeKinds: Set<string>, hasPet: boolean) {
+export function wishOk(w: Wish, homeKinds: Set<string>, hasPet: boolean, c?: Ctx) {
   if (w.pet && !hasPet) return false;
+  if (w.when && c) { if (w.when === 'night' && !c.night) return false; if (w.when === 'day' && c.night) return false; if (w.when === 'rain' && !c.rain) return false; if (w.when === 'dry' && c.rain) return false; if (w.when === 'winter' && !c.winter) return false; }
   if (w.home && !OUTDOOR.has(w.home) && !homeKinds.has(w.home)) return false;
   return true;
 }
 // нові бажання: більше тих, що про найнижчу потребу
-export function pickWishes(have: string[], n: number, needs: Record<Need, number>, homeKinds: Set<string>, hasPet: boolean, avoid: string[] = []) {
+export function pickWishes(have: string[], n: number, needs: Record<Need, number>, homeKinds: Set<string>, hasPet: boolean, avoid: string[] = [], c?: Ctx) {
   const low = (Object.entries(needs) as [Need, number][]).sort((a, b) => a[1] - b[1])[0];
-  const pool = WISHES.filter((w) => !have.includes(w.id) && !avoid.includes(w.id) && wishOk(w, homeKinds, hasPet));
+  const pool = WISHES.filter((w) => !have.includes(w.id) && !avoid.includes(w.id) && wishOk(w, homeKinds, hasPet, c));
+  // бажання про погоду й час доби з'являються частіше, коли вони доречні
+  const timely = pool.filter((w) => w.when && w.when !== 'dry'); if (timely.length && have.length < n && Math.random() < 0.6) { const w = timely[Math.floor(Math.random() * timely.length)]; have = [...have, w.id]; pool.splice(pool.indexOf(w), 1); }
   const out = [...have];
   while (out.length < n && pool.length) {
     const urgent = low[1] < 50 ? pool.filter((w) => w.need === low[0]) : [];
@@ -173,3 +185,47 @@ const X_UK: Record<string, [string, Topic]> = {
 Object.entries(X_UK).forEach(([en, [uk, topic]]) => { if (!DICT.has(en)) DICT.set(en, { en, uk, topic }); });
 export function wordInfo(en: string): WordInfo { return DICT.get(en) ?? { en, topic: 'actions' }; }
 export const WORDS_TOTAL = DICT.size;
+
+// ---------- знахідки: черепашки на пляжі, квіти, комахи, дари природи. Щодня нові ----------
+export type FindSet = 'beach' | 'flowers' | 'bugs' | 'nature';
+export type Find = { id: string; en: string; uk: string; set: FindSet; rare: 1 | 2 | 3; c: string; c2?: string };
+export const FIND_SETS: { id: FindSet; en: string; where: string }[] = [
+  { id: 'beach', en: 'Beach treasures', where: 'on the beach' }, { id: 'flowers', en: 'Flowers', where: 'in the grass' },
+  { id: 'bugs', en: 'Little bugs', where: 'in the grass' }, { id: 'nature', en: 'Nature finds', where: 'under the trees' },
+];
+export const FINDS: Find[] = [
+  { id: 'shell', en: 'seashell', uk: 'черепашка', set: 'beach', rare: 1, c: '#F7C6B0', c2: '#E8967A' },
+  { id: 'scallop', en: 'scallop shell', uk: 'гребінець', set: 'beach', rare: 1, c: '#F5A3B7', c2: '#E5708E' },
+  { id: 'pebble', en: 'pebble', uk: 'камінчик', set: 'beach', rare: 1, c: '#9AA3AE', c2: '#7A838E' },
+  { id: 'starfish', en: 'starfish', uk: 'морська зірка', set: 'beach', rare: 2, c: '#F5862D', c2: '#FFB870' },
+  { id: 'conch', en: 'conch shell', uk: 'мушля', set: 'beach', rare: 2, c: '#F3D9B1', c2: '#F7A1B5' },
+  { id: 'seaglass', en: 'sea glass', uk: 'морське скло', set: 'beach', rare: 2, c: '#7FD8C6', c2: '#B8F0E4' },
+  { id: 'pearl', en: 'pearl', uk: 'перлина', set: 'beach', rare: 3, c: '#FFFFFF', c2: '#E8DCEB' },
+  { id: 'daisy', en: 'daisy', uk: 'ромашка', set: 'flowers', rare: 1, c: '#FFFFFF', c2: '#FFC53D' },
+  { id: 'tulip', en: 'tulip', uk: 'тюльпан', set: 'flowers', rare: 1, c: '#E5484D' },
+  { id: 'bluebell', en: 'bluebell', uk: 'дзвоник', set: 'flowers', rare: 1, c: '#7C66DC' },
+  { id: 'poppy', en: 'poppy', uk: 'мак', set: 'flowers', rare: 2, c: '#F2402F', c2: '#1A1A1A' },
+  { id: 'sunflower', en: 'sunflower', uk: 'соняшник', set: 'flowers', rare: 2, c: '#FFC53D', c2: '#6B4F2A' },
+  { id: 'rose', en: 'rose', uk: 'троянда', set: 'flowers', rare: 3, c: '#F76AA8' },
+  { id: 'ladybird', en: 'ladybird', uk: 'сонечко', set: 'bugs', rare: 1, c: '#E5484D', c2: '#1A1A1A' },
+  { id: 'snail', en: 'snail', uk: 'равлик', set: 'bugs', rare: 1, c: '#C68A4A', c2: '#B8C2CC' },
+  { id: 'bee', en: 'bee', uk: 'бджола', set: 'bugs', rare: 2, c: '#FFC53D', c2: '#1A1A1A' },
+  { id: 'caterpillar', en: 'caterpillar', uk: 'гусениця', set: 'bugs', rare: 2, c: '#7BC86C', c2: '#30A46C' },
+  { id: 'butterfly', en: 'butterfly', uk: 'метелик', set: 'bugs', rare: 3, c: '#3E7BFA', c2: '#FFC53D' },
+  { id: 'acorn', en: 'acorn', uk: 'жолудь', set: 'nature', rare: 1, c: '#C68A4A', c2: '#7A4E25' },
+  { id: 'pinecone', en: 'pine cone', uk: 'шишка', set: 'nature', rare: 1, c: '#8B5E34', c2: '#6B4F2A' },
+  { id: 'feather', en: 'feather', uk: 'пір’їна', set: 'nature', rare: 2, c: '#8EC9F5', c2: '#FFFFFF' },
+  { id: 'mushroom', en: 'mushroom', uk: 'гриб', set: 'nature', rare: 2, c: '#E5484D', c2: '#FFFFFF' },
+  { id: 'clover', en: 'four-leaf clover', uk: 'чотирилиста конюшина', set: 'nature', rare: 3, c: '#30A46C' },
+];
+export const findOf = (id: string) => FINDS.find((f) => f.id === id);
+FINDS.forEach((f) => { if (!DICT.has(f.en)) DICT.set(f.en, { en: f.en, uk: f.uk, topic: 'fun', pic: `f:${f.id}` }); });
+// денний набір знахідок: однаковий для всіх гравців у цей день
+export function dailyFinds(date: string, winter: boolean): { id: string; set: FindSet }[] {
+  let h = 99; for (const ch of date) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return (h >>> 8) / 16777216; };
+  const plan: [FindSet, number][] = winter ? [['beach', 5], ['nature', 5], ['flowers', 2], ['bugs', 1]] : [['beach', 5], ['flowers', 4], ['bugs', 4], ['nature', 2]];
+  const out: { id: string; set: FindSet }[] = [];
+  plan.forEach(([set, n]) => { const pool = FINDS.filter((f) => f.set === set); for (let i = 0; i < n; i++) { const w = pool.flatMap((f) => Array(f.rare === 1 ? 6 : f.rare === 2 ? 3 : 1).fill(f)); out.push({ id: w[Math.floor(rnd() * w.length)].id, set }); } });
+  return out;
+}
