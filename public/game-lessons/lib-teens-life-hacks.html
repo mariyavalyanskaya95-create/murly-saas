@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life hacks: genius or nonsense? (B1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Оцінимо справжні й фейкові лайфхаки і посперечаємося, які з них працюють
+Вивчимо лексику про поради, хитрощі й експерименти
+Потренуємо наказовий спосі">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-teens-life-hacks.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1687254261184-8d0bb1751b89?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="/game-lessons/kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B1 · teens · Лайфхаки · Speaking</div>
+  <h1>Life hacks: genius or nonsense?</h1>
+  <p>B1 · 9 parts · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Оцінимо справжні й фейкові лайфхаки і посперечаємося, які з них працюють</li><li>Вивчимо лексику про поради, хитрощі й експерименти</li><li>Потренуємо наказовий спосіб, should / shouldn’t і you’d better, щоб давати поради</li><li>Прочитаємо, як підліток тиждень перевіряв вірусні лайфхаки, і придумаємо власний</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+  <section id="s1" data-stage="warm-up" data-min="5">
+    <h2><span class="lk-n">1</span>Warm-up <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1687254261184-8d0bb1751b89?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>Where are these teenagers? What are they doing?</div><div>What do you think went wrong? What went right?</div><div>Would you like to join them? Why or why not?</div></div></div>
+<p class="lk-tnote mk-hint" data-ru="Опиши картинку: сначала ученик говорит сам 1-2 минуты, ты только киваешь и подбрасываешь What else? Потом вопросы под фото. Новые слова, которых не хватало, запиши и добавь в словарь.">Опиши картинку: спершу учень говорить сам 1-2 хвилини, ти лише киваєш і підкидаєш What else? Потім питання під фото. Нові слова, яких бракувало, запиши і додай у словник.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt; A group of teenagers are in a kitchen. The table is messy and they are laughing. I think they tried a cooking hack from a video and it didn’t go as planned. It looks fun, but they’d better clean up before their parents come home!"><b>Зразок опису:</b> A group of teenagers are in a kitchen. The table is messy and they are laughing. I think they tried a cooking hack from a video and it didn’t go as planned. It looks fun, but they’d better clean up before their parents come home!</p>
+<p class="lk-tnote" data-ru="Разминка на 5 мин. Сначала фото, потом вопросы про лайфхаки. Не исправляйте ошибки, только запишите 2-3 типичные на доску, чтобы вернуться к ним в языковом блоке. Шкалу мнений сохраните: в конце урока спросите, верит ли ученик по-прежнему вирусным видео.&lt;br&gt;">Розминка на 5 хв. Спершу фото, потім питання про лайфхаки. Не виправляйте помилки, лише запишіть 2-3 типові на дошку, щоб повернутися до них у мовному блоці. Шкалу думок збережіть: наприкінці уроку спитайте, чи учень і далі вірить вірусним відео.<br></p>
+<div class="qs"><div>What is a life hack? Can you give an example?</div><div>Where do you usually see life hacks: TikTok, YouTube, friends or family?</div><div>Have you ever tried a hack from the internet? Did it work?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) A life hack is a simple trick that saves time or money, for example, using a hairdryer to remove a sticker.&lt;br&gt;2) Mostly on TikTok and YouTube, but my grandma also knows lots of hacks.&lt;br&gt;3) Yes, I tried to peel an egg with a spoon. It worked quite well!"><b>Зразок відповідей:</b><br>1) A life hack is a simple trick that saves time or money, for example, using a hairdryer to remove a sticker.<br>2) Mostly on TikTok and YouTube, but my grandma also knows lots of hacks.<br>3) Yes, I tried to peel an egg with a spoon. It worked quite well!</p>
+<h3 class="lk-sub">How much do you agree?</h3><div class="qs"><div>Most life hacks on the internet are fake. (agree or disagree? Why?)</div><div>Hacks from grandparents are better than hacks from TikTok. (agree or disagree? Why?)</div><div>If a video has millions of views, the hack probably works. (agree or disagree? Why?)</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) I agree, many hacks are made just to get views.&lt;br&gt;2) I disagree: some TikTok hacks are clever, and some grandma hacks are old myths.&lt;br&gt;3) I disagree, because fake videos also get millions of views."><b>Зразок відповідей:</b><br>1) I agree, many hacks are made just to get views.<br>2) I disagree: some TikTok hacks are clever, and some grandma hacks are old myths.<br>3) I disagree, because fake videos also get millions of views.</p>
+  </section>
+  <section id="s2" data-stage="vocabulary" data-min="10">
+    <h2><span class="lk-n">2</span>Vocabulary <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote" data-ru="Прочитайте слова вслух, ученик повторяет. Обратите внимание: advice неисчисляемое, поэтому some advice или a piece of advice, но не an advice и не advices. Match ученик делает сам (3 мин), gap проверяем вместе. Если ученик ошибается, просите объяснить значение слова своими словами по-английски.&lt;br&gt;">Прочитайте слова вголос, учень повторює. Зверніть увагу: advice незлічуване, тому some advice або a piece of advice, але не an advice чи advices. Match учень робить сам (3 хв), gap перевіряємо разом. Якщо учень помиляється, просіть пояснити значення слова своїми словами англійською.<br></p>
+<div class="voc"><div data-say="a life hack. "><b>a life hack</b><span><span data-tr-uk="лайфхак, хитрий спосіб" data-tr-ru="лайфхак, хитрый способ">лайфхак, хитрий спосіб</span></span><em></em></div>
+<div data-say="a trick. "><b>a trick</b><span><span data-tr-uk="хитрість, трюк" data-tr-ru="хитрость, трюк">хитрість, трюк</span></span><em></em></div>
+<div data-say="to work. "><b>to work</b><span><span data-tr-uk="спрацьовувати, діяти" data-tr-ru="срабатывать, работать">спрацьовувати, діяти</span></span><em></em></div>
+<div data-say="a myth. "><b>a myth</b><span><span data-tr-uk="міф" data-tr-ru="миф">міф</span></span><em></em></div>
+<div data-say="to test. "><b>to test</b><span><span data-tr-uk="перевіряти, тестувати" data-tr-ru="проверять, тестировать">перевіряти, тестувати</span></span><em></em></div>
+<div data-say="a result. "><b>a result</b><span><span data-tr-uk="результат" data-tr-ru="результат">результат</span></span><em></em></div>
+<div data-say="to go viral. "><b>to go viral</b><span><span data-tr-uk="стати вірусним" data-tr-ru="стать вирусным">стати вірусним</span></span><em></em></div>
+<div data-say="to save time. "><b>to save time</b><span><span data-tr-uk="заощаджувати час" data-tr-ru="экономить время">заощаджувати час</span></span><em></em></div>
+<div data-say="useless. "><b>useless</b><span><span data-tr-uk="марний, некорисний" data-tr-ru="бесполезный">марний, некорисний</span></span><em></em></div>
+<div data-say="to fail. "><b>to fail</b><span><span data-tr-uk="провалитися, не вдатися" data-tr-ru="провалиться, не получиться">провалитися, не вдатися</span></span><em></em></div>
+<div data-say="messy. "><b>messy</b><span><span data-tr-uk="брудний, безладний" data-tr-ru="грязный, неубранный">брудний, безладний</span></span><em></em></div>
+<div data-say="to recommend. "><b>to recommend</b><span><span data-tr-uk="радити, рекомендувати" data-tr-ru="советовать, рекомендовать">радити, рекомендувати</span></span><em></em></div>
+<div data-say="advice. "><b>advice</b><span><span data-tr-uk="порада, поради" data-tr-ru="совет, советы">порада, поради</span></span><em></em></div></div>
+<div class="mt" data-mt="m2" data-pairs="[[&quot;a life hack&quot;, &quot;лайфхак, хитрий спосіб&quot;], [&quot;a trick&quot;, &quot;хитрість, трюк&quot;], [&quot;to work&quot;, &quot;спрацьовувати, діяти&quot;], [&quot;a myth&quot;, &quot;міф&quot;], [&quot;to test&quot;, &quot;перевіряти, тестувати&quot;], [&quot;a result&quot;, &quot;результат&quot;], [&quot;to go viral&quot;, &quot;стати вірусним&quot;], [&quot;to save time&quot;, &quot;заощаджувати час&quot;]]" data-pairs-uk="[[&quot;a life hack&quot;, &quot;лайфхак, хитрий спосіб&quot;], [&quot;a trick&quot;, &quot;хитрість, трюк&quot;], [&quot;to work&quot;, &quot;спрацьовувати, діяти&quot;], [&quot;a myth&quot;, &quot;міф&quot;], [&quot;to test&quot;, &quot;перевіряти, тестувати&quot;], [&quot;a result&quot;, &quot;результат&quot;], [&quot;to go viral&quot;, &quot;стати вірусним&quot;], [&quot;to save time&quot;, &quot;заощаджувати час&quot;]]" data-pairs-ru="[[&quot;a life hack&quot;, &quot;лайфхак, хитрый способ&quot;], [&quot;a trick&quot;, &quot;хитрость, трюк&quot;], [&quot;to work&quot;, &quot;срабатывать, работать&quot;], [&quot;a myth&quot;, &quot;миф&quot;], [&quot;to test&quot;, &quot;проверять, тестировать&quot;], [&quot;a result&quot;, &quot;результат&quot;], [&quot;to go viral&quot;, &quot;стать вирусным&quot;], [&quot;to save time&quot;, &quot;экономить время&quot;]]"></div><div class="score" data-mtres="m2"></div>
+<h3 class="lk-sub">Match the words with their meanings.</h3><div class="ch" data-a="an idea many people believe, but it is not true"><span class="n">1</span><span class="s">a myth ___</span><span class="o"><button type="button">to spread very fast on the internet</button><button type="button">a clever way to do something</button><button type="button">an idea many people believe, but it is not true</button><button type="button">not helpful at all</button><button type="button">not to be successful</button></span></div>
+<div class="ch" data-a="to spread very fast on the internet"><span class="n">2</span><span class="s">to go viral ___</span><span class="o"><button type="button">to spread very fast on the internet</button><button type="button">an idea many people believe, but it is not true</button><button type="button">a clever way to do something</button><button type="button">not helpful at all</button><button type="button">not to be successful</button></span></div>
+<div class="ch" data-a="not helpful at all"><span class="n">3</span><span class="s">useless ___</span><span class="o"><button type="button">an idea many people believe, but it is not true</button><button type="button">to spread very fast on the internet</button><button type="button">a clever way to do something</button><button type="button">not helpful at all</button><button type="button">not to be successful</button></span></div>
+<div class="ch" data-a="not to be successful"><span class="n">4</span><span class="s">to fail ___</span><span class="o"><button type="button">to spread very fast on the internet</button><button type="button">a clever way to do something</button><button type="button">not to be successful</button><button type="button">an idea many people believe, but it is not true</button><button type="button">not helpful at all</button></span></div>
+<div class="ch" data-a="a clever way to do something"><span class="n">5</span><span class="s">a trick ___</span><span class="o"><button type="button">not to be successful</button><button type="button">a clever way to do something</button><button type="button">not helpful at all</button><button type="button">to spread very fast on the internet</button><button type="button">an idea many people believe, but it is not true</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; an idea many people believe, but it is not true · to spread very fast on the internet · not helpful at all · not to be successful · a clever way to do something"><b>Відповіді:</b> an idea many people believe, but it is not true · to spread very fast on the internet · not helpful at all · not to be successful · a clever way to do something</p>
+<h3 class="lk-sub">Complete with: advice, recommend, test, save, messy.</h3><div class="ty" data-a="advice"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Can you give me some ___ about my presentation?</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="recommend"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>I always ___ this app to my friends.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="test"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Let’s ___ this hack before we post it.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="save"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>This trick helps you ___ time in the morning.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="messy"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>After our experiment, the kitchen was really ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; advice · recommend · test · save · messy"><b>Відповіді:</b> advice · recommend · test · save · messy</p>
+  </section>
+  <section id="s3" data-stage="game" data-min="7">
+    <h2><span class="lk-n">3</span>Game: genius or nonsense? <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Read each life hack. Is it genius (it really works) or nonsense (a myth)? Argue first, then click.</p>
+<div class="phr"><b>Useful phrases</b><ul><li>I’m sure it works, because...</li><li>No way! That’s a myth.</li><li>I don’t believe it. Let’s test it!</li><li>It sounds strange, but it might work.</li></ul></div>
+<h3 class="lk-sub">Genius or nonsense?</h3><div class="ch" data-a="Nonsense"><span class="n">1</span><span class="s">Put a wet phone in a bowl of rice to dry it.</span><span class="o"><button type="button">Genius</button><button type="button">Nonsense</button></span></div>
+<div class="ch" data-a="Genius"><span class="n">2</span><span class="s">Put a wooden spoon across a pot of boiling pasta, so the water doesn’t boil over.</span><span class="o"><button type="button">Genius</button><button type="button">Nonsense</button></span></div>
+<div class="ch" data-a="Nonsense"><span class="n">3</span><span class="s">Put your jeans in the freezer to kill germs instead of washing them.</span><span class="o"><button type="button">Genius</button><button type="button">Nonsense</button></span></div>
+<div class="ch" data-a="Genius"><span class="n">4</span><span class="s">Use a hairdryer to remove a sticker from a book cover.</span><span class="o"><button type="button">Genius</button><button type="button">Nonsense</button></span></div>
+<div class="ch" data-a="Genius"><span class="n">5</span><span class="s">Put your phone in an empty glass to make the music louder.</span><span class="o"><button type="button">Genius</button><button type="button">Nonsense</button></span></div>
+<div class="ch" data-a="Nonsense"><span class="n">6</span><span class="s">Put a spoon in an open bottle of cola to keep it fizzy.</span><span class="o"><button type="button">Genius</button><button type="button">Nonsense</button></span></div>
+<div class="ch" data-a="Genius"><span class="n">7</span><span class="s">Rub a walnut on a small scratch on a wooden table to hide it.</span><span class="o"><button type="button">Genius</button><button type="button">Nonsense</button></span></div>
+<div class="ch" data-a="Nonsense"><span class="n">8</span><span class="s">Keep batteries in the fridge to make them last longer.</span><span class="o"><button type="button">Genius</button><button type="button">Nonsense</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; Nonsense · Genius · Nonsense · Genius · Genius · Nonsense · Genius · Nonsense"><b>Відповіді:</b> Nonsense · Genius · Nonsense · Genius · Genius · Nonsense · Genius · Nonsense</p>
+<p class="lk-tnote" data-ru="Игра 6-7 мин. Перед каждым кликом ученик должен сказать своё решение полным предложением из рамки: I’m sure it works, because... / No way! That’s a myth. Если вы в группе, разделите класс на две команды и считайте баллы. После ответа коротко объясните, почему так (см. ниже).&lt;br&gt;">Гра 6-7 хв. Перед кожним кліком учень має сказати своє рішення повним реченням з рамки: I’m sure it works, because... / No way! That’s a myth. Якщо ви в групі, поділіть клас на дві команди і рахуйте бали. Після відповіді коротко поясніть, чому так (див. нижче).<br></p>
+<p class="lk-tnote" data-ru="&lt;b&gt;Почему так:&lt;/b&gt; 1) рис почти не впитывает влагу, а пыль может попасть в телефон; производители советуют выключить его и дать высохнуть на воздухе. 2) деревянная ложка лопает пузырьки пены, поэтому вода какое-то время не убегает. 3) мороз не убивает большинство бактерий, они «просыпаются», когда джинсы нагреваются. 4) тепло размягчает клей. 5) стакан направляет звук, и он становится немного громче. 6) ложка не удерживает газ, помогает только плотная крышка и холод. 7) масло из ореха заполняет и затемняет мелкую царапину. 8) современным батарейкам холодильник не нужен, а влага может им навредить."><b>Чому так:</b> 1) рис майже не вбирає вологу, а пил може потрапити в телефон; виробники радять вимкнути його і дати висохнути на повітрі. 2) дерев’яна ложка лопає бульбашки піни, тож вода якийсь час не вибігає. 3) мороз не вбиває більшість бактерій, вони «прокидаються», коли джинси нагріваються. 4) тепло розм’якшує клей. 5) склянка спрямовує звук, і він стає трохи гучнішим. 6) ложка не тримає газ, допомагає лише щільна кришка і холод. 7) олія з горіха заповнює і затемнює дрібну подряпину. 8) сучасним батарейкам холодильник не потрібен, а волога може їм зашкодити.</p>
+  </section>
+  <section id="s4" data-stage="grammar" data-min="10">
+    <h2><span class="lk-n">4</span>Language focus: giving advice <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Imperative</h3><span class="f">V1 / Don’t + V1</span><p>Пряма вказівка або інструкція.</p><p><b>Put</b> your phone in a glass. <b>Don’t put</b> it in rice.</p></div><div class="gb g2"><h3>should / shouldn’t</h3><span class="f">should + V1</span><p>М’яка порада: я думаю, це гарна (погана) ідея.</p><p>You <b>should</b> test it first. You <b>shouldn’t</b> believe every video.</p></div><div class="gb g3"><h3>you’d better (not)</h3><span class="f">’d better (not) + V1</span><p>Сильна порада з попередженням: інакше буде проблема.</p><p>You<b>’d better</b> ask your mum first. You<b>’d better not</b> touch that pan!</p></div></div>
+<div class="warn"><p>Пастка: після <b>should</b> і <b>’d better</b> немає to. You should <b>to</b> try ✗ → You should try ✓. ’d better = <b>had</b> better, а не would better. Заперечення: You’d better <b>not</b> go ✓, а не You’d not better go ✗.</p></div>
+<p class="lk-tnote" data-ru="Начните с примера из игры: Don’t put your phone in rice. You should put it on a table to dry. Объясните шкалу силы совета: imperative (прямое указание) → should (мягкий совет) → you’d better (совет с предупреждением). Типичные ошибки: should to do, you’d better to do, you’d not better. Перевод проверяйте гибко: засчитывайте синонимичные варианты вручную.&lt;br&gt;">Почніть з прикладу з гри: Don’t put your phone in rice. You should put it on a table to dry. Поясніть шкалу сили поради: imperative (пряма вказівка) → should (м’яка порада) → you’d better (порада з попередженням). Типові помилки: should to do, you’d better to do, you’d not better. Переклад перевіряйте гнучко: зараховуйте синонімічні варіанти вручну.<br></p>
+<h3 class="lk-sub">Choose the correct option.</h3><div class="ch" data-a="should"><span class="n">1</span><span class="s">You ___ try this hack. It really works!</span><span class="o"><button type="button">shouldn’t</button><button type="button">had better not</button><button type="button">should</button></span></div>
+<div class="ch" data-a="shouldn’t"><span class="n">2</span><span class="s">You ___ put a wet phone in rice. It doesn’t help.</span><span class="o"><button type="button">shouldn’t</button><button type="button">had better</button><button type="button">should</button></span></div>
+<div class="ch" data-a="You’d better"><span class="n">3</span><span class="s">It’s 7:55 and the bus leaves at 8. ___ run!</span><span class="o"><button type="button">You shouldn’t</button><button type="button">You’d better</button><button type="button">You’d better not</button></span></div>
+<div class="ch" data-a="Don’t put"><span class="n">4</span><span class="s">___ your jeans in the freezer. It’s a myth!</span><span class="o"><button type="button">No put</button><button type="button">Not put</button><button type="button">Don’t put</button></span></div>
+<div class="ch" data-a="ask"><span class="n">5</span><span class="s">You should ___ your parents before you use the oven.</span><span class="o"><button type="button">ask</button><button type="button">to ask</button><button type="button">asking</button></span></div>
+<div class="ch" data-a="clean"><span class="n">6</span><span class="s">Mum is coming home in ten minutes. We’d better ___ the kitchen.</span><span class="o"><button type="button">to clean</button><button type="button">cleaning</button><button type="button">clean</button></span></div>
+<div class="ch" data-a="not"><span class="n">7</span><span class="s">You’d better ___ touch the hot pan.</span><span class="o"><button type="button">don’t</button><button type="button">no</button><button type="button">not</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; should · shouldn’t · You’d better · Don’t put · ask · clean · not"><b>Відповіді:</b> should · shouldn’t · You’d better · Don’t put · ask · clean · not</p>
+<h3 class="lk-sub">Give advice. Use the words in brackets.</h3><div class="ty" data-a="should switch"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>My phone fell in the bath! You ___ (should / switch) it off at once.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="’d better not do|had better not do"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>I want to try a hack with a candle. You ___ (had better not / do) it alone.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Don’t believe|Do not believe"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>___ (not / believe) every video you see!</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="should go"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>I’m always tired at school. You ___ (should / go) to bed earlier.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="shouldn’t freeze|should not freeze"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>My jeans smell bad. You ___ (shouldn’t / freeze) them, just wash them!</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Put"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>___ (put) your phone in a glass for louder music.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; should switch · ’d better not do · Don’t believe · should go · shouldn’t freeze · Put"><b>Відповіді:</b> should switch · ’d better not do · Don’t believe · should go · shouldn’t freeze · Put</p>
+<h3 class="lk-sub">Переклади англійською.</h3><div class="ty" data-a="You should try this life hack|You should try this hack|You should try this lifehack"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Тобі варто спробувати цей лайфхак.</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="You’d better not eat this|You had better not eat this|You’d better not eat it|You had better not eat it"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Краще не їж це!</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Don’t believe every video on the internet|Do not believe every video on the internet|Don’t believe every video online|Do not believe every video online"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Не вір кожному відео в інтернеті.</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; You should try this life hack · You’d better not eat this · Don’t believe every video on the internet"><b>Відповіді:</b> You should try this life hack · You’d better not eat this · Don’t believe every video on the internet</p>
+  </section>
+  <section id="s5" data-stage="reading" data-min="12">
+    <h2><span class="lk-n">5</span>Reading: a week of viral hacks <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<div class="text"><p><b>Before you read:</b> Ella, 14, tested five viral life hacks for a week. Which hack do you think worked best?</p></div>
+<p class="lk-tnote" data-ru="Перед чтением ученик угадывает, какой лайфхак сработал лучше всего. Дайте 5-6 мин на текст и задания без словаря. Во время проверки просите показать строку в тексте, которая доказывает ответ. В конце попросите найти в тексте 4 совета (you should put, do it now, Don’t believe, you’d better ask) и назвать грамматику в каждом.&lt;br&gt;">Перед читанням учень вгадує, який лайфхак спрацював найкраще. Дайте 5-6 хв на текст і завдання без словника. Під час перевірки просіть показати рядок у тексті, який доводить відповідь. Наприкінці попросіть знайти в тексті 4 поради (you should put, do it now, Don’t believe, you’d better ask) і назвати граматику в кожній.<br></p>
+<div class="text"><h3>My week of viral hacks, by Ella, 14</h3><p>Every day my phone shows me videos that promise to change my life in ten seconds. Last month I decided to stop scrolling and start testing. For one week I tried five viral hacks. Here are my results.</p><p><b>Days 1-2: Chewing gum while you study.</b> A video said that chewing mint gum helps you remember things. I chewed gum while I learnt twenty Spanish words, and then I chewed the same gum during the test. I got 18 out of 20, which is better than usual. Maybe it was the gum, or maybe I just studied harder because I was excited. Result: maybe.</p><p><b>Day 3: Freezing my jeans.</b> Apparently you should put jeans in the freezer to kill germs. My jeans spent the night next to the fish fingers. In the morning they were cold and stiff, and they still smelled of pizza. My mum laughed for five minutes. Result: nonsense.</p><p><b>Day 4: The two-minute rule.</b> If a job takes less than two minutes, do it now. I hung up my coat, put my plate in the dishwasher and answered my grandma’s message. By the evening my room looked tidy for the first time this year. Result: genius.</p><p><b>Day 5: Peeling a banana from the bottom.</b> The video said monkeys do it, so it must be better, right? It was easier, actually, and there were no annoying strings. My brother still says it looks weird. Result: genius, but a bit weird.</p><p><b>Days 6-7: Phone in another room at night.</b> This was the hardest one. The first night I couldn’t sleep at all, because I kept thinking about my messages. The second night I fell asleep in fifteen minutes and woke up before my alarm. Result: genius, but painful!</p><p>My advice? Don’t believe a hack just because it has millions of views. Test it yourself. And you’d better ask before you use the family freezer.</p></div>
+<h3 class="lk-sub">True or False?</h3><div class="ch" data-a="True"><span class="n">1</span><span class="s">Ella got a better result than usual in her Spanish test.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">2</span><span class="s">Ella is sure that the gum helped her.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">3</span><span class="s">The frozen jeans smelled fresh in the morning.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">4</span><span class="s">The two-minute rule helped Ella to keep her room tidy.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">5</span><span class="s">The first night without her phone was easy for Ella.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; True · False · False · True · False"><b>Відповіді:</b> True · False · False · True · False</p>
+<h3 class="lk-sub">Choose the best answer (A-D).</h3><div class="ch" data-a="She wanted to test hacks instead of only watching them"><span class="n">1</span><span class="s">Why did Ella start the experiment? ___</span><span class="o"><button type="button">Her mum asked her to do it</button><button type="button">She wanted to test hacks instead of only watching them</button><button type="button">She wanted to become famous online</button><button type="button">Her teacher gave her a project</button></span></div>
+<div class="ch" data-a="She laughed"><span class="n">2</span><span class="s">What did Ella’s mum do when she saw the jeans? ___</span><span class="o"><button type="button">She tried the hack too</button><button type="button">She washed them</button><button type="button">She got angry</button><button type="button">She laughed</button></span></div>
+<div class="ch" data-a="It looks strange"><span class="n">3</span><span class="s">What does Ella’s brother think about the banana hack? ___</span><span class="o"><button type="button">It saves a lot of time</button><button type="button">It looks strange</button><button type="button">It is a myth</button><button type="button">It is dangerous</button></span></div>
+<div class="ch" data-a="Keeping her phone in another room at night"><span class="n">4</span><span class="s">Which hack was both helpful and difficult for Ella? ___</span><span class="o"><button type="button">The two-minute rule</button><button type="button">Keeping her phone in another room at night</button><button type="button">Peeling a banana from the bottom</button><button type="button">Chewing gum while studying</button></span></div>
+<div class="ch" data-a="check hacks yourself before you believe them"><span class="n">5</span><span class="s">Ella’s main advice is to ___</span><span class="o"><button type="button">ask your mum about every video</button><button type="button">check hacks yourself before you believe them</button><button type="button">never watch hack videos</button><button type="button">only try hacks with millions of views</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; She wanted to test hacks instead of only watching them · She laughed · It looks strange · Keeping her phone in another room at night · check hacks yourself before you believe them"><b>Відповіді:</b> She wanted to test hacks instead of only watching them · She laughed · It looks strange · Keeping her phone in another room at night · check hacks yourself before you believe them</p>
+  </section>
+  <section id="s6" data-stage="speaking" data-min="8">
+    <h2><span class="lk-n">6</span>Speaking: argue it out <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1682310916704-8f91c1a1b66b?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>What can you see in the photo? What is this person doing?</div><div>What advice would you give him or her? Use should, shouldn’t or you’d better.</div><div>What is your best study hack?</div></div></div>
+<p class="lk-tnote mk-hint" data-ru="Опиши картинку: сначала ученик говорит сам 1-2 минуты, ты только киваешь и подбрасываешь What else? Потом вопросы под фото. Новые слова, которых не хватало, запиши и добавь в словарь.">Опиши картинку: спершу учень говорить сам 1-2 хвилини, ти лише киваєш і підкидаєш What else? Потім питання під фото. Нові слова, яких бракувало, запиши і додай у словник.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt; A teenager is sitting at a desk with books, a laptop and some snacks. It looks late, because the room is quite dark. I think he or she is studying for a test. They should take a short break, and they’d better put the phone in another room."><b>Зразок опису:</b> A teenager is sitting at a desk with books, a laptop and some snacks. It looks late, because the room is quite dark. I think he or she is studying for a test. They should take a short break, and they’d better put the phone in another room.</p>
+<p class="lk-tnote" data-ru="Попросите ученика в каждом ответе использовать одну конструкцию совета (should, shouldn’t, you’d better, imperative) и одну фразу для спора из игры. Если ученик со всем соглашается, играйте адвоката дьявола: спорьте с ним специально. Исправляйте деликатно: повторите предложение правильно и попросите ученика повторить.&lt;br&gt;">Попросіть учня в кожній відповіді вжити одну конструкцію поради (should, shouldn’t, you’d better, imperative) і одну фразу для суперечки з гри. Якщо учень з усім погоджується, грайте адвоката диявола: сперечайтеся з ним навмисно. Виправляйте делікатно: повторіть речення правильно і попросіть учня повторити.<br></p>
+<div class="qs"><div>Which hack from the game surprised you most? Why?</div><div>Ella tested hacks for a week. Which one would you like to test? Why?</div><div>Why do you think fake hacks go viral so quickly?</div><div>What advice would you give a younger student who believes everything online?</div><div>Who gives better advice: parents, friends or the internet?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) The rice hack surprised me, because everybody in my family does it.&lt;br&gt;2) I’d like to test the two-minute rule, because my room is always messy.&lt;br&gt;3) Because they are funny and short, and people share them without checking.&lt;br&gt;4) You shouldn’t believe a video just because it’s popular. You’d better check it on a good website.&lt;br&gt;5) It depends: friends know what’s cool, but parents usually give more useful advice."><b>Зразок відповідей:</b><br>1) The rice hack surprised me, because everybody in my family does it.<br>2) I’d like to test the two-minute rule, because my room is always messy.<br>3) Because they are funny and short, and people share them without checking.<br>4) You shouldn’t believe a video just because it’s popular. You’d better check it on a good website.<br>5) It depends: friends know what’s cool, but parents usually give more useful advice.</p>
+  </section>
+  <section id="s7" data-stage="writing" data-min="7">
+    <h2><span class="lk-n">7</span>Invent your own life hack <span class="tag">writing</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Choose a problem (or think of your own) and invent a hack for it.</p>
+<div class="ideas"><span>I always lose my keys</span><span>I can’t get up in the morning</span><span>My homework takes forever</span><span>My room is always messy</span><span>I forget my friends’ birthdays</span><span>My headphones always get tangled</span></div>
+<h3 class="lk-sub">Write 3-4 sentences: the problem, the hack, why it works and one warning.</h3><div class="qs"><div>Describe the problem in one sentence.</div><div>Explain your hack with an imperative (Put..., Use..., Don’t...).</div><div>Say why it works and add one warning with you’d better or you shouldn’t.</div><div>Present your hack in 30 seconds. The class votes: genius or nonsense?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) Problem: I always lose my keys.&lt;br&gt;2) Hack: Put a small bell on your keychain.&lt;br&gt;3) It works because you can hear your keys when you look for them.&lt;br&gt;4) But you’d better not choose a very loud bell, or your cat will go crazy!"><b>Зразок відповідей:</b><br>1) Problem: I always lose my keys.<br>2) Hack: Put a small bell on your keychain.<br>3) It works because you can hear your keys when you look for them.<br>4) But you’d better not choose a very loud bell, or your cat will go crazy!</p>
+<p class="lk-tnote" data-ru="Ученик выбирает проблему из списка или свою. 3 мин на текст, потом 30 секунд презентации. Вы (или класс) голосуете: genius или nonsense, и объясняете почему. Проверьте, что есть императив и хотя бы одно предупреждение с you’d better или shouldn’t. Лучший лайфхак можно «проверить» дома и рассказать о результате на следующем уроке.&lt;br&gt;">Учень обирає проблему зі списку або свою. 3 хв на текст, потім 30 секунд презентації. Ви (або клас) голосуєте: genius чи nonsense, і пояснюєте чому. Перевірте, що є імператив і хоча б одне попередження з you’d better або shouldn’t. Найкращий лайфхак можна «перевірити» вдома і розповісти про результат на наступному уроці.<br></p>
+  </section>
+  <section id="s8" data-stage="practice" data-min="8">
+    <h2><span class="lk-n">8</span>Extra practice · якщо лишився час або на наступний урок <span class="tag">practice</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Встав слово: viral, myth, useless, trick, result, fail.</h3><div class="ty" data-a="viral"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>This video went ___ and got ten million views.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="myth"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Carrots don’t help you see in the dark. It’s a ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="useless"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>My umbrella broke in the wind. Now it’s ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="trick"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Here’s a clever ___ for opening a jar: tap the lid with a spoon.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="result"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>We tested the hack three times and got the same ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="fail"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>If you don’t practise, your plan will probably ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; viral · myth · useless · trick · result · fail"><b>Відповіді:</b> viral · myth · useless · trick · result · fail</p>
+<h3 class="lk-sub">Обери правильний варіант.</h3><div class="ch" data-a="should"><span class="n">1</span><span class="s">You look tired. You ___ go to bed earlier.</span><span class="o"><button type="button">shouldn’t</button><button type="button">had better not</button><button type="button">should</button></span></div>
+<div class="ch" data-a="had better"><span class="n">2</span><span class="s">It’s raining. You ___ take an umbrella, or you’ll get wet.</span><span class="o"><button type="button">shouldn’t</button><button type="button">had better</button><button type="button">had better not</button></span></div>
+<div class="ch" data-a="Don’t"><span class="n">3</span><span class="s">That pan is hot! ___ touch it!</span><span class="o"><button type="button">Don’t</button><button type="button">Not</button><button type="button">You don’t</button></span></div>
+<div class="ch" data-a="shouldn’t"><span class="n">4</span><span class="s">You ___ eat so many sweets before dinner.</span><span class="o"><button type="button">had better</button><button type="button">shouldn’t</button><button type="button">should</button></span></div>
+<div class="ch" data-a="leave"><span class="n">5</span><span class="s">We’d better ___ now. The film starts at seven.</span><span class="o"><button type="button">to leave</button><button type="button">leaving</button><button type="button">leave</button></span></div>
+<div class="ch" data-a="not"><span class="n">6</span><span class="s">You had better ___ tell anyone about the surprise party.</span><span class="o"><button type="button">don’t</button><button type="button">no</button><button type="button">not</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; should · had better · Don’t · shouldn’t · leave · not"><b>Відповіді:</b> should · had better · Don’t · shouldn’t · leave · not</p>
+<h3 class="lk-sub">Переклади англійською.</h3><div class="ty" data-a="You should test this life hack|You should test this hack|You should check this life hack|You should check this hack|You should test this lifehack"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Тобі варто перевірити цей лайфхак.</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="You’d better not show this video to your mum|You had better not show this video to your mum|You’d better not show your mum this video|You had better not show your mum this video|You’d better not show this video to your mom|You had better not show this video to your mom"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Краще не показуй це відео мамі.</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Don’t do this at home|Do not do this at home|Don’t do it at home|Do not do it at home"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Не роби цього вдома!</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="You shouldn’t believe every video|You should not believe every video"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Тобі не слід вірити кожному відео.</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="This video went viral|This video has gone viral|The video went viral|The video has gone viral"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>Це відео стало вірусним.</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; You should test this life hack · You’d better not show this video to your mum · Don’t do this at home · You shouldn’t believe every video · This video went viral"><b>Відповіді:</b> You should test this life hack · You’d better not show this video to your mum · Don’t do this at home · You shouldn’t believe every video · This video went viral</p>
+<h3 class="lk-sub">Advice cards</h3><p class="lk-ins">Take a card and give two pieces of advice: one with should, one with you’d better or an imperative.</p>
+<div class="spin"><div class="card" id="g87">Click "Next card"</div><br><button class="btn" type="button" data-spin="[&quot;I’ve lost my homework.&quot;, &quot;My phone battery is always low.&quot;, &quot;I can’t wake up in the morning.&quot;, &quot;I have a test tomorrow and I haven’t studied.&quot;, &quot;My little brother takes my headphones.&quot;, &quot;My room is a mess and guests are coming.&quot;, &quot;I spilled juice on my laptop.&quot;, &quot;I forgot my best friend’s birthday.&quot;]" data-target="g87">Next card</button></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; You should ask a friend for a photo of it · You should turn on battery saver · You should put your alarm across the room · You’d better start now and sleep at least seven hours · Hide them in a secret place · You’d better clean the living room first · Switch it off at once and don’t turn it on · You’d better call her today and say sorry"><b>Відповіді:</b> You should ask a friend for a photo of it · You should turn on battery saver · You should put your alarm across the room · You’d better start now and sleep at least seven hours · Hide them in a secret place · You’d better clean the living room first · Switch it off at once and don’t turn it on · You’d better call her today and say sorry</p>
+<p class="lk-tnote" data-ru="Extra practice можно выполнить, если осталось время, или дать как разминку в начале следующего урока. В choice напомните: после should и had better всегда V1 без to, а отрицание had better not, а не had not better. В переводе засчитывайте вручную синонимичные варианты, которых нет в ключе. Игра: ученик берёт карточку и даёт два совета, один с should, второй с you’d better или императивом; выше приведены образцы советов к каждой карточке.&lt;br&gt;">Extra practice можна виконати, якщо лишився час, або дати як розминку на початку наступного уроку. У choice нагадайте: після should і had better завжди V1 без to, а заперечення had better not, а не had not better. У перекладі зараховуйте вручну синонімічні варіанти, яких немає в ключі. Гра: учень бере картку і дає дві поради, одну з should, другу з you’d better або імперативом; вище наведено зразки порад до кожної картки.<br></p>
+  </section>
+  <section id="s9" data-stage="homework" data-min="8">
+    <h2><span class="lk-n">9</span>Homework plus <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote mk-hint" data-ru="Дополнительная домашка: ученик делает это сам дома. Задай кнопкой «Задать домашкой», задания придут в кабинет ученика с автопроверкой. На следующем уроке разберите 2-3 ошибки: пусть ученик сам объяснит, почему правильно именно так.">Додаткова домашка: учень робить це сам удома. Задай кнопкою «Задати домашкою», завдання прийдуть у кабінет учня з автоперевіркою. На наступному уроці розберіть 2-3 помилки: хай учень сам пояснить, чому правильно саме так.</p>
+<h3 class="lk-sub">Встав should або shouldn’t.</h3><div class="ty" data-a="should"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>You ___ check the weather before a long walk.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="shouldn’t|should not"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>You ___ play video games all night before a test.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="should"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>You ___ say thank you when someone helps you.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="shouldn’t|should not"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>You ___ share your passwords with strangers.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="shouldn’t|should not"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>You ___ believe a hack just because it’s popular.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="should"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>You ___ try new things, even if they fail sometimes.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; should · shouldn’t · should · shouldn’t · shouldn’t · should"><b>Відповіді:</b> should · shouldn’t · should · shouldn’t · shouldn’t · should</p>
+<h3 class="lk-sub">Обери правильну відповідь за текстом уроку.</h3><div class="ch" data-a="a week"><span class="n">1</span><span class="s">Ella tested the hacks for ___.</span><span class="o"><button type="button">a week</button><button type="button">a day</button><button type="button">a month</button></span></div>
+<div class="ch" data-a="Spanish"><span class="n">2</span><span class="s">Ella learnt twenty ___ words.</span><span class="o"><button type="button">Spanish</button><button type="button">German</button><button type="button">French</button></span></div>
+<div class="ch" data-a="fish fingers"><span class="n">3</span><span class="s">Ella’s jeans spent the night next to the ___.</span><span class="o"><button type="button">ice cream</button><button type="button">fish fingers</button><button type="button">pizza</button></span></div>
+<div class="ch" data-a="do it now"><span class="n">4</span><span class="s">The two-minute rule says: if a job takes less than two minutes, ___.</span><span class="o"><button type="button">ask someone else</button><button type="button">do it later</button><button type="button">do it now</button></span></div>
+<div class="ch" data-a="weird"><span class="n">5</span><span class="s">Ella’s brother thinks the banana hack looks ___.</span><span class="o"><button type="button">dangerous</button><button type="button">weird</button><button type="button">clever</button></span></div>
+<div class="ch" data-a="fifteen minutes"><span class="n">6</span><span class="s">On the second night without her phone, Ella fell asleep in ___.</span><span class="o"><button type="button">two minutes</button><button type="button">an hour</button><button type="button">fifteen minutes</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; a week · Spanish · fish fingers · do it now · weird · fifteen minutes"><b>Відповіді:</b> a week · Spanish · fish fingers · do it now · weird · fifteen minutes</p>
+<h3 class="lk-sub">Письмо: 2-3 речення на кожне питання.</h3><div class="qs"><div>What is the best piece of advice you have ever got? Who gave it to you?</div><div>Test one life hack at home this week. What happened? Did it work?</div><div>Write three pieces of advice for a new student at your school. Use should, shouldn’t and you’d better.</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) My grandpa told me: don’t be afraid to make mistakes. It helped me a lot at my new school.&lt;br&gt;2) I tested the wooden spoon hack. The water didn’t boil over for about five minutes, so it worked!&lt;br&gt;3) You should talk to people at break. You shouldn’t be late for the first lesson. You’d better learn the teachers’ names quickly."><b>Зразок відповідей:</b><br>1) My grandpa told me: don’t be afraid to make mistakes. It helped me a lot at my new school.<br>2) I tested the wooden spoon hack. The water didn’t boil over for about five minutes, so it worked!<br>3) You should talk to people at break. You shouldn’t be late for the first lesson. You’d better learn the teachers’ names quickly.</p>
+  </section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-teens-life-hacks", "title": "Life hacks: genius or nonsense?", "homework": ["s2", "s3", "s4", "s5", "s7", "s8", "s9"], "hw": {"s2": [{"type": "choice", "instruction": "Match the words with their meanings.", "text": "a myth {an idea many people believe, but it is not true|to spread very fast on the internet|not helpful at all|not to be successful|a clever way to do something}\nto go viral {to spread very fast on the internet|an idea many people believe, but it is not true|not helpful at all|not to be successful|a clever way to do something}\nuseless {not helpful at all|an idea many people believe, but it is not true|to spread very fast on the internet|not to be successful|a clever way to do something}\nto fail {not to be successful|an idea many people believe, but it is not true|to spread very fast on the internet|not helpful at all|a clever way to do something}\na trick {a clever way to do something|an idea many people believe, but it is not true|to spread very fast on the internet|not helpful at all|not to be successful}"}, {"type": "gap", "instruction": "Complete with: advice, recommend, test, save, messy.", "text": "Can you give me some [advice] about my presentation?\nI always [recommend] this app to my friends.\nLet’s [test] this hack before we post it.\nThis trick helps you [save] time in the morning.\nAfter our experiment, the kitchen was really [messy]."}], "s3": [{"type": "choice", "instruction": "Genius or nonsense?", "text": "Put a wet phone in a bowl of rice to dry it. {Nonsense|Genius}\nPut a wooden spoon across a pot of boiling pasta, so the water doesn’t boil over. {Genius|Nonsense}\nPut your jeans in the freezer to kill germs instead of washing them. {Nonsense|Genius}\nUse a hairdryer to remove a sticker from a book cover. {Genius|Nonsense}\nPut your phone in an empty glass to make the music louder. {Genius|Nonsense}\nPut a spoon in an open bottle of cola to keep it fizzy. {Nonsense|Genius}\nRub a walnut on a small scratch on a wooden table to hide it. {Genius|Nonsense}\nKeep batteries in the fridge to make them last longer. {Nonsense|Genius}"}], "s4": [{"type": "choice", "instruction": "Choose the correct option.", "text": "You {should|shouldn’t|had better not} try this hack. It really works!\nYou {shouldn’t|should|had better} put a wet phone in rice. It doesn’t help.\nIt’s 7:55 and the bus leaves at 8. {You’d better|You shouldn’t|You’d better not} run!\n{Don’t put|Not put|No put} your jeans in the freezer. It’s a myth!\nYou should {ask|to ask|asking} your parents before you use the oven.\nMum is coming home in ten minutes. We’d better {clean|to clean|cleaning} the kitchen.\nYou’d better {not|don’t|no} touch the hot pan."}, {"type": "gap", "instruction": "Give advice. Use the words in brackets.", "text": "My phone fell in the bath! You [should switch] (should / switch) it off at once.\nI want to try a hack with a candle. You [’d better not do/had better not do] (had better not / do) it alone.\n[Don’t believe/Do not believe] (not / believe) every video you see!\nI’m always tired at school. You [should go] (should / go) to bed earlier.\nMy jeans smell bad. You [shouldn’t freeze/should not freeze] (shouldn’t / freeze) them, just wash them!\n[Put] (put) your phone in a glass for louder music."}, {"type": "gap", "instruction": "Переклади англійською.", "text": "Тобі варто спробувати цей лайфхак. → [You should try this life hack/You should try this hack/You should try this lifehack]\nКраще не їж це! → [You’d better not eat this/You had better not eat this/You’d better not eat it/You had better not eat it]\nНе вір кожному відео в інтернеті. → [Don’t believe every video on the internet/Do not believe every video on the internet/Don’t believe every video online/Do not believe every video online]"}], "s5": [{"type": "choice", "instruction": "True or False?", "text": "Ella got a better result than usual in her Spanish test. {True|False}\nElla is sure that the gum helped her. {False|True}\nThe frozen jeans smelled fresh in the morning. {False|True}\nThe two-minute rule helped Ella to keep her room tidy. {True|False}\nThe first night without her phone was easy for Ella. {False|True}"}, {"type": "choice", "instruction": "Choose the best answer (A-D).", "text": "Why did Ella start the experiment? {She wanted to test hacks instead of only watching them|Her teacher gave her a project|She wanted to become famous online|Her mum asked her to do it}\nWhat did Ella’s mum do when she saw the jeans? {She laughed|She got angry|She washed them|She tried the hack too}\nWhat does Ella’s brother think about the banana hack? {It looks strange|It is dangerous|It is a myth|It saves a lot of time}\nWhich hack was both helpful and difficult for Ella? {Keeping her phone in another room at night|Chewing gum while studying|The two-minute rule|Peeling a banana from the bottom}\nElla’s main advice is to {check hacks yourself before you believe them|never watch hack videos|only try hacks with millions of views|ask your mum about every video}"}], "s7": [{"type": "open", "instruction": "Write 3-4 sentences: the problem, the hack, why it works and one warning.", "text": "Describe the problem in one sentence.\nExplain your hack with an imperative (Put..., Use..., Don’t...).\nSay why it works and add one warning with you’d better or you shouldn’t.\nPresent your hack in 30 seconds. The class votes: genius or nonsense?"}], "s8": [{"type": "gap", "instruction": "Встав слово: viral, myth, useless, trick, result, fail.", "text": "This video went [viral] and got ten million views.\nCarrots don’t help you see in the dark. It’s a [myth].\nMy umbrella broke in the wind. Now it’s [useless].\nHere’s a clever [trick] for opening a jar: tap the lid with a spoon.\nWe tested the hack three times and got the same [result].\nIf you don’t practise, your plan will probably [fail]."}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "You look tired. You {should|shouldn’t|had better not} go to bed earlier.\nIt’s raining. You {had better|had better not|shouldn’t} take an umbrella, or you’ll get wet.\nThat pan is hot! {Don’t|Not|You don’t} touch it!\nYou {shouldn’t|should|had better} eat so many sweets before dinner.\nWe’d better {leave|to leave|leaving} now. The film starts at seven.\nYou had better {not|don’t|no} tell anyone about the surprise party."}, {"type": "gap", "instruction": "Переклади англійською.", "text": "Тобі варто перевірити цей лайфхак. → [You should test this life hack/You should test this hack/You should check this life hack/You should check this hack/You should test this lifehack]\nКраще не показуй це відео мамі. → [You’d better not show this video to your mum/You had better not show this video to your mum/You’d better not show your mum this video/You had better not show your mum this video/You’d better not show this video to your mom/You had better not show this video to your mom]\nНе роби цього вдома! → [Don’t do this at home/Do not do this at home/Don’t do it at home/Do not do it at home]\nТобі не слід вірити кожному відео. → [You shouldn’t believe every video/You should not believe every video]\nЦе відео стало вірусним. → [This video went viral/This video has gone viral/The video went viral/The video has gone viral]"}], "s9": [{"type": "gap", "instruction": "Встав should або shouldn’t.", "text": "You [should] check the weather before a long walk.\nYou [shouldn’t/should not] play video games all night before a test.\nYou [should] say thank you when someone helps you.\nYou [shouldn’t/should not] share your passwords with strangers.\nYou [shouldn’t/should not] believe a hack just because it’s popular.\nYou [should] try new things, even if they fail sometimes."}, {"type": "choice", "instruction": "Обери правильну відповідь за текстом уроку.", "text": "Ella tested the hacks for {a week|a month|a day}.\nElla learnt twenty {Spanish|French|German} words.\nElla’s jeans spent the night next to the {fish fingers|ice cream|pizza}.\nThe two-minute rule says: if a job takes less than two minutes, {do it now|do it later|ask someone else}.\nElla’s brother thinks the banana hack looks {weird|clever|dangerous}.\nOn the second night without her phone, Ella fell asleep in {fifteen minutes|two minutes|an hour}."}, {"type": "open", "instruction": "Письмо: 2-3 речення на кожне питання.", "text": "What is the best piece of advice you have ever got? Who gave it to you?\nTest one life hack at home this week. What happened? Did it work?\nWrite three pieces of advice for a new student at your school. Use should, shouldn’t and you’d better."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script src="/game-lessons/kit.js" defer></script>
+</body>
+</html>

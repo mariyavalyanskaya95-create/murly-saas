@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirate treasure hunt (A2) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Вивчимо слова про піратський корабель і прийменники місця
+Навчимося описувати, де що лежить: there is / there are + in, on, under, next to, between, behind, in ">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-kids-pirate-treasure.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1621755313473-b9d6703e3291?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+.voc div img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#eef0fa}
+
+.scene{margin:6px 0 14px}
+.scene svg{display:block;width:100%;height:auto;border-radius:16px;border:3px solid var(--ink);background:#fff}
+.lis+details{margin:6px 0 10px}
+</style>
+<link rel="stylesheet" href="/game-lessons/kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A2 · kids · Прийменники місця</div>
+  <h1>Pirate treasure hunt</h1>
+  <p>A2 · 11 parts · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Вивчимо слова про піратський корабель і прийменники місця</li><li>Навчимося описувати, де що лежить: there is / there are + in, on, under, next to, between, behind, in front of</li><li>Пограємо в пошук скарбу за картою: go straight on, turn left, turn right</li><li>Прочитаємо смішну історію про незграбного кота-пірата</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+  <section id="s1" data-stage="warm-up" data-min="6">
+    <h2><span class="lk-n">1</span>Warm-up <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Is your room tidy or messy today?</div><div>Where is your school bag now?</div><div>Do you want to be a pirate? Why or why not?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) It’s a bit messy. There are books on the floor.&lt;br&gt;2) It’s under my desk.&lt;br&gt;3) Yes, I do! I want to find treasure. / No, I don’t. I don’t like the sea."><b>Зразок відповідей:</b><br>1) It’s a bit messy. There are books on the floor.<br>2) It’s under my desk.<br>3) Yes, I do! I want to find treasure. / No, I don’t. I don’t like the sea.</p>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1602658082210-33572828dc19?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>Who can you see? What are they wearing?</div><div>Where are they? What is next to them?</div><div>Is it fun to be a pirate? Why?</div></div></div>
+<p class="lk-tnote mk-hint" data-ru="Опиши картинку: сначала ребёнок говорит сам 1-2 минуты, ты только киваешь и подбрасываешь What else? Where is it? Потом вопросы под фото. Новые слова, которых не хватило, запиши и добавь в словарь.">Опиши картинку: спершу дитина говорить сама 1-2 хвилини, ти лише киваєш і підкидаєш What else? Where is it? Потім питання під фото. Нові слова, яких бракувало, запиши і додай у словник.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt; I can see two children. They are pirates! The boy has got a black hat and the girl has got a red scarf. There is a map in front of them. They are happy and they are playing a game."><b>Зразок опису:</b> I can see two children. They are pirates! The boy has got a black hat and the girl has got a red scarf. There is a map in front of them. They are happy and they are playing a game.</p>
+    <p class="lk-tnote" data-ru="Начни с игры «Pirate hide-and-seek»: перед уроком спрячь в кадре маленькую «монетку» (пуговицу, крышечку) и скажи: There is treasure in my room! Ребёнок угадывает, где она, на любом языке, ты отвечаешь только Yes или No. Потом 2-3 вопроса из блока и фото Look and talk. Образец описания примерный, подстрой его под фото. Не исправляй ошибки на этом этапе, главное разбудить интерес.&lt;br&gt;">Почни з гри «Pirate hide-and-seek»: перед уроком сховай у кадрі маленьку «монету» (ґудзик, кришечку) і скажи: There is treasure in my room! Дитина вгадує, де вона, будь-якою мовою, ти відповідаєш лише Yes або No. Потім 2-3 питання з блоку і фото Look and talk. Зразок опису орієнтовний, підлаштуй його під фото. Не виправляй помилки на цьому етапі, головне розбудити цікавість.<br></p>
+  </section>
+  <section id="s2" data-stage="vocabulary" data-min="9">
+    <h2><span class="lk-n">2</span>Vocabulary <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="ship. "><img src="https://images.unsplash.com/photo-1527685609591-44b0aef2400b?w=900&q=70&auto=format&fit=crop" alt="ship" loading="lazy"><b>ship</b><span><span data-tr-uk="корабель" data-tr-ru="корабль">корабель</span></span><em></em></div>
+<div data-say="captain. "><img src="https://images.unsplash.com/photo-1614440454356-5633f65ffe95?w=900&q=70&auto=format&fit=crop" alt="captain" loading="lazy"><b>captain</b><span><span data-tr-uk="капітан" data-tr-ru="капитан">капітан</span></span><em></em></div>
+<div data-say="treasure. "><img src="https://images.unsplash.com/photo-1586974710160-55f48f417990?w=900&q=70&auto=format&fit=crop" alt="treasure" loading="lazy"><b>treasure</b><span><span data-tr-uk="скарб" data-tr-ru="сокровище">скарб</span></span><em></em></div>
+<div data-say="chest. "><img src="https://images.unsplash.com/photo-1607437817193-3b3b029b5b75?w=900&q=70&auto=format&fit=crop" alt="chest" loading="lazy"><b>chest</b><span><span data-tr-uk="скриня" data-tr-ru="сундук">скриня</span></span><em></em></div>
+<div data-say="map. "><img src="https://images.unsplash.com/photo-1667255433399-96131927317d?w=900&q=70&auto=format&fit=crop" alt="map" loading="lazy"><b>map</b><span><span data-tr-uk="карта" data-tr-ru="карта">карта</span></span><em></em></div>
+<div data-say="coin. "><img src="https://images.unsplash.com/photo-1621739165914-7155e5d4816e?w=900&q=70&auto=format&fit=crop" alt="coin" loading="lazy"><b>coin</b><span><span data-tr-uk="монета" data-tr-ru="монета">монета</span></span><em></em></div>
+<div data-say="barrel. "><img src="https://images.unsplash.com/photo-1518035990626-b179c58a8643?w=900&q=70&auto=format&fit=crop" alt="barrel" loading="lazy"><b>barrel</b><span><span data-tr-uk="бочка" data-tr-ru="бочка">бочка</span></span><em></em></div>
+<div data-say="island. "><img src="https://images.unsplash.com/photo-1771533679964-fea586f5911e?w=900&q=70&auto=format&fit=crop" alt="island" loading="lazy"><b>island</b><span><span data-tr-uk="острів" data-tr-ru="остров">острів</span></span><em></em></div>
+<div data-say="parrot. "><img src="https://images.unsplash.com/photo-1774493417870-5b7a9865f8da?w=900&q=70&auto=format&fit=crop" alt="parrot" loading="lazy"><b>parrot</b><span><span data-tr-uk="папуга" data-tr-ru="попугай">папуга</span></span><em></em></div>
+<div data-say="rope. "><img src="https://images.unsplash.com/photo-1621713222995-29a358588512?w=900&q=70&auto=format&fit=crop" alt="rope" loading="lazy"><b>rope</b><span><span data-tr-uk="мотузка" data-tr-ru="верёвка">мотузка</span></span><em></em></div>
+<div data-say="flag. "><img src="https://images.unsplash.com/photo-1653029431060-4a5909fdf59d?w=900&q=70&auto=format&fit=crop" alt="flag" loading="lazy"><b>flag</b><span><span data-tr-uk="прапор" data-tr-ru="флаг">прапор</span></span><em></em></div>
+<div data-say="deck. "><img src="https://images.unsplash.com/photo-1580668304124-945a763a7442?w=900&q=70&auto=format&fit=crop" alt="deck" loading="lazy"><b>deck</b><span><span data-tr-uk="палуба" data-tr-ru="палуба">палуба</span></span><em></em></div>
+<div data-say="telescope. "><img src="https://images.unsplash.com/photo-1497354861845-d381fb7c91a8?w=900&q=70&auto=format&fit=crop" alt="telescope" loading="lazy"><b>telescope</b><span><span data-tr-uk="підзорна труба" data-tr-ru="подзорная труба">підзорна труба</span></span><em></em></div></div>
+    <div class="mt" data-mt="m2" data-pairs="[[&quot;ship&quot;, &quot;корабель&quot;], [&quot;captain&quot;, &quot;капітан&quot;], [&quot;treasure&quot;, &quot;скарб&quot;], [&quot;chest&quot;, &quot;скриня&quot;], [&quot;map&quot;, &quot;карта&quot;], [&quot;coin&quot;, &quot;монета&quot;], [&quot;barrel&quot;, &quot;бочка&quot;], [&quot;island&quot;, &quot;острів&quot;]]" data-pairs-uk="[[&quot;ship&quot;, &quot;корабель&quot;], [&quot;captain&quot;, &quot;капітан&quot;], [&quot;treasure&quot;, &quot;скарб&quot;], [&quot;chest&quot;, &quot;скриня&quot;], [&quot;map&quot;, &quot;карта&quot;], [&quot;coin&quot;, &quot;монета&quot;], [&quot;barrel&quot;, &quot;бочка&quot;], [&quot;island&quot;, &quot;острів&quot;]]" data-pairs-ru="[[&quot;ship&quot;, &quot;корабль&quot;], [&quot;captain&quot;, &quot;капитан&quot;], [&quot;treasure&quot;, &quot;сокровище&quot;], [&quot;chest&quot;, &quot;сундук&quot;], [&quot;map&quot;, &quot;карта&quot;], [&quot;coin&quot;, &quot;монета&quot;], [&quot;barrel&quot;, &quot;бочка&quot;], [&quot;island&quot;, &quot;остров&quot;]]"></div><div class="score" data-mtres="m2"></div>
+    <p class="lk-tnote" data-ru="Игра «Pirate says»: ты капитан и даёшь команды: Touch the map! Show me a coin! Look through the telescope! Climb the rope! Ребёнок показывает действие. Слово chest здесь значит сундук, а не грудь: это можно обыграть с улыбкой. Потом упражнения. После упражнений добавь слова в словарь ученика.&lt;br&gt;">Гра «Pirate says»: ти капітан і даєш команди: Touch the map! Show me a coin! Look through the telescope! Climb the rope! Дитина показує дію. Слово chest тут означає скриню, а не груди: це можна обіграти з усмішкою. Потім вправи. Після вправ додай слова в словник учня.<br></p>
+    <h3 class="lk-sub">Знайди пару.</h3><div class="ch" data-a="мотузка"><span class="n">1</span><span class="s">rope ___</span><span class="o"><button type="button">мотузка</button><button type="button">прапор</button><button type="button">папуга</button><button type="button">підзорна труба</button><button type="button">палуба</button><button type="button">острів</button></span></div>
+<div class="ch" data-a="прапор"><span class="n">2</span><span class="s">flag ___</span><span class="o"><button type="button">папуга</button><button type="button">палуба</button><button type="button">підзорна труба</button><button type="button">мотузка</button><button type="button">острів</button><button type="button">прапор</button></span></div>
+<div class="ch" data-a="палуба"><span class="n">3</span><span class="s">deck ___</span><span class="o"><button type="button">папуга</button><button type="button">прапор</button><button type="button">мотузка</button><button type="button">палуба</button><button type="button">острів</button><button type="button">підзорна труба</button></span></div>
+<div class="ch" data-a="підзорна труба"><span class="n">4</span><span class="s">telescope ___</span><span class="o"><button type="button">прапор</button><button type="button">острів</button><button type="button">мотузка</button><button type="button">палуба</button><button type="button">підзорна труба</button><button type="button">папуга</button></span></div>
+<div class="ch" data-a="папуга"><span class="n">5</span><span class="s">parrot ___</span><span class="o"><button type="button">мотузка</button><button type="button">острів</button><button type="button">папуга</button><button type="button">палуба</button><button type="button">прапор</button><button type="button">підзорна труба</button></span></div>
+<div class="ch" data-a="острів"><span class="n">6</span><span class="s">island ___</span><span class="o"><button type="button">палуба</button><button type="button">острів</button><button type="button">підзорна труба</button><button type="button">мотузка</button><button type="button">прапор</button><button type="button">папуга</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; верёвка · флаг · палуба · подзорная труба · попугай · остров"><b>Відповіді:</b> мотузка · прапор · палуба · підзорна труба · папуга · острів</p>
+    <h3 class="lk-sub">Напиши слово англійською.</h3><div class="ty" data-a="treasure"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>скарб: ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="barrel"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>бочка: a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="map"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>карта: a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="coin"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>монета: a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="ship"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>корабель: a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; treasure · barrel · map · coin · ship"><b>Відповіді:</b> treasure · barrel · map · coin · ship</p>
+  </section>
+  <section id="s3" data-stage="grammar" data-min="8">
+    <h2><span class="lk-n">3</span>Grammar: where is it? <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>in</h3><span class="f">у, всередині</span><p>The coins are <b>in</b> the chest.</p></div><div class="gb g2"><h3>on</h3><span class="f">на</span><p>The parrot is <b>on</b> the flag.</p></div><div class="gb g3"><h3>under</h3><span class="f">під</span><p>The cat is <b>under</b> the table.</p></div><div class="gb g4"><h3>next to</h3><span class="f">поруч з</span><p>The barrel is <b>next to</b> the door.</p></div><div class="gb g1"><h3>between</h3><span class="f">між</span><p>The map is <b>between</b> the hat and the coin.</p></div><div class="gb g2"><h3>behind</h3><span class="f">позаду, за</span><p>The captain is <b>behind</b> the barrel.</p></div><div class="gb g3"><h3>in front of</h3><span class="f">перед</span><p>The ship is <b>in front of</b> the island.</p></div></div>
+<div class="warn"><p><b>between</b> завжди про два предмети: between the hat <b>and</b> the coin.</p><p><b>in front of</b> = перед, <b>behind</b> = позаду. Не плутай: in front <b>of</b>, next <b>to</b>.</p></div>
+    <p class="lk-tnote" data-ru="Возьми игрушку и коробку (или чашку). Ставь игрушку в разные места и говори: The cat is in the box. The cat is behind the box. Ребёнок повторяет и показывает рукой. Потом наоборот: ребёнок ставит игрушку, ты называешь и иногда специально ошибаешься, чтобы ребёнок тебя поправил. В упражнениях подсказка на украинском в скобках показывает, какое место имеется в виду.&lt;br&gt;">Візьми іграшку й коробку (або чашку). Став іграшку в різні місця і кажи: The cat is in the box. The cat is behind the box. Дитина повторює і показує рукою. Потім навпаки: дитина ставить іграшку, ти називаєш, і час від часу навмисно помиляйся, щоб дитина тебе виправила. У вправах підказка українською в дужках показує, яке місце мається на увазі.<br></p>
+    <h3 class="lk-sub">Обери прийменник.</h3><div class="ch" data-a="on"><span class="n">1</span><span class="s">The parrot is ___ the captain’s hat. (на)</span><span class="o"><button type="button">under</button><button type="button">in</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">2</span><span class="s">The coins are ___ the chest. (у, всередині)</span><span class="o"><button type="button">behind</button><button type="button">in</button><button type="button">on</button></span></div>
+<div class="ch" data-a="under"><span class="n">3</span><span class="s">The cat is ___ the table. (під)</span><span class="o"><button type="button">on</button><button type="button">next to</button><button type="button">under</button></span></div>
+<div class="ch" data-a="behind"><span class="n">4</span><span class="s">The map is ___ the barrel. (позаду)</span><span class="o"><button type="button">in front of</button><button type="button">behind</button><button type="button">between</button></span></div>
+<div class="ch" data-a="between"><span class="n">5</span><span class="s">The rope is ___ the barrel and the chest. (між)</span><span class="o"><button type="button">under</button><button type="button">next to</button><button type="button">between</button></span></div>
+<div class="ch" data-a="next to"><span class="n">6</span><span class="s">The ship is ___ the island. (поруч з)</span><span class="o"><button type="button">in</button><button type="button">next to</button><button type="button">under</button></span></div>
+<div class="ch" data-a="in front of"><span class="n">7</span><span class="s">The captain is ___ the door. (перед)</span><span class="o"><button type="button">behind</button><button type="button">in front of</button><button type="button">on</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; on · in · under · behind · between · next to · in front of"><b>Відповіді:</b> on · in · under · behind · between · next to · in front of</p>
+    <h3 class="lk-sub">Напиши прийменник.</h3><div class="ty" data-a="in"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>The telescope is ___ the box. (у, всередині)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>The parrot is ___ the flag. (на)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="under"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>The socks are ___ the bed. (під)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="next to"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>The barrel is ___ the door. (поруч з)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="in front of"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>The chest is ___ the barrel. (перед)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; in · on · under · next to · in front of"><b>Відповіді:</b> in · on · under · next to · in front of</p>
+  </section>
+  <section id="s4" data-stage="grammar" data-min="7">
+    <h2><span class="lk-n">4</span>Grammar: there is / there are <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="warn"><p>Один предмет: <b>There is</b> (There’s) a parrot on the ship.</p><p>Багато предметів: <b>There are</b> three coins in the chest.</p><p>Заперечення: <b>There isn’t</b> a cat here. <b>There aren’t</b> any coins.</p><p>Питання: <b>Is there</b> a map? Yes, there is. / No, there isn’t. <b>Are there</b> any coins? Yes, there are. / No, there aren’t.</p></div>
+    <p class="lk-tnote" data-ru="Игра «Pirate bag»: «достаёшь» из воображаемого мешка предметы и говоришь: There is a coin. There are two bananas. There is a sock! Ребёнок повторяет и считает на пальцах. Потом ребёнок «достаёт» сам. Следи за ошибкой There is three coins: после is только один предмет. Потом упражнения.&lt;br&gt;">Гра «Pirate bag»: «дістаєш» з уявної торби предмети і кажеш: There is a coin. There are two bananas. There is a sock! Дитина повторює і рахує на пальцях. Потім дитина «дістає» сама. Стеж за помилкою There is three coins: після is тільки один предмет. Потім вправи.<br></p>
+    <h3 class="lk-sub">Напиши is або are.</h3><div class="ty" data-a="is"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>There ___ a parrot on the flag.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>There ___ five coins in the chest.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>There ___ two cats on the deck.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>There ___ a map in the bottle.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Are"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>___ there any socks under the bed?</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Is"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>___ there a telescope on the ship?</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; is · are · are · is · Are · Is"><b>Відповіді:</b> is · are · are · is · Are · Is</p>
+    <h3 class="lk-sub">Обери правильну відповідь.</h3><div class="ch" data-a="is"><span class="n">1</span><span class="s">Is there a parrot on the ship? Yes, there ___.</span><span class="o"><button type="button">are</button><button type="button">is</button><button type="button">has</button></span></div>
+<div class="ch" data-a="aren’t"><span class="n">2</span><span class="s">Are there any coins in the box? No, there ___.</span><span class="o"><button type="button">aren’t</button><button type="button">haven’t</button><button type="button">isn’t</button></span></div>
+<div class="ch" data-a="isn’t"><span class="n">3</span><span class="s">There ___ a cat in the barrel. Only fish!</span><span class="o"><button type="button">isn’t</button><button type="button">aren’t</button><button type="button">not</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; is · aren’t · isn’t"><b>Відповіді:</b> is · aren’t · isn’t</p>
+    <h3 class="lk-sub">Переклади англійською.</h3><div class="ty" data-a="There is a parrot on the ship|There’s a parrot on the ship"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>На кораблі є папуга</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="There are three coins in the chest|There are 3 coins in the chest"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>У скрині три монети</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Is there a cat under the bed?"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Під ліжком є кіт?</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; There is a parrot on the ship · There are three coins in the chest · Is there a cat under the bed?"><b>Відповіді:</b> There is a parrot on the ship · There are three coins in the chest · Is there a cat under the bed?</p>
+  </section>
+  <section id="s5" data-stage="reading" data-min="10">
+    <h2><span class="lk-n">5</span>Reading: Captain Whiskers <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<div class="text"><p><b>Captain Whiskers and the treasure</b></p><p>Captain Whiskers is a pirate cat. He has got a big black hat and a red scarf. He lives on a small ship called The Sleepy Fish. Captain Whiskers is brave, but he is very, very clumsy.</p><p>Every morning he shouts, “Where is my hat? Is it under the bed? Is it behind the barrel?” His parrot, Pepper, laughs. “It’s on your head, Captain!”</p><p>One day Pepper finds an old bottle on the deck. There is a map in the bottle! “Look, Captain! There is treasure on Banana Island!” The map says: Go straight on to the big rock. Turn left. The treasure is between two palm trees, under the sand.</p><p>Captain Whiskers runs to the front of the ship. He trips over a rope and falls into a barrel of fish. Splash! “Hmm, breakfast,” he says.</p><p>On the island he goes straight on to the big rock. Then he turns right, not left. He walks and walks. “There aren’t any palm trees here!” he says. Pepper sighs. “Captain, your map is upside down.”</p><p>At last they find two palm trees. Between them, under the sand, there is an old chest. Captain Whiskers opens it. There aren’t any coins in it. There are fifty old socks!</p><p>“My socks!” shouts Captain Whiskers. “I lost them years ago! This is the best treasure in the world!”</p></div>
+    <p class="lk-tnote" data-ru="Сначала прочитай текст сам с выражением (Splash!), ребёнок слушает и показывает руками предлоги, когда их слышит (on, under, between). Потом ребёнок читает по абзацу. Gist: один вопрос о теме текста. Detail: True / False и выбор. В конце спроси: What is the funniest moment? Слова clumsy (неуклюжий), trips over (спотыкается) и upside down (вверх ногами) объясни жестами.&lt;br&gt;">Спочатку прочитай текст сам з виразом (Splash!), дитина слухає і показує руками прийменники, коли їх чує (on, under, between). Потім дитина читає по абзацу. Gist: одне питання про тему тексту. Detail: True / False і вибір. Наприкінці спитай: What is the funniest moment? Слова clumsy (незграбний), trips over (спотикається) і upside down (догори дриґом) поясни жестами.<br></p>
+    <h3 class="lk-sub">Про що історія?</h3><div class="ch" data-a="a clumsy pirate cat and his treasure"><span class="n">1</span><span class="s">The story is about ___.</span><span class="o"><button type="button">a big ship in the snow</button><button type="button">a clumsy pirate cat and his treasure</button><button type="button">a parrot at school</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; a clumsy pirate cat and his treasure"><b>Відповіді:</b> a clumsy pirate cat and his treasure</p>
+    <h3 class="lk-sub">Прочитай і обери True або False.</h3><div class="ch" data-a="False"><span class="n">1</span><span class="s">Captain Whiskers is a dog.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">2</span><span class="s">Every morning his hat is on his head.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">Pepper finds the map in a bottle.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">The captain falls into a barrel of water.</span><span class="o"><button type="button">False</button><button type="button">True</button></span></div>
+<div class="ch" data-a="False"><span class="n">5</span><span class="s">On the island, the captain turns left.</span><span class="o"><button type="button">False</button><button type="button">True</button></span></div>
+<div class="ch" data-a="True"><span class="n">6</span><span class="s">There are socks in the chest.</span><span class="o"><button type="button">False</button><button type="button">True</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; False · True · True · False · False · True"><b>Відповіді:</b> False · True · True · False · False · True</p>
+    <h3 class="lk-sub">Обери правильне слово.</h3><div class="ch" data-a="between"><span class="n">1</span><span class="s">The treasure is ___ two palm trees.</span><span class="o"><button type="button">behind</button><button type="button">between</button><button type="button">in front of</button></span></div>
+<div class="ch" data-a="under"><span class="n">2</span><span class="s">The treasure is ___ the sand.</span><span class="o"><button type="button">on</button><button type="button">under</button><button type="button">next to</button></span></div>
+<div class="ch" data-a="rope"><span class="n">3</span><span class="s">The captain trips over a ___.</span><span class="o"><button type="button">coin</button><button type="button">hat</button><button type="button">rope</button></span></div>
+<div class="ch" data-a="socks"><span class="n">4</span><span class="s">There are fifty ___ in the chest.</span><span class="o"><button type="button">socks</button><button type="button">coins</button><button type="button">fish</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; between · under · rope · socks"><b>Відповіді:</b> between · under · rope · socks</p>
+  </section>
+  <section id="s6" data-stage="practice" data-min="6">
+    <h2><span class="lk-n">6</span>Look and describe: the messy cabin <span class="tag">practice</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">This is Captain Whiskers’ cabin. What a mess! Where is everything?</p>
+<div class="scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="Captain Whiskers’ messy cabin">
+<rect x="0" y="0" width="800" height="380" fill="#D7A46A"/>
+<g stroke="#BF8A52" stroke-width="3"><line x1="0" y1="60" x2="800" y2="60"/><line x1="0" y1="125" x2="800" y2="125"/><line x1="0" y1="190" x2="800" y2="190"/><line x1="0" y1="255" x2="800" y2="255"/><line x1="0" y1="320" x2="800" y2="320"/></g>
+<rect x="0" y="380" width="800" height="80" fill="#8B5A2B"/>
+<g stroke="#77491F" stroke-width="3"><line x1="0" y1="410" x2="800" y2="410"/><line x1="0" y1="438" x2="800" y2="438"/></g>
+<circle cx="130" cy="110" r="50" fill="#9AD3F5" stroke="#6B6F78" stroke-width="12"/>
+<path d="M100 120 q10-18 28-8 q14-14 30 2 q14 2 10 16 h-66 q-12-2-2-10z" fill="#fff"/>
+<line x1="188" y1="152" x2="246" y2="152" stroke="#6B3E1A" stroke-width="7" stroke-linecap="round"/>
+<path d="M210 146 l-10 34 l10 -6 l8 8z" fill="#2F7DD1"/>
+<ellipse cx="216" cy="124" rx="16" ry="24" fill="#E5484D"/>
+<ellipse cx="222" cy="128" rx="9" ry="16" fill="#3BA55C"/>
+<circle cx="214" cy="96" r="14" fill="#E5484D"/>
+<path d="M226 92 q14 4 6 16 l-8-6z" fill="#F5C518"/>
+<circle cx="218" cy="92" r="4" fill="#fff"/><circle cx="219" cy="92" r="2" fill="#17181C"/>
+<g stroke="#F5C518" stroke-width="4" stroke-linecap="round"><line x1="210" y1="146" x2="208" y2="153"/><line x1="220" y1="146" x2="222" y2="153"/></g>
+<rect x="215" y="190" width="140" height="100" fill="#F3E2B3" stroke="#A07A3A" stroke-width="4"/>
+<path d="M232 212 q20 10 40 0 t40 4" fill="none" stroke="#A07A3A" stroke-width="3" stroke-dasharray="6 5"/>
+<g stroke="#C0392B" stroke-width="5" stroke-linecap="round"><line x1="318" y1="200" x2="336" y2="218"/><line x1="336" y1="200" x2="318" y2="218"/></g>
+<path d="M235 262 q0-14 50-14 q50 0 50 14 v104 q0 14-50 14 q-50 0-50-14z" fill="#A0522D"/>
+<ellipse cx="285" cy="262" rx="50" ry="13" fill="#B8693A" stroke="#6B3E1A" stroke-width="3"/>
+<g stroke="#5A5A5A" stroke-width="6"><path d="M236 292 q49 12 98 0" fill="none"/><path d="M236 348 q49 12 98 0" fill="none"/></g>
+<polygon points="40,292 200,292 188,236 52,236" fill="#6E3B16" stroke="#4A2810" stroke-width="3"/>
+<g fill="#F5C518" stroke="#B8860B" stroke-width="3"><circle cx="72" cy="290" r="12"/><circle cx="102" cy="288" r="12"/><circle cx="132" cy="290" r="12"/><circle cx="162" cy="288" r="12"/><circle cx="117" cy="272" r="12"/></g>
+<rect x="40" y="294" width="160" height="86" rx="6" fill="#8B4A1E" stroke="#4A2810" stroke-width="3"/>
+<g fill="#5A5A5A"><rect x="62" y="294" width="12" height="86"/><rect x="166" y="294" width="12" height="86"/></g>
+<rect x="110" y="318" width="20" height="26" rx="3" fill="#F5C518" stroke="#B8860B" stroke-width="2"/><circle cx="120" cy="328" r="3" fill="#17181C"/>
+<rect x="380" y="266" width="170" height="14" rx="3" fill="#7A4420"/>
+<rect x="392" y="280" width="12" height="100" fill="#7A4420"/><rect x="526" y="280" width="12" height="100" fill="#7A4420"/>
+<path d="M402 266 q-6-8 4-12 q14-26 34-26 q20 0 34 26 q10 4 4 12z" fill="#17181C"/>
+<path d="M406 256 q34 -6 68 0" fill="none" stroke="#F5C518" stroke-width="3"/>
+<g fill="none" stroke-linecap="round"><path d="M486 258 q18 10 40 -4" stroke="#F5C518" stroke-width="9"/><path d="M488 248 q18 10 40 -4" stroke="#F2D04B" stroke-width="9"/><path d="M490 238 q18 10 40 -4" stroke="#F5C518" stroke-width="9"/></g>
+<g fill="#6B3E1A"><circle cx="530" cy="253" r="3"/><circle cx="532" cy="243" r="3"/><circle cx="534" cy="233" r="3"/></g>
+<rect x="580" y="236" width="210" height="34" rx="10" fill="#4C7BC4"/>
+<rect x="720" y="222" width="62" height="26" rx="12" fill="#fff" stroke="#C9C9C9" stroke-width="2"/>
+<rect x="576" y="268" width="218" height="24" rx="4" fill="#7A4420"/>
+<rect x="584" y="292" width="14" height="88" fill="#7A4420"/><rect x="772" y="292" width="14" height="88" fill="#7A4420"/>
+<path d="M716 360 q40-10 34-40" fill="none" stroke="#E8913A" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="682" cy="360" rx="40" ry="18" fill="#E8913A"/>
+<polygon points="628,338 632,318 644,332" fill="#E8913A"/><polygon points="648,332 658,318 660,338" fill="#E8913A"/>
+<circle cx="644" cy="346" r="17" fill="#E8913A"/>
+<circle cx="638" cy="343" r="4" fill="#fff"/><circle cx="650" cy="343" r="4" fill="#fff"/><circle cx="638" cy="344" r="2" fill="#17181C"/><circle cx="650" cy="344" r="2" fill="#17181C"/>
+<path d="M641 352 q3 3 6 0" fill="none" stroke="#17181C" stroke-width="2"/>
+<g><path d="M612 396 h24 v28 h20 v16 h-44z" fill="#fff" stroke="#E5484D" stroke-width="3"/><rect x="612" y="403" width="24" height="6" fill="#E5484D"/><rect x="612" y="414" width="24" height="6" fill="#E5484D"/></g>
+<g><path d="M690 392 h24 v28 h20 v16 h-44z" fill="#fff" stroke="#2F7DD1" stroke-width="3"/><rect x="690" y="399" width="24" height="6" fill="#2F7DD1"/><rect x="690" y="410" width="24" height="6" fill="#2F7DD1"/></g>
+</svg></div>
+    <h3 class="lk-sub">Подивись на картинку і обери прийменник.</h3><div class="ch" data-a="on"><span class="n">1</span><span class="s">The hat is ___ the table.</span><span class="o"><button type="button">on</button><button type="button">behind</button><button type="button">under</button></span></div>
+<div class="ch" data-a="under"><span class="n">2</span><span class="s">Captain Whiskers is ___ the bed.</span><span class="o"><button type="button">in front of</button><button type="button">on</button><button type="button">under</button></span></div>
+<div class="ch" data-a="in"><span class="n">3</span><span class="s">The coins are ___ the chest.</span><span class="o"><button type="button">in</button><button type="button">under</button><button type="button">behind</button></span></div>
+<div class="ch" data-a="between"><span class="n">4</span><span class="s">The barrel is ___ the chest and the table.</span><span class="o"><button type="button">between</button><button type="button">on</button><button type="button">in</button></span></div>
+<div class="ch" data-a="next to"><span class="n">5</span><span class="s">The parrot is ___ the window.</span><span class="o"><button type="button">under</button><button type="button">in</button><button type="button">next to</button></span></div>
+<div class="ch" data-a="behind"><span class="n">6</span><span class="s">The map is ___ the barrel.</span><span class="o"><button type="button">under</button><button type="button">in</button><button type="button">behind</button></span></div>
+<div class="ch" data-a="in front of"><span class="n">7</span><span class="s">The socks are ___ the bed.</span><span class="o"><button type="button">in front of</button><button type="button">on</button><button type="button">in</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; on · under · in · between · next to · behind · in front of"><b>Відповіді:</b> on · under · in · between · next to · behind · in front of</p>
+    <h3 class="lk-sub">Порахуй і напиши.</h3><div class="ty" data-a="are"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>There ___ five coins in the chest.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>There ___ a hat on the table.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="three|3"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>How many bananas are there on the table? There are ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; are · is · three"><b>Відповіді:</b> are · is · three</p>
+    <h3 class="lk-sub">Tidy up the cabin!</h3>
+<div class="qs"><div>Tell the captain where to put things: Put the socks in the chest! Put the hat on...</div><div>What is the funniest thing in the picture? Why?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) Put the socks in the chest! Put the map on the table. Put the hat on your head, Captain!&lt;br&gt;2) The cat is under the bed and his socks are on the floor. He is a very messy captain!"><b>Зразок відповідей:</b><br>1) Put the socks in the chest! Put the map on the table. Put the hat on your head, Captain!<br>2) The cat is under the bed and his socks are on the floor. He is a very messy captain!</p>
+    <p class="lk-tnote" data-ru="Сначала ребёнок сам говорит 3-4 предложения о картинке: There is a hat on the table. There are five coins in the chest. Потом упражнения. Напоследок игра «Tidy up»: ребёнок убирает каюту и даёт капитану команды Put the socks in the chest! Ты выполняешь «жестами» и специально путаешь: Put the hat UNDER the table? Ребёнок поправляет: No! ON the table!&lt;br&gt;">Спершу дитина сама каже 3-4 речення про картинку: There is a hat on the table. There are five coins in the chest. Потім вправи. Наостанок гра «Tidy up»: дитина прибирає каюту і дає капітанові команди Put the socks in the chest! Ти виконуєш «рухами» і навмисно плутаєш: Put the hat UNDER the table? Дитина виправляє: No! ON the table!<br></p>
+  </section>
+  <section id="s7" data-stage="game" data-min="8">
+    <h2><span class="lk-n">7</span>Game: Treasure map <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Start at the ship. Read the directions and follow the path with your finger. Where are you?</p>
+<div class="phr"><b>Directions</b><ul><li><b>go straight on</b>: іди прямо (вгору по карті)</li><li><b>turn left</b>: поверни ліворуч</li><li><b>turn right</b>: поверни праворуч</li><li><b>walk past</b>: пройди повз</li><li><b>stop at the first place</b>: зупинись біля першого місця</li></ul></div>
+<div class="scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Treasure island map"><rect width="800" height="480" fill="#7FC6E8"/><path d="M14 60 q0-46 60-46 h652 q60 0 60 46 v270 q0 50-60 50 h-246 q-30 40-80 40 q-50 0-80-40 h-246 q-60 0-60-50z" fill="#F1DDA0" stroke="#D9B870" stroke-width="6"/><path d="M40 72 q0-30 40-30 h640 q40 0 40 30 v246 q0 32-40 32 h-640 q-40 0-40-32z" fill="#A8D98A"/><line x1="100" y1="95" x2="700" y2="95" stroke="#E9CF8E" stroke-width="16" stroke-linecap="round"/><line x1="100" y1="200" x2="700" y2="200" stroke="#E9CF8E" stroke-width="16" stroke-linecap="round"/><line x1="100" y1="305" x2="700" y2="305" stroke="#E9CF8E" stroke-width="16" stroke-linecap="round"/><line x1="400" y1="95" x2="400" y2="430" stroke="#E9CF8E" stroke-width="16" stroke-linecap="round"/><line x1="100" y1="95" x2="700" y2="95" stroke="#C9A55A" stroke-width="3" stroke-dasharray="8 8"/><line x1="100" y1="200" x2="700" y2="200" stroke="#C9A55A" stroke-width="3" stroke-dasharray="8 8"/><line x1="100" y1="305" x2="700" y2="305" stroke="#C9A55A" stroke-width="3" stroke-dasharray="8 8"/><line x1="400" y1="95" x2="400" y2="430" stroke="#C9A55A" stroke-width="3" stroke-dasharray="8 8"/><g><rect x="63" y="78" width="74" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="78" cy="95" r="6" fill="#8E7CC3"/><text x="109" y="100" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Cave</text></g><g><rect x="213" y="78" width="74" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="228" cy="95" r="6" fill="#4FA3E0"/><text x="259" y="100" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Lake</text></g><g><rect x="337" y="78" width="126" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="352" cy="95" r="6" fill="#E5484D"/><text x="409" y="100" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Lighthouse</text></g><g><rect x="517" y="78" width="66" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="532" cy="95" r="6" fill="#C98B4A"/><text x="559" y="100" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Hut</text></g><g><rect x="642" y="78" width="117" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="657" cy="95" r="6" fill="#4FA3E0"/><text x="710" y="100" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Waterfall</text></g><g><rect x="29" y="183" width="143" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="44" cy="200" r="6" fill="#F5C518"/><text x="110" y="205" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Banana trees</text></g><g><rect x="195" y="183" width="109" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="210" cy="200" r="6" fill="#A0522D"/><text x="258" y="205" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Old boat</text></g><g><rect x="354" y="183" width="92" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="369" cy="200" r="6" fill="#8B5A2B"/><text x="409" y="205" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Bridge</text></g><g><rect x="479" y="183" width="143" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="494" cy="200" r="6" fill="#E87BA8"/><text x="560" y="205" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Flower field</text></g><g><rect x="632" y="183" width="135" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="647" cy="200" r="6" fill="#3BA55C"/><text x="708" y="205" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Monkey tree</text></g><g><rect x="32" y="288" width="135" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="47" cy="305" r="6" fill="#3BA55C"/><text x="108" y="310" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Parrot nest</text></g><g><rect x="192" y="288" width="117" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="207" cy="305" r="6" fill="#E0C27A"/><text x="260" y="310" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Sand hill</text></g><g><rect x="345" y="288" width="109" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="360" cy="305" r="6" fill="#7D7D7D"/><text x="408" y="310" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Big rock</text></g><g><rect x="487" y="288" width="126" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="502" cy="305" r="6" fill="#3BA55C"/><text x="559" y="310" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Palm trees</text></g><g><rect x="629" y="288" width="143" height="34" rx="17" fill="#fff" stroke="#17181C" stroke-width="2.5"/><circle cx="644" cy="305" r="6" fill="#2FA39A"/><text x="710" y="310" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#17181C">Turtle beach</text></g><g transform="translate(400 440)"><path d="M-46 0 h92 l-14 20 h-64z" fill="#8B4A1E" stroke="#4A2810" stroke-width="2"/><line x1="0" y1="0" x2="0" y2="-40" stroke="#4A2810" stroke-width="4"/><path d="M2 -38 l30 14 l-30 12z" fill="#17181C"/></g><rect x="460" y="430" width="120" height="30" rx="15" fill="#17181C"/><text x="520" y="451" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#fff">START: ship</text></svg></div>
+    <h3 class="lk-sub">Де ти? Обери місце.</h3><div class="ch" data-a="Sand hill"><span class="n">1</span><span class="s">Go straight on to the big rock. Turn left. Stop at the first place.</span><span class="o"><button type="button">Sand hill</button><button type="button">Palm trees</button><button type="button">Parrot nest</button></span></div>
+<div class="ch" data-a="Monkey tree"><span class="n">2</span><span class="s">Go straight on to the bridge. Turn right. Walk past the flower field. Stop.</span><span class="o"><button type="button">Old boat</button><button type="button">Waterfall</button><button type="button">Monkey tree</button></span></div>
+<div class="ch" data-a="Cave"><span class="n">3</span><span class="s">Go straight on to the lighthouse. Turn left. Walk past the lake. Stop.</span><span class="o"><button type="button">Banana trees</button><button type="button">Hut</button><button type="button">Cave</button></span></div>
+<div class="ch" data-a="Turtle beach"><span class="n">4</span><span class="s">Go straight on to the big rock. Turn right. Go to the end of the path.</span><span class="o"><button type="button">Parrot nest</button><button type="button">Turtle beach</button><button type="button">Monkey tree</button></span></div>
+<div class="ch" data-a="Old boat"><span class="n">5</span><span class="s">Go straight on to the bridge. Turn left. Stop at the first place.</span><span class="o"><button type="button">Old boat</button><button type="button">Sand hill</button><button type="button">Flower field</button></span></div>
+<div class="ch" data-a="Hut"><span class="n">6</span><span class="s">Go straight on to the lighthouse. Turn right. Stop at the first place.</span><span class="o"><button type="button">Lake</button><button type="button">Hut</button><button type="button">Flower field</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; Sand hill · Monkey tree · Cave · Turtle beach · Old boat · Hut"><b>Відповіді:</b> Sand hill · Monkey tree · Cave · Turtle beach · Old boat · Hut</p>
+    <h3 class="lk-sub">Подивись на карту і обери слово.</h3><div class="ch" data-a="flower field"><span class="n">1</span><span class="s">The bridge is between the old boat and the ___.</span><span class="o"><button type="button">hut</button><button type="button">flower field</button><button type="button">lake</button></span></div>
+<div class="ch" data-a="hut"><span class="n">2</span><span class="s">The lighthouse is between the lake and the ___.</span><span class="o"><button type="button">cave</button><button type="button">hut</button><button type="button">bridge</button></span></div>
+<div class="ch" data-a="palm trees"><span class="n">3</span><span class="s">The big rock is next to the sand hill and the ___.</span><span class="o"><button type="button">cave</button><button type="button">waterfall</button><button type="button">palm trees</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; flower field · hut · palm trees"><b>Відповіді:</b> flower field · hut · palm trees</p>
+    <h3 class="lk-sub">Hide the treasure!</h3>
+<div class="qs"><div>Choose a secret place on the map. Hide the treasure there. Give directions to your teacher: Go straight on to... Turn... Stop... The treasure is next to / under...</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;Go straight on to the bridge. Turn right. Walk past the flower field. Stop. The treasure is under the monkey tree!"><b>Зразок відповідей:</b><br>Go straight on to the bridge. Turn right. Walk past the flower field. Stop. The treasure is under the monkey tree!</p>
+    <p class="lk-tnote" data-ru="Указания на карте читаем так, будто идём от корабля вверх по тропинке: turn left значит налево по карте, turn right значит направо. Ребёнок ведёт пальцем по тропинке и читает указания вслух. Потом игра «Hide the treasure»: ребёнок загадывает место и даёт тебе указания, ты «идёшь» пальцем. Один раз пойди не туда, как капитан Вискерс, и пусть ребёнок тебя вернёт: No! Turn left!&lt;br&gt;">Вказівки на карті читаємо так, ніби ми йдемо від корабля вгору стежкою: turn left означає ліворуч на карті, turn right означає праворуч. Дитина веде пальцем по стежці і читає вказівки вголос. Потім гра «Hide the treasure»: дитина загадує місце і дає тобі вказівки, ти «йдеш» пальцем. Один раз піди не туди, як капітан Віскерс, і хай дитина тебе поверне: No! Turn left!<br></p>
+  </section>
+  <section id="s8" data-stage="speaking" data-min="4">
+    <h2><span class="lk-n">8</span>Speaking <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Where do you keep your treasure (your favourite things)?</div><div>What is under your bed right now?</div><div>Is there a pet in your home? Where does it sleep?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) I keep my treasure in a box under my bed. There are stickers and coins in it.&lt;br&gt;2) There are two socks and a book under my bed!&lt;br&gt;3) Yes, there is a cat. She sleeps on my bed, next to my pillow."><b>Зразок відповідей:</b><br>1) I keep my treasure in a box under my bed. There are stickers and coins in it.<br>2) There are two socks and a book under my bed!<br>3) Yes, there is a cat. She sleeps on my bed, next to my pillow.</p>
+    <h3 class="lk-sub">Як ти думаєш?</h3>
+<div class="qs"><div>A messy room is more fun than a tidy room. (agree or disagree? Why?)</div><div>Cats are better pirates than parrots. (agree or disagree? Why?)</div><div>Socks are a good treasure. (agree or disagree? Why?)</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) I agree! In a messy room there are a lot of surprises.&lt;br&gt;2) I disagree! Cats don’t like water. Parrots can fly and look for islands.&lt;br&gt;3) I disagree! Coins are better, because you can buy ice cream."><b>Зразок відповідей:</b><br>1) I agree! In a messy room there are a lot of surprises.<br>2) I disagree! Cats don’t like water. Parrots can fly and look for islands.<br>3) I disagree! Coins are better, because you can buy ice cream.</p>
+    <p class="lk-tnote" data-ru="Для спора ты занимаешь противоположную позицию и смешно аргументируешь: Socks are the best treasure! They are warm! Ребёнок должен ответить хотя бы одним предложением с because. Учите I agree / I disagree. Потом 1-2 вопроса из первого блока.&lt;br&gt;">Для суперечки ти береш протилежну позицію і смішно аргументуєш: Socks are the best treasure! They are warm! Дитина має відповісти хоча б одним реченням з because. Вчи I agree / I disagree. Потім 1-2 питання з першого блоку.<br></p>
+  </section>
+  <section id="s9" data-stage="wrap-up" data-min="2">
+    <h2><span class="lk-n">9</span>Wrap-up <span class="tag">wrap-up</span><span class="lk-mode">teacher + student</span></h2>
+    <h3 class="lk-sub">Напиши про свою кімнату (4 речення).</h3>
+<div class="qs"><div>In my room there is... There are... My bag is next to... My ... is under...</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;In my room there is a big bed. There are a lot of books on the shelf. My bag is next to the door. My cat is under the desk."><b>Зразок відповідей:</b><br>In my room there is a big bed. There are a lot of books on the shelf. My bag is next to the door. My cat is under the desk.</p>
+    <p class="lk-tnote" data-ru="Exit task: ребёнок за 30 секунд говорит, где лежат 5 вещей в его комнате. Домашнее задание: нарисовать карту сокровищ своей комнаты или двора и написать 4 указания: Go straight on... Turn left... The treasure is under... Можно повторить слова в играх Murly.&lt;br&gt;">Exit task: дитина за 30 секунд каже, де лежать 5 речей у її кімнаті. Домашнє завдання: намалювати карту скарбів своєї кімнати або двору і написати 4 вказівки: Go straight on... Turn left... The treasure is under... Можна повторити слова в іграх Murly.<br></p>
+  </section>
+  <section id="s10" data-stage="practice" data-min="8">
+    <h2><span class="lk-n">10</span>Extra practice · якщо лишився час або на наступний урок <span class="tag">practice</span><span class="lk-mode">teacher + student</span></h2>
+    <h3 class="lk-sub">Обери прийменник.</h3><div class="ch" data-a="on"><span class="n">1</span><span class="s">The parrot sits ___ the captain’s shoulder. (на)</span><span class="o"><button type="button">in</button><button type="button">under</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">2</span><span class="s">The fish are ___ the barrel. (у, всередині)</span><span class="o"><button type="button">on</button><button type="button">between</button><button type="button">in</button></span></div>
+<div class="ch" data-a="behind"><span class="n">3</span><span class="s">The cat is hiding ___ the curtain. (за)</span><span class="o"><button type="button">in front of</button><button type="button">behind</button><button type="button">on</button></span></div>
+<div class="ch" data-a="between"><span class="n">4</span><span class="s">The bridge is ___ two hills. (між)</span><span class="o"><button type="button">between</button><button type="button">next to</button><button type="button">under</button></span></div>
+<div class="ch" data-a="in front of"><span class="n">5</span><span class="s">Stand ___ me, please! (перед)</span><span class="o"><button type="button">in front of</button><button type="button">on</button><button type="button">between</button></span></div>
+<div class="ch" data-a="next to"><span class="n">6</span><span class="s">The telescope is ___ the map. (поруч з)</span><span class="o"><button type="button">under</button><button type="button">next to</button><button type="button">in</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; on · in · behind · between · in front of · next to"><b>Відповіді:</b> on · in · behind · between · in front of · next to</p>
+    <h3 class="lk-sub">Напиши is, are, isn’t або aren’t.</h3><div class="ty" data-a="aren’t|are not"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>There ___ any bananas on the ship. (no)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>There ___ a big rock on the island. (yes)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="isn’t|is not"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>There ___ a cat in the chest. (no)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>There ___ ten pirates on the deck. (yes)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; aren’t · is · isn’t · are"><b>Відповіді:</b> aren’t · is · isn’t · are</p>
+    <h3 class="lk-sub">Переклади англійською.</h3><div class="ty" data-a="The coins are under the bed|Coins are under the bed"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Монети під ліжком</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Turn left"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Поверни ліворуч</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="The treasure is between two trees|The treasure is between the two trees"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Скарб між двома деревами</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Is there a map in the bottle?"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>У пляшці є карта?</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; The coins are under the bed · Turn left · The treasure is between two trees · Is there a map in the bottle?"><b>Відповіді:</b> The coins are under the bed · Turn left · The treasure is between two trees · Is there a map in the bottle?</p>
+    <h3 class="lk-sub">Pirate riddles</h3><p class="lk-ins">Read and write the word</p>
+    <div class="spin"><div class="card" id="g77">Click "Next card"</div><br><button class="btn" type="button" data-spin="[&quot;It is on the captain’s head. It is black.&quot;, &quot;There are a lot of them in a treasure chest. They are gold.&quot;, &quot;It is green and red. It sits on the captain’s shoulder and it can talk.&quot;, &quot;It is in a bottle. There is an X on it.&quot;, &quot;The captain looks through it to see the island.&quot;, &quot;It is at the top of the ship. It moves in the wind.&quot;, &quot;It is round and made of wood. There are fish in it.&quot;, &quot;There is sand on it and there are palm trees on it. The sea is all around it.&quot;]" data-target="g77">Next card</button></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; hat · coins · parrot · map · telescope · flag · barrel · island"><b>Відповіді:</b> hat · coins · parrot · map · telescope · flag · barrel · island</p>
+    <p class="lk-tnote" data-ru="Extra practice дай в конце урока, если осталось время, или в начале следующего как повторение. В переводе засчитываются варианты с the и без. В игре «Pirate riddles» ребёнок читает загадку вслух, пишет слово по-английски и потом говорит, где эта вещь в каюте капитана (например, The hat is on the table).&lt;br&gt;">Extra practice дай наприкінці уроку, якщо лишився час, або на початку наступного як повторення. У перекладі зараховуються варіанти з the і без. У грі «Pirate riddles» дитина читає загадку вголос і пише слово англійською, а потім каже, де ця річ у каюті капітана (наприклад, The hat is on the table).<br></p>
+  </section>
+  <section id="s11" data-stage="homework" data-min="8">
+    <h2><span class="lk-n">11</span>Homework plus <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote mk-hint" data-ru="Дополнительная домашка: ученик делает это сам дома. Задай кнопкой «Задать домашкой», задания придут в кабинет ученика с автопроверкой. На следующем уроке разберите 2-3 ошибки: пусть ученик сам объяснит, почему правильно именно так.">Додаткова домашка: учень робить це сам удома. Задай кнопкою «Задати домашкою», завдання прийдуть у кабінет учня з автоперевіркою. На наступному уроці розберіть 2-3 помилки: хай учень сам пояснить, чому правильно саме так.</p>
+    <h3 class="lk-sub">Обери правильний варіант.</h3><div class="ch" data-a="are"><span class="n">1</span><span class="s">There ___ three parrots on the ship.</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div>
+<div class="ch" data-a="Is"><span class="n">2</span><span class="s">___ there a map in the chest?</span><span class="o"><button type="button">Is</button><button type="button">Are</button><button type="button">Has</button></span></div>
+<div class="ch" data-a="between"><span class="n">3</span><span class="s">The cat is ___ the bed and the door.</span><span class="o"><button type="button">in</button><button type="button">next</button><button type="button">between</button></span></div>
+<div class="ch" data-a="in"><span class="n">4</span><span class="s">The coins are ___ the chest.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">to</button></span></div>
+<div class="ch" data-a="aren’t"><span class="n">5</span><span class="s">Are there any socks here? No, there ___.</span><span class="o"><button type="button">don’t</button><button type="button">aren’t</button><button type="button">isn’t</button></span></div>
+<div class="ch" data-a="turn"><span class="n">6</span><span class="s">Go straight on and ___ right.</span><span class="o"><button type="button">turn</button><button type="button">turns</button><button type="button">turning</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; are · Is · between · in · aren’t · turn"><b>Відповіді:</b> are · Is · between · in · aren’t · turn</p>
+    <h3 class="lk-sub">Встав слово: on, under, next to, between, behind, in front of.</h3><div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>The hat is ___ the captain’s head. (на)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="under"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>The treasure is ___ the sand. (під)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="next to"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>The ship is ___ the island. (поруч з)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="between"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>The parrot is ___ the cat and the captain. (між)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="behind"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>The map is ___ the door. (позаду, за)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="in front of"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>Pepper is ___ the captain. (перед)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; on · under · next to · between · behind · in front of"><b>Відповіді:</b> on · under · next to · between · behind · in front of</p>
+    <h3 class="lk-sub">Напиши відповіді (2-3 речення).</h3>
+<div class="qs"><div>Draw a treasure map of your room. Write 3 directions: Go straight on... Turn... The treasure is...</div><div>What is in your school bag? Write 3 sentences with There is and There are.</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) Go straight on to the desk. Turn left. The treasure is under the bed, next to my slippers.&lt;br&gt;2) There is a pencil case in my bag. There are three books. There is an apple, too."><b>Зразок відповідей:</b><br>1) Go straight on to the desk. Turn left. The treasure is under the bed, next to my slippers.<br>2) There is a pencil case in my bag. There are three books. There is an apple, too.</p>
+  </section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-kids-pirate-treasure", "title": "Pirate treasure hunt", "homework": ["s2", "s3", "s4", "s5", "s9", "s10", "s11"], "hw": {"s2": [{"type": "choice", "instruction": "Знайди пару.", "text": "rope {мотузка|прапор|палуба|підзорна труба|папуга|острів}\nflag {прапор|мотузка|палуба|підзорна труба|папуга|острів}\ndeck {палуба|мотузка|прапор|підзорна труба|папуга|острів}\ntelescope {підзорна труба|мотузка|прапор|палуба|папуга|острів}\nparrot {папуга|мотузка|прапор|палуба|підзорна труба|острів}\nisland {острів|мотузка|прапор|палуба|підзорна труба|папуга}"}, {"type": "gap", "instruction": "Напиши слово англійською.", "text": "скарб: [treasure]\nбочка: a [barrel]\nкарта: a [map]\nмонета: a [coin]\nкорабель: a [ship]"}], "s3": [{"type": "choice", "instruction": "Обери прийменник.", "text": "The parrot is {on|in|under} the captain’s hat. (на)\nThe coins are {in|on|behind} the chest. (у, всередині)\nThe cat is {under|next to|on} the table. (під)\nThe map is {behind|in front of|between} the barrel. (позаду)\nThe rope is {between|next to|under} the barrel and the chest. (між)\nThe ship is {next to|in|under} the island. (поруч з)\nThe captain is {in front of|behind|on} the door. (перед)"}, {"type": "gap", "instruction": "Напиши прийменник.", "text": "The telescope is [in] the box. (у, всередині)\nThe parrot is [on] the flag. (на)\nThe socks are [under] the bed. (під)\nThe barrel is [next to] the door. (поруч з)\nThe chest is [in front of] the barrel. (перед)"}], "s4": [{"type": "gap", "instruction": "Напиши is або are.", "text": "There [is] a parrot on the flag.\nThere [are] five coins in the chest.\nThere [are] two cats on the deck.\nThere [is] a map in the bottle.\n[Are] there any socks under the bed?\n[Is] there a telescope on the ship?"}, {"type": "choice", "instruction": "Обери правильну відповідь.", "text": "Is there a parrot on the ship? Yes, there {is|are|has}.\nAre there any coins in the box? No, there {aren’t|isn’t|haven’t}.\nThere {isn’t|aren’t|not} a cat in the barrel. Only fish!"}, {"type": "gap", "instruction": "Переклади англійською.", "text": "На кораблі є папуга → [There is a parrot on the ship/There’s a parrot on the ship]\nУ скрині три монети → [There are three coins in the chest/There are 3 coins in the chest]\nПід ліжком є кіт? → [Is there a cat under the bed?]"}], "s5": [{"type": "choice", "instruction": "Про що історія?", "text": "The story is about {a clumsy pirate cat and his treasure|a parrot at school|a big ship in the snow}."}, {"type": "choice", "instruction": "Прочитай і обери True або False.", "text": "Captain Whiskers is a dog. {False|True}\nEvery morning his hat is on his head. {True|False}\nPepper finds the map in a bottle. {True|False}\nThe captain falls into a barrel of water. {False|True}\nOn the island, the captain turns left. {False|True}\nThere are socks in the chest. {True|False}"}, {"type": "choice", "instruction": "Обери правильне слово.", "text": "The treasure is {between|behind|in front of} two palm trees.\nThe treasure is {under|on|next to} the sand.\nThe captain trips over a {rope|coin|hat}.\nThere are fifty {socks|coins|fish} in the chest."}], "s9": [{"type": "open", "instruction": "Напиши про свою кімнату (4 речення).", "text": "In my room there is... There are... My bag is next to... My ... is under..."}], "s10": [{"type": "choice", "instruction": "Обери прийменник.", "text": "The parrot sits {on|in|under} the captain’s shoulder. (на)\nThe fish are {in|on|between} the barrel. (у, всередині)\nThe cat is hiding {behind|on|in front of} the curtain. (за)\nThe bridge is {between|under|next to} two hills. (між)\nStand {in front of|between|on} me, please! (перед)\nThe telescope is {next to|in|under} the map. (поруч з)"}, {"type": "gap", "instruction": "Напиши is, are, isn’t або aren’t.", "text": "There [aren’t/are not] any bananas on the ship. (no)\nThere [is] a big rock on the island. (yes)\nThere [isn’t/is not] a cat in the chest. (no)\nThere [are] ten pirates on the deck. (yes)"}, {"type": "gap", "instruction": "Переклади англійською.", "text": "Монети під ліжком → [The coins are under the bed/Coins are under the bed]\nПоверни ліворуч → [Turn left]\nСкарб між двома деревами → [The treasure is between two trees/The treasure is between the two trees]\nУ пляшці є карта? → [Is there a map in the bottle?]"}], "s11": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "There {are|is|am} three parrots on the ship.\n{Is|Are|Has} there a map in the chest?\nThe cat is {between|next|in} the bed and the door.\nThe coins are {in|at|to} the chest.\nAre there any socks here? No, there {aren’t|isn’t|don’t}.\nGo straight on and {turn|turns|turning} right."}, {"type": "gap", "instruction": "Встав слово: on, under, next to, between, behind, in front of.", "text": "The hat is [on] the captain’s head. (на)\nThe treasure is [under] the sand. (під)\nThe ship is [next to] the island. (поруч з)\nThe parrot is [between] the cat and the captain. (між)\nThe map is [behind] the door. (позаду, за)\nPepper is [in front of] the captain. (перед)"}, {"type": "open", "instruction": "Напиши відповіді (2-3 речення).", "text": "Draw a treasure map of your room. Write 3 directions: Go straight on... Turn... The treasure is...\nWhat is in your school bag? Write 3 sentences with There is and There are."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script src="/game-lessons/kit.js" defer></script>
+</body>
+</html>

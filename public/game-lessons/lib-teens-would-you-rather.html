@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Would you rather...? (B1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Обговоримо кумедні дилеми і навчимося захищати свій вибір
+Вивчимо Second Conditional: If I could..., I would...
+Навчимося обирати з would rather: I’d">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-teens-would-you-rather.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1758526213969-61068ad19a8c?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="/game-lessons/kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B1 · teens · Уява і вибір · Speaking</div>
+  <h1>Would you rather...?</h1>
+  <p>B1 · 10 parts · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Обговоримо кумедні дилеми і навчимося захищати свій вибір</li><li>Вивчимо Second Conditional: If I could..., I would...</li><li>Навчимося обирати з would rather: I’d rather... than...</li><li>Прочитаємо історію про підлітка, який тиждень казав «так» усьому</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+  <section id="s1" data-stage="warm-up" data-min="5">
+    <h2><span class="lk-n">1</span>Warm-up <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1788696439835-23ba8f95859a?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>Where is the person? What can you see around them?</div><div>Which way would you go? Why?</div><div>Is it easy or difficult for you to make choices?</div></div></div>
+<p class="lk-tnote mk-hint" data-ru="Опиши картинку: сначала ученик говорит сам 1-2 минуты, ты только киваешь и подбрасываешь What else? Потом вопросы под фото. Новые слова, которых не хватало, запиши и добавь в словарь.">Опиши картинку: спершу учень говорить сам 1-2 хвилини, ти лише киваєш і підкидаєш What else? Потім питання під фото. Нові слова, яких бракувало, запиши і додай у словник.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt; A teenager is standing in a forest, and the path splits into two. He is looking at both ways and he can’t decide. I would go left, because that way looks sunny. Making choices is difficult for me, especially in a shop or a café!"><b>Зразок опису:</b> A teenager is standing in a forest, and the path splits into two. He is looking at both ways and he can’t decide. I would go left, because that way looks sunny. Making choices is difficult for me, especially in a shop or a café!</p>
+    <h3 class="lk-sub">Quick choice: this or that?</h3>
+    <div class="qs"><div>Summer or winter?</div><div>Cats or dogs?</div><div>Pizza or burgers?</div><div>Early morning or late evening?</div><div>Books or films?</div></div>
+<p class="lk-tnote" data-ru="Быстрый темп: ученик отвечает за 1 секунду, потом добавляет одну причину с because. Ты тоже отвечаешь и иногда не соглашаешься, чтобы появился лёгкий спор. Не исправляй ошибки, просто запомни 2-3 для языкового блока.&lt;br&gt;">Швидкий темп: учень відповідає за 1 секунду, потім додає одну причину з because. Ти теж відповідаєш і інколи не погоджуєшся, щоб з’явилася легка суперечка. Не виправляй помилки, просто запам’ятай 2-3 для мовного блоку.<br></p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) Summer, because I can swim and stay out late.&lt;br&gt;2) Cats, because they are calm and funny.&lt;br&gt;3) Pizza, because you can share it with friends.&lt;br&gt;4) Late evening, because I’m not a morning person.&lt;br&gt;5) Films, because they are faster than books."><b>Зразок відповідей:</b><br>1) Summer, because I can swim and stay out late.<br>2) Cats, because they are calm and funny.<br>3) Pizza, because you can share it with friends.<br>4) Late evening, because I’m not a morning person.<br>5) Films, because they are faster than books.</p>
+  </section>
+  <section id="s2" data-stage="vocabulary" data-min="8">
+    <h2><span class="lk-n">2</span>Vocabulary <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote" data-ru="Сначала прочитайте слова вслух, ученик повторяет (можно кликать на карточки). Потом match в игре, дальше упражнения. Для каждого слова попроси быстрый пример о себе: I’m brave when... / I regret...&lt;br&gt;">Спершу прочитайте слова вголос, учень повторює (можна клікати на картки). Потім match у грі, далі вправи. Для кожного слова попроси швидкий приклад про себе: I’m brave when... / I regret...<br></p>
+    <div class="voc"><div data-say="a dilemma. "><b>a dilemma</b><span><span data-tr-uk="дилема" data-tr-ru="дилемма">дилема</span></span><em></em></div>
+<div data-say="to choose. "><b>to choose</b><span><span data-tr-uk="обирати" data-tr-ru="выбирать">обирати</span></span><em></em></div>
+<div data-say="a superpower. "><b>a superpower</b><span><span data-tr-uk="суперсила" data-tr-ru="суперсила">суперсила</span></span><em></em></div>
+<div data-say="invisible. "><b>invisible</b><span><span data-tr-uk="невидимий" data-tr-ru="невидимый">невидимий</span></span><em></em></div>
+<div data-say="to read minds. "><b>to read minds</b><span><span data-tr-uk="читати думки" data-tr-ru="читать мысли">читати думки</span></span><em></em></div>
+<div data-say="to give up. "><b>to give up</b><span><span data-tr-uk="відмовитися (від чогось)" data-tr-ru="отказаться (от чего-то)">відмовитися (від чогось)</span></span><em></em></div>
+<div data-say="forever. "><b>forever</b><span><span data-tr-uk="назавжди" data-tr-ru="навсегда">назавжди</span></span><em></em></div>
+<div data-say="to swap. "><b>to swap</b><span><span data-tr-uk="помінятися, обміняти" data-tr-ru="поменяться, обменять">помінятися, обміняти</span></span><em></em></div>
+<div data-say="to defend. "><b>to defend</b><span><span data-tr-uk="захищати, обстоювати" data-tr-ru="защищать, отстаивать">захищати, обстоювати</span></span><em></em></div>
+<div data-say="a reason. "><b>a reason</b><span><span data-tr-uk="причина" data-tr-ru="причина">причина</span></span><em></em></div>
+<div data-say="brave. "><b>brave</b><span><span data-tr-uk="сміливий" data-tr-ru="смелый">сміливий</span></span><em></em></div>
+<div data-say="weird. "><b>weird</b><span><span data-tr-uk="дивний, чудернацький" data-tr-ru="странный, чудной">дивний, чудернацький</span></span><em></em></div>
+<div data-say="to regret. "><b>to regret</b><span><span data-tr-uk="шкодувати (про щось)" data-tr-ru="жалеть (о чём-то)">шкодувати (про щось)</span></span><em></em></div>
+<div data-say="an advantage. "><b>an advantage</b><span><span data-tr-uk="перевага" data-tr-ru="преимущество">перевага</span></span><em></em></div></div>
+    <div class="mt" data-mt="m21" data-pairs="[[&quot;a dilemma&quot;, &quot;дилема&quot;], [&quot;to choose&quot;, &quot;обирати&quot;], [&quot;a superpower&quot;, &quot;суперсила&quot;], [&quot;invisible&quot;, &quot;невидимий&quot;], [&quot;to read minds&quot;, &quot;читати думки&quot;], [&quot;to give up&quot;, &quot;відмовитися (від чогось)&quot;], [&quot;forever&quot;, &quot;назавжди&quot;], [&quot;to swap&quot;, &quot;помінятися, обміняти&quot;]]" data-pairs-uk="[[&quot;a dilemma&quot;, &quot;дилема&quot;], [&quot;to choose&quot;, &quot;обирати&quot;], [&quot;a superpower&quot;, &quot;суперсила&quot;], [&quot;invisible&quot;, &quot;невидимий&quot;], [&quot;to read minds&quot;, &quot;читати думки&quot;], [&quot;to give up&quot;, &quot;відмовитися (від чогось)&quot;], [&quot;forever&quot;, &quot;назавжди&quot;], [&quot;to swap&quot;, &quot;помінятися, обміняти&quot;]]" data-pairs-ru="[[&quot;a dilemma&quot;, &quot;дилемма&quot;], [&quot;to choose&quot;, &quot;выбирать&quot;], [&quot;a superpower&quot;, &quot;суперсила&quot;], [&quot;invisible&quot;, &quot;невидимый&quot;], [&quot;to read minds&quot;, &quot;читать мысли&quot;], [&quot;to give up&quot;, &quot;отказаться (от чего-то)&quot;], [&quot;forever&quot;, &quot;навсегда&quot;], [&quot;to swap&quot;, &quot;поменяться, обменять&quot;]]"></div><div class="score" data-mtres="m21"></div>
+    <h3 class="lk-sub">Match the words with their meanings.</h3>
+<div class="ch" data-a="a situation when you must choose between two things"><span class="n">1</span><span class="s">a dilemma ___</span><span class="o"><button type="button">to stop doing or having something</button><button type="button">a situation when you must choose between two things</button><button type="button">impossible to see</button><button type="button">not afraid to do difficult things</button><button type="button">to give something and get something else back</button></span></div>
+<div class="ch" data-a="impossible to see"><span class="n">2</span><span class="s">invisible ___</span><span class="o"><button type="button">not afraid to do difficult things</button><button type="button">impossible to see</button><button type="button">to stop doing or having something</button><button type="button">to give something and get something else back</button><button type="button">a situation when you must choose between two things</button></span></div>
+<div class="ch" data-a="to stop doing or having something"><span class="n">3</span><span class="s">to give up ___</span><span class="o"><button type="button">impossible to see</button><button type="button">not afraid to do difficult things</button><button type="button">a situation when you must choose between two things</button><button type="button">to give something and get something else back</button><button type="button">to stop doing or having something</button></span></div>
+<div class="ch" data-a="to give something and get something else back"><span class="n">4</span><span class="s">to swap ___</span><span class="o"><button type="button">to stop doing or having something</button><button type="button">a situation when you must choose between two things</button><button type="button">impossible to see</button><button type="button">not afraid to do difficult things</button><button type="button">to give something and get something else back</button></span></div>
+<div class="ch" data-a="not afraid to do difficult things"><span class="n">5</span><span class="s">brave ___</span><span class="o"><button type="button">to give something and get something else back</button><button type="button">not afraid to do difficult things</button><button type="button">impossible to see</button><button type="button">a situation when you must choose between two things</button><button type="button">to stop doing or having something</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; a situation when you must choose between two things · impossible to see · to stop doing or having something · to give something and get something else back · not afraid to do difficult things"><b>Відповіді:</b> a situation when you must choose between two things · impossible to see · to stop doing or having something · to give something and get something else back · not afraid to do difficult things</p>
+    <h3 class="lk-sub">Complete with: forever, weird, regret, reason, defend.</h3>
+<div class="ty" data-a="forever"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Nobody can live ___, but it’s fun to imagine.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="weird"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>My brother eats pizza with jam. That’s so ___!</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="regret"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Think before you choose, or you might ___ it later.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="reason"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Give me one good ___ why a cat is better than a dragon.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="defend"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>Be ready to ___ your choice in front of the class.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; forever · weird · regret · reason · defend"><b>Відповіді:</b> forever · weird · regret · reason · defend</p>
+  </section>
+  <section id="s3" data-stage="grammar" data-min="9">
+    <h2><span class="lk-n">3</span>Grammar: If I could..., I would... <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Imagine</h3><span class="f">If + Past Simple</span><p>If I <b>had</b> a talking cat, ...</p></div><div class="gb g2"><h3>Result</h3><span class="f">would / ’d + V1</span><p>..., I <b>would ask</b> it about its secrets.</p></div><div class="gb g3"><h3>Ability</h3><span class="f">If I could + V1</span><p>If I <b>could</b> fly, I <b>would</b> never take the bus.</p></div><div class="gb g4"><h3>Questions</h3><span class="f">What would you do if...?</span><p>What <b>would</b> you do if you <b>were</b> invisible?</p></div></div>
+<div class="warn"><p><b>Second Conditional</b> = уявна, нереальна ситуація зараз або в майбутньому. «Якби..., то б...»</p><p><b>If</b> + Past Simple, <b>would</b> + V1<br>If I <b>had</b> a dragon, I <b>would fly</b> to school. = Якби в мене був дракон, я б літав до школи.</p><p><b>If I could</b> + V1, I <b>would</b> + V1<br>If I <b>could</b> read minds, I <b>would know</b> all the answers. = Якби я вмів читати думки, я б знав усі відповіді.</p><p>З дієсловом be кажемо <b>were</b> для всіх осіб: If I <b>were</b> invisible... If my cat <b>were</b> a person...</p><p>Пастка: після <b>if</b> не ставимо would. Не «If I would have», а <b>If I had</b>.</p></div>
+<p class="lk-tnote" data-ru="Начни с контраста: If it rains tomorrow, I will stay at home (реально) и If I had a dragon, I would fly to school (фантазия). Попроси ученика сказать 2 предложения о себе: If I could..., I would... Потом упражнения. Типичная ошибка: would в обеих частях предложения.&lt;br&gt;">Почни з контрасту: If it rains tomorrow, I will stay at home (реально) і If I had a dragon, I would fly to school (фантазія). Попроси учня сказати 2 речення про себе: If I could..., I would... Потім вправи. Типова помилка: would в обох частинах речення.<br></p>
+    <h3 class="lk-sub">Choose the correct option.</h3>
+<div class="ch" data-a="had"><span class="n">1</span><span class="s">If I ___ a pet dragon, I would call it Toast.</span><span class="o"><button type="button">have</button><button type="button">had</button><button type="button">would have</button></span></div>
+<div class="ch" data-a="would"><span class="n">2</span><span class="s">If my cat could talk, it ___ complain about its food all day.</span><span class="o"><button type="button">will</button><button type="button">is</button><button type="button">would</button></span></div>
+<div class="ch" data-a="were"><span class="n">3</span><span class="s">If I ___ invisible, I would follow my cat around all day.</span><span class="o"><button type="button">am</button><button type="button">would be</button><button type="button">were</button></span></div>
+<div class="ch" data-a="would"><span class="n">4</span><span class="s">What ___ you do if you met your favourite singer?</span><span class="o"><button type="button">will</button><button type="button">would</button><button type="button">did</button></span></div>
+<div class="ch" data-a="could"><span class="n">5</span><span class="s">If we ___ fly, we wouldn’t need buses.</span><span class="o"><button type="button">would</button><button type="button">can</button><button type="button">could</button></span></div>
+<div class="ch" data-a="paid"><span class="n">6</span><span class="s">I wouldn’t eat broccoli ice cream even if you ___ me a million.</span><span class="o"><button type="button">pay</button><button type="button">paid</button><button type="button">would pay</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; had · would · were · would · could · paid"><b>Відповіді:</b> had · would · were · would · could · paid</p>
+    <h3 class="lk-sub">Open the brackets.</h3>
+<div class="ty" data-a="had"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>If I ___ (have) a superpower, I would choose time travel.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="would ask|’d ask"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>If my dog could talk, it ___ (ask) for more snacks.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="were|was"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>If I ___ (be) a teacher, I would give no homework on Fridays.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="wouldn’t need|would not need"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>If we lived on the Moon, we ___ (not / need) umbrellas.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="would be|’d be"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>She ___ (be) so happy if she won the school talent show.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="would you choose"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>If you could swap lives with anyone for a day, who ___ (you / choose)?</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; had · would ask · were · wouldn’t need · would be · would you choose"><b>Відповіді:</b> had · would ask · were · wouldn’t need · would be · would you choose</p>
+<p class="lk-tnote" data-ru="В предложении 3 оба варианта правильные, но were звучит лучше в письме и на экзамене (If I were...). После упражнений спроси ученика: If you were a teacher, what rule would you make?&lt;br&gt;">У реченні 3 обидва варіанти правильні, але were звучить краще в письмі і на іспиті (If I were...). Після вправ запитай учня: If you were a teacher, what rule would you make?<br></p>
+  </section>
+  <section id="s4" data-stage="grammar" data-min="6">
+    <h2><span class="lk-n">4</span>Grammar: I’d rather... <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="warn"><p><b>would rather</b> (’d rather) = «я б краще...», коли обираємо з двох речей.</p><p>I<b>’d rather</b> + V1 (без to): I<b>’d rather stay</b> at home.<br>... <b>than</b> ...: I’d rather <b>have</b> a dragon <b>than</b> a cat.</p><p>Питання: <b>Would you rather</b> fly <b>or</b> be invisible?<br>Заперечення: I<b>’d rather not</b> answer that!</p><p>Пастка: після would rather немає <b>to</b>. Не «I’d rather to sleep», а <b>I’d rather sleep</b>. І не плутай <b>than</b> (ніж) і <b>then</b> (потім).</p></div>
+<p class="lk-tnote" data-ru="Поиграйте 1 минуту: ты спрашиваешь Would you rather...? (sleep or eat, run or swim), ученик отвечает полным предложением I’d rather... than... Обращай внимание на лишнее to. Перевод проверяй гибко, синонимы засчитывай вручную.&lt;br&gt;">Пограйте 1 хвилину: ти питаєш Would you rather...? (sleep or eat, run or swim), учень відповідає повним реченням I’d rather... than... Звертай увагу на зайве to. Переклад перевіряй гнучко, синоніми зараховуй вручну.<br></p>
+    <h3 class="lk-sub">Choose the correct option.</h3>
+<div class="ch" data-a="eat"><span class="n">1</span><span class="s">I’d rather ___ pizza than soup.</span><span class="o"><button type="button">eating</button><button type="button">eat</button><button type="button">to eat</button></span></div>
+<div class="ch" data-a="have"><span class="n">2</span><span class="s">Would you rather ___ a dragon or a talking cat?</span><span class="o"><button type="button">having</button><button type="button">to have</button><button type="button">have</button></span></div>
+<div class="ch" data-a="than"><span class="n">3</span><span class="s">I’d rather walk ___ take the bus.</span><span class="o"><button type="button">that</button><button type="button">then</button><button type="button">than</button></span></div>
+<div class="ch" data-a="not"><span class="n">4</span><span class="s">Sorry, I’d rather ___ sing in front of everyone.</span><span class="o"><button type="button">don’t</button><button type="button">not</button><button type="button">not to</button></span></div>
+<div class="ch" data-a="Would"><span class="n">5</span><span class="s">___ you rather live in a castle or on a boat?</span><span class="o"><button type="button">Will</button><button type="button">Would</button><button type="button">Do</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; eat · have · than · not · Would"><b>Відповіді:</b> eat · have · than · not · Would</p>
+    <h3 class="lk-sub">Переклади англійською.</h3>
+<div class="ty" data-a="I’d rather stay at home|I would rather stay at home|I’d rather stay home|I would rather stay home"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Я б краще залишився вдома.</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Would you rather have a dragon or a cat?"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Ти б краще мав дракона чи кота?</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="If I could fly, I would fly to school|If I could fly, I’d fly to school|I would fly to school if I could fly"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Якби я міг літати, я б літав до школи.</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I’d rather not answer|I would rather not answer|I’d rather not answer that|I would rather not answer that"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Я б краще не відповідав.</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; I’d rather stay at home · Would you rather have a dragon or a cat? · If I could fly, I would fly to school · I’d rather not answer"><b>Відповіді:</b> I’d rather stay at home · Would you rather have a dragon or a cat? · If I could fly, I would fly to school · I’d rather not answer</p>
+  </section>
+  <section id="s5" data-stage="reading" data-min="10">
+    <h2><span class="lk-n">5</span>Reading: Seven days of yes <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote" data-ru="Перед чтением спроси: Do you usually say yes or no to new things? Первое чтение: в какие дни Лео было тяжелее всего? Второе: упражнения. После проверки попроси найти в тексте 2 предложения с Second Conditional (what would happen if I stopped..., If I said yes..., I would have...).&lt;br&gt;">Перед читанням спитай: Do you usually say yes or no to new things? Перше читання: на які дні Лео було найважче? Друге: вправи. Після перевірки попроси знайти в тексті 2 речення з Second Conditional (what would happen if I stopped..., If I said yes..., I would have...).<br></p>
+    <div class="text"><h3>Seven days of yes</h3><p>Last month, fifteen-year-old Leo Marsh tried a strange experiment. For one week he said yes to everything, unless it was dangerous or unkind. “I usually say no to new things,” Leo explains. “My friends call me Mr Maybe. I wanted to see what would happen if I stopped saying no.”</p><p>On Monday his little sister asked him to play with her. “I said yes, and we had a tea party with six teddy bears. It was weird, but she laughed so much that I didn’t regret it.” On Tuesday the PE teacher asked who wanted to try the climbing wall. Leo, who is scared of heights, put his hand up. “My legs were shaking, but I got to the top. I felt really brave.”</p><p>Wednesday was the hardest day. His grandma offered him a piece of her famous cabbage cake. “It was green. Very green,” he says. “Normally I would say ‘No, thanks’ and run away. This time I ate the whole piece. It actually tasted OK!” On Thursday a classmate asked him to sing in the school talent show. “That was a big yes. I only had two days to practise.”</p><p>Not everything went well. On Friday a friend asked to borrow his new headphones, and the friend’s dog chewed them. “OK, that one I regret a little,” Leo laughs. At the weekend he said yes to a long bike ride, a cooking class and a family karaoke night.</p><p>So would he do it again? “Not every week,” he says. “If I said yes to everything forever, I would have no free time and no headphones. But now I say yes more often. If you never try, you never know.” And the talent show? Leo came second, with a song about cabbage cake.</p></div>
+    <h3 class="lk-sub">True or False?</h3>
+<div class="ch" data-a="True"><span class="n">1</span><span class="s">Leo’s friends called him Mr Maybe.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">2</span><span class="s">Leo loves high places.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">Grandma’s cake was green.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">Leo had a whole week to practise for the talent show.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">5</span><span class="s">Leo wants to say yes to everything forever.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; True · False · True · False · False"><b>Відповіді:</b> True · False · True · False · False</p>
+    <h3 class="lk-sub">Choose the best answer.</h3>
+<div class="ch" data-a="He wanted to see what would happen if he stopped saying no"><span class="n">1</span><span class="s">Why did Leo start the experiment? ___</span><span class="o"><button type="button">He wanted to win the talent show</button><button type="button">He wanted to see what would happen if he stopped saying no</button><button type="button">His teacher gave it to him as homework</button><button type="button">His sister asked him to do it</button></span></div>
+<div class="ch" data-a="brave"><span class="n">2</span><span class="s">At the top of the climbing wall, Leo felt ___</span><span class="o"><button type="button">bored</button><button type="button">angry</button><button type="button">hungry</button><button type="button">brave</button></span></div>
+<div class="ch" data-a="lending his headphones"><span class="n">3</span><span class="s">Which yes does Leo regret a little? ___</span><span class="o"><button type="button">the bike ride</button><button type="button">eating the cake</button><button type="button">lending his headphones</button><button type="button">the tea party</button></span></div>
+<div class="ch" data-a="It’s good to say yes more often"><span class="n">4</span><span class="s">What does Leo think now? ___</span><span class="o"><button type="button">The experiment was a waste of time</button><button type="button">It’s good to say yes more often</button><button type="button">Everyone should say yes forever</button><button type="button">Saying no is always better</button></span></div>
+<div class="ch" data-a="his grandma’s cabbage cake"><span class="n">5</span><span class="s">What was Leo’s song about? ___</span><span class="o"><button type="button">his little sister</button><button type="button">his friend’s dog</button><button type="button">his grandma’s cabbage cake</button><button type="button">the climbing wall</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; He wanted to see what would happen if he stopped saying no · brave · lending his headphones · It’s good to say yes more often · his grandma’s cabbage cake"><b>Відповіді:</b> He wanted to see what would happen if he stopped saying no · brave · lending his headphones · It’s good to say yes more often · his grandma’s cabbage cake</p>
+    <div class="qs"><div>Which day of Leo’s week would be the hardest for you? Why?</div><div>Would you try a week of yes? What would you say yes to first?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) Wednesday, because I hate cabbage. If my grandma gave me green cake, I would run away!&lt;br&gt;2) Maybe. I would say yes to a cooking class first, because I’d like to make pancakes."><b>Зразок відповідей:</b><br>1) Wednesday, because I hate cabbage. If my grandma gave me green cake, I would run away!<br>2) Maybe. I would say yes to a cooking class first, because I’d like to make pancakes.</p>
+  </section>
+  <section id="s6" data-stage="speaking" data-min="4">
+    <h2><span class="lk-n">6</span>Look and talk <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1613525041465-88225ec0122a?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy" style="height:240px"><figcaption>A</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1567335991483-fc7088c63506?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy" style="height:240px"><figcaption>B</figcaption></figure></div>
+    <div class="qs"><div>Describe picture A and picture B. What can you see? What is the weather like?</div><div>Would you rather spend a week in place A or place B? Why?</div><div>If you were in picture A right now, what would you do first? And in picture B?</div></div>
+<p class="lk-tnote mk-hint" data-ru="Ученик описывает обе фотографии по 30-40 секунд, дальше выбирает место и защищает выбор. Ты нарочно выбираешь другое место и споришь: Really? But if you were there, you would be cold / bored!">Учень описує обидва фото по 30-40 секунд, далі обирає місце і захищає вибір. Ти навмисно обираєш інше місце і сперечаєшся: Really? But if you were there, you would be cold / bored!</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) In picture A there is a small house in the mountains and everything is white. In picture B there is a sunny beach with a lot of people and palm trees.&lt;br&gt;2) I’d rather spend a week in place A than in place B, because I don’t like crowds and I love snow.&lt;br&gt;3) If I were in picture A, I would make hot chocolate and build a snowman. In picture B I would swim first."><b>Зразок відповідей:</b><br>1) In picture A there is a small house in the mountains and everything is white. In picture B there is a sunny beach with a lot of people and palm trees.<br>2) I’d rather spend a week in place A than in place B, because I don’t like crowds and I love snow.<br>3) If I were in picture A, I would make hot chocolate and build a snowman. In picture B I would swim first.</p>
+  </section>
+  <section id="s7" data-stage="speaking" data-min="7">
+    <h2><span class="lk-n">7</span>Speaking: Defend your choice <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Choose a card. Answer the question, then defend your choice for one minute. Your teacher or partner will try to change your mind!</p>
+<div class="fic"><div class="c"><b><span class="fi-n">1</span>Would you rather have a pet dragon or a talking cat?</b><div class="k"><span>dragon: fly to school, warm house</span><span>cat: secrets, jokes, advice</span></div><details><summary>Need ideas?</summary>If I had / could ..., I would ... The main advantage is that ...</details></div><div class="c"><b><span class="fi-n">2</span>Would you rather never use a phone again or never eat pizza again?</b><div class="k"><span>phone: friends, music, maps</span><span>pizza: parties, Friday nights</span></div><details><summary>Need ideas?</summary>If I had / could ..., I would ... The main advantage is that ...</details></div><div class="c"><b><span class="fi-n">3</span>Would you rather be able to read minds or be invisible?</b><div class="k"><span>read minds: tests, surprises</span><span>invisible: no queues, quiet days</span></div><details><summary>Need ideas?</summary>If I had / could ..., I would ... The main advantage is that ...</details></div><div class="c"><b><span class="fi-n">4</span>Would you rather always be ten minutes late or always be two hours early?</b><div class="k"><span>late: stress, sorry faces</span><span>early: boring waiting, lots of reading</span></div><details><summary>Need ideas?</summary>If I had / could ..., I would ... The main advantage is that ...</details></div><div class="c"><b><span class="fi-n">5</span>Would you rather speak every language or play every instrument?</b><div class="k"><span>languages: travel, friends</span><span>instruments: concerts, fame</span></div><details><summary>Need ideas?</summary>If I had / could ..., I would ... The main advantage is that ...</details></div><div class="c"><b><span class="fi-n">6</span>Would you rather have a pause button or a rewind button for your life?</b><div class="k"><span>pause: more sleep, no rush</span><span>rewind: fix mistakes, enjoy good days again</span></div><details><summary>Need ideas?</summary>If I had / could ..., I would ... The main advantage is that ...</details></div></div>
+<div class="phr"><b>Phrases to defend your choice</b><ul><li>I’d rather ... than ..., because ...</li><li>If I had / could ..., I would ...</li><li>The main advantage is that ...</li><li>I see your point, but ...</li><li>Think about it: if you ..., you would ...</li><li>I would never regret it, because ...</li></ul></div>
+<p class="lk-tnote" data-ru="Ученик выбирает карточку, отвечает и защищает выбор 1 минуту. Ты играешь «адвоката дьявола»: всегда выбираешь противоположное и задаёшь вопросы But what would you do if...? Требование: в каждом ответе минимум одно предложение с If I..., I would... и одно с I’d rather. Исправляй деликатно: повтори предложение правильно и попроси ученика повторить.&lt;br&gt;">Учень обирає картку, відповідає і захищає вибір 1 хвилину. Ти граєш «адвоката диявола»: завжди обираєш протилежне і ставиш питання But what would you do if...? Вимога: у кожній відповіді щонайменше одне речення з If I..., I would... і одне з I’d rather. Виправляй делікатно: повтори речення правильно і попроси учня повторити.<br></p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) I’d rather have a pet dragon than a talking cat. If I had a dragon, I would fly to school and I would never be late. The main advantage is that nobody would take my lunch!&lt;br&gt;2) I’d rather never eat pizza again. If I didn’t have a phone, I couldn’t talk to my friends or listen to music.&lt;br&gt;3) I’d rather be invisible. If I were invisible, I would sit in the kitchen and find out where my mum hides the sweets.&lt;br&gt;4) I’d rather be two hours early, because I could read a book while I waited.&lt;br&gt;5) I’d rather speak every language. If I could speak Japanese, I would watch anime without subtitles.&lt;br&gt;6) I’d rather have a pause button. If I could stop time, I would sleep for a week before every test."><b>Зразок відповідей:</b><br>1) I’d rather have a pet dragon than a talking cat. If I had a dragon, I would fly to school and I would never be late. The main advantage is that nobody would take my lunch!<br>2) I’d rather never eat pizza again. If I didn’t have a phone, I couldn’t talk to my friends or listen to music.<br>3) I’d rather be invisible. If I were invisible, I would sit in the kitchen and find out where my mum hides the sweets.<br>4) I’d rather be two hours early, because I could read a book while I waited.<br>5) I’d rather speak every language. If I could speak Japanese, I would watch anime without subtitles.<br>6) I’d rather have a pause button. If I could stop time, I would sleep for a week before every test.</p>
+  </section>
+  <section id="s8" data-stage="game" data-min="8">
+    <h2><span class="lk-n">8</span>Game: Dilemma tournament <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Eight amazing things, only one champion! In every match choose one and defend it in one sentence: <b>I’d rather have X than Y, because if I had X, I would ...</b></p>
+<div class="game" id="tour" data-items="[&quot;a pet dragon&quot;, &quot;a talking cat&quot;, &quot;a robot that does your homework&quot;, &quot;a door that opens anywhere&quot;, &quot;free pizza for life&quot;, &quot;a pause button for real life&quot;, &quot;a jetpack&quot;, &quot;a twin who goes to school for you&quot;]"><div class="score"><span id="tRound">Quarter-final</span><span id="tMatch">Match 1 of 4</span></div><div class="stmt"><small>Would you rather have...</small><span id="tQ"></span></div><div class="choose"><button type="button" class="bl" id="tA"></button><button type="button" class="bm" id="tB"></button></div><div class="verdict" id="tV">Choose one and defend it!</div><div class="dots" id="tDots"></div><p class="ctr"><button class="btn" type="button" id="tNext" disabled>Next match</button> <button class="btn alt" type="button" id="tReset">New tournament</button></p></div>
+    <h3 class="lk-sub">Dilemma generator</h3>
+    <div class="spin"><div class="card" id="g81">Click "Next card"</div><br><button class="btn" type="button" data-spin="[&quot;Would you rather have no homework forever or no tests forever?&quot;, &quot;Would you rather sneeze glitter or laugh like a goat?&quot;, &quot;Would you rather eat only pancakes or only soup for a month?&quot;, &quot;Would you rather have eyes in the back of your head or ears like an elephant?&quot;, &quot;Would you rather live in a treehouse or in a submarine?&quot;, &quot;Would you rather always speak in rhymes or always sing instead of talking?&quot;, &quot;Would you rather be the funniest person in class or the smartest?&quot;, &quot;Would you rather swap lives with your pet or with your teacher for a day?&quot;, &quot;Would you rather have a giant hamster or a tiny elephant?&quot;, &quot;Would you rather know the end of every film or never finish any film?&quot;, &quot;Would you rather wear pyjamas to school or a superhero costume?&quot;, &quot;Would you rather give up chocolate or give up music for a year?&quot;]" data-target="g81">Next card</button></div>
+<p class="lk-tnote" data-ru="Турнир: ученик выбирает победителя каждого матча и обязательно защищает его одним предложением по образцу на экране. Если в предложении ошибка в would или Past Simple, ты просишь исправить, и только тогда матч засчитан. Ты можешь «болеть» за другую вещь и спорить. В финале ученик даёт три идеи: If I had..., I would... Генератор дилемм: по очереди тяните карточки, отвечайте друг другу за 20 секунд.&lt;br&gt;">Турнір: учень обирає переможця кожного матчу і обов’язково захищає його одним реченням за зразком на екрані. Якщо в реченні помилка в would або Past Simple, ти просиш виправити, і тільки тоді матч зараховано. Ти можеш «вболівати» за іншу річ і сперечатися. У фіналі учень дає три ідеї: If I had..., I would... Генератор дилем: по черзі тягніть картки, відповідайте одне одному за 20 секунд.<br></p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) I’d rather have a jetpack than a talking cat, because if I had a jetpack, I would fly over the traffic.&lt;br&gt;2) Champion: a door that opens anywhere. If I had it, I would have breakfast in Paris, lunch in Tokyo and dinner at my grandma’s."><b>Зразок відповідей:</b><br>1) I’d rather have a jetpack than a talking cat, because if I had a jetpack, I would fly over the traffic.<br>2) Champion: a door that opens anywhere. If I had it, I would have breakfast in Paris, lunch in Tokyo and dinner at my grandma’s.</p>
+    <h3 class="lk-sub">Tournament sentences: choose the correct option.</h3>
+<div class="ch" data-a="had"><span class="n">1</span><span class="s">If I ___ a homework robot, I would sleep much more.</span><span class="o"><button type="button">have</button><button type="button">would have</button><button type="button">had</button></span></div>
+<div class="ch" data-a="than"><span class="n">2</span><span class="s">I’d rather have a magic door ___ a jetpack.</span><span class="o"><button type="button">that</button><button type="button">as</button><button type="button">than</button></span></div>
+<div class="ch" data-a="would"><span class="n">3</span><span class="s">If I could stop time, I ___ sleep for a week.</span><span class="o"><button type="button">would</button><button type="button">am</button><button type="button">will</button></span></div>
+<div class="ch" data-a="had"><span class="n">4</span><span class="s">What would you do if you ___ a twin?</span><span class="o"><button type="button">have</button><button type="button">had</button><button type="button">will have</button></span></div>
+<div class="ch" data-a="not"><span class="n">5</span><span class="s">I’d rather ___ give up pizza.</span><span class="o"><button type="button">not to</button><button type="button">not</button><button type="button">don’t</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; had · than · would · had · not"><b>Відповіді:</b> had · than · would · had · not</p>
+  </section>
+  <section id="s9" data-stage="wrap-up" data-min="3">
+    <h2><span class="lk-n">9</span>Wrap-up: your own dilemma <span class="tag">wrap-up</span><span class="lk-mode">teacher + student</span></h2>
+    <div class="qs"><div>Write one new “Would you rather...?” question for your teacher.</div><div>Answer your own question: I’d rather..., because if I..., I would...</div></div>
+<p class="lk-tnote" data-ru="Ученик придумывает собственную дилемму и задаёт её тебе. Ты отвечаешь и делаешь одну нарочную ошибку (If I would have...), ученик должен её найти. Напоследок спроси: какая дилемма сегодня была самой трудной?&lt;br&gt;">Учень придумує власну дилему і ставить її тобі. Ти відповідаєш і робиш одну навмисну помилку (If I would have...), учень має її знайти. Наостанок спитай: яка дилема сьогодні була найважча?<br></p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) Would you rather have a nose that glows in the dark or hair that changes colour with your mood?&lt;br&gt;2) I’d rather have hair that changes colour, because if my hair went red, my friends would know I was angry."><b>Зразок відповідей:</b><br>1) Would you rather have a nose that glows in the dark or hair that changes colour with your mood?<br>2) I’d rather have hair that changes colour, because if my hair went red, my friends would know I was angry.</p>
+  </section>
+  <section id="s10" data-stage="homework" data-min="0">
+    <h2><span class="lk-n">10</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote mk-hint" data-ru="Домашка: ученик делает это сам дома. Задай кнопкой «Задать домашкой», задания придут в кабинет ученика с автопроверкой. На следующем уроке ученик зачитывает свой текст про дракона или кота, а ты задаёшь 2 вопроса What would you do if...?">Домашка: учень робить це сам удома. Задай кнопкою «Задати домашкою», завдання прийдуть у кабінет учня з автоперевіркою. На наступному уроці учень зачитує свій текст про дракона чи кота, а ти ставиш 2 питання What would you do if...?</p>
+    <h3 class="lk-sub">Встав правильну форму дієслова.</h3>
+<div class="ty" data-a="lived"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>If I ___ (live) in a castle, I would have a huge library.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="would laugh|’d laugh"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>My friends ___ (laugh) if I came to school in pyjamas.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="could"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>If my cat ___ (can) talk, it would order fish every day.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="’d rather not|would rather not"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>I ___ eat cabbage cake for breakfast. (would rather + not)</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="were|was"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>If we ___ (be) superheroes, we would save the school from boring Mondays.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="have"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>Would you rather ___ (have) a dragon or a hoverboard?</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; lived · would laugh · could · ’d rather not · were · have"><b>Відповіді:</b> lived · would laugh · could · ’d rather not · were · have</p>
+    <h3 class="lk-sub">Обери правильну відповідь за текстом уроку.</h3>
+<div class="ch" data-a="Mr Maybe"><span class="n">1</span><span class="s">Leo’s friends called him ___.</span><span class="o"><button type="button">Mr Yes</button><button type="button">Mr Maybe</button><button type="button">Mr No</button></span></div>
+<div class="ch" data-a="six teddy bears"><span class="n">2</span><span class="s">On Monday Leo had a tea party with ___.</span><span class="o"><button type="button">six teddy bears</button><button type="button">his classmates</button><button type="button">his grandma</button></span></div>
+<div class="ch" data-a="heights"><span class="n">3</span><span class="s">Leo is scared of ___.</span><span class="o"><button type="button">cake</button><button type="button">heights</button><button type="button">dogs</button></span></div>
+<div class="ch" data-a="cabbage"><span class="n">4</span><span class="s">Grandma’s famous cake had ___ in it.</span><span class="o"><button type="button">carrots</button><button type="button">chocolate</button><button type="button">cabbage</button></span></div>
+<div class="ch" data-a="headphones"><span class="n">5</span><span class="s">His friend’s dog chewed Leo’s ___.</span><span class="o"><button type="button">shoes</button><button type="button">homework</button><button type="button">headphones</button></span></div>
+<div class="ch" data-a="second"><span class="n">6</span><span class="s">In the talent show Leo came ___.</span><span class="o"><button type="button">last</button><button type="button">first</button><button type="button">second</button></span></div>
+<p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; Mr Maybe · six teddy bears · heights · cabbage · headphones · second"><b>Відповіді:</b> Mr Maybe · six teddy bears · heights · cabbage · headphones · second</p>
+    <h3 class="lk-sub">Письмо: 50-70 слів.</h3>
+    <div class="qs"><div>Would you rather have a pet dragon or a talking cat? Explain your choice. Use I’d rather... than... and at least two sentences with If I had / If I could..., I would...</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; I’d rather have a talking cat than a pet dragon. A dragon is cool, but if I had one, it would burn my house! If I had a talking cat, it would tell me funny stories and help me with my English homework. If my cat could talk, I would also find out why cats love boxes so much. I think a cat is the safer choice."><b>Зразок відповідей:</b> I’d rather have a talking cat than a pet dragon. A dragon is cool, but if I had one, it would burn my house! If I had a talking cat, it would tell me funny stories and help me with my English homework. If my cat could talk, I would also find out why cats love boxes so much. I think a cat is the safer choice.</p>
+  </section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-teens-would-you-rather", "title": "Would you rather...?", "homework": ["s2", "s3", "s4", "s5", "s8", "s9", "s10"], "hw": {"s2": [{"type": "choice", "instruction": "Match the words with their meanings.", "text": "a dilemma {a situation when you must choose between two things|to stop doing or having something|impossible to see|not afraid to do difficult things|to give something and get something else back}\ninvisible {impossible to see|not afraid to do difficult things|to stop doing or having something|to give something and get something else back|a situation when you must choose between two things}\nto give up {to stop doing or having something|impossible to see|not afraid to do difficult things|a situation when you must choose between two things|to give something and get something else back}\nto swap {to give something and get something else back|to stop doing or having something|a situation when you must choose between two things|impossible to see|not afraid to do difficult things}\nbrave {not afraid to do difficult things|to give something and get something else back|impossible to see|a situation when you must choose between two things|to stop doing or having something}"}, {"type": "gap", "instruction": "Complete with: forever, weird, regret, reason, defend.", "text": "Nobody can live [forever], but it’s fun to imagine.\nMy brother eats pizza with jam. That’s so [weird]!\nThink before you choose, or you might [regret] it later.\nGive me one good [reason] why a cat is better than a dragon.\nBe ready to [defend] your choice in front of the class."}], "s3": [{"type": "choice", "instruction": "Choose the correct option.", "text": "If I {had|have|would have} a pet dragon, I would call it Toast.\nIf my cat could talk, it {would|will|is} complain about its food all day.\nIf I {were|am|would be} invisible, I would follow my cat around all day.\nWhat {would|will|did} you do if you met your favourite singer?\nIf we {could|would|can} fly, we wouldn’t need buses.\nI wouldn’t eat broccoli ice cream even if you {paid|pay|would pay} me a million."}, {"type": "gap", "instruction": "Open the brackets.", "text": "If I [had] (have) a superpower, I would choose time travel.\nIf my dog could talk, it [would ask/’d ask] (ask) for more snacks.\nIf I [were/was] (be) a teacher, I would give no homework on Fridays.\nIf we lived on the Moon, we [wouldn’t need/would not need] (not / need) umbrellas.\nShe [would be/’d be] (be) so happy if she won the school talent show.\nIf you could swap lives with anyone for a day, who [would you choose] (you / choose)?"}], "s4": [{"type": "choice", "instruction": "Choose the correct option.", "text": "I’d rather {eat|eating|to eat} pizza than soup.\nWould you rather {have|having|to have} a dragon or a talking cat?\nI’d rather walk {than|that|then} take the bus.\nSorry, I’d rather {not|don’t|not to} sing in front of everyone.\n{Would|Will|Do} you rather live in a castle or on a boat?"}, {"type": "gap", "instruction": "Переклади англійською.", "text": "Я б краще залишився вдома. → [I’d rather stay at home/I would rather stay at home/I’d rather stay home/I would rather stay home]\nТи б краще мав дракона чи кота? → [Would you rather have a dragon or a cat?]\nЯкби я міг літати, я б літав до школи. → [If I could fly, I would fly to school/If I could fly, I’d fly to school/I would fly to school if I could fly]\nЯ б краще не відповідав. → [I’d rather not answer/I would rather not answer/I’d rather not answer that/I would rather not answer that]"}], "s5": [{"type": "choice", "instruction": "True or False?", "text": "Leo’s friends called him Mr Maybe. {True|False}\nLeo loves high places. {False|True}\nGrandma’s cake was green. {True|False}\nLeo had a whole week to practise for the talent show. {False|True}\nLeo wants to say yes to everything forever. {False|True}"}, {"type": "choice", "instruction": "Choose the best answer.", "text": "Why did Leo start the experiment? {He wanted to see what would happen if he stopped saying no|He wanted to win the talent show|His teacher gave it to him as homework|His sister asked him to do it}\nAt the top of the climbing wall, Leo felt {brave|bored|angry|hungry}\nWhich yes does Leo regret a little? {lending his headphones|the bike ride|eating the cake|the tea party}\nWhat does Leo think now? {It’s good to say yes more often|The experiment was a waste of time|Everyone should say yes forever|Saying no is always better}\nWhat was Leo’s song about? {his grandma’s cabbage cake|his little sister|his friend’s dog|the climbing wall}"}], "s8": [{"type": "choice", "instruction": "Tournament sentences: choose the correct option.", "text": "If I {had|have|would have} a homework robot, I would sleep much more.\nI’d rather have a magic door {than|that|as} a jetpack.\nIf I could stop time, I {would|am|will} sleep for a week.\nWhat would you do if you {had|have|will have} a twin?\nI’d rather {not|not to|don’t} give up pizza."}], "s9": [{"type": "open", "instruction": "Wrap-up: your own dilemma", "text": "Write one new “Would you rather...?” question.\nAnswer it: I’d rather..., because if I..., I would..."}], "s10": [{"type": "gap", "instruction": "Встав правильну форму дієслова.", "text": "If I [lived] (live) in a castle, I would have a huge library.\nMy friends [would laugh/’d laugh] (laugh) if I came to school in pyjamas.\nIf my cat [could] (can) talk, it would order fish every day.\nI [’d rather not/would rather not] eat cabbage cake for breakfast. (would rather + not)\nIf we [were/was] (be) superheroes, we would save the school from boring Mondays.\nWould you rather [have] (have) a dragon or a hoverboard?"}, {"type": "choice", "instruction": "Обери правильну відповідь за текстом уроку.", "text": "Leo’s friends called him {Mr Maybe|Mr Yes|Mr No}.\nOn Monday Leo had a tea party with {six teddy bears|his classmates|his grandma}.\nLeo is scared of {heights|cake|dogs}.\nGrandma’s famous cake had {cabbage|carrots|chocolate} in it.\nHis friend’s dog chewed Leo’s {headphones|shoes|homework}.\nIn the talent show Leo came {second|last|first}."}, {"type": "open", "instruction": "Письмо: 50-70 слів.", "text": "Would you rather have a pet dragon or a talking cat? Explain your choice. Use I’d rather... than... and at least two sentences with If I had / If I could..., I would..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script>
+(function () {
+  var box = document.getElementById('tour'); if (!box) return;
+  var ITEMS = JSON.parse(box.dataset.items);
+  var g = function (id) { return document.getElementById(id); };
+  var Q = g('tQ'), A = g('tA'), B = g('tB'), V = g('tV'), R = g('tRound'), M = g('tMatch'), D = g('tDots'), N = g('tNext');
+  var NAMES = ['Quarter-final', 'Semi-final', 'Final'];
+  var round, next, i, r, m;
+  var mix = function (a) { return a.map(function (x) { return [Math.random(), x]; }).sort(function (p, q) { return p[0] - q[0]; }).map(function (x) { return x[1]; }); };
+  function start() { round = mix(ITEMS.slice()); next = []; i = 0; r = 0; m = 0; D.innerHTML = '<i></i><i></i><i></i><i></i><i></i><i></i><i></i>'; V.textContent = 'Choose one and defend it!'; show(); }
+  function show() {
+    if (i >= round.length) { round = next; next = []; i = 0; r++; }
+    N.disabled = true;
+    if (round.length === 1) {
+      R.textContent = 'Champion'; M.textContent = 'Tournament over';
+      Q.textContent = round[0] + '!'; A.style.display = B.style.display = 'none';
+      V.innerHTML = '<b class="r">The winner is ' + round[0] + '!</b> Now give three ideas: <b>If I had ' + round[0] + ', I would ...</b>';
+      return;
+    }
+    var a = round[i], b = round[i + 1];
+    R.textContent = NAMES[r] || 'Final'; M.textContent = 'Match ' + (i / 2 + 1) + ' of ' + round.length / 2;
+    Q.textContent = a + ' or ' + b + '?';
+    A.textContent = a; B.textContent = b; A.style.display = B.style.display = ''; A.disabled = B.disabled = false;
+    [].forEach.call(D.children, function (d, k) { d.classList.toggle('c', k === m); });
+  }
+  function pick(w, l) {
+    next.push(w); D.children[m].className = 'r'; m++; i += 2;
+    A.disabled = B.disabled = true; N.disabled = false;
+    V.innerHTML = '<b class="r">' + w + ' wins!</b> Defend it: <b>I’d rather have ' + w + ' than ' + l + ', because if I had ' + w + ', I would ...</b>';
+  }
+  A.onclick = function () { pick(A.textContent, B.textContent); };
+  B.onclick = function () { pick(B.textContent, A.textContent); };
+  N.onclick = show; g('tReset').onclick = start;
+  start();
+})();
+</script>
+<script src="/game-lessons/kit.js" defer></script>
+</body>
+</html>
