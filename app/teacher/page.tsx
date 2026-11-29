@@ -120,6 +120,8 @@ export default function TeacherToday() {
         </section>
       )}
 
+      <OverdueHomework />
+
       {(() => {
         const bd = data.students.map((s) => ({ s, b: birthdayInfo(s.profile?.birthday) })).filter((x) => x.b && x.b.days <= 7).sort((a, b) => a.b!.days - b.b!.days);
         return bd.length ? (
@@ -147,5 +149,42 @@ export default function TeacherToday() {
         </section>
       )}
     </div>
+  );
+}
+
+// Прострочена домашка: список і одна кнопка «Нагадати всім» (новий термін +3 дні, учень отримує повідомлення)
+function OverdueHomework() {
+  const t = useT();
+  const { data, updateHomework } = useTeacher();
+  const [state, setState] = useState<'idle' | 'busy' | 'sent'>('idle');
+  const demoIds = new Set(data.students.filter((s) => isDemo(s)).map((s) => s.id));
+  const late = data.homework.filter((h) => h.status === 'assigned' && h.due && new Date(h.due) < new Date() && !demoIds.has(h.studentId));
+  if (!late.length && state !== 'sent') return null;
+  const remind = async () => {
+    setState('busy');
+    const d = new Date(Date.now() + 3 * 86400000); d.setHours(20, 0, 0, 0);
+    const due = d.toISOString();
+    for (const h of late) {
+      updateHomework(h.id, { due, status: 'assigned' });
+      await fetch('/api/teacher', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'resendHomework', p: { id: h.id, due } }) }).catch(() => {});
+    }
+    setState('sent');
+  };
+  if (state === 'sent') return <section className="t-card"><p className="t-pos" role="status">{t({ uk: 'Нагадали учням. Новий термін: +3 дні.', ru: 'Напомнили ученикам. Новый срок: +3 дня.', en: 'Students reminded. New due date: +3 days.' })}</p></section>;
+  return (
+    <section className="t-card t-card--warn">
+      <h2><Icon id="d-bolt" />{t({ uk: 'Прострочена домашка', ru: 'Просроченная домашка', en: 'Overdue homework' })} · {late.length}</h2>
+      {late.map((h) => {
+        const st = data.students.find((s) => s.id === h.studentId);
+        return (
+          <Link key={h.id} href={`/teacher/students/${h.studentId}?tab=hw`} className="t-row-link">
+            <span><span className={`t-dot t-dot--${st?.color ?? 'lime'}`} />{st?.name ?? t({ uk: 'Учень', ru: 'Ученик', en: 'Student' })} · {h.title}</span>
+          </Link>
+        );
+      })}
+      <button type="button" className="mu-btn mu-btn--lime t-btn-sm" style={{ marginTop: 10 }} disabled={state === 'busy'} onClick={remind}>
+        {t({ uk: 'Нагадати всім (+3 дні)', ru: 'Напомнить всем (+3 дня)', en: 'Remind everyone (+3 days)' })}
+      </button>
+    </section>
   );
 }
