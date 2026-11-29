@@ -110,5 +110,15 @@ const COVERS: Record<string, string> = {
   'lib-r-school-podcast': '1776690329305-fb4141bd528a',
   'lib-r-slow-mornings': '1566736132369-5c606c753d17',
   'lib-r-repair-culture': '1676531443468-0e2b5a57e48f',
+  'lib-kids-silly-monster': '1744608257868-b3a034a85d22',
+  'lib-kids-pirate-treasure': '1691404819847-dab7d769aca7',
+  'lib-kids-funny-jobs': '1630613621806-653ebc93ec17',
+  'lib-kids-party-disaster': '1504196606672-aef5c9cefc92',
+  'lib-teens-would-you-rather': '1758526213969-61068ad19a8c',
+  'lib-teens-embarrassing-moments': '1524069290683-0457abfe42c3',
+  'lib-teens-life-hacks': '1752652015907-a9279a9ddbac',
+  'lib-adults-pet-peeves': '1575653201009-1d9552cbc12e',
+  'lib-adults-guilty-pleasures': '1765294661150-130e24807964',
+  'lib-adults-unpopular-opinions': '1760623681430-9224e69d9683',
 };
 export const coverOf = (id: string, w = 640) => (COVERS[id] ? `https://images.unsplash.com/photo-${COVERS[id]}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 0.56)}&q=70` : null);
