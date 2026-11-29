@@ -9,6 +9,8 @@ import SiteFooter from '@/components/SiteFooter';
 import { SKILLS, getSkill, LEVELS_ALL, type Level } from '@/lib/skills';
 import { catalog } from '@/lib/catalog';
 import { tr } from '@/lib/i18n-server';
+import SeoGuide from '@/components/SeoGuide';
+import { guideFor } from '@/lib/seo-guides';
 
 export function generateMetadata({ params, searchParams }: { params: { skill: string }; searchParams: { level?: string } }): Metadata {
   const s = getSkill(params.skill);
@@ -26,6 +28,8 @@ export function generateMetadata({ params, searchParams }: { params: { skill: st
     };
   }
   return {
+    // НМТ: головна сторінка під запити «НМТ англійська» це /nmt/english, цей список не конкурує з нею
+    ...(s.id === 'nmt' ? { robots: { index: false, follow: true } } : {}),
     title: `${t(s.label)}${lv}: ${t({ uk: 'англійська онлайн', ru: 'английский онлайн', en: 'English online' })} | Murly`,
     description: t(s.text),
     alternates: alt(`/learn/${s.id}`),
@@ -89,6 +93,7 @@ export default function SkillPage({ params, searchParams }: { params: { skill: s
           )) : <p className="t-empty">{t({ uk: 'Для цього рівня матеріали ще готуються.', ru: 'Для этого уровня материалы ещё готовятся.', en: 'Materials for this level are coming soon.' })}</p>}
         </div>
       </section>
+      {s.id === 'listening' && level && (() => { const g = guideFor(`listening:${level}`, t.lang); return g ? <section className="mu-section" style={{ paddingTop: 0 }}><div className="mu-container" style={{ maxWidth: 820 }}><SeoGuide g={g} lang={t.lang} /></div></section> : null; })()}
       <SiteFooter />
       <Stickers />
     </>
