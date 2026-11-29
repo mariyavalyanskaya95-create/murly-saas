@@ -22,7 +22,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: `${(p.seoTitle ?? p.title)[l]} | Murly`,
     description: p.description[l],
     keywords: p.keywords[l],
-    alternates: { canonical: l === 'ru' ? `${path}?lang=ru` : path, languages: { 'uk-UA': path, 'ru-UA': `${path}?lang=ru`, 'x-default': path } },
+    // ця стаття дублює запит «таблиця неправильних дієслів»: головна сторінка під нього /irregular-verbs
+    alternates: p.slug === 'tablycya-nepravylnyh-diyesliv'
+      ? { canonical: l === 'ru' ? '/irregular-verbs?lang=ru' : '/irregular-verbs' }
+      : { canonical: l === 'ru' ? `${path}?lang=ru` : path, languages: { 'uk-UA': path, 'ru-UA': `${path}?lang=ru`, 'x-default': path } },
     openGraph: { type: 'article', title: p.title[l], description: p.description[l], publishedTime: p.date },
   };
 }
