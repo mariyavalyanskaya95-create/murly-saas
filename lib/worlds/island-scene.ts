@@ -79,6 +79,8 @@ function tagMesh(name: string, price: number, w = 0.5) {
   return m;
 }
 const menuPrice = (id: string) => CAFE_MENU.find((x) => x.id === id) ?? PRODUCTS.find((x) => x.id === id);
+// меню на дошці: ціни беремо з тих самих даних, що й у грі (щоб дошка не розходилася з касою)
+const boardLines = (rows: [string, string][]) => rows.map(([id, name]) => { const it = menuPrice(id); return it ? `${name}|${it.price}` : name; });
 function sign(text: string, bg = '#1A1A1A', fg = '#FFFFFF', w = 4) {
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
   const x = cv.getContext('2d')!;
@@ -1391,7 +1393,7 @@ export class IslandScene {
     }
     if (id === 'cafe') {
       this.wallpaper(g, wallpaperTex('dots', '#FFE3EE', '#FF8FB8'), W, D);
-      this.art(g, chalkTex('MENU', ['Sandwich|3', 'Hot chocolate|2', 'Lemonade|2', 'Tea|1', 'Cookie|1']), 2.2, 1.65, -2.3, 2.05, BZ);
+      this.art(g, chalkTex('MENU', boardLines([['cafe-cocoa', 'Hot chocolate'], ['cafe-latte', 'Coffee'], ['cafe-tea', 'Tea'], ['cafe-shake', 'Milkshake'], ['cafe-cupcake', 'Cupcake']])), 2.2, 1.65, -2.3, 2.05, BZ);
       this.art(g, posterTex({ title: 'CAT CAFE', lines: ['Fresh every day'], bg: '#FFE0EA', icons: [['cup', '#FFFFFF'], ['cat', '#F4A340']] }), 1.5, 2.0, 2.3, 2.0, BZ);
       this.art(g, neonTex('COFFEE', '#FF7EB6'), 1.9, 0.6, LX, 3.05, 3.0, R);
       this.art(g, graffitiTex('YUM!', ['#F76AA8', '#FFC53D', '#30A46C']), 5.2, 1.95, LX, 2.3, -1.4, R);
@@ -1409,7 +1411,7 @@ export class IslandScene {
     if (id === 'bakery') {
       this.wallpaper(g, wallpaperTex('stripes', '#FFF1CC', '#FFD36E'), W, D);
       this.art(g, posterTex({ title: 'FRESH BREAD', lines: ['Every morning'], bg: '#F3D27A', icons: [['bread', '#C68A4A'], ['bread', '#E8B46A']] }), 1.5, 2.0, -1.1, 2.0, BZ);
-      this.art(g, chalkTex('TODAY', ['Chocolate cake|5', 'Cupcake|2', 'Bread|1', 'Cookies|1']), 2.0, 1.5, 1.6, 2.05, BZ);
+      this.art(g, chalkTex('TODAY', boardLines([['cafe-choccake', 'Chocolate cake'], ['cafe-cupcake', 'Cupcake'], ['bread', 'Bread'], ['croissant', 'Croissant'], ['cafe-cinnamon', 'Cinnamon bun']])), 2.0, 1.5, 1.6, 2.05, BZ);
       this.art(g, graffitiTex('YUMMY', ['#F5862D', '#F76AA8', '#7A4E25']), 5.2, 1.95, LX, 2.3, -1.4, R);
       this.goods(g, 2.6, 4.2, -4.85, [1.15], ['#C68A4A', '#E8B46A', '#8B5E34'], 'bread');
       this.lamps(g, [-1.5, 1.5], -2.6, '#F5862D');
@@ -1420,7 +1422,9 @@ export class IslandScene {
       this.art(g, graffitiTex('FASHION', ['#F76AA8', '#7C66DC', '#30A46C']), 5.2, 1.95, LX, 2.3, -2.6, R);
       const mir = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.9), new THREE.MeshStandardMaterial({ color: '#DCEFFA', roughness: 0.05, metalness: 0.3 })); mir.position.set(LX + 0.02, 1.2, 0.6); mir.rotation.y = R; g.add(mir);
       const fr = box(0.06, 2.05, 1.15, '#FFC53D'); fr.position.set(LX - 0.01, 1.2, 0.6); g.add(fr);
-      [[-4.8, -4.6], [-3.6, -4.6], [-2.4, -4.6], [3.4, -4.6], [4.6, -4.6], [5.4, 0.4]].forEach(([x, z], i) => { const sh = box(0.32, 0.4, 0.06, ['#F76AA8', '#3E7BFA', '#FFC53D', '#30A46C', '#7C66DC', '#E5484D'][i]); sh.position.set(x, 1.25, z + 0.2); g.add(sh); });
+      // одяг на вішаках з цінниками (ціни з магазину STYLE)
+      [[-4.8, -4.6], [-3.6, -4.6], [-2.4, -4.6], [3.4, -4.6], [4.6, -4.6], [5.4, 0.4]].forEach(([x, z], i) => { const sh = box(0.32, 0.4, 0.06, ['#F76AA8', '#3E7BFA', '#FFC53D', '#30A46C', '#7C66DC', '#E5484D'][i]); sh.position.set(x, 1.25, z + 0.2); g.add(sh);
+        const it = STYLE.find((q) => q.id === ['top-hoodie', 'top-jumper', 'top-jacket', 'top-stripes', 'top-fluffy', 'top-sporty'][i]); if (it) { const tg = new THREE.Sprite(new THREE.SpriteMaterial({ map: priceTag(it.en, it.price) })); tg.scale.set(0.6, 0.24, 1); tg.position.set(x, 0.85, z + 0.3); g.add(tg); } });
       this.lamps(g, [-1, 1], -2.6, '#30A46C');
     }
     if (id.startsWith('house')) {
