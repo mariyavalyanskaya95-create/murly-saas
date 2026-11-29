@@ -16,9 +16,10 @@ import { ADDRS, DESTS, HAIR_COLOURS, PROFS, STARTER, STYLE, STYLE_COLOURS, profL
 import { ICE, ICE_TOP, errandTask, iceOrder, keeperQuestion, lostTask, timeWords, type LostTask } from '@/lib/worlds/island-data';
 import { BADGES, CAFE_DRINK, CAFE_FOOD, CLOTHES, COLOURS, FISH, FLAVOURS, FRUIT, FUR, FURN, MISSIONS, RIDDLES, SHOP, START, TALKS, TOPPINGS, cafeOrder, cakeOrder, catchFish, dailyFor, deliveryTask, dressOrder, fruitOrder, single, taxiTask, todayKey, type Addr, type Cat, type RoomItem, type Save, type ShopItem } from '@/lib/worlds/island-data';
 import type { IslandScene } from '@/lib/worlds/island-scene';
+import { LIFE0, STORIES, TOPICS, WISHES, WORDS_TOTAL, evMatch, pickWishes, storyOf, wishOf, wordInfo, type Life, type Topic } from '@/lib/worlds/island-life';
 import type { Spot } from '@/lib/worlds/island-data';
 
-type Panel = null | 'post' | 'cafe' | 'market' | 'store' | 'home' | 'help' | 'npc' | 'jobs' | 'bakery' | 'boutique' | 'taxi' | 'pier' | 'today' | 'icecream' | 'board' | 'errand' | 'keeper' | 'style' | 'career' | 'dialog' | 'fridge' | 'cook' | 'bag' | 'friend' | 'acts' | 'choose' | 'book' | 'wordgame' | 'garden' | 'skills' | 'joke' | 'nice' | 'rps' | 'school' | 'online' | 'chat' | 'shelf' | 'checkout' | 'tradenpc' | 'tradeplayer' | 'rooms' | 'salon';
+type Panel = null | 'post' | 'cafe' | 'market' | 'store' | 'home' | 'help' | 'npc' | 'jobs' | 'bakery' | 'boutique' | 'taxi' | 'pier' | 'today' | 'icecream' | 'board' | 'errand' | 'keeper' | 'style' | 'career' | 'dialog' | 'fridge' | 'cook' | 'bag' | 'friend' | 'acts' | 'choose' | 'book' | 'wordgame' | 'garden' | 'skills' | 'joke' | 'nice' | 'rps' | 'school' | 'online' | 'chat' | 'shelf' | 'checkout' | 'tradenpc' | 'tradeplayer' | 'rooms' | 'salon' | 'life';
 type Tab = Cat | 'Furniture';
 const LS = 'murly-island-v1';
 const GUEST_COINS = 60;
@@ -63,6 +64,7 @@ export default function IslandGame() {
   const [hairJob, setHairJob] = useState<null | { who: string; text: string; want: string; opts: string[] }>(null);
   const [order, setOrder] = useState<null | { q: string; opts: string[]; ok: string; tip: string; done: string; run: () => void; wrong: string | null }>(null);
   const [menu, setMenu] = useState<null | 'me' | 'friends'>(null); const [justBought, setJustBought] = useState<string | null>(null);
+  const [lifeTab, setLifeTab] = useState<'wishes' | 'stories' | 'words'>('wishes'); const [wordTopic, setWordTopic] = useState<Topic | 'all'>('all');
   const restored = useRef(false); const loaded = useRef(false); const [loadedN, setLoadedN] = useState(0);
   const [needs, setNeeds] = useState({ food: 80, energy: 80, fun: 80 });
   const needsRef = useRef(needs); needsRef.current = needs;
@@ -197,6 +199,7 @@ export default function IslandGame() {
       persist({ ...saveRef.current, owned: [...saveRef.current.owned, it.id] });
     }
     sfx.coin(); say(`You bought a ${it.en}!`); flash(`You bought: ${it.en}!`);
+    if (!it.id.startsWith('groceries-')) lifeEv(it.id.startsWith('pet-') ? `buy:pet:${it.id}` : `buy:item:${it.id}`);
     if (saveRef.current.goal?.id === it.id) window.setTimeout(() => persist({ ...saveRef.current, goal: null }), 50);
     return true;
   };
@@ -210,7 +213,7 @@ export default function IslandGame() {
       d = { ...d, prog: { ...d.prog, [job]: (d.prog[job] ?? 0) + 1 } };
       if (!d.paid && d.ids.every((id) => (d.prog[id] ?? 0) >= (MISSIONS.find((m) => m.id === id)?.n ?? 2))) { d.paid = true; bonus = true; }
     }
-    persist({ ...s, ...extra, jobs, daily: d });
+    persist({ ...s, ...extra, jobs, daily: d }); lifeEv(`job:${job}`);
     n = Math.min(15, Math.round(n * 1.5));
     const prof = PROFS.find((p) => p.id === s.prof);
     let lvlUp: string | null = null;
@@ -351,7 +354,7 @@ export default function IslandGame() {
     if (s.id === 'home') setPanel('home');
   }, [near, delivery, cafe, fruit, cake, dress, taxi, words, errand, lost, ice, clock]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.code === 'KeyQ' && !panel) sc.current?.dance(); if (e.code === 'KeyM') setPanel((p) => (p === 'jobs' ? null : 'jobs')); if (e.code === 'KeyE' || e.code === 'Enter') { if (!panel) act(); } if (e.code === 'Escape') setPanel(null); };
+    const k = (e: KeyboardEvent) => { if (e.code === 'KeyQ' && !panel) { sc.current?.dance(); lifeEv('emote:dance'); } if (e.code === 'KeyM') setPanel((p) => (p === 'jobs' ? null : 'jobs')); if (e.code === 'KeyE' || e.code === 'Enter') { if (!panel) act(); } if (e.code === 'Escape') setPanel(null); };
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   }, [act, panel]);
 
@@ -436,14 +439,71 @@ export default function IslandGame() {
     say(`You are a ${p.en} now!`); flash(`New job: ${p.en}! You get +2 coins for every ${p.en.toLowerCase()} job.`);
   };
   const styleOwned = (id: string) => STARTER.includes(id) || save.owned.includes(id) || (STYLE.find((x) => x.id === id)?.price ?? 1) === 0;
-  const wearStyle = (id: string) => { const part = id.split('-')[0] as StylePart; persist({ ...saveRef.current, outfit: { ...saveRef.current.outfit, [part]: id } }); };
+  const wearStyle = (id: string) => { const part = id.split('-')[0] as StylePart; persist({ ...saveRef.current, outfit: { ...saveRef.current.outfit, [part]: id } }); lifeEv(`wear:${part}`); };
   const colourKey: Record<string, keyof Save['outfit']> = { hair: 'hairC', top: 'topC', bottom: 'bottomC', shoes: 'shoesC' };
   // ---- як у Sims: потреби й дії ----
   const clamp = (v: number) => Math.max(0, Math.min(100, v));
   const addNeeds = (d: { food?: number; energy?: number; fun?: number }) => setNeeds((n) => ({ food: clamp(n.food + (d.food ?? 0)), energy: clamp(n.energy + (d.energy ?? 0)), fun: clamp(n.fun + (d.fun ?? 0)) }));
   const tell = (text: string) => { setCaption(text); say(text); };
-  const doUse = (kind: string, m?: { x: number; z: number; y: number; rot: number }) => {
+  // ---- як у Sims: бажання, історії, словничок ----
+  const lifeOf = (s: Save): Life => ({ ...LIFE0, ...(s.life ?? {}) });
+  const homeKinds = () => new Set(Object.values(sc.current?.useMeta ?? {}).filter((m) => m.room === 'home').map((m) => m.kind));
+  const addWords = (list: string[]) => {
+    const s0 = saveRef.current; const L = lifeOf(s0); const fresh = list.filter((w) => w && !L.words[w]); if (!fresh.length) return;
+    const words = { ...L.words }; fresh.forEach((w) => { words[w] = Date.now(); });
+    persist({ ...s0, life: { ...L, words } });
+    const wi = wordInfo(fresh[0]); window.setTimeout(() => flash(`New word: ${wi.en}${wi.uk ? ` (${wi.uk})` : ''}`), 900);
+  };
+  // подія з гри: перевіряємо бажання й крок історії (після поточного збереження, щоб нічого не перезаписати)
+  const lifeEv = (...evs: string[]) => { window.setTimeout(() => lifeNow(evs), 40); };
+  const lifeNow = (evs: string[]) => {
+    const s0 = saveRef.current; const L = lifeOf(s0); const hit = (want: string[]) => want.some((w) => evs.some((e) => evMatch(w, e)));
+    let coins = 0; const why: string[] = []; const words: string[] = []; let changed = false; let wishes = [...L.wishes]; let done = L.done; let story = L.story ?? null; let stories = L.stories; let owned = s0.owned;
+    const got = wishes.map(wishOf).filter((w): w is NonNullable<typeof w> => !!w && hit(w.ev));
+    if (got.length) {
+      got.forEach((w) => { coins += w.coins; words.push(w.word); });
+      const left = wishes.filter((id) => !got.some((w) => w.id === id));
+      wishes = pickWishes(left, 3, needsRef.current, homeKinds(), !!s0.pet, got.map((w) => w.id));
+      done += got.length; changed = true; why.push(`Wish come true: ${got[0].en.replace(/^I (want|need) (to )?/, '').replace(/\.$/, '')}`);
+      addNeeds({ fun: 12, ...(got[0].need && got[0].need !== 'fun' ? { [got[0].need]: 10 } : {}) });
+      sc.current?.bubble('Yay!'); say(`Yay! ${got[0].en.replace(/^I want to /, 'I wanted to ').replace(/^I need /, 'I needed ')}`); sfx.coin();
+    }
+    const st = story ? storyOf(story.id) : null;
+    if (st && story) {
+      const step = st.steps[story.step];
+      if (step && hit(step.ev)) {
+        words.push(step.word); changed = true; const next = story.step + 1;
+        if (next >= st.steps.length) {
+          coins += st.coins; stories = [...new Set([...stories, st.id])]; story = null; why.push(`Story finished: ${st.en}`);
+          if (st.gift && !owned.includes(st.gift.id)) { owned = [...owned, st.gift.id]; window.setTimeout(() => flash(`A present for you: ${st.gift!.en}! Find it in My look.`), 2600); }
+          window.setTimeout(() => { say(st.end); setCaption(st.end); }, 1200);
+        } else { story = { id: st.id, step: next }; window.setTimeout(() => { flash(`${st.en}: step ${next + 1} of ${st.steps.length}. ${st.steps[next].en}`); say(`Well done! Now: ${st.steps[next].en}`); }, 1400); coins += 1; }
+      }
+    }
+    if (!changed) return;
+    const w2 = { ...L.words }; const fresh = words.filter((w) => !w2[w]); fresh.forEach((w) => { w2[w] = Date.now(); });
+    persist({ ...saveRef.current, owned, life: { ...L, wishes, done, story, stories, words: w2 } });
+    if (coins > 0) void earn(coins, why.join(' · ') || 'Well done!');
+    if (fresh.length) { const wi = wordInfo(fresh[0]); window.setTimeout(() => flash(`New word: ${wi.en}${wi.uk ? ` (${wi.uk})` : ''}`), 3400); }
+  };
+  const rerollWish = (id: string) => { const s0 = saveRef.current; const L = lifeOf(s0); const left = L.wishes.filter((x) => x !== id); persist({ ...s0, life: { ...L, wishes: pickWishes(left, 3, needsRef.current, homeKinds(), !!s0.pet, [id]) } }); sfx.pick(); };
+  const startStory = (id: string) => { const st = storyOf(id); if (!st) return; const s0 = saveRef.current; persist({ ...s0, life: { ...lifeOf(s0), story: { id, step: 0 } } }); setPanel(null); tell(`${st.intro} First: ${st.steps[0].en}`); };
+  const stopStory = () => { const s0 = saveRef.current; persist({ ...s0, life: { ...lifeOf(s0), story: null } }); };
+  const toggleNames = () => { const s0 = saveRef.current; const L = lifeOf(s0); const on = !L.names; persist({ ...s0, life: { ...L, names: on } }); sc.current?.setNames(on); flash(on ? 'Names are on. Walk near things to see their English names.' : 'Names are off.'); };
+  const picSrc = (pic?: string) => { if (!pic) return ''; const [k, v] = [pic.slice(0, 1), pic.slice(2)]; return k === 'k' ? `/worlds/kenney/t/${v}.png` : thumbs[v] ?? ''; };
+  const wantPics = (pics: (string | undefined)[]) => wantThumbs(pics.filter((p): p is string => !!p && !p.startsWith('k:')).map((p) => p.slice(2)));
+  const life = lifeOf(save);
+  useEffect(() => {
+    if (!ready || !loaded.current) return;
+    const id = window.setTimeout(() => { const s0 = saveRef.current; const L = lifeOf(s0); if (L.wishes.length >= 3) return; persist({ ...s0, life: { ...L, wishes: pickWishes(L.wishes.filter((x) => !!wishOf(x)), 3, needsRef.current, homeKinds(), !!s0.pet) } }); }, 2500);
+    return () => window.clearTimeout(id);
+  }, [ready, loadedN, life.wishes.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ready) sc.current?.setNames(!!life.names); }, [ready, life.names]);
+  useEffect(() => { wantPics(life.wishes.map((id) => wishOf(id)?.pic)); }, [life.wishes.join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (panel === 'life' && lifeTab === 'words') wantPics(Object.keys(life.words).map((w) => wordInfo(w).pic)); }, [panel, lifeTab]); // eslint-disable-line react-hooks/exhaustive-deps
+  const doUse = (kind: string, m?: { x: number; z: number; y: number; rot: number; name?: string }) => {
     const a = ACT[kind]; const sx = sc.current;
+    lifeEv(`use:${kind}`); if (m?.name) addWords([m.name]);
     if (kind === 'fridge') { setPanel('fridge'); tell("Let's see what's in the fridge."); return; }
     if (kind === 'cook') { setDish(null); setPanel('cook'); tell("Let's cook! Put food in the pan."); return; }
     if (kind === 'mirror' || kind === 'wardrobe') { setPanel('style'); return; }
@@ -507,7 +567,7 @@ export default function IslandGame() {
     upd(); const id = window.setInterval(upd, 10000); return () => window.clearInterval(id);
   }, [ready, save.garden, save.yard]);
   const gardenDo = (i: number, op: 'plant' | 'water' | 'harvest', crop?: string) => {
-    const g = [...plots]; const p = g[i];
+    const g = [...plots]; const p = g[i]; lifeEv(`garden:${op}`);
     if (op === 'plant' && crop) { g[i] = { crop, at: Date.now() }; tell(`I'm planting ${CROPS.find((c) => c.id === crop)?.en} seeds.`); sc.current?.bubble('Grow!'); }
     if (op === 'water' && p) { g[i] = { ...p, water: true }; tell("I'm watering the plants. Now they will grow faster!"); sc.current?.bubble('Splash!'); }
     if (op === 'harvest' && p) { g[i] = null; const b = { ...(saveRef.current.bag ?? {}) }; b[p.crop] = (b[p.crop] ?? 0) + 2; persist({ ...saveRef.current, garden: g, bag: b }); addSkill('garden'); sfx.coin(); tell(`I'm picking ${CROPS.find((c) => c.id === p.crop)?.en}. They are in my bag!`); return; }
@@ -549,7 +609,7 @@ export default function IslandGame() {
   const eat = (id: string, fromBag = false) => {
     const f = foodOf(id); if (!f) return;
     if (fromBag) { const b = { ...(saveRef.current.bag ?? {}) }; if (!b[id]) return; b[id] -= 1; if (!b[id]) delete b[id]; persist({ ...saveRef.current, bag: b }); }
-    addNeeds({ food: f.food, fun: f.fun }); sfx.coin(); sc.current?.bubble('Yum!'); tell(`I'm eating ${f.a ? `${f.a} ${f.en}` : f.en}. Delicious!`);
+    addNeeds({ food: f.food, fun: f.fun }); sfx.coin(); sc.current?.bubble('Yum!'); tell(`I'm eating ${f.a ? `${f.a} ${f.en}` : f.en}. Delicious!`); lifeEv(`eat:${id}`);
   };
   const toBag = (id: string) => { const b = { ...(saveRef.current.bag ?? {}) }; b[id] = (b[id] ?? 0) + 1; persist({ ...saveRef.current, bag: b }); sfx.pick(); const f = foodOf(id); flash(`${f?.en ?? id} is in your bag now.`); };
   // вітрина кафе й пекарні: картинка, ціна, «Buy» (у сумку)
@@ -610,7 +670,7 @@ export default function IslandGame() {
   const fp = save.friends?.[npcName] ?? 0; const fl = friendLevel(fp);
   const addFriend = (who: string, n: number, why: string) => {
     const s0 = saveRef.current; const before = friendLevel(s0.friends?.[who] ?? 0); const v = (s0.friends?.[who] ?? 0) + n; const after = friendLevel(v);
-    persist({ ...s0, friends: { ...(s0.friends ?? {}), [who]: v } }); flash(why);
+    persist({ ...s0, friends: { ...(s0.friends ?? {}), [who]: v } }); flash(why); lifeEv('friend');
     if (after.i > before.i) { say(`${who} is your ${after.en.toLowerCase()} now!`); flash(`${who} is now your ${after.en}!`); void earn(3, `New level of friendship with ${who}`); }
   };
   const friendAct = (kind: 'dance' | 'five' | 'follow' | 'hug') => {
@@ -629,14 +689,14 @@ export default function IslandGame() {
   const jokeDone = () => { if (!joke || npcI === null) return; setJoke({ ...joke, shown: true }); say(joke.a); sc.current?.npcBubble(npcI, 'Ha ha ha!'); addFriend(npcName, 1, `${npcName} is laughing!`); addSkill('friend'); addNeeds({ fun: 10 }); };
   const saySomethingNice = (c: string) => { if (npcI === null) return; say(c); sc.current?.bubble(c.length > 16 ? 'You are great!' : c); sc.current?.npcBubble(npcI, 'Thank you!'); addFriend(npcName, 1, `${npcName} smiles at you.`); addSkill('friend'); setPanel(null); };
   const playRps = (me: string) => { if (npcI === null) return; const them = RPS[Math.floor(Math.random() * 3)]; const win = (me === 'rock' && them === 'scissors') || (me === 'paper' && them === 'rock') || (me === 'scissors' && them === 'paper'); const res = me === them ? "It's a draw!" : win ? 'You win!' : `${npcName} wins!`; setRps({ me, them, res }); say(`Rock, paper, scissors! ${res}`); sc.current?.npcBubble(npcI, them[0].toUpperCase() + them.slice(1) + '!'); addNeeds({ fun: 8 }); if (!rps) { addFriend(npcName, 1, `You played a game with ${npcName}.`); addSkill('friend'); } };
-  const petAct = (kind: 'pet' | 'feed' | 'ball') => { const sx = sc.current; if (!sx || !save.pet) return; const nm = save.petName || 'my pet'; sx.petTrick(); sx.bubble(kind === 'pet' ? 'Good boy!' : kind === 'feed' ? 'Yummy!' : 'Fetch!'); tell(kind === 'pet' ? `I'm stroking ${nm}. ${nm === 'my pet' ? 'It' : nm} looks so happy!` : kind === 'feed' ? `I'm feeding ${nm}.` : `I'm playing ball with ${nm}. Fetch!`); addNeeds({ fun: kind === 'ball' ? 20 : 10 }); setPanel(null); };
+  const petAct = (kind: 'pet' | 'feed' | 'ball') => { const sx = sc.current; if (!sx || !save.pet) return; lifeEv(`pet:${kind}`); const nm = save.petName || 'my pet'; sx.petTrick(); sx.bubble(kind === 'pet' ? 'Good boy!' : kind === 'feed' ? 'Yummy!' : 'Fetch!'); tell(kind === 'pet' ? `I'm stroking ${nm}. ${nm === 'my pet' ? 'It' : nm} looks so happy!` : kind === 'feed' ? `I'm feeding ${nm}.` : `I'm playing ball with ${nm}. Fetch!`); addNeeds({ fun: kind === 'ball' ? 20 : 10 }); setPanel(null); };
   const giveGift = (id: string) => {
     if (npcI === null) return; const f = foodOf(id); if (!f || !takeItem(id)) return; sc.current?.npcBubble(npcI, 'Thank you!'); tell(`I'm giving ${npcName} ${f.a ? `${f.a} ${f.en}` : f.en}.`);
     setTimeout(() => addFriend(npcName, 2, `${npcName} loves your present!`), 50); setGiveMode(false); setPanel(null);
   };
   const emote = (id: string) => {
     const e = EMOTES.find((x) => x.id === id); const sx = sc.current; if (!e || !sx) return;
-    sx.bubble(e.bubble); tell(e.say); net.current?.send('say', { text: e.bubble });
+    sx.bubble(e.bubble); tell(e.say); net.current?.send('say', { text: e.bubble }); lifeEv(`emote:${id}`);
     if (id === 'dance') { sx.dance(); net.current?.send('dance', {}); }
     if (id === 'sit') sx.setPose('sit', { x: sx.heroPos.x, z: sx.heroPos.z, y: 0.12, rot: sx.heroRot });
     if (id === 'wave' || id === 'love') sx.jump();
@@ -755,6 +815,7 @@ export default function IslandGame() {
       const s0 = saveRef.current; const pt = { ...(s0.pantry ?? STARTER_PANTRY) }; Object.entries(cart).forEach(([k, n]) => { pt[k] = (pt[k] ?? 0) + n; });
       persist({ ...s0, owned: s0.owned.filter((x) => !x.startsWith('groceries-')), pantry: pt }); setBasket2({}); setPanel(null);
       say('Thank you! Have a nice day!'); tell(`I bought ${basketCount} things at the supermarket. They are in my fridge at home now.`); addSkill('cook');
+      const ks = Object.keys(cart); lifeEv(...ks.map((k) => `shop:${k}`)); addWords(ks.map((k) => productOf(k)?.en ?? k));
     }
   };
   const setPantry = (pt: Record<string, number>) => persist({ ...saveRef.current, pantry: pt });
@@ -765,9 +826,9 @@ export default function IslandGame() {
     if (!pan.length) return; const r = cookResult(pan); const sx = sc.current;
     if (sx) { sx.setPose('use', { x: sx.heroPos.x, z: sx.heroPos.z, y: 0, rot: sx.heroRot }); sx.bubble('Sizzle!'); }
     tell(`I'm cooking ${r.en}!`); setPanel(null); const used = pan; setPan([]);
-    window.setTimeout(() => { sc.current?.setPose(null); sc.current?.bubble('Ready!'); holdItem(`dish:${r.id}`); tell(`I made ${r.en} with ${used.map((u) => productOf(u)?.en ?? u).join(', ')}. Yum!`); addSkill('cook'); if (r.id !== 'mystery') { const n = (saveRef.current.jobs.cook ?? 0) + 1; persist({ ...saveRef.current, jobs: { ...saveRef.current.jobs, cook: n } }); if (n <= 30) void earn(1, `You cooked ${r.en}!`); } }, 3500);
+    window.setTimeout(() => { sc.current?.setPose(null); sc.current?.bubble('Ready!'); holdItem(`dish:${r.id}`); lifeEv(`cook:${r.id}`); tell(`I made ${r.en} with ${used.map((u) => productOf(u)?.en ?? u).join(', ')}. Yum!`); addSkill('cook'); if (r.id !== 'mystery') { const n = (saveRef.current.jobs.cook ?? 0) + 1; persist({ ...saveRef.current, jobs: { ...saveRef.current.jobs, cook: n } }); if (n <= 30) void earn(1, `You cooked ${r.en}!`); } }, 3500);
   };
-  const eatHeld = () => { if (!held) return; const f = foodOf(held); if (!f) return; addNeeds({ food: f.food, fun: f.fun }); sc.current?.bubble('Yum!'); tell(`I'm eating ${f.a ? f.a + ' ' : ''}${f.en}. Delicious!`); holdItem(null); };
+  const eatHeld = () => { if (!held) return; const f = foodOf(held); if (!f) return; addNeeds({ food: f.food, fun: f.fun }); sc.current?.bubble('Yum!'); tell(`I'm eating ${f.a ? f.a + ' ' : ''}${f.en}. Delicious!`); lifeEv(`eat:${held}`); holdItem(null); };
   const heldToBag = () => { if (!held) return; toBag(held); holdItem(null); };
   const heldToFridge = () => { if (!held) return; const pt = { ...pantry, [held]: (pantry[held] ?? 0) + 1 }; setPantry(pt); tell("I'm putting it in the fridge."); holdItem(null); };
   const roomKey = () => (sc.current?.inside ? sc.current.roomId ?? 'out' : 'out');
@@ -939,6 +1000,7 @@ export default function IslandGame() {
         <span className="il-chip il-stars" title="Stars found"><i className="il-star" /> {starCount}/10</span>
         <span className="il-chip" title="Time and weather">{fmtHour(clock.hour)} · {clock.rain ? (sc.current?.winter ? 'snowy' : 'rainy') : clock.hour >= 20 || clock.hour < 6 ? 'clear night' : 'sunny'}</span>
         <button type="button" className={`il-chip ${dailyDone === 3 ? 'il-chip--y' : ''}`} onClick={() => setPanel('today')}>Today {dailyDone}/3</button>
+        <button type="button" className={`il-chip il-chip--ico ${life.names ? 'il-chip--y' : ''}`} onClick={toggleNames} title="Show English names of things near you"><Ico n="tag" /> Names</button>
         {guest && <Link href="/sign-in?redirect_url=/play/island" className="il-chip il-chip--y">Sign in to use your Murly coins</Link>}
       </div>
       {/* меню як у Sims: док з іконками внизу праворуч, рідкісне сховано в підменю */}
@@ -959,6 +1021,7 @@ export default function IslandGame() {
         <button type="button" className="il-dk" onClick={() => { setMenu(null); setPanel('store'); }}><Ico n="shop" /><span>Shop</span></button>
         <button type="button" className={`il-dk ${menu === 'me' ? 'on' : ''}`} onClick={() => setMenu(menu === 'me' ? null : 'me')}><Ico n="cat" /><span>Me</span></button>
         <button type="button" className="il-dk" onClick={() => { setMenu(null); setPanel('acts'); }}><Ico n="hand" /><span>Do</span></button>
+        <button type="button" className="il-dk" onClick={() => { setMenu(null); setLifeTab('wishes'); setPanel('life'); }}><Ico n="heart" /><span>Life</span>{life.story && <em className="il-badge">{(life.story.step ?? 0) + 1}</em>}</button>
         {isSignedIn && <button type="button" className={`il-dk ${menu === 'friends' ? 'on' : ''}`} onClick={() => setMenu(menu === 'friends' ? null : 'friends')}><Ico n="people" /><span>Friends</span><i className={`il-dot-on ${netOk ? 'on' : ''}`} />{(reqs.length > 0 || onlineList.length > 0) && <em className="il-badge">{reqs.length || onlineList.length}</em>}</button>}
         <i className="il-dk-sep" />
         {inside === 'home' && <button type="button" className={`il-dk ${decor.on ? 'on' : ''}`} onClick={() => { setMenu(null); setDecor(decor.on ? { on: false, placing: null, picked: null } : { on: true, placing: null, picked: null }); }}><Ico n="hammer" /><span>{decor.on ? 'Done' : 'Build'}</span></button>}
@@ -966,6 +1029,14 @@ export default function IslandGame() {
           : <button type="button" className="il-dk il-dk--go" onClick={() => { setMenu(null); sc.current?.teleportHome(); }}><Ico n="house" /><span>Home</span></button>}
       </nav>
 
+      {!panel && life.wishes.length > 0 && <div className="il-wishes" aria-label="My wishes">
+        {life.story && (() => { const st = storyOf(life.story.id); const stp = st?.steps[life.story.step]; return st && stp ? <button type="button" className="il-wish il-wish--story" onClick={() => { tell(stp.en); flash(stp.tip); }}><b>{st.en} {life.story.step + 1}/{st.steps.length}</b><span>{stp.en}</span></button> : null; })()}
+        {life.wishes.map((id) => { const w = wishOf(id); if (!w) return null; const src = picSrc(w.pic); return (
+          <button key={id} type="button" className="il-wish" onClick={() => { tell(w.en); flash(w.tip); }}>
+            {src ? <img src={src} alt="" /> : <i className="il-wish-w">{w.word}</i>}
+            <span>{w.en}</span><em><i className="il-coin" />{w.coins}</em>
+          </button>); })}
+      </div>}
       <div className="il-needs" title="How your cat feels">
         <b>{mood}</b>
         {([['food', 'Food', '#F5862D'], ['energy', 'Energy', '#3E7BFA'], ['fun', 'Fun', '#F76AA8']] as const).map(([k, l, c]) => <div key={k}><span>{l}</span><i><em style={{ width: `${needs[k]}%`, background: needs[k] < 25 ? '#E5484D' : c }} /></i></div>)}
@@ -1080,7 +1151,7 @@ export default function IslandGame() {
                 <div><Ico n="shop" /><b>Shop</b><span>Buy clothes, pets, rides and furniture. Save in your piggy bank.</span></div>
                 <div><Ico n="house" /><b>Your home</b><span>Press Home, go inside and press Build to place things.</span></div>
                 <div><Ico n="people" /><b>Friends</b><span>Walk up to a cat and press Talk. Swap things and make friends.</span></div>
-                <div><Ico n="star" /><b>Your cat</b><span>Watch Food, Energy and Fun. Eat, sleep and play.</span></div>
+                <div><Ico n="star" /><b>Your cat</b><span>Watch Food, Energy and Fun. Make your cat&apos;s wishes come true (Life).</span></div>
               </div>
               <details className="il-more"><summary>More tips</summary>
               <ul className="il-list">
@@ -1158,6 +1229,41 @@ export default function IslandGame() {
                 </div>))}</div>
               <button type="button" className="il-go" onClick={giveFruit}>Give the bag</button>
               <div className="il-snacks"><span>Buy a snack for your bag:</span><button type="button" onClick={() => buySnack('apple', 1)}>apple <i className="il-coin" /> 1</button><button type="button" onClick={() => buySnack('banana', 1)}>banana <i className="il-coin" /> 1</button><button type="button" onClick={() => buySnack('carrot', 1)}>carrot <i className="il-coin" /> 1</button></div>
+            </>}
+
+            {panel === 'life' && <>
+              <h2>My life</h2>
+              <div className="il-tabs il-tabs--sm">{([['wishes', 'Wishes'], ['stories', 'Stories'], ['words', `My words ${Object.keys(life.words).length}`]] as const).map(([k, l]) => <button key={k} type="button" className={lifeTab === k ? 'on' : ''} onClick={() => setLifeTab(k)}>{l}</button>)}</div>
+              {lifeTab === 'wishes' && <>
+                <p className="il-note">Your cat has three wishes. Make them come true to get coins, feel happy and learn new words. Wishes come true: <b>{life.done}</b></p>
+                <div className="il-wlist">{life.wishes.map((id) => { const w = wishOf(id); if (!w) return null; const src = picSrc(w.pic); return (
+                  <div key={id} className="il-wcard">
+                    {src ? <img src={src} alt="" /> : <i className="il-wish-w">{w.word}</i>}
+                    <div><b>{w.en}</b><small>{w.tip}</small><span className="il-wword">{w.word} <i>{w.uk}</i></span></div>
+                    <div className="il-wbtn"><span><i className="il-coin" /> {w.coins}</span><button type="button" className="il-mini" onClick={() => say(w.en)}>Listen</button><button type="button" className="il-mini il-mini--ghost" onClick={() => rerollWish(id)}>New wish</button></div>
+                  </div>); })}</div>
+              </>}
+              {lifeTab === 'stories' && <>
+                {life.story && (() => { const st = storyOf(life.story.id); if (!st) return null; return <div className="il-story on">
+                  <b>{st.en}</b><p>{st.intro}</p>
+                  <ol>{st.steps.map((stp, i) => <li key={i} className={i < life.story!.step ? 'done' : i === life.story!.step ? 'now' : ''}>{stp.en}{i === life.story!.step && <small>{stp.tip}</small>}</li>)}</ol>
+                  <div className="il-wbtn"><button type="button" className="il-mini" onClick={() => say(st.steps[life.story!.step]?.en ?? st.en)}>Listen</button><button type="button" className="il-mini il-mini--ghost" onClick={stopStory}>Stop this story</button></div>
+                </div>; })()}
+                <p className="il-note">{life.story ? 'Other stories:' : 'Choose a story. Do the steps one by one, like a little quest.'} Finished: <b>{life.stories.length} / {STORIES.length}</b></p>
+                <div className="il-slist">{STORIES.filter((st) => st.id !== life.story?.id).map((st) => { const fin = life.stories.includes(st.id); return (
+                  <div key={st.id} className={`il-story ${fin ? 'fin' : ''}`}>
+                    <b>{fin && <i className="il-star" />}{st.en}</b><p>{st.intro}</p>
+                    <small>{st.steps.length} steps · <i className="il-coin" /> {st.coins}{st.gift ? ` + a present: ${st.gift.en}` : ''}</small>
+                    {!life.story && <button type="button" className="il-mini" onClick={() => startStory(st.id)}>{fin ? 'Play again' : 'Start this story'}</button>}
+                  </div>); })}</div>
+              </>}
+              {lifeTab === 'words' && <>
+                <p className="il-note">Words you met on the island: <b>{Object.keys(life.words).length} / {WORDS_TOTAL}</b>. Tap a word to hear it. Turn on <b>Names</b> at the top to see the names of things near you.</p>
+                <div className="il-tabs il-tabs--sm">{([['all', 'All'], ...TOPICS.map((t) => [t.id, t.en])] as [Topic | 'all', string][]).map(([k, l]) => <button key={k} type="button" className={wordTopic === k ? 'on' : ''} onClick={() => setWordTopic(k)}>{l}</button>)}</div>
+                {Object.keys(life.words).length === 0 ? <p className="il-note">No words yet. Use things at home, make wishes come true and buy food to collect words.</p>
+                  : <div className="il-words">{Object.entries(life.words).sort((a, b) => b[1] - a[1]).map(([w]) => wordInfo(w)).filter((wi) => wordTopic === 'all' || wi.topic === wordTopic).map((wi) => { const src = picSrc(wi.pic); return (
+                    <button key={wi.en} type="button" className="il-wordc" onClick={() => say(wi.en)}>{src ? <img src={src} alt="" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} /> : <i />}<b>{wi.en}</b>{wi.uk && <small>{wi.uk}</small>}</button>); })}</div>}
+              </>}
             </>}
 
             {panel === 'today' && <>
@@ -1587,6 +1693,8 @@ function fmtHour(h: number) { const hh = Math.floor(h); const m = h % 1 ? '30' :
 function Ico({ n }: { n: string }) {
   const P: Record<string, JSX.Element> = {
     map: <><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" /><path d="M9 4v14M15 6v14" /></>,
+    heart: <path d="M12 20s-7-4.6-7-10.2A4 4 0 0112 7.3a4 4 0 017 2.5C19 15.4 12 20 12 20z" />,
+    tag: <><path d="M3.5 12.5V4.5a1 1 0 011-1h8l8 8-9 9z" /><circle cx="8" cy="8" r="1.6" /></>,
     shop: <><path d="M5 8h14l-1 12H6z" /><path d="M9 8V6a3 3 0 016 0v2" /></>,
     cat: <><path d="M5 20c0-5 3-8 7-8s7 3 7 8z" /><path d="M7 12V5l3 3h4l3-3v7" /><circle cx="10" cy="10" r=".6" /><circle cx="14" cy="10" r=".6" /></>,
     hand: <><path d="M8 13V5.5a1.5 1.5 0 013 0V11" /><path d="M11 10.5V4.5a1.5 1.5 0 013 0V11" /><path d="M14 10.5V6a1.5 1.5 0 013 0v7a7 7 0 01-7 7 6 6 0 01-5-3l-2-4a1.5 1.5 0 012.6-1.5L8 14" /></>,
