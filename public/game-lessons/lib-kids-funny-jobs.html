@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funny jobs (A2) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Вивчимо назви професій, зокрема справжні дивні роботи
+Навчимося розповідати про чужу роботу: he works, she does, he doesn’t
+Прочитаємо смішну історію про день тестувальника водяних гірок
+Пограємо в «Guess the job» і посперечаємося, чи взяли б ми таку роботу">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-kids-funny-jobs.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1739295194212-0602c4d1e797?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+.voc div img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#eef0fa}
+</style>
+<link rel="stylesheet" href="/game-lessons/kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A2 · kids · Професії</div>
+  <h1>Funny jobs</h1>
+  <p>A2 · 10 parts · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Вивчимо назви професій, зокрема справжні дивні роботи</li><li>Навчимося розповідати про чужу роботу: he works, she does, he doesn’t</li><li>Прочитаємо смішну історію про день тестувальника водяних гірок</li><li>Пограємо в «Guess the job» і посперечаємося, чи взяли б ми таку роботу</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+  <section id="s1" data-stage="warm-up" data-min="4">
+    <h2><span class="lk-n">1</span>Warm-up <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>What do you want to be when you grow up?</div><div>What does your mum or dad do?</div><div>Can you name five jobs in English in 30 seconds?</div></div>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) I want to be a vet, because I love animals.&lt;br&gt;2) My mum is a teacher. My dad is a driver.&lt;br&gt;3) Teacher, doctor, chef, pilot, farmer!"><b>Зразок відповідей:</b><br>1) I want to be a vet, because I love animals.<br>2) My mum is a teacher. My dad is a driver.<br>3) Teacher, doctor, chef, pilot, farmer!</p>
+    <p class="lk-tnote" data-ru="Начни с игры «Show me the job»: покажи профессию жестами без слов (повар мешает суп, пилот держит штурвал, пожарный тушит огонь), ребёнок угадывает по-русски или по-английски. Потом поменяйтесь ролями. Дальше 2-3 вопроса из блока. Не исправляй грамматику на этом этапе, главное разговорить ребёнка.">Почни з гри «Show me the job»: покажи професію жестами без слів (кухар помішує суп, пілот тримає штурвал, пожежник гасить вогонь), дитина вгадує українською або англійською. Потім міняєтеся ролями. Далі 2-3 питання з блоку. Не виправляй граматику на цьому етапі, головне розговорити дитину.</p>
+  </section>
+  <section id="s2" data-stage="vocabulary" data-min="10">
+    <h2><span class="lk-n">2</span>Vocabulary <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="chef. "><img src="https://images.unsplash.com/photo-1622021142947-da7dedc7c39a?w=900&q=70&auto=format&fit=crop" alt="chef" loading="lazy"><b>chef</b><span><span data-tr-uk="кухар" data-tr-ru="повар">кухар</span></span><em>He cooks in a restaurant.</em></div>
+<div data-say="vet. "><img src="https://images.unsplash.com/photo-1630438994394-3deff7a591bf?w=900&q=70&auto=format&fit=crop" alt="vet" loading="lazy"><b>vet</b><span><span data-tr-uk="ветеринар" data-tr-ru="ветеринар">ветеринар</span></span><em>She helps sick animals.</em></div>
+<div data-say="pilot. "><img src="https://images.unsplash.com/photo-1694698555485-209165020925?w=900&q=70&auto=format&fit=crop" alt="pilot" loading="lazy"><b>pilot</b><span><span data-tr-uk="пілот" data-tr-ru="пилот">пілот</span></span><em>He flies planes.</em></div>
+<div data-say="firefighter. "><img src="https://images.unsplash.com/photo-1576707995936-a6cffe26ef7b?w=900&q=70&auto=format&fit=crop" alt="firefighter" loading="lazy"><b>firefighter</b><span><span data-tr-uk="пожежник" data-tr-ru="пожарный">пожежник</span></span><em>She puts out fires.</em></div>
+<div data-say="farmer. "><img src="https://images.unsplash.com/photo-1498191542718-5c412b225006?w=900&q=70&auto=format&fit=crop" alt="farmer" loading="lazy"><b>farmer</b><span><span data-tr-uk="фермер" data-tr-ru="фермер">фермер</span></span><em>He works on a farm.</em></div>
+<div data-say="dentist. "><img src="https://images.unsplash.com/photo-1652149590102-6480bd4208ad?w=900&q=70&auto=format&fit=crop" alt="dentist" loading="lazy"><b>dentist</b><span><span data-tr-uk="стоматолог" data-tr-ru="стоматолог">стоматолог</span></span><em>She checks your teeth.</em></div>
+<div data-say="zookeeper. "><img src="https://images.unsplash.com/photo-1761710961697-505af5770d7e?w=900&q=70&auto=format&fit=crop" alt="zookeeper" loading="lazy"><b>zookeeper</b><span><span data-tr-uk="доглядач у зоопарку" data-tr-ru="смотритель зоопарка">доглядач у зоопарку</span></span><em>He feeds the animals at the zoo.</em></div>
+<div data-say="dog walker. "><img src="https://images.unsplash.com/photo-1494947665470-20322015e3a8?w=900&q=70&auto=format&fit=crop" alt="dog walker" loading="lazy"><b>dog walker</b><span><span data-tr-uk="вигулювач собак" data-tr-ru="выгульщик собак">вигулювач собак</span></span><em>She walks other people’s dogs.</em></div>
+<div data-say="ice cream taster. "><img src="https://images.unsplash.com/photo-1629385701021-fcd568a743e8?w=900&q=70&auto=format&fit=crop" alt="ice cream taster" loading="lazy"><b>ice cream taster</b><span><span data-tr-uk="дегустатор морозива" data-tr-ru="дегустатор мороженого">дегустатор морозива</span></span><em>He tastes new ice cream.</em></div>
+<div data-say="panda nanny. "><img src="https://images.unsplash.com/photo-1540126034813-121bf29033d2?w=900&q=70&auto=format&fit=crop" alt="panda nanny" loading="lazy"><b>panda nanny</b><span><span data-tr-uk="няня для панд" data-tr-ru="няня для панд">няня для панд</span></span><em>She looks after baby pandas.</em></div>
+<div data-say="water slide tester. "><img src="https://images.unsplash.com/photo-1630613621806-653ebc93ec17?w=900&q=70&auto=format&fit=crop" alt="water slide tester" loading="lazy"><b>water slide tester</b><span><span data-tr-uk="тестувальник водяних гірок" data-tr-ru="тестировщик водных горок">тестувальник водяних гірок</span></span><em>He tests slides at a water park.</em></div>
+<div data-say="pet food taster. "><img src="https://images.unsplash.com/photo-1783779471393-51df092c077e?w=900&q=70&auto=format&fit=crop" alt="pet food taster" loading="lazy"><b>pet food taster</b><span><span data-tr-uk="дегустатор корму для тварин" data-tr-ru="дегустатор корма для животных">дегустатор корму для тварин</span></span><em>She tastes food for cats and dogs.</em></div></div>
+    <div class="mt" data-mt="m2" data-pairs="[[&quot;chef&quot;, &quot;кухар&quot;], [&quot;vet&quot;, &quot;ветеринар&quot;], [&quot;pilot&quot;, &quot;пілот&quot;], [&quot;firefighter&quot;, &quot;пожежник&quot;], [&quot;farmer&quot;, &quot;фермер&quot;], [&quot;dentist&quot;, &quot;стоматолог&quot;], [&quot;zookeeper&quot;, &quot;доглядач у зоопарку&quot;], [&quot;dog walker&quot;, &quot;вигулювач собак&quot;]]" data-pairs-uk="[[&quot;chef&quot;, &quot;кухар&quot;], [&quot;vet&quot;, &quot;ветеринар&quot;], [&quot;pilot&quot;, &quot;пілот&quot;], [&quot;firefighter&quot;, &quot;пожежник&quot;], [&quot;farmer&quot;, &quot;фермер&quot;], [&quot;dentist&quot;, &quot;стоматолог&quot;], [&quot;zookeeper&quot;, &quot;доглядач у зоопарку&quot;], [&quot;dog walker&quot;, &quot;вигулювач собак&quot;]]" data-pairs-ru="[[&quot;chef&quot;, &quot;повар&quot;], [&quot;vet&quot;, &quot;ветеринар&quot;], [&quot;pilot&quot;, &quot;пилот&quot;], [&quot;firefighter&quot;, &quot;пожарный&quot;], [&quot;farmer&quot;, &quot;фермер&quot;], [&quot;dentist&quot;, &quot;стоматолог&quot;], [&quot;zookeeper&quot;, &quot;смотритель зоопарка&quot;], [&quot;dog walker&quot;, &quot;выгульщик собак&quot;]]"></div><div class="score" data-mtres="m2"></div>
+    <p class="lk-tnote" data-ru="Произнеси каждое слово 2-3 раза, ребёнок повторяет и показывает профессию жестом. Сначала обычные профессии, потом четыре странные: спроси «Как думаешь, это настоящая работа?» Да, все четыре существуют на самом деле! Дегустаторы мороженого и корма проверяют вкус новых продуктов, няни для панд ухаживают за маленькими пандами в центрах в Китае, а тестировщики горок ездят по аквапаркам. Потом упражнения. После упражнений добавь слова в словарь ученика.">Промов кожне слово 2-3 рази, дитина повторює і показує професію жестом. Спершу звичайні професії, потім чотири дивні: спитай «Як думаєш, це справжня робота?» Так, усі чотири існують насправді! Дегустатори морозива і корму перевіряють смак нових продуктів, няні для панд доглядають малих панд у центрах у Китаї, а тестувальники гірок їздять аквапарками. Потім вправи. Після вправ додай слова в словник учня.</p>
+<h3 class="lk-sub">Знайди пару.</h3>
+<div class="ch" data-a="дегустатор морозива"><span class="n">1</span><span class="s">ice cream taster ___</span><span class="o"><button type="button">дегустатор корму для тварин</button><button type="button">няня для панд</button><button type="button">тестувальник водяних гірок</button><button type="button">вигулювач собак</button><button type="button">дегустатор морозива</button><button type="button">доглядач у зоопарку</button></span></div>
+<div class="ch" data-a="няня для панд"><span class="n">2</span><span class="s">panda nanny ___</span><span class="o"><button type="button">доглядач у зоопарку</button><button type="button">дегустатор морозива</button><button type="button">няня для панд</button><button type="button">дегустатор корму для тварин</button><button type="button">вигулювач собак</button><button type="button">тестувальник водяних гірок</button></span></div>
+<div class="ch" data-a="тестувальник водяних гірок"><span class="n">3</span><span class="s">water slide tester ___</span><span class="o"><button type="button">дегустатор морозива</button><button type="button">няня для панд</button><button type="button">дегустатор корму для тварин</button><button type="button">тестувальник водяних гірок</button><button type="button">доглядач у зоопарку</button><button type="button">вигулювач собак</button></span></div>
+<div class="ch" data-a="дегустатор корму для тварин"><span class="n">4</span><span class="s">pet food taster ___</span><span class="o"><button type="button">дегустатор морозива</button><button type="button">дегустатор корму для тварин</button><button type="button">тестувальник водяних гірок</button><button type="button">няня для панд</button><button type="button">вигулювач собак</button><button type="button">доглядач у зоопарку</button></span></div>
+<div class="ch" data-a="доглядач у зоопарку"><span class="n">5</span><span class="s">zookeeper ___</span><span class="o"><button type="button">вигулювач собак</button><button type="button">дегустатор корму для тварин</button><button type="button">доглядач у зоопарку</button><button type="button">тестувальник водяних гірок</button><button type="button">дегустатор морозива</button><button type="button">няня для панд</button></span></div>
+<div class="ch" data-a="вигулювач собак"><span class="n">6</span><span class="s">dog walker ___</span><span class="o"><button type="button">доглядач у зоопарку</button><button type="button">вигулювач собак</button><button type="button">дегустатор морозива</button><button type="button">тестувальник водяних гірок</button><button type="button">дегустатор корму для тварин</button><button type="button">няня для панд</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; дегустатор мороженого · няня для панд · тестировщик водных горок · дегустатор корма для животных · смотритель зоопарка · выгульщик собак"><b>Відповіді:</b> дегустатор морозива · няня для панд · тестувальник водяних гірок · дегустатор корму для тварин · доглядач у зоопарку · вигулювач собак</p>
+<h3 class="lk-sub">Напиши професію англійською.</h3>
+<div class="ty" data-a="chef|cook"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>кухар: a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="vet|veterinarian"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>ветеринар: a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="pilot"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>пілот: a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="firefighter|fireman|firewoman"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>пожежник: a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; chef · vet · pilot · firefighter"><b>Відповіді:</b> chef · vet · pilot · firefighter</p>
+<h3 class="lk-sub">Who says it? Хто це каже?</h3>
+<div class="ch" data-a="dentist"><span class="n">1</span><span class="s">“Open your mouth, please. Say aaah!” says the ___.</span><span class="o"><button type="button">pilot</button><button type="button">dentist</button><button type="button">chef</button><button type="button">farmer</button></span></div>
+<div class="ch" data-a="pilot"><span class="n">2</span><span class="s">“Fasten your seat belts, please!” says the ___.</span><span class="o"><button type="button">dog walker</button><button type="button">vet</button><button type="button">pilot</button><button type="button">farmer</button></span></div>
+<div class="ch" data-a="panda nanny"><span class="n">3</span><span class="s">“Good morning, little one! Here is your bamboo.” says the ___.</span><span class="o"><button type="button">firefighter</button><button type="button">panda nanny</button><button type="button">chef</button><button type="button">dentist</button></span></div>
+<div class="ch" data-a="pet food taster"><span class="n">4</span><span class="s">“Hmm, fish and chicken... The cats will love it!” says the ___.</span><span class="o"><button type="button">pilot</button><button type="button">pet food taster</button><button type="button">dentist</button><button type="button">firefighter</button></span></div>
+<div class="ch" data-a="ice cream taster"><span class="n">5</span><span class="s">“Mint and chocolate? Yummy! Ten out of ten!” says the ___.</span><span class="o"><button type="button">farmer</button><button type="button">ice cream taster</button><button type="button">vet</button><button type="button">pilot</button></span></div>
+<div class="ch" data-a="water slide tester"><span class="n">6</span><span class="s">“Wheee! Splash! This slide is too slow!” says the ___.</span><span class="o"><button type="button">zookeeper</button><button type="button">chef</button><button type="button">dentist</button><button type="button">water slide tester</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; dentist · pilot · panda nanny · pet food taster · ice cream taster · water slide tester"><b>Відповіді:</b> dentist · pilot · panda nanny · pet food taster · ice cream taster · water slide tester</p>
+  </section>
+  <section id="s3" data-stage="grammar" data-min="10">
+    <h2><span class="lk-n">3</span>Grammar: he works, she doesn’t <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="warn"><p>Коли говоримо про <b>іншу людину</b> (he, she, it), до дієслова додаємо <b>-s</b>: I work → She work<b>s</b>. I taste → He taste<b>s</b>.</p><p>Після <b>-sh, -ch, -o, -x</b> додаємо <b>-es</b>: watch → watch<b>es</b>, wash → wash<b>es</b>, go → go<b>es</b>, do → do<b>es</b>. Приголосна + y → <b>-ies</b>: fly → fl<b>ies</b>, try → tr<b>ies</b>. А have → <b>has</b>.</p><p>Заперечення: <b>doesn’t</b> + дієслово <b>без -s</b>: She <b>doesn’t work</b> in an office. (не doesn’t works!)</p><p>Питання: <b>Does</b> he <b>work</b> outside? Yes, he <b>does</b>. / No, he <b>doesn’t</b>.</p></div>
+    <p class="lk-tnote" data-ru="Покажи правило на смешном примере: «I work at home. My cat works too: it sleeps on my laptop!» Главное правило для детей: he, she, it «любят» букву -s. Игра «Snake -s»: ты говоришь I swim, ребёнок отвечает She swims и долго шипит на -s. Потом отрицание: «doesn’t съедает -s»: She doesn’t swim. Дальше письменные упражнения.">Покажи правило на смішному прикладі: «I work at home. My cat works too: it sleeps on my laptop!» Головне правило для дітей: he, she, it «люблять» букву -s. Гра «Snake -s»: ти кажеш I swim, дитина відповідає She swims і довго шипить на -s. Потім заперечення: «doesn’t з’їдає -s»: She doesn’t swim. Далі письмові вправи.</p>
+<h3 class="lk-sub">Напиши дієслово з -s, -es або -ies.</h3>
+<div class="ty" data-a="works"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>She ___ (work) at the zoo.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="watches"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>He ___ (watch) the pandas all day.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="flies"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>A pilot ___ (fly) planes.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="goes"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>My mum ___ (go) to work by bus.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="has"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>The chef ___ (have) a tall white hat.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="tries"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>He ___ (try) new ice cream every day.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; works · watches · flies · goes · has · tries"><b>Відповіді:</b> works · watches · flies · goes · has · tries</p>
+<h3 class="lk-sub">Обери правильний варіант.</h3>
+<div class="ch" data-a="helps"><span class="n">1</span><span class="s">A vet ___ animals.</span><span class="o"><button type="button">help</button><button type="button">helps</button><button type="button">helping</button></span></div>
+<div class="ch" data-a="doesn’t"><span class="n">2</span><span class="s">She ___ work in an office.</span><span class="o"><button type="button">isn’t</button><button type="button">doesn’t</button><button type="button">don’t</button></span></div>
+<div class="ch" data-a="Does"><span class="n">3</span><span class="s">___ he test water slides?</span><span class="o"><button type="button">Is</button><button type="button">Does</button><button type="button">Do</button></span></div>
+<div class="ch" data-a="does"><span class="n">4</span><span class="s">Does she like her job? Yes, she ___.</span><span class="o"><button type="button">likes</button><button type="button">is</button><button type="button">does</button></span></div>
+<div class="ch" data-a="work"><span class="n">5</span><span class="s">He doesn’t ___ in a hospital.</span><span class="o"><button type="button">working</button><button type="button">work</button><button type="button">works</button></span></div>
+<div class="ch" data-a="doesn’t"><span class="n">6</span><span class="s">Does a panda nanny work with cats? No, she ___.</span><span class="o"><button type="button">isn’t</button><button type="button">don’t</button><button type="button">doesn’t</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; helps · doesn’t · Does · does · work · doesn’t"><b>Відповіді:</b> helps · doesn’t · Does · does · work · doesn’t</p>
+<h3 class="lk-sub">Переклади англійською.</h3>
+<div class="ty" data-a="He works on a farm|He works on the farm|He works at a farm"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Він працює на фермі</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="She doesn’t work in an office|She does not work in an office|She doesn’t work in the office"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Вона не працює в офісі</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="He tastes ice cream|He tastes the ice cream|He tries ice cream"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Він куштує морозиво</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; He works on a farm · She doesn’t work in an office · He tastes ice cream"><b>Відповіді:</b> He works on a farm · She doesn’t work in an office · He tastes ice cream</p>
+  </section>
+  <section id="s4" data-stage="reading" data-min="12">
+    <h2><span class="lk-n">4</span>Reading: a day of a water slide tester <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<div class="text"><p><b>Splash! A day in the life of a water slide tester</b></p><p>Meet Leo. Leo is 24, and he has the wettest job in the world. He is a water slide tester!</p><p>Leo gets up at seven o’clock. He doesn’t wear a suit or a tie to work. He puts on his swimming shorts, his goggles and a big smile. Then he goes to work by bike.</p><p>Leo works at water parks in hot countries. Every day he tests ten or fifteen slides. He climbs up, sits down and... whoosh! He checks the speed, the water and the splash. Then he writes notes in a waterproof notebook.</p><p>Is it always fun? Not always! Some slides are too slow, so Leo stops in the middle and waits for more water. Some slides are very fast, and Leo flies into the pool like a rocket. Sometimes he loses his goggles, and the lifeguards help him find them.</p><p>At lunchtime Leo eats a sandwich, but he doesn’t eat it near the pool, because the children always splash him. In the afternoon he talks to the engineers. He says, “This slide is great!” or “This slide needs more water!”</p><p>Leo goes to bed at nine. He is very tired, and he always dreams about... water slides!</p></div>
+    <p class="lk-tnote" data-ru="Сначала прочитай заголовок и спроси: как думаешь, что делает тестировщик горок целый день? Потом читай текст сам, ребёнок слушает и показывает рукой «whoosh», когда слышит про горку. Дальше ребёнок читает по абзацу. Попроси найти в тексте 5 глаголов с -s (gets, puts, goes, works, tests). Потом упражнения. Произношение исправляй мягко: просто повтори слово правильно.">Спершу прочитай заголовок і спитай: як думаєш, що робить тестувальник гірок цілий день? Потім читай текст сам, дитина слухає і показує рукою «whoosh», коли чує про гірку. Далі дитина читає по абзацу. Попроси знайти в тексті 5 дієслів із -s (gets, puts, goes, works, tests). Потім вправи. Вимову виправляй м’яко: просто повтори слово правильно.</p>
+<h3 class="lk-sub">Про що текст?</h3>
+<div class="ch" data-a="a day of a water slide tester"><span class="n">1</span><span class="s">The text is about ___.</span><span class="o"><button type="button">a trip to the zoo</button><button type="button">a day at school</button><button type="button">a day of a water slide tester</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; a day of a water slide tester"><b>Відповіді:</b> a day of a water slide tester</p>
+<h3 class="lk-sub">Прочитай і обери True або False.</h3>
+<div class="ch" data-a="False"><span class="n">1</span><span class="s">Leo wears a suit and a tie to work.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">2</span><span class="s">He goes to work by bike.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">3</span><span class="s">He tests one slide every day.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">4</span><span class="s">He writes notes in a waterproof notebook.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">5</span><span class="s">He eats his sandwich near the pool.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">6</span><span class="s">Leo dreams about water slides.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; False · True · False · True · False · True"><b>Відповіді:</b> False · True · False · True · False · True</p>
+<h3 class="lk-sub">Обери правильне слово.</h3>
+<div class="ch" data-a="slow"><span class="n">1</span><span class="s">Some slides are too ___, so Leo stops in the middle.</span><span class="o"><button type="button">fast</button><button type="button">slow</button></span></div>
+<div class="ch" data-a="rocket"><span class="n">2</span><span class="s">On fast slides Leo flies into the pool like a ___.</span><span class="o"><button type="button">rocket</button><button type="button">bird</button></span></div>
+<div class="ch" data-a="goggles"><span class="n">3</span><span class="s">Sometimes he loses his ___.</span><span class="o"><button type="button">shoes</button><button type="button">goggles</button></span></div>
+<div class="ch" data-a="engineers"><span class="n">4</span><span class="s">In the afternoon he talks to the ___.</span><span class="o"><button type="button">engineers</button><button type="button">children</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; slow · rocket · goggles · engineers"><b>Відповіді:</b> slow · rocket · goggles · engineers</p>
+<h3 class="lk-sub">Дай відповідь одним словом.</h3>
+<div class="ty" data-a="bike|bicycle"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>How does Leo go to work? He goes to work by ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="fifteen|15"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>How many slides does he test every day? Ten or ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="sandwich"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>What does he eat at lunchtime? He eats a ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; bike · fifteen · sandwich"><b>Відповіді:</b> bike · fifteen · sandwich</p>
+  </section>
+  <section id="s5" data-stage="speaking" data-min="5">
+    <h2><span class="lk-n">5</span>Look and talk <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1592803883394-eeaa36f92a70?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>Where is this? What can you see?</div><div>What is this person’s job?</div><div>What does he or she do every day?</div><div>Would you like this job? Why or why not?</div></div></div>
+    <p class="lk-tnote mk-hint" data-ru="Опиши картинку: сначала ребёнок говорит сам 1-2 минуты, ты только киваешь и подбрасываешь What else? Потом вопросы под фото. Следи за -s: The zookeeper feeds..., He cleans... Новые слова, которых не хватало, запиши и добавь в словарь.">Опиши картинку: спершу дитина говорить сама 1-2 хвилини, ти лише киваєш і підкидаєш What else? Потім питання під фото. Стеж за -s: The zookeeper feeds..., He cleans... Нові слова, яких бракувало, запиши і додай у словник.</p>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt;&lt;br&gt;This is a zoo. I can see a zookeeper and a very tall giraffe. The zookeeper works at the zoo. Every day this person feeds the animals and cleans their homes. I would like this job, because I love animals!"><b>Зразок опису:</b><br>This is a zoo. I can see a zookeeper and a very tall giraffe. The zookeeper works at the zoo. Every day this person feeds the animals and cleans their homes. I would like this job, because I love animals!</p>
+<div class="qs"><div>Which job is better: a zookeeper or a panda nanny? Why?</div><div>Which animal would you like to look after?</div></div>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) A panda nanny is better, because baby pandas are so cute!&lt;br&gt;2) I would like to look after a baby elephant."><b>Зразок відповідей:</b><br>1) A panda nanny is better, because baby pandas are so cute!<br>2) I would like to look after a baby elephant.</p>
+  </section>
+  <section id="s6" data-stage="game" data-min="8">
+    <h2><span class="lk-n">6</span>Game: Guess the job <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Who am I? Прочитай і вгадай професію.</h3>
+<div class="ch" data-a="farmer"><span class="n">1</span><span class="s">She works outside. She doesn’t work in a hospital. She drives a tractor and she has got cows. She is a ___.</span><span class="o"><button type="button">pilot</button><button type="button">farmer</button><button type="button">dentist</button></span></div>
+<div class="ch" data-a="chef"><span class="n">2</span><span class="s">He works in a hot kitchen. He wears a tall white hat. He cooks soup and pasta. He is a ___.</span><span class="o"><button type="button">firefighter</button><button type="button">chef</button><button type="button">vet</button></span></div>
+<div class="ch" data-a="water slide tester"><span class="n">3</span><span class="s">She gets wet every day. She doesn’t work in an office. She goes down slides and says “Whoosh!” She is a ___.</span><span class="o"><button type="button">ice cream taster</button><button type="button">zookeeper</button><button type="button">water slide tester</button></span></div>
+<div class="ch" data-a="panda nanny"><span class="n">4</span><span class="s">He works in China. He plays with baby animals. They are black and white and they eat bamboo. He is a ___.</span><span class="o"><button type="button">dog walker</button><button type="button">panda nanny</button><button type="button">farmer</button></span></div>
+<div class="ch" data-a="pet food taster"><span class="n">5</span><span class="s">She tastes food every day, but she doesn’t eat it for lunch. Cats and dogs love her work. She is a ___.</span><span class="o"><button type="button">chef</button><button type="button">pet food taster</button><button type="button">ice cream taster</button></span></div>
+<div class="ch" data-a="dog walker"><span class="n">6</span><span class="s">He works with animals. He doesn’t work at a zoo. Every morning he walks in the park with five dogs. He is a ___.</span><span class="o"><button type="button">zookeeper</button><button type="button">dog walker</button><button type="button">vet</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; farmer · chef · water slide tester · panda nanny · pet food taster · dog walker"><b>Відповіді:</b> farmer · chef · water slide tester · panda nanny · pet food taster · dog walker</p>
+<h3 class="lk-sub">Twenty questions</h3>
+<p class="lk-ins">Your teacher thinks of a job. Ask yes or no questions with Does and guess the job!</p>
+<div class="qs"><div>Does he or she work outside?</div><div>Does he or she wear a uniform?</div><div>Does he or she work with animals?</div><div>Does he or she taste food?</div><div>Does he or she get wet?</div><div>Does he or she work at night?</div></div>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;Does she work with animals? Yes, she does. Does she work at a zoo? No, she doesn’t. Does she help sick animals? Yes, she does. Is she a vet? Yes!"><b>Зразок відповідей:</b><br>Does she work with animals? Yes, she does. Does she work at a zoo? No, she doesn’t. Does she help sick animals? Yes, she does. Is she a vet? Yes!</p>
+<h3 class="lk-sub">Mystery job cards</h3>
+<p class="lk-ins">Click the card and describe the job in 3 sentences. Don’t say the job! Your teacher guesses.</p>
+    <div class="spin"><div class="card" id="g61">Click "Next card"</div><br><button class="btn" type="button" data-spin="[&quot;a pilot&quot;, &quot;a panda nanny&quot;, &quot;a dentist&quot;, &quot;an ice cream taster&quot;, &quot;a firefighter&quot;, &quot;a water slide tester&quot;, &quot;a chef&quot;, &quot;a pet food taster&quot;, &quot;a zookeeper&quot;, &quot;a farmer&quot;, &quot;a dog walker&quot;, &quot;a vet&quot;]" data-target="g61">Next card</button></div>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;Card “a pilot”: He works in the sky. He doesn’t drive a car. He flies planes. (a pilot!)"><b>Зразок відповідей:</b><br>Card “a pilot”: He works in the sky. He doesn’t drive a car. He flies planes. (a pilot!)</p>
+    <p class="lk-tnote" data-ru="Загадки ребёнок читает вслух сам. В «Twenty questions» загадай профессию из словаря, ребёнок задаёт вопросы с Does, ты отвечаешь только Yes, he does / No, she doesn’t (до 10 вопросов). Следи, чтобы после Does глагол был без -s: Does she work? (а не Does she works?). В «Mystery job cards» ребёнок нажимает Next card, ты честно закрываешь глаза, а ребёнок говорит 3 предложения с he или she. Можешь нарочно ошибаться для смеха. Считайте баллы: угадал с первой попытки, получаешь 2 балла.">Загадки дитина читає вголос сама. У «Twenty questions» загадай професію зі словника, дитина ставить питання з Does, ти відповідаєш лише Yes, he does / No, she doesn’t (до 10 питань). Стеж, щоб після Does дієслово було без -s: Does she work? (не Does she works?). У «Mystery job cards» дитина натискає Next card, ти чесно заплющуєш очі, а дитина каже 3 речення з he або she. Можеш навмисно помилятися для сміху. Рахуйте бали: вгадав з першої спроби, отримуєш 2 бали.</p>
+  </section>
+  <section id="s7" data-stage="speaking" data-min="7">
+    <h2><span class="lk-n">7</span>Speaking: Would you do this job? <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Would you like to be an ice cream taster? Why or why not?</div><div>Would you like to be a pet food taster? Why or why not?</div><div>Which job is the funniest: panda nanny, water slide tester or dog walker?</div><div>What is the worst job in the world? Why?</div><div>What job do you want to do when you grow up? What does this person do every day?</div></div>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) Yes, I would! I love ice cream, and it’s a sweet job.&lt;br&gt;2) No, I wouldn’t. Pet food is yucky!&lt;br&gt;3) I think a water slide tester is the funniest. He goes down slides all day!&lt;br&gt;4) I think a pet food taster has the worst job, because cat food smells bad.&lt;br&gt;5) I want to be a vet. A vet helps sick animals every day."><b>Зразок відповідей:</b><br>1) Yes, I would! I love ice cream, and it’s a sweet job.<br>2) No, I wouldn’t. Pet food is yucky!<br>3) I think a water slide tester is the funniest. He goes down slides all day!<br>4) I think a pet food taster has the worst job, because cat food smells bad.<br>5) I want to be a vet. A vet helps sick animals every day.</p>
+    <p class="lk-tnote" data-ru="Это этап для споров: нарочно не соглашайся с ребёнком («I think a pet food taster has the best job! It’s free food!»), пусть он доказывает своё мнение по-английски. Полезные фразы напиши на доске: I would... because..., I wouldn’t... because..., I agree, I don’t agree. Исправляй главное: -s после he и she. В конце ребёнок записывает голосовой ответ.">Це етап для суперечок: навмисно не погоджуйся з дитиною («I think a pet food taster has the best job! It’s free food!»), хай вона доводить свою думку англійською. Корисні фрази напиши на дошці: I would... because..., I wouldn’t... because..., I agree, I don’t agree. Виправляй головне: -s після he і she. Наприкінці дитина записує голосову відповідь.</p>
+<h3 class="lk-sub">Як ти думаєш?</h3>
+<div class="qs"><div>A pet food taster has the worst job in the world. (agree or disagree? Why?)</div><div>A panda nanny has the best job in the world. (agree or disagree? Why?)</div><div>An ice cream taster is very lucky. (agree or disagree? Why?)</div></div>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) I disagree. Pet food tasters help cats and dogs!&lt;br&gt;2) I agree! Baby pandas are so cute.&lt;br&gt;3) I agree, but too much ice cream is bad for your teeth!"><b>Зразок відповідей:</b><br>1) I disagree. Pet food tasters help cats and dogs!<br>2) I agree! Baby pandas are so cute.<br>3) I agree, but too much ice cream is bad for your teeth!</p>
+<h3 class="lk-sub">Запиши голосом 3-4 речення.</h3>
+<div class="qs"><div>Tell about a person in your family. What is his or her job? Where does he or she work? What does he or she do every day? (say it out loud)</div></div>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;My dad is a bus driver. He works in the city. He drives a big yellow bus every day. He doesn’t work on Sundays. He likes his job, because he meets lots of people."><b>Зразок відповідей:</b><br>My dad is a bus driver. He works in the city. He drives a big yellow bus every day. He doesn’t work on Sundays. He likes his job, because he meets lots of people.</p>
+  </section>
+  <section id="s8" data-stage="wrap-up" data-min="4">
+    <h2><span class="lk-n">8</span>Wrap-up <span class="tag">wrap-up</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Придумай для друга нову смішну професію і напиши 3 речення.</h3>
+<div class="qs"><div>My friend is a ... Every day he or she ... He or she doesn’t ...</div></div>
+<div class="ideas"><span>pillow tester</span><span>puddle jumper</span><span>bubble maker</span><span>sock finder</span><span>pizza tester</span></div>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;My friend Max is a pillow tester. Every day he sleeps on ten pillows. He doesn’t get up before twelve o’clock!"><b>Зразок відповідей:</b><br>My friend Max is a pillow tester. Every day he sleeps on ten pillows. He doesn’t get up before twelve o’clock!</p>
+    <p class="lk-tnote" data-ru="Exit task: ребёнок за 30 секунд называет 5 профессий и говорит про одну предложение с he или she. Домашнее задание: нарисовать придуманную профессию друга и подписать 3 предложения с he или she. Можно повторить слова в играх Murly.">Exit task: дитина за 30 секунд називає 5 професій і каже про одну речення з he або she. Домашнє завдання: намалювати вигадану професію друга і підписати 3 речення з he або she. Можна повторити слова в іграх Murly.</p>
+  </section>
+  <section id="s9" data-stage="practice" data-min="8">
+    <h2><span class="lk-n">9</span>Extra practice · якщо лишився час або на наступний урок <span class="tag">practice</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Напиши дієслово з -s, -es або -ies.</h3>
+<div class="ty" data-a="wears"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>A firefighter ___ (wear) a helmet.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="fixes"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>My uncle ___ (fix) cars.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="walks"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>The dog walker ___ (walk) five dogs.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="washes"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>The zookeeper ___ (wash) the elephant.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="studies"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>She ___ (study) animals at university.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="does"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>Leo ___ (do) ten tests every day.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; wears · fixes · walks · washes · studies · does"><b>Відповіді:</b> wears · fixes · walks · washes · studies · does</p>
+<h3 class="lk-sub">Обери правильний варіант.</h3>
+<div class="ch" data-a="works"><span class="n">1</span><span class="s">My mum ___ in a hospital.</span><span class="o"><button type="button">working</button><button type="button">works</button><button type="button">work</button></span></div>
+<div class="ch" data-a="doesn’t"><span class="n">2</span><span class="s">He ___ like his job.</span><span class="o"><button type="button">isn’t</button><button type="button">don’t</button><button type="button">doesn’t</button></span></div>
+<div class="ch" data-a="Does"><span class="n">3</span><span class="s">___ the pilot fly to London?</span><span class="o"><button type="button">Is</button><button type="button">Do</button><button type="button">Does</button></span></div>
+<div class="ch" data-a="does"><span class="n">4</span><span class="s">Does a vet help animals? Yes, he ___.</span><span class="o"><button type="button">helps</button><button type="button">do</button><button type="button">does</button></span></div>
+<div class="ch" data-a="eat"><span class="n">5</span><span class="s">She doesn’t ___ pet food for lunch.</span><span class="o"><button type="button">eating</button><button type="button">eat</button><button type="button">eats</button></span></div>
+<div class="ch" data-a="do"><span class="n">6</span><span class="s">Do pandas eat bamboo? Yes, they ___.</span><span class="o"><button type="button">are</button><button type="button">do</button><button type="button">does</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; works · doesn’t · Does · does · eat · do"><b>Відповіді:</b> works · doesn’t · Does · does · eat · do</p>
+<h3 class="lk-sub">Переклади англійською.</h3>
+<div class="ty" data-a="She works at a zoo|She works at the zoo|She works in a zoo|She works in the zoo"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Вона працює в зоопарку</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="He doesn’t wear a suit|He does not wear a suit"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Він не носить костюм</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Does she work at night"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Вона працює вночі?</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="A pilot flies planes|The pilot flies planes|Pilots fly planes"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Пілот керує літаками</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="My dad cooks pizza|My dad makes pizza|My father cooks pizza|My father makes pizza"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>Мій тато готує піцу</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="She doesn’t like her job|She does not like her job|She doesn’t like her work"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>Вона не любить свою роботу</span><input type="text" autocomplete="off" spellcheck="false" style="width:360px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; She works at a zoo · He doesn’t wear a suit · Does she work at night · A pilot flies planes · My dad cooks pizza · She doesn’t like her job"><b>Відповіді:</b> She works at a zoo · He doesn’t wear a suit · Does she work at night · A pilot flies planes · My dad cooks pizza · She doesn’t like her job</p>
+    <p class="lk-tnote" data-ru="Extra practice дай в конце урока, если осталось время, или в начале следующего как повторение. В переводе засчитываются варианты с a и the, полная форма does not и множественное число (Pilots fly planes). Обращай внимание на -es после -sh, -ch, -x и на -ies после согласной: studies, flies. Homework plus можно дать вместе с рисунком придуманной профессии.">Extra practice дай наприкінці уроку, якщо лишився час, або на початку наступного як повторення. У перекладі зараховуються варіанти з a і the, повна форма does not і множина (Pilots fly planes). Звертай увагу на -es після -sh, -ch, -x і на -ies після приголосної: studies, flies. Homework plus можна дати разом із малюнком вигаданої професії.</p>
+  </section>
+  <section id="s10" data-stage="homework" data-min="8">
+    <h2><span class="lk-n">10</span>Homework plus <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-tnote mk-hint" data-ru="Дополнительная домашка: ученик делает это сам дома. Задай кнопкой «Задать домашкой», задания придут в кабинет ученика с автопроверкой. На следующем уроке разберите 2-3 ошибки: пусть ученик сам объяснит, почему правильно именно так.">Додаткова домашка: учень робить це сам удома. Задай кнопкою «Задати домашкою», завдання прийдуть у кабінет учня з автоперевіркою. На наступному уроці розберіть 2-3 помилки: хай учень сам пояснить, чому правильно саме так.</p>
+<h3 class="lk-sub">Обери правильний варіант.</h3>
+<div class="ch" data-a="checks"><span class="n">1</span><span class="s">A dentist ___ teeth.</span><span class="o"><button type="button">checking</button><button type="button">checks</button><button type="button">check</button></span></div>
+<div class="ch" data-a="doesn’t"><span class="n">2</span><span class="s">The chef ___ cook pet food.</span><span class="o"><button type="button">don’t</button><button type="button">isn’t</button><button type="button">doesn’t</button></span></div>
+<div class="ch" data-a="Does"><span class="n">3</span><span class="s">___ she work with pandas?</span><span class="o"><button type="button">Is</button><button type="button">Do</button><button type="button">Does</button></span></div>
+<div class="ch" data-a="does"><span class="n">4</span><span class="s">Does he like water slides? Yes, he ___.</span><span class="o"><button type="button">is</button><button type="button">does</button><button type="button">likes</button></span></div>
+<div class="ch" data-a="goes"><span class="n">5</span><span class="s">My dad ___ to work by bus.</span><span class="o"><button type="button">go</button><button type="button">gos</button><button type="button">goes</button></span></div>
+<div class="ch" data-a="tastes"><span class="n">6</span><span class="s">A pet food taster ___ food for cats.</span><span class="o"><button type="button">taste</button><button type="button">tasting</button><button type="button">tastes</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; checks · doesn’t · Does · does · goes · tastes"><b>Відповіді:</b> checks · doesn’t · Does · does · goes · tastes</p>
+<h3 class="lk-sub">Встав слово: vet, pilot, farmer, chef, dentist, zookeeper.</h3>
+<div class="ty" data-a="pilot"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>The ___ flies a plane.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="chef"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>The ___ cooks in a restaurant.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="vet"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>The ___ helps sick cats and dogs.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="dentist"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>The ___ checks your teeth.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="zookeeper"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>The ___ feeds the animals at the zoo.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="farmer"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>The ___ works on a farm.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><div class="qs"></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; pilot · chef · vet · dentist · zookeeper · farmer"><b>Відповіді:</b> pilot · chef · vet · dentist · zookeeper · farmer</p>
+<h3 class="lk-sub">Напиши відповіді (3-4 речення).</h3>
+<div class="qs"><div>Write about a person you know. What is his or her job? What does he or she do every day?</div><div>Choose one funny job from the lesson. Would you like this job? Why or why not?</div></div>
+    <p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt;&lt;br&gt;1) My aunt is a vet. She works in a small clinic. Every day she helps cats and dogs. She doesn’t work at the weekend.&lt;br&gt;2) I would like to be a water slide tester, because I love water parks. But I wouldn’t like to lose my goggles!"><b>Зразок відповідей:</b><br>1) My aunt is a vet. She works in a small clinic. Every day she helps cats and dogs. She doesn’t work at the weekend.<br>2) I would like to be a water slide tester, because I love water parks. But I wouldn’t like to lose my goggles!</p>
+  </section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-kids-funny-jobs", "title": "Funny jobs", "homework": ["s2", "s3", "s4", "s6", "s8", "s9", "s10"], "hw": {"s2": [{"type": "choice", "instruction": "Знайди пару.", "text": "ice cream taster {дегустатор морозива|доглядач у зоопарку|вигулювач собак|няня для панд|тестувальник водяних гірок|дегустатор корму для тварин}\npanda nanny {няня для панд|доглядач у зоопарку|вигулювач собак|дегустатор морозива|тестувальник водяних гірок|дегустатор корму для тварин}\nwater slide tester {тестувальник водяних гірок|доглядач у зоопарку|вигулювач собак|дегустатор морозива|няня для панд|дегустатор корму для тварин}\npet food taster {дегустатор корму для тварин|доглядач у зоопарку|вигулювач собак|дегустатор морозива|няня для панд|тестувальник водяних гірок}\nzookeeper {доглядач у зоопарку|вигулювач собак|дегустатор морозива|няня для панд|тестувальник водяних гірок|дегустатор корму для тварин}\ndog walker {вигулювач собак|доглядач у зоопарку|дегустатор морозива|няня для панд|тестувальник водяних гірок|дегустатор корму для тварин}"}, {"type": "gap", "instruction": "Напиши професію англійською.", "text": "кухар: a [chef/cook]\nветеринар: a [vet/veterinarian]\nпілот: a [pilot]\nпожежник: a [firefighter/fireman/firewoman]"}, {"type": "choice", "instruction": "Who says it? Хто це каже?", "text": "“Open your mouth, please. Say aaah!” says the {dentist|chef|pilot|farmer}.\n“Fasten your seat belts, please!” says the {pilot|vet|farmer|dog walker}.\n“Good morning, little one! Here is your bamboo.” says the {panda nanny|firefighter|dentist|chef}.\n“Hmm, fish and chicken... The cats will love it!” says the {pet food taster|pilot|firefighter|dentist}.\n“Mint and chocolate? Yummy! Ten out of ten!” says the {ice cream taster|farmer|vet|pilot}.\n“Wheee! Splash! This slide is too slow!” says the {water slide tester|chef|zookeeper|dentist}."}], "s3": [{"type": "gap", "instruction": "Напиши дієслово з -s, -es або -ies.", "text": "She [works] (work) at the zoo.\nHe [watches] (watch) the pandas all day.\nA pilot [flies] (fly) planes.\nMy mum [goes] (go) to work by bus.\nThe chef [has] (have) a tall white hat.\nHe [tries] (try) new ice cream every day."}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "A vet {helps|help|helping} animals.\nShe {doesn’t|don’t|isn’t} work in an office.\n{Does|Do|Is} he test water slides?\nDoes she like her job? Yes, she {does|is|likes}.\nHe doesn’t {work|works|working} in a hospital.\nDoes a panda nanny work with cats? No, she {doesn’t|don’t|isn’t}."}, {"type": "gap", "instruction": "Переклади англійською.", "text": "Він працює на фермі → [He works on a farm/He works on the farm/He works at a farm]\nВона не працює в офісі → [She doesn’t work in an office/She does not work in an office/She doesn’t work in the office]\nВін куштує морозиво → [He tastes ice cream/He tastes the ice cream/He tries ice cream]"}], "s4": [{"type": "choice", "instruction": "Про що текст?", "text": "The text is about {a day of a water slide tester|a day at school|a trip to the zoo}."}, {"type": "choice", "instruction": "Прочитай і обери True або False.", "text": "Leo wears a suit and a tie to work. {False|True}\nHe goes to work by bike. {True|False}\nHe tests one slide every day. {False|True}\nHe writes notes in a waterproof notebook. {True|False}\nHe eats his sandwich near the pool. {False|True}\nLeo dreams about water slides. {True|False}"}, {"type": "choice", "instruction": "Обери правильне слово.", "text": "Some slides are too {slow|fast}, so Leo stops in the middle.\nOn fast slides Leo flies into the pool like a {rocket|bird}.\nSometimes he loses his {goggles|shoes}.\nIn the afternoon he talks to the {engineers|children}."}, {"type": "gap", "instruction": "Дай відповідь одним словом.", "text": "How does Leo go to work? He goes to work by [bike/bicycle].\nHow many slides does he test every day? Ten or [fifteen/15].\nWhat does he eat at lunchtime? He eats a [sandwich]."}], "s6": [{"type": "choice", "instruction": "Who am I? Прочитай і вгадай професію.", "text": "She works outside. She doesn’t work in a hospital. She drives a tractor and she has got cows. She is a {farmer|pilot|dentist}.\nHe works in a hot kitchen. He wears a tall white hat. He cooks soup and pasta. He is a {chef|vet|firefighter}.\nShe gets wet every day. She doesn’t work in an office. She goes down slides and says “Whoosh!” She is a {water slide tester|zookeeper|ice cream taster}.\nHe works in China. He plays with baby animals. They are black and white and they eat bamboo. He is a {panda nanny|dog walker|farmer}.\nShe tastes food every day, but she doesn’t eat it for lunch. Cats and dogs love her work. She is a {pet food taster|chef|ice cream taster}.\nHe works with animals. He doesn’t work at a zoo. Every morning he walks in the park with five dogs. He is a {dog walker|vet|zookeeper}."}], "s8": [{"type": "open", "instruction": "Придумай для друга нову смішну професію і напиши 3 речення.", "text": "My friend is a ... Every day he or she ... He or she doesn’t ..."}], "s9": [{"type": "gap", "instruction": "Напиши дієслово з -s, -es або -ies.", "text": "A firefighter [wears] (wear) a helmet.\nMy uncle [fixes] (fix) cars.\nThe dog walker [walks] (walk) five dogs.\nThe zookeeper [washes] (wash) the elephant.\nShe [studies] (study) animals at university.\nLeo [does] (do) ten tests every day."}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "My mum {works|work|working} in a hospital.\nHe {doesn’t|don’t|isn’t} like his job.\n{Does|Do|Is} the pilot fly to London?\nDoes a vet help animals? Yes, he {does|do|helps}.\nShe doesn’t {eat|eats|eating} pet food for lunch.\nDo pandas eat bamboo? Yes, they {do|does|are}."}, {"type": "gap", "instruction": "Переклади англійською.", "text": "Вона працює в зоопарку → [She works at a zoo/She works at the zoo/She works in a zoo/She works in the zoo]\nВін не носить костюм → [He doesn’t wear a suit/He does not wear a suit]\nВона працює вночі? → [Does she work at night]\nПілот керує літаками → [A pilot flies planes/The pilot flies planes/Pilots fly planes]\nМій тато готує піцу → [My dad cooks pizza/My dad makes pizza/My father cooks pizza/My father makes pizza]\nВона не любить свою роботу → [She doesn’t like her job/She does not like her job/She doesn’t like her work]"}], "s10": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "A dentist {checks|check|checking} teeth.\nThe chef {doesn’t|don’t|isn’t} cook pet food.\n{Does|Do|Is} she work with pandas?\nDoes he like water slides? Yes, he {does|likes|is}.\nMy dad {goes|gos|go} to work by bus.\nA pet food taster {tastes|taste|tasting} food for cats."}, {"type": "gap", "instruction": "Встав слово: vet, pilot, farmer, chef, dentist, zookeeper.", "text": "The [pilot] flies a plane.\nThe [chef] cooks in a restaurant.\nThe [vet] helps sick cats and dogs.\nThe [dentist] checks your teeth.\nThe [zookeeper] feeds the animals at the zoo.\nThe [farmer] works on a farm."}, {"type": "open", "instruction": "Напиши відповіді (3-4 речення).", "text": "Write about a person you know. What is his or her job? What does he or she do every day?\nChoose one funny job from the lesson. Would you like this job? Why or why not?"}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script src="/game-lessons/kit.js" defer></script>
+</body>
+</html>
