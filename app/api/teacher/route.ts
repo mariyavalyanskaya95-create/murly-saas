@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { validTz } from '@/lib/tz';
 import { PAID_ENABLED, START_ACTIVE_STUDENTS, teacherPlan } from '@/lib/plans';
 import { auth, clerkClient, currentUser } from '@clerk/nextjs/server';
@@ -81,7 +82,10 @@ async function seedDemo(userId: string): Promise<boolean> {
     const role = (u.unsafeMetadata as { role?: string } | undefined)?.role;
     const pupil = (await db.query(`students?user_id=eq.${encodeURIComponent(userId)}&select=id&limit=1`).catch(() => [])).length > 0;
     if (role === 'student' || pupil) return false;
-    await cc.users.updateUserMetadata(userId, { privateMetadata: { ...(u.privateMetadata ?? {}), demoSeeded: true } });
+    // звідки прийшов новий вчитель (перша UTM-мітка з cookie murly_src)
+    let src: unknown;
+    try { const c = cookies().get('murly_src')?.value; if (c) src = JSON.parse(decodeURIComponent(c)); } catch { /* */ }
+    await cc.users.updateUserMetadata(userId, { privateMetadata: { ...(u.privateMetadata ?? {}), demoSeeded: true, ...(src ? { src } : {}) } });
     const d = demoRows(userId, getLang(), await demoId(userId));
     await db.insert('students', [d.student]);
     // решта паралельно: домашки по одній (різні поля), слова, заняття, нотатка
@@ -124,6 +128,7 @@ async function load(seeded: boolean): Promise<Response> {
     }
     return NextResponse.json({
       teacher,
+      ...(seeded ? { newTeacher: true } : {}),
       students: students.map((r) => ({ ...fromDb.student(r), ...(r.user_id ? prof[String(r.user_id)] ?? {} : {}) })),
       groups: groups.map(fromDb.group),
       lessons: uniqLessons(lessons).map(fromDb.lesson),
