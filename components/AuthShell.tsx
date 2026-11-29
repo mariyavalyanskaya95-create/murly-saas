@@ -7,7 +7,7 @@ import RememberedLogin from './RememberedLogin';
 
 // Вхід і реєстрація на весь екран: ліворуч яскрава панель Murly, праворуч форма
 export default function AuthShell({ title, lead, points, aside, children, pinLink = true }: {
-  title: React.ReactNode; lead: string; pinLink?: boolean;
+  title: React.ReactNode; lead?: string; pinLink?: boolean;
   points: { icon: string; text: string }[];
   aside?: React.ReactNode;
   children: React.ReactNode;
@@ -18,7 +18,7 @@ export default function AuthShell({ title, lead, points, aside, children, pinLin
       <aside className="auth-split__brand">
         <Link href="/" className="mu-logo auth-split__logo">MUR<Kit id="st-cat-blep" className="mu-logo__cat" />LY</Link>
         <h1>{title}</h1>
-        <p className="auth-split__lead">{lead}</p>
+        {lead && <p className="auth-split__lead">{lead}</p>}
         <ul className="auth-split__points">
           {points.map((p) => (
             <li key={p.text}><span className="auth-split__ic"><Icon id={p.icon} /></span>{p.text}</li>
