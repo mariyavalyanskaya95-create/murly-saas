@@ -437,6 +437,47 @@ export function findMesh(id: string): THREE.Group {
   return g;
 }
 
+// іконки для бажань і посуд для чаювання (маленькі моделі, з яких робимо картинки)
+export function iconMesh(id: string): THREE.Group {
+  const g = new THREE.Group();
+  const add = (o: THREE.Object3D, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); g.add(o); return o; };
+  const W = '#FFFFFF';
+  switch (id) {
+    case 'cup': { add(lathe([[0, 0], [0.22, 0], [0.26, 0.05], [0.28, 0.34], [0.25, 0.34], [0.23, 0.06], [0, 0.06]], '#F76AA8', 24)); const h = add(mesh(new THREE.TorusGeometry(0.1, 0.03, 8, 16, Math.PI * 1.3), toon('#F76AA8')), 0.29, 0.18); h.rotation.z = -Math.PI * 0.65; add(cyl(0.38, 0.38, 0.03, W, 24), 0, -0.015); add(cyl(0.24, 0.24, 0.01, '#C68A4A', 20), 0, 0.3); break; }
+    case 'plate': { add(lathe([[0, 0], [0.4, 0], [0.5, 0.06], [0.48, 0.07], [0.38, 0.025], [0, 0.025]], W, 32)); add(mesh(new THREE.TorusGeometry(0.43, 0.012, 6, 32), toon('#3E7BFA')), 0, 0.045).rotation.x = Math.PI / 2; break; }
+    case 'bowl': add(lathe([[0, 0], [0.15, 0], [0.32, 0.12], [0.36, 0.3], [0.33, 0.3], [0.29, 0.14], [0.13, 0.03], [0, 0.03]], '#30A46C', 28)); break;
+    case 'spoon': { const b = add(sph(0.11, '#B8C2CC', 14), 0.32, 0.03); b.scale.set(1.4, 0.25, 1); const h = add(box(0.5, 0.03, 0.05, '#B8C2CC'), -0.05, 0.04); h.rotation.z = 0.05; break; }
+    case 'fork': { add(box(0.5, 0.03, 0.06, '#B8C2CC'), -0.1, 0.03); add(box(0.08, 0.03, 0.16, '#B8C2CC'), 0.19, 0.03); for (let i = 0; i < 4; i++) add(box(0.18, 0.03, 0.025, '#B8C2CC'), 0.32, 0.03, -0.06 + i * 0.04); break; }
+    case 'knife': { add(box(0.32, 0.05, 0.08, '#55606E'), -0.22, 0.03); const bl = add(box(0.4, 0.02, 0.1, '#D6DCE3'), 0.14, 0.03); bl.scale.z = 1; add(sph(0.05, '#D6DCE3', 8), 0.34, 0.03).scale.set(1, 0.4, 1); break; }
+    case 'teapot': { const b = add(sph(0.3, '#7C66DC', 22), 0, 0.28); b.scale.y = 0.85; add(cyl(0.18, 0.2, 0.05, '#7C66DC', 18), 0, 0.53); add(sph(0.05, '#FFC53D', 10), 0, 0.59); const sp = add(cyl(0.035, 0.06, 0.32, '#7C66DC', 8), 0.36, 0.35); sp.rotation.z = -0.9; const h = add(mesh(new THREE.TorusGeometry(0.13, 0.035, 8, 16, Math.PI * 1.2), toon('#7C66DC')), -0.3, 0.3); h.rotation.z = Math.PI * 0.4; add(mesh(new THREE.TorusGeometry(0.305, 0.02, 6, 28), toon(W)), 0, 0.3).rotation.x = Math.PI / 2; break; }
+    case 'glass': { add(mesh(new THREE.CylinderGeometry(0.17, 0.14, 0.5, 20, 1, true), new THREE.MeshPhysicalMaterial({ color: '#CDEBFA', transparent: true, opacity: 0.55, roughness: 0.05, side: THREE.DoubleSide }), false), 0, 0.25); add(cyl(0.15, 0.14, 0.3, '#F5862D', 20), 0, 0.16); break; }
+    case 'swing': { [-0.5, 0.5].forEach((x) => { const l = add(cyl(0.04, 0.04, 1.4, '#E5484D', 8), x, 0.7); l.rotation.z = x > 0 ? 0.12 : -0.12; }); add(cyl(0.04, 0.04, 1.1, '#E5484D', 8), 0, 1.38).rotation.z = Math.PI / 2; [-0.15, 0.15].forEach((x) => add(cyl(0.01, 0.01, 0.9, '#55606E', 4), x, 0.93)); add(box(0.4, 0.05, 0.18, '#FFC53D'), 0, 0.48); break; }
+    case 'ring': { add(mesh(new THREE.TorusGeometry(0.35, 0.14, 12, 24), toon('#F76AA8')), 0, 0.14).rotation.x = Math.PI / 2; for (let i = 0; i < 4; i++) { const st = add(mesh(new THREE.TorusGeometry(0.35, 0.145, 12, 6, 0.35), toon(W)), 0, 0.14); st.rotation.x = Math.PI / 2; st.rotation.z = i * Math.PI / 2; } const w = add(cyl(0.7, 0.7, 0.04, '#58B9E8', 24), 0, 0.01); w.scale.z = 0.8; break; }
+    case 'sandcastle': { add(box(0.8, 0.3, 0.6, '#F3DFA7'), 0, 0.15); [[-0.35, -0.25], [0.35, -0.25], [-0.35, 0.25], [0.35, 0.25]].forEach(([x, z]) => { add(cyl(0.12, 0.13, 0.55, '#EFD594', 10), x, 0.27, z); add(mesh(new THREE.ConeGeometry(0.15, 0.2, 10), toon('#E8C97A')), x, 0.65, z); }); add(cyl(0.008, 0.008, 0.3, '#55606E', 4), 0.35, 0.85, -0.25); const fl = add(box(0.14, 0.09, 0.01, '#E5484D'), 0.42, 0.95, -0.25); fl.rotation.y = 0.3; add(box(0.18, 0.18, 0.02, '#C9A85A'), 0, 0.15, 0.31); break; }
+    case 'hoop': { add(cyl(0.04, 0.04, 1.5, '#55606E', 8), 0, 0.75, -0.2); add(box(0.7, 0.5, 0.04, W), 0, 1.45, -0.18); add(box(0.24, 0.18, 0.05, '#E5484D'), 0, 1.35, -0.16); add(mesh(new THREE.TorusGeometry(0.18, 0.02, 6, 20), toon('#F5862D')), 0, 1.25, 0.02).rotation.x = Math.PI / 2; const ball = add(sph(0.13, '#F5862D', 16), 0.25, 0.13, 0.3); add(mesh(new THREE.TorusGeometry(0.13, 0.01, 4, 16), toon('#1A1A1A')), ball.position.x, ball.position.y, ball.position.z); break; }
+    case 'fountain': { add(lathe([[0, 0], [0.6, 0], [0.62, 0.22], [0.55, 0.22], [0.5, 0.06], [0, 0.06]], '#C9CED6', 28)); add(cyl(0.52, 0.52, 0.04, '#58B9E8', 24), 0, 0.15); add(cyl(0.06, 0.08, 0.5, '#C9CED6', 10), 0, 0.4); add(lathe([[0, 0], [0.25, 0], [0.27, 0.08], [0, 0.04]], '#C9CED6', 20), 0, 0.63); for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; const d = add(sph(0.04, '#8EC9F5', 6), Math.cos(a) * 0.22, 0.78 - (i % 2) * 0.1, Math.sin(a) * 0.22); d.scale.y = 1.6; } add(sph(0.08, '#8EC9F5', 10), 0, 0.85).scale.y = 1.8; add(cyl(0.05, 0.05, 0.01, '#FFC53D', 12), 0.2, 0.18, 0.15); break; }
+    case 'lounger': { const s0 = add(box(0.9, 0.06, 0.4, '#F5862D'), -0.05, 0.25); s0.rotation.z = 0; const b0 = add(box(0.45, 0.06, 0.4, '#F5862D'), -0.6, 0.42); b0.rotation.z = 0.8; [[-0.4, -0.15], [-0.4, 0.15], [0.35, -0.15], [0.35, 0.15]].forEach(([x, z]) => add(cyl(0.02, 0.02, 0.25, W, 4), x, 0.12, z)); for (let i = 0; i < 4; i++) add(box(0.05, 0.062, 0.41, W), -0.4 + i * 0.25, 0.25); add(sph(0.18, '#FFC53D', 14), 0.6, 0.9, -0.3); break; }
+    case 'campfire': { for (let i = 0; i < 5; i++) { const lg = add(cyl(0.05, 0.05, 0.6, '#6B4F2A', 8), 0, 0.08); lg.rotation.set(Math.PI / 2, 0, 0); lg.rotation.order = 'YXZ'; lg.rotation.y = (i / 5) * Math.PI * 2; } ['#FF7A1A', '#FFC53D', '#FF4D2E'].forEach((c, i) => add(mesh(new THREE.ConeGeometry(0.14 - i * 0.03, 0.5 - i * 0.1, 8), new THREE.MeshBasicMaterial({ color: c }), false), (i - 1) * 0.08, 0.3, 0)); for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; add(sph(0.07, '#9AA3AE', 8), Math.cos(a) * 0.42, 0.04, Math.sin(a) * 0.42).scale.y = 0.6; } add(cyl(0.008, 0.008, 0.6, '#8B5E34', 4), 0.3, 0.35, 0.2).rotation.z = 0.9; add(sph(0.05, W, 8), 0.06, 0.55, 0.2).scale.y = 1.3; break; }
+    case 'basket': { add(lathe([[0, 0], [0.3, 0], [0.36, 0.3], [0.33, 0.3], [0.28, 0.03], [0, 0.03]], '#C68A4A', 20)); const h = add(mesh(new THREE.TorusGeometry(0.33, 0.025, 6, 20, Math.PI), toon('#8B5E34')), 0, 0.3); h.rotation.y = Math.PI / 2; add(box(0.62, 0.02, 0.62, '#E5484D'), 0, 0.29).rotation.y = 0.4; [['#E5484D', -0.1, 0.05], ['#30A46C', 0.12, -0.05], ['#FFD84D', 0, 0.12]].forEach(([c, x, z]) => add(sph(0.09, c as string, 10), x as number, 0.33, z as number)); break; }
+    case 'note': { add(sph(0.14, '#7C66DC', 14), -0.2, 0.14).scale.set(1.3, 1, 0.6); add(sph(0.14, '#7C66DC', 14), 0.25, 0.24).scale.set(1.3, 1, 0.6); add(box(0.05, 0.7, 0.05, '#7C66DC'), -0.04, 0.5); add(box(0.05, 0.7, 0.05, '#7C66DC'), 0.41, 0.6); const bar = add(box(0.5, 0.1, 0.05, '#7C66DC'), 0.19, 0.9); bar.rotation.z = 0.2; break; }
+    case 'garden': { add(box(0.9, 0.12, 0.6, '#7A4E25'), 0, 0.06); for (let i = 0; i < 3; i++) { add(mesh(new THREE.ConeGeometry(0.06, 0.25, 8), toon('#F5862D')), -0.3 + i * 0.3, 0.12, 0).rotation.x = Math.PI; for (let k = 0; k < 3; k++) { const lf = add(cyl(0.012, 0.012, 0.25, '#30A46C', 4), -0.3 + i * 0.3 + (k - 1) * 0.03, 0.3, 0); lf.rotation.z = (k - 1) * 0.3; } } break; }
+    case 'bubble': { const b = add(sph(0.4, W, 22), 0, 0.5); b.scale.set(1.3, 0.9, 0.35); const t = add(mesh(new THREE.ConeGeometry(0.1, 0.25, 3), toon(W)), -0.25, 0.12); t.rotation.z = 0.5; [-0.18, 0, 0.18].forEach((x) => add(sph(0.05, '#3E7BFA', 8), x, 0.5, 0.14)); break; }
+    case 'heart': { const sh = new THREE.Shape(); sh.moveTo(0, -0.35); sh.bezierCurveTo(-0.5, 0, -0.45, 0.4, -0.2, 0.4); sh.bezierCurveTo(-0.05, 0.4, 0, 0.28, 0, 0.22); sh.bezierCurveTo(0, 0.28, 0.05, 0.4, 0.2, 0.4); sh.bezierCurveTo(0.45, 0.4, 0.5, 0, 0, -0.35); add(mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.15, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 3 }), toon('#F76AA8')), 0, 0.45, -0.07); break; }
+    case 'coffee': { const c = iconMesh('cup'); c.children.forEach((ch) => { if ((ch as THREE.Mesh).isMesh) { const m = (ch as THREE.Mesh).material as THREE.MeshToonMaterial; if (m.color?.getHexString() === 'f76aa8') (ch as THREE.Mesh).material = toon('#FFFFFF'); } }); g.add(c); const fo = add(sph(0.2, '#FFF6E5', 12), 0, 0.33); fo.scale.y = 0.2; add(sph(0.05, '#7A4E25', 8), 0.05, 0.36).scale.y = 0.3; break; }
+    case 'dress': { const h = clothesOnHanger('#F76AA8'); h.scale.setScalar(2); add(h, 0, 1); break; }
+    case 'parcel': { add(box(0.7, 0.5, 0.5, '#C8925A'), 0, 0.25); add(box(0.72, 0.51, 0.08, '#E5484D'), 0, 0.25); add(box(0.08, 0.51, 0.52, '#E5484D'), 0, 0.25); add(box(0.25, 0.15, 0.01, W), 0.18, 0.3, 0.26); break; }
+    case 'board': { [-0.45, 0.45].forEach((x) => add(cyl(0.03, 0.03, 1.2, '#8B5E34', 6), x, 0.6, -0.05)); add(box(1.0, 0.7, 0.05, '#2E5E3E'), 0, 0.85); add(box(1.06, 0.76, 0.03, '#8B5E34'), 0, 0.85, -0.03); [['#FFFFFF', 0.95], ['#FFC53D', 0.8], ['#FFFFFF', 0.68]].forEach(([c, y], i) => add(box(0.5 - i * 0.1, 0.03, 0.01, c as string), -0.1, y as number, 0.03)); break; }
+    case 'lighthouse': { for (let i = 0; i < 4; i++) add(cyl(0.3 - i * 0.04, 0.32 - i * 0.04, 0.4, i % 2 ? W : '#E5484D', 16), 0, 0.2 + i * 0.4); add(cyl(0.2, 0.2, 0.25, '#FFE08A', 12), 0, 1.75); add(mesh(new THREE.ConeGeometry(0.26, 0.3, 12), toon('#E5484D')), 0, 2.02); break; }
+    case 'scissors': { [-1, 1].forEach((d) => { const bl = add(box(0.06, 0.6, 0.03, '#B8C2CC'), d * 0.06, 0.6); bl.rotation.z = d * 0.25; const ring = add(mesh(new THREE.TorusGeometry(0.1, 0.03, 8, 16), toon('#F76AA8')), d * 0.16, 0.18); ring.rotation.z = 0; }); add(sph(0.03, '#55606E', 8), 0, 0.42, 0.03); add(box(0.08, 0.6, 0.02, '#3E7BFA'), 0.45, 0.4).rotation.z = -0.2; for (let i = 0; i < 8; i++) add(box(0.06, 0.012, 0.02, '#3E7BFA'), 0.5 + i * 0.008, 0.18 + i * 0.06).rotation.z = -0.2; break; }
+    case 'magnifier': { const r = add(mesh(new THREE.TorusGeometry(0.28, 0.05, 8, 24), toon('#8B5E34')), 0, 0.7); add(mesh(new THREE.CircleGeometry(0.27, 24), new THREE.MeshPhysicalMaterial({ color: '#CDEBFA', transparent: true, opacity: 0.6 }), false), 0, 0.7); const h = add(cyl(0.05, 0.05, 0.5, '#8B5E34', 8), 0.28, 0.2); h.rotation.z = 0.7; r.rotation.y = 0; break; }
+    case 'bag': { add(box(0.6, 0.6, 0.3, '#FFC53D'), 0, 0.3); add(mesh(new THREE.TorusGeometry(0.15, 0.025, 6, 16, Math.PI), toon('#1A1A1A')), 0, 0.6); add(box(0.25, 0.25, 0.01, '#F76AA8'), 0, 0.3, 0.16); break; }
+    case 'umbrella': { add(cyl(0.02, 0.02, 1.1, '#2B2B2B', 6), 0, 0.55); add(mesh(new THREE.TorusGeometry(0.08, 0.02, 6, 12, Math.PI), toon('#2B2B2B')), 0.08, 0.02).rotation.z = Math.PI; for (let i = 0; i < 8; i++) { const seg = add(mesh(new THREE.ConeGeometry(0.75, 0.35, 8, 1, true, (i / 8) * Math.PI * 2, Math.PI / 4), new THREE.MeshToonMaterial({ color: i % 2 ? '#3E7BFA' : '#FFC53D', side: THREE.DoubleSide })), 0, 1.2); seg.name = 'u'; } for (let i = 0; i < 5; i++) add(sph(0.02, '#8EC9F5', 6), -0.6 + i * 0.3, 0.5 + (i % 2) * 0.2, 0.3).scale.y = 2; break; }
+    case 'snowman': { add(sph(0.38, W, 20), 0, 0.36); add(sph(0.28, W, 18), 0, 0.92); add(sph(0.2, W, 16), 0, 1.33); const n = add(mesh(new THREE.ConeGeometry(0.05, 0.22, 8), toon('#F5862D')), 0, 1.33, 0.27); n.rotation.x = Math.PI / 2; [-0.07, 0.07].forEach((x) => add(sph(0.025, '#1A1A1A', 6), x, 1.4, 0.18)); [0.95, 0.8].forEach((y) => add(sph(0.03, '#1A1A1A', 6), 0, y, 0.27)); add(mesh(new THREE.TorusGeometry(0.2, 0.06, 8, 18), toon('#E5484D')), 0, 1.16).rotation.x = Math.PI / 2; add(cyl(0.14, 0.14, 0.2, '#2B2B2B', 14), 0, 1.6); add(cyl(0.22, 0.22, 0.03, '#2B2B2B', 14), 0, 1.5); break; }
+    case 'present': { add(box(0.6, 0.45, 0.6, '#E5484D'), 0, 0.22); add(box(0.62, 0.46, 0.1, '#FFC53D'), 0, 0.22); add(box(0.1, 0.46, 0.62, '#FFC53D'), 0, 0.22); [-1, 1].forEach((d) => { const b = add(mesh(new THREE.TorusGeometry(0.1, 0.035, 8, 14), toon('#FFC53D')), d * 0.1, 0.52); b.rotation.y = Math.PI / 2; b.rotation.x = d * 0.5; }); break; }
+  }
+  return g;
+}
+
 // продукт або страва: справжня модель з набору, а якщо її нема, то намальована кодом
 // ---- продукти й страви: кожен намальований так, щоб його легко впізнати ----
 const labelCache = new Map<string, THREE.Texture>();
@@ -633,6 +674,7 @@ async function thumbObj(id: string): Promise<THREE.Object3D | null> {
   }
   if (id.startsWith('yard-')) return yardItem(id);
   if (id.startsWith('x-')) return codeItem(id);
+  if (id.startsWith('ic-')) return iconMesh(id.slice(3));
   if (id.startsWith('find-')) { const g = findMesh(id.slice(5)); g.scale.setScalar(3); return g; }
   const it = SHOP.find((x) => x.id === id);
   const part = id.split('-')[0];
@@ -672,7 +714,7 @@ export const USE: Record<string, string> = {
   wardrobe: 'Try on clothes', marsh: 'Roast marshmallows', swing: 'Swing', swim: 'Go for a swim', wish: 'Make a wish', lamp: 'Turn on the lamp',
   piano: 'Play the piano', paint: 'Paint a picture', aquarium: 'Feed the fish', drums: 'Play the drums', arcade: 'Play the arcade game', telescope: 'Look through the telescope',
   hoops: 'Shoot some hoops', sunbathe: 'Lie in the sun', sand: 'Build a sandcastle', picnic: 'Have a picnic', garden: 'Look after the garden', table: 'Sit and have a snack',
-  fire: 'Warm up by the fireplace', tree: 'Decorate the tree', toys: 'Play with the toys', sew: 'Use the sewing machine',
+  fire: 'Warm up by the fireplace', snowman: 'Build a snowman', tree: 'Decorate the tree', toys: 'Play with the toys', sew: 'Use the sewing machine',
 };
 export function useKind(f: string): string | null {
   const X: Record<string, string> = { 'x-piano': 'piano', 'x-easel': 'paint', 'x-aquarium': 'aquarium', 'x-drums': 'drums', 'x-arcade': 'arcade', 'x-telescope': 'telescope', 'x-fireplace': 'fire', 'x-xmastree': 'tree', 'x-toybox': 'toys', 'x-sewing': 'sew' };
@@ -1883,6 +1925,26 @@ export class IslandScene {
       const y = 0; g.position.set(x, y, z); g.visible = !got.includes(i); this.findGroup.add(g);
       this.finds.push({ i, id: f.id, obj: g, y });
     });
+  }
+  // сніговик біля дому (тільки взимку): 0 купа снігу, 1 низ, 2 середина, 3 готовий
+  snowGroup: THREE.Group | null = null;
+  setSnowman(stage: number) {
+    if (!this.winter) return; const X = HOME.x - 4, Z = HOME.z + 8;
+    if (!this.snowGroup) { this.snowGroup = new THREE.Group(); this.snowGroup.position.set(X, 0, Z); this.scene.add(this.snowGroup); this.addUse('snowman', X, Z + 1.4, 0, Math.PI, 'out', 1.7); this.colliders.push({ x: X, z: Z, r: 0.7 }); }
+    const g = this.snowGroup; g.clear(); const W = '#FFFFFF';
+    const pile = sph(0.9, '#F4F8FC', 16); pile.scale.set(1.4, 0.3, 1.2); pile.position.set(0.9, 0, 0.3); g.add(pile);
+    if (stage < 1) { const sp = sph(0.25, W, 12); sp.position.set(0, 0.2, 0); g.add(sp); return; }
+    const b1 = sph(0.6, W, 20); b1.position.y = 0.55; g.add(b1);
+    if (stage >= 2) { const b2 = sph(0.44, W, 18); b2.position.y = 1.4; g.add(b2); [0.4, 0.2].forEach((dy) => { const bt = sph(0.05, '#1A1A1A', 8); bt.position.set(0, 1.4 + dy - 0.2, 0.42); g.add(bt); }); }
+    if (stage >= 3) {
+      const h = sph(0.32, W, 16); h.position.y = 2.05; g.add(h);
+      const n = mesh(new THREE.ConeGeometry(0.07, 0.35, 8), toon('#F5862D')); n.rotation.x = Math.PI / 2; n.position.set(0, 2.05, 0.45); g.add(n);
+      [-0.11, 0.11].forEach((x) => { const e = sph(0.04, '#1A1A1A', 8); e.position.set(x, 2.15, 0.28); g.add(e); });
+      for (let i = 0; i < 5; i++) { const m = sph(0.025, '#1A1A1A', 6); m.position.set(-0.12 + i * 0.06, 1.93 - Math.sin((i / 4) * Math.PI) * 0.05, 0.29); g.add(m); }
+      const sc = mesh(new THREE.TorusGeometry(0.32, 0.09, 8, 20), toon('#E5484D')); sc.rotation.x = Math.PI / 2; sc.position.y = 1.78; g.add(sc); const tl = box(0.16, 0.45, 0.06, '#E5484D'); tl.position.set(0.22, 1.55, 0.33); g.add(tl);
+      const hat = cyl(0.22, 0.22, 0.32, '#2B2B2B', 16); hat.position.y = 2.45; g.add(hat); const br = cyl(0.36, 0.36, 0.04, '#2B2B2B', 16); br.position.y = 2.3; g.add(br);
+      [-1, 1].forEach((d) => { const a = cyl(0.025, 0.03, 0.8, '#6B4F2A', 5); a.position.set(d * 0.65, 1.55, 0); a.rotation.z = d * 1.0; g.add(a); });
+    }
   }
   setGot(ids: string[]) { ids.forEach((id) => this.got.add(id)); this.stars.forEach((s) => { s.obj.visible = !this.got.has(s.id); }); }
   npcName(i: number) { return NPC_NAMES[i % NPC_NAMES.length]; }

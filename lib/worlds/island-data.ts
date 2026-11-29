@@ -524,6 +524,7 @@ export const ACT: Record<string, { say: string; pose: 'sit' | 'sleep' | 'use' | 
   fire: { say: "I'm warming my paws by the fireplace. It's warm and cosy.", pose: 'use', secs: 6, energy: 30, fun: 10, bubble: 'So warm!' },
   tree: { say: "I'm decorating the Christmas tree with red and gold balls.", pose: 'use', secs: 5, fun: 30, bubble: 'So pretty!' },
   toys: { say: "I'm playing with my toys: a robot, a ball and a little car.", pose: 'use', secs: 5, fun: 30, bubble: 'Vroom!' },
+  snowman: { say: "I'm building a snowman.", pose: 'use', secs: 4, fun: 25, energy: -4, bubble: 'Brrr!' },
   sew: { say: "I'm making a new scarf on the sewing machine.", pose: 'use', secs: 5, fun: 20, bubble: 'Stitch, stitch!' },
 };
 export const EMOTES: { id: string; en: string; bubble: string; say: string }[] = [
@@ -561,7 +562,7 @@ export const SKILL_OF: Record<string, [string, number]> = {
   cook: ['cooking', 6], toast: ['cooking', 2], micro: ['cooking', 1], coffee: ['cooking', 2], marsh: ['cooking', 2], picnic: ['cooking', 2],
   music: ['music', 3], piano: ['music', 6], drums: ['music', 5], guitar: ['music', 5],
   read: ['reading', 5], homework: ['reading', 4], telescope: ['reading', 3],
-  paint: ['art', 6], sand: ['art', 4], sew: ['art', 5], tree: ['art', 3], toys: ['games', 3], fire: ['reading', 1],
+  paint: ['art', 6], sand: ['art', 4], sew: ['art', 5], tree: ['art', 3], toys: ['games', 3], fire: ['reading', 1], snowman: ['art', 4],
   hoops: ['fitness', 5], swim: ['fitness', 5], swing: ['fitness', 1], sunbathe: ['fitness', 1],
   garden: ['gardening', 5], plant: ['gardening', 2], aquarium: ['gardening', 2],
   friend: ['social', 3], dialog: ['social', 6],

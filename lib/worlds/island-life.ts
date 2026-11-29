@@ -92,11 +92,20 @@ export const WISHES: Wish[] = [
   W('flowers', 'I want to pick a flower.', 'flower', 'квітка', ['find:flowers'], 'Look for flowers in the grass.', 'fun'),
   W('bugs', 'I want to find a little bug.', 'insect', 'комаха', ['find:bugs'], 'Look for ladybirds, bees and butterflies in the grass.', 'fun', { when: 'dry' }),
   W('pinecone', 'I want to find a pine cone.', 'pine cone', 'шишка', ['find:nature'], 'Look under the trees.', 'fun', { when: 'winter' }),
+  W('snowman', 'I want to build a snowman.', 'snowman', 'сніговик', ['use:snowman'], 'Go to your house. There is a lot of snow in the garden.', 'fun', { when: 'winter', coins: 4 }),
   W('wash', 'I want to wash my hands.', 'soap', 'мило', ['use:wash'], 'Go home and walk to the sink.', 'home', { home: 'wash', pic: 'k:bathroomSink', coins: 2 }),
   W('laundry', 'I want to wash my clothes.', 'washing machine', 'пральна машина', ['use:washer'], 'Go home and use the washing machine.', 'home', { home: 'washer', pic: 'k:washer', coins: 2 }),
 ];
+// картинки для бажань: i: іконка, намальована кодом; x: річ з магазину; p: продукт; f: знахідка
+const PIC: Record<string, string> = {
+  sun: 'i:lounger', picnic: 'i:basket', marsh: 'i:campfire', swing: 'i:swing', swim: 'i:ring', sand: 'i:sandcastle', hoops: 'i:hoop', fountain: 'i:fountain', dance: 'i:note',
+  fish: 'x:hold-rod', garden: 'i:garden', chat: 'i:bubble', pet: 'x:pet-puppy', grandma: 'i:basket', nice: 'i:heart', cafe: 'i:coffee', bakery: 'p:cake', boutique: 'i:dress',
+  post: 'i:parcel', taxi: 'x:ride-taxi', school: 'i:board', lighthouse: 'i:lighthouse', market: 'p:orange', salon: 'i:scissors', icejob: 'p:icecream', lost: 'i:magnifier',
+  buy: 'i:bag', pancakes: 'p:dish:pancakes', umbrella: 'i:umbrella', morning: 'p:croissant', shells: 'f:shell', flowers: 'f:daisy', bugs: 'f:ladybird', pinecone: 'f:pinecone', snowman: 'i:snowman',
+};
+WISHES.forEach((w) => { if (!w.pic && PIC[w.id]) w.pic = PIC[w.id]; });
 // бажання, які можна виконати поза домом (завжди доступні)
-const OUTDOOR = new Set(['sit', 'swing', 'swim', 'sand', 'sunbathe', 'picnic', 'marsh', 'hoops', 'wish', 'garden']);
+const OUTDOOR = new Set(['snowman', 'sit', 'swing', 'swim', 'sand', 'sunbathe', 'picnic', 'marsh', 'hoops', 'wish', 'garden']);
 
 export function evMatch(want: string, ev: string) { return ev === want || ev.startsWith(`${want}:`); }
 
@@ -129,13 +138,17 @@ export const STORIES: Story[] = [
   { id: 'winter', en: 'Cosy winter evening', intro: 'It’s cold outside. Let’s make the house warm and cosy.', end: 'So warm and cosy! Happy winter!', coins: 20, gift: { id: 'scarf-green', en: 'green scarf' },
     steps: [S('Make a cup of hot chocolate.', ['use:coffee', 'eat:cocoa', 'eat:cafe-cocoa'], 'mug', 'горнятко', 'Use the coffee machine at home or buy a cocoa at the Cat Cafe.'), S('Warm up by the fireplace.', ['use:fire'], 'fireplace', 'камін', 'Buy a fireplace in the shop (Special) and sit by it.', 'fire'),
       S('Decorate the Christmas tree.', ['use:tree'], 'decorations', 'прикраси', 'Buy a Christmas tree in the shop (Special).', 'tree'), S('Read a book.', ['use:read'], 'book', 'книжка', 'Walk to a bookcase.')] },
+  { id: 'newyear', en: 'Happy New Year!', intro: 'New Year is coming! Let\u2019s get ready for the party.', end: 'Happy New Year, Murly Island!', coins: 25, gift: { id: 'hold-wand', en: 'magic wand' },
+    steps: [S('Build a snowman.', ['use:snowman'], 'snowman', 'сніговик', 'Go to your house. Use the snow in the garden three times.'), S('Decorate the Christmas tree.', ['use:tree'], 'Christmas tree', 'ялинка', 'Buy a Christmas tree in the shop (Special).', 'tree'),
+      S('Give a present to a friend.', ['gift'], 'present', 'подарунок', 'Talk to a cat, press Give a present and choose something from your bag.'), S('Make a New Year wish at the fountain.', ['use:wish'], 'wish', 'бажання', 'Walk to the fountain in the middle of the island.')] },
   { id: 'pets', en: 'Pet lover', intro: 'Pets make every day better.', end: 'Your pet loves you so much!', coins: 15,
     steps: [S('Get a pet.', ['buy:pet'], 'pet shop', 'зоомагазин', 'Press Shop, then Pets.'), S('Feed your pet.', ['pet:feed'], 'feed', 'годувати', 'Press Do and feed your pet.'),
       S('Play ball with your pet.', ['pet:ball'], 'ball', "м'яч", 'Press Do and play ball.'), S('Stroke your pet.', ['pet:pet'], 'stroke', 'гладити', 'Press Do and stroke your pet.')] },
 ];
 
 // ---------- збереження ----------
-export type Life = { wishes: string[]; done: number; story?: { id: string; step: number } | null; stories: string[]; words: Record<string, number>; names?: boolean; skip?: number; album?: Record<string, number>; finds?: { date: string; got: number[] } };
+export type Invite = { date: string; addr: string; host: string; done?: boolean };
+export type Life = { invite?: Invite | null; snow?: number; wishes: string[]; done: number; story?: { id: string; step: number } | null; stories: string[]; words: Record<string, number>; names?: boolean; skip?: number; album?: Record<string, number>; finds?: { date: string; got: number[] } };
 export const LIFE0: Life = { wishes: [], done: 0, story: null, stories: [], words: {} };
 
 // які бажання зараз можна виконати
@@ -228,4 +241,17 @@ export function dailyFinds(date: string, winter: boolean): { id: string; set: Fi
   const out: { id: string; set: FindSet }[] = [];
   plan.forEach(([set, n]) => { const pool = FINDS.filter((f) => f.set === set); for (let i = 0; i < n; i++) { const w = pool.flatMap((f) => Array(f.rare === 1 ? 6 : f.rare === 2 ? 3 : 1).fill(f)); out.push({ id: w[Math.floor(rnd() * w.length)].id, set }); } });
   return out;
+}
+
+// ---------- чаювання в гостях: житель кличе додому і просить накрити на стіл ----------
+export const HOSTS: Record<string, string> = { a2: 'Lily', a3: 'Captain Paws', a4: 'Grandma Whiskers', a5: 'Tom', a6: 'Daisy', a7: 'Professor Meow', a8: 'Ruby' };
+export const TABLEWARE: { id: string; en: string; uk: string; a: string }[] = [
+  { id: 'cup', en: 'cup', uk: 'чашка', a: 'a' }, { id: 'plate', en: 'plate', uk: 'тарілка', a: 'a' }, { id: 'bowl', en: 'bowl', uk: 'миска', a: 'a' },
+  { id: 'spoon', en: 'spoon', uk: 'ложка', a: 'a' }, { id: 'fork', en: 'fork', uk: 'виделка', a: 'a' }, { id: 'knife', en: 'knife', uk: 'ніж', a: 'a' },
+  { id: 'teapot', en: 'teapot', uk: 'чайник', a: 'a' }, { id: 'glass', en: 'glass', uk: 'склянка', a: 'a' },
+];
+TABLEWARE.forEach((t) => { if (!DICT.has(t.en)) DICT.set(t.en, { en: t.en, uk: t.uk, topic: 'home', pic: `i:${t.id}` }); });
+export function newInvite(date: string): Invite {
+  const ids = Object.keys(HOSTS); const a = ids[Math.floor(Math.random() * ids.length)];
+  return { date, addr: a, host: HOSTS[a] };
 }
