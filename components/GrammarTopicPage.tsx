@@ -9,6 +9,9 @@ import { GRAMMAR, getTopic } from '@/lib/grammar';
 import { tr } from '@/lib/i18n-server';
 import { localizeGrammar } from '@/lib/content/grammar';
 import { drillForGrammar } from '@/lib/drills';
+import { alt } from '@/lib/seo';
+import SeoGuide from './SeoGuide';
+import { guideFor } from '@/lib/seo-guides';
 
 export function topicMetadata(slug: string): Metadata {
   const L = tr();
@@ -20,7 +23,7 @@ export function topicMetadata(slug: string): Metadata {
       ru: `${t.title} в английском простыми словами: формула, когда употреблять, примеры с переводом, типичные ошибки и квиз.`,
       en: `${t.title} in English made simple: the formula, when to use it, examples with translations, common mistakes and a quiz.`,
     }),
-    alternates: { canonical: `/grammar/${t.slug}` },
+    alternates: alt(`/grammar/${t.slug}`),
   };
 }
 
@@ -108,6 +111,8 @@ export default function GrammarTopicPage({ slug }: { slug: string }) {
           )}
         </div>
       </section>
+
+      {(() => { const g = guideFor(`grammar:${slug}`, L.lang); return g ? <section className="mu-section" style={{ paddingTop: 0 }}><div className="mu-container" style={{ maxWidth: 820 }}><SeoGuide g={g} lang={L.lang} /></div></section> : null; })()}
 
       <section className="mu-section" style={{ paddingTop: 0 }}>
         <div className="mu-container gr-pager">
