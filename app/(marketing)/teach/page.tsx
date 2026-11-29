@@ -54,7 +54,7 @@ const FEATURES: { img: string; w: number; h: number; tag: T; title: T; text: T; 
     ],
   },
   {
-    img: '/teach/schedule.webp', w: 1200, h: 463,
+    img: '/teach/students.webp', w: 1257, h: 799,
     tag: { uk: 'Учні', ru: 'Ученики', en: 'Students' },
     title: { uk: 'Учні, розклад, словник і оплати в одному місці', ru: 'Ученики, расписание, словарь и оплаты в одном месте', en: 'Students, schedule, word lists and payments in one place' },
     text: { uk: 'У кожного учня свій кабінет: домашка, слова з уроків з іграми, монетки для мотивації. Батьки бачать прогрес.', ru: 'У каждого ученика свой кабинет: домашка, слова с уроков с играми, монетки для мотивации. Родители видят прогресс.', en: 'Every student gets their own space: homework, words from lessons with games, coins for motivation. Parents see progress.' },
