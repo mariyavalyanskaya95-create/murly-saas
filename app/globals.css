@@ -5184,3 +5184,19 @@ textarea.t-parent__url { width: 300px; font: inherit; font-size: 13px; }
 .il.is-touch .il-wishes .il-wish:nth-child(n+3) { display: grid; }
 .il.is-touch .il-wish--story { display: none; }
 .il-chip--ico { display: inline-flex; align-items: center; white-space: nowrap; }
+
+.il-wordc--no { opacity: .55; background: #F4F1E8; cursor: default; }
+.il-wordc--no > span { width: 54px; height: 54px; display: grid; place-items: center; font-size: 30px; font-weight: 900; color: #9AA3AE; }
+.il-rare { display: flex; gap: 2px; } .il-rare .il-star { width: 13px; height: 13px; }
+.il-sub small { font-weight: 600; color: #55606E; }
+.il-rbook { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.il-rcard { display: grid; gap: 6px; padding: 8px 10px; background: #fff; border: 2px solid #1A1A1A; border-radius: 14px; }
+.il-rcard.ok { background: #F3FBF5; }
+.il-rcard small { font-size: 12px; color: #55606E; }
+.il-rcard .il-mini { justify-self: start; }
+.il-rtop { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.il-rtop img, .il-rtop .il-food { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; }
+.il-ring { display: flex; flex-wrap: wrap; gap: 4px; }
+.il-ring span { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px 2px 3px; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1.5px solid #1A1A1A; }
+.il-ring span.y { background: #DFF5E6; } .il-ring span.n { background: #FFE1E1; }
+.il-ring img { width: 20px; height: 20px; object-fit: contain; }
