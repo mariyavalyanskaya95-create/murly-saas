@@ -16,10 +16,11 @@ import { ADDRS, DESTS, HAIR_COLOURS, PROFS, STARTER, STYLE, STYLE_COLOURS, profL
 import { ICE, ICE_TOP, errandTask, iceOrder, keeperQuestion, lostTask, timeWords, type LostTask } from '@/lib/worlds/island-data';
 import { BADGES, CAFE_DRINK, CAFE_FOOD, CLOTHES, COLOURS, FISH, FLAVOURS, FRUIT, FUR, FURN, MISSIONS, RIDDLES, SHOP, START, TALKS, TOPPINGS, cafeOrder, cakeOrder, catchFish, dailyFor, deliveryTask, dressOrder, fruitOrder, single, taxiTask, todayKey, type Addr, type Cat, type RoomItem, type Save, type ShopItem } from '@/lib/worlds/island-data';
 import type { IslandScene } from '@/lib/worlds/island-scene';
+import { TABLEWARE, newInvite } from '@/lib/worlds/island-life';
 import { FINDS, FIND_SETS, LIFE0, STORIES, TOPICS, WORDS_TOTAL, dailyFinds, evMatch, findOf, pickWishes, storyOf, wishOf, wordInfo, type Ctx, type Life, type Topic } from '@/lib/worlds/island-life';
 import type { Spot } from '@/lib/worlds/island-data';
 
-type Panel = null | 'post' | 'cafe' | 'market' | 'store' | 'home' | 'help' | 'npc' | 'jobs' | 'bakery' | 'boutique' | 'taxi' | 'pier' | 'today' | 'icecream' | 'board' | 'errand' | 'keeper' | 'style' | 'career' | 'dialog' | 'fridge' | 'cook' | 'bag' | 'friend' | 'acts' | 'choose' | 'book' | 'wordgame' | 'garden' | 'skills' | 'joke' | 'nice' | 'rps' | 'school' | 'online' | 'chat' | 'shelf' | 'checkout' | 'tradenpc' | 'tradeplayer' | 'rooms' | 'salon' | 'life';
+type Panel = null | 'post' | 'cafe' | 'market' | 'store' | 'home' | 'help' | 'npc' | 'jobs' | 'bakery' | 'boutique' | 'taxi' | 'pier' | 'today' | 'icecream' | 'board' | 'errand' | 'keeper' | 'style' | 'career' | 'dialog' | 'fridge' | 'cook' | 'bag' | 'friend' | 'acts' | 'choose' | 'book' | 'wordgame' | 'garden' | 'skills' | 'joke' | 'nice' | 'rps' | 'school' | 'online' | 'chat' | 'shelf' | 'checkout' | 'tradenpc' | 'tradeplayer' | 'rooms' | 'salon' | 'life' | 'tea';
 type Tab = Cat | 'Furniture';
 const LS = 'murly-island-v1';
 const GUEST_COINS = 60;
@@ -64,6 +65,7 @@ export default function IslandGame() {
   const [hairJob, setHairJob] = useState<null | { who: string; text: string; want: string; opts: string[] }>(null);
   const [order, setOrder] = useState<null | { q: string; opts: string[]; ok: string; tip: string; done: string; run: () => void; wrong: string | null }>(null);
   const [menu, setMenu] = useState<null | 'me' | 'friends'>(null); const [justBought, setJustBought] = useState<string | null>(null);
+  const [tea, setTea] = useState<{ want: string[]; got: string[]; text: string; host: string } | null>(null);
   const [lifeTab, setLifeTab] = useState<'wishes' | 'stories' | 'words' | 'finds'>('wishes'); const [wordTopic, setWordTopic] = useState<Topic | 'all'>('all');
   const restored = useRef(false); const loaded = useRef(false); const [loadedN, setLoadedN] = useState(0);
   const [needs, setNeeds] = useState({ food: 80, energy: 80, fun: 80 });
@@ -312,7 +314,7 @@ export default function IslandGame() {
     if (s.id === 'boat-dock') { if (sc.current?.boating) { sc.current.stopBoat(); setBoating(false); tell("I'm back on the pier."); } return; }
     if (s.id.startsWith('enter-')) { const id = s.id.slice(6); if (sc.current?.markerOn && !delivery && !taxi?.hint) sc.current.setMarker(null); sc.current?.enterRoom(id); setInside(id); return; }
     if (errand?.stage === 'get' && s.id === errand.at) { setErrand({ ...errand, stage: 'bring' }); say(`Here you are! ${errand.item}.`); flash(`You got ${errand.item}. Take it to Grandma Rose!`); return; }
-    if (s.id === 'visit') { startTalk(s.label); return; }
+    if (s.id === 'visit') { const iv = lifeOf(saveRef.current).invite; if (iv && !iv.done && sc.current?.roomId === `house-${iv.addr}`) { openTea(); return; } startTalk(s.label); return; }
     if (s.id === 'guest') {
       if (errand?.stage === 'bring') { say('Oh, thank you, dear! You are so kind!'); setErrand(null); done('errand', 5, 'Grandma Rose is happy.'); return; }
       if (!errand) { const e = errandTask(); setErrand({ ...e, stage: 'get' }); say(e.text); }
@@ -466,6 +468,7 @@ export default function IslandGame() {
       got.forEach((w) => { coins += w.coins; words.push(w.word); });
       const left = wishes.filter((id) => !got.some((w) => w.id === id));
       wishes = pickWishes(left, 3, needsRef.current, homeKinds(), !!s0.pet, got.map((w) => w.id), ctxNow());
+      const newW = wishes.find((id) => !L.wishes.includes(id)); if (newW) window.setTimeout(() => { const w = wishOf(newW); if (w) say(w.en); }, 4200);
       done += got.length; changed = true; why.push(`Wish come true: ${got[0].en.replace(/^I (want|need) (to )?/, '').replace(/\.$/, '')}`);
       addNeeds({ fun: 12, ...(got[0].need && got[0].need !== 'fun' ? { [got[0].need]: 10 } : {}) });
       sc.current?.bubble('Yay!'); say(`Yay! ${got[0].en.replace(/^I want to /, 'I wanted to ').replace(/^I need /, 'I needed ')}`); sfx.coin();
@@ -492,14 +495,46 @@ export default function IslandGame() {
   const startStory = (id: string) => { const st = storyOf(id); if (!st) return; const s0 = saveRef.current; persist({ ...s0, life: { ...lifeOf(s0), story: { id, step: 0 } } }); setPanel(null); tell(`${st.intro} First: ${st.steps[0].en}`); };
   const stopStory = () => { const s0 = saveRef.current; persist({ ...s0, life: { ...lifeOf(s0), story: null } }); };
   const toggleNames = () => { const s0 = saveRef.current; const L = lifeOf(s0); const on = !L.names; persist({ ...s0, life: { ...L, names: on } }); sc.current?.setNames(on); flash(on ? 'Names are on. Walk near things to see their English names.' : 'Names are off.'); };
-  const picSrc = (pic?: string) => { if (!pic) return ''; const [k, v] = [pic.slice(0, 1), pic.slice(2)]; return k === 'k' ? `/worlds/kenney/t/${v}.png` : k === 'f' ? thumbs[`find-${v}`] ?? '' : thumbs[v] ?? ''; };
-  const wantPics = (pics: (string | undefined)[]) => wantThumbs(pics.filter((p): p is string => !!p && !p.startsWith('k:')).map((p) => (p.startsWith('f:') ? `find-${p.slice(2)}` : p.slice(2))));
+  const picSrc = (pic?: string) => { if (!pic) return ''; const [k, v] = [pic.slice(0, 1), pic.slice(2)]; return k === 'k' ? `/worlds/kenney/t/${v}.png` : k === 'f' ? thumbs[`find-${v}`] ?? '' : k === 'i' ? thumbs[`ic-${v}`] ?? '' : thumbs[v] ?? ''; };
+  const wantPics = (pics: (string | undefined)[]) => wantThumbs(pics.filter((p): p is string => !!p && !p.startsWith('k:')).map((p) => (p.startsWith('f:') ? `find-${p.slice(2)}` : p.startsWith('i:') ? `ic-${p.slice(2)}` : p.slice(2))));
   // знахідки дня
   useEffect(() => {
     if (!ready || !loaded.current) return;
     const id = window.setTimeout(() => { const d = todayKey(); const L = lifeOf(saveRef.current); sc.current?.spawnFinds(dailyFinds(d, !!sc.current?.winter), L.finds?.date === d ? L.finds.got : [], d); }, 3000);
     return () => window.clearTimeout(id);
   }, [ready, loadedN]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!ready || !loaded.current) return;
+    const id = window.setTimeout(() => {
+      sc.current?.setSnowman(lifeOf(saveRef.current).snow ?? 0);
+      const s0 = saveRef.current; const L = lifeOf(s0); const d = todayKey();
+      if (L.invite?.date !== d) persist({ ...s0, life: { ...L, invite: newInvite(d) } });
+    }, 3500);
+    return () => window.clearTimeout(id);
+  }, [ready, loadedN]); // eslint-disable-line react-hooks/exhaustive-deps
+  const iv0 = lifeOf(save).invite;
+  const inviteAddr = iv0 && !iv0.done ? ADDRS.find((a) => a.id === iv0.addr) : null;
+  const inviteText = inviteAddr && iv0 ? `${iv0.host} invites you for tea at number ${inviteAddr.no}, ${inviteAddr.street}.` : '';
+  const openTea = () => {
+    const iv = lifeOf(saveRef.current).invite; if (!iv) return; const pool = [...TABLEWARE].sort(() => Math.random() - 0.5).slice(0, 3);
+    const list = pool.map((t) => `${t.a} ${t.en}`); const text = `Hello! Come in! Can you help me set the table? Please bring me ${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}.`;
+    setTea({ want: pool.map((t) => t.id), got: [], text, host: iv.host }); say(text); setPanel('tea'); wantThumbs(TABLEWARE.map((t) => `ic-${t.id}`));
+  };
+  const pickTea = (id: string) => {
+    if (!tea) return; const t = TABLEWARE.find((x) => x.id === id)!;
+    if (tea.got.includes(id)) return;
+    if (!tea.want.includes(id)) { sfx.bad(); const need = tea.want.filter((w) => !tea.got.includes(w)).map((w) => `${TABLEWARE.find((x) => x.id === w)!.a} ${w}`); say(`That's ${t.a} ${t.en}. I need ${need.join(' and ')}.`); setTea({ ...tea, text: `That's ${t.a} ${t.en}. I need ${need.join(' and ')}.` }); return; }
+    sfx.pick(); say(`${t.a} ${t.en}. Thank you!`); const got = [...tea.got, id]; setTea({ ...tea, got, text: `${t.a[0].toUpperCase()}${t.a.slice(1)} ${t.en}. Thank you!` });
+    if (got.length === tea.want.length) {
+      const host = tea.host; const fin = "The table looks lovely! Let's have tea and cake. Thank you, my friend!";
+      window.setTimeout(() => { say(fin); setTea((x) => (x ? { ...x, text: fin } : x)); }, 1200);
+      window.setTimeout(() => {
+        const s0 = saveRef.current; const L = lifeOf(s0); persist({ ...s0, life: { ...L, invite: L.invite ? { ...L.invite, done: true } : null } });
+        addNeeds({ food: 30, fun: 20 }); addFriend(host, 3, `${host} had a lovely tea party with you!`); void earn(5, 'Tea party!');
+        addWords(tea.want.map((w) => TABLEWARE.find((x) => x.id === w)!.en)); lifeEv('tea'); setTea(null); setPanel(null); tell(`I'm having tea and cake with ${host}. Yummy!`); sc.current?.bubble('Yum!');
+      }, 4200);
+    }
+  };
   onFindRef.current = (i, id) => {
     const f = findOf(id); if (!f) return; const s0 = saveRef.current; const L = lifeOf(s0); const d = todayKey();
     const got = L.finds?.date === d ? L.finds.got : []; if (got.includes(i)) return;
@@ -521,6 +556,12 @@ export default function IslandGame() {
   const doUse = (kind: string, m?: { x: number; z: number; y: number; rot: number; name?: string }) => {
     const a = ACT[kind]; const sx = sc.current;
     lifeEv(`use:${kind}`); if (m?.name) addWords([m.name]);
+    if (kind === 'snowman') {
+      const s0 = saveRef.current; const L = lifeOf(s0); const st = Math.min(3, (L.snow ?? 0) + 1); const fresh = (L.snow ?? 0) < 3;
+      const T = ['', "I'm rolling a big snowball for the bottom.", "I'm rolling a smaller snowball and putting it on top.", "I'm putting on the head, a carrot nose, a scarf and a hat. Hello, Mr Snowman!"];
+      if (fresh) { persist({ ...s0, life: { ...L, snow: st } }); window.setTimeout(() => sc.current?.setSnowman(st), 1500); if (st === 3) window.setTimeout(() => { addWords(['snowman', 'carrot', 'scarf']); void earn(3, 'You built a snowman!'); }, 4200); }
+      runAct('snowman', m, fresh ? T[st] : "I'm saying hello to my snowman. He looks happy!"); return;
+    }
     if (kind === 'fridge') { setPanel('fridge'); tell("Let's see what's in the fridge."); return; }
     if (kind === 'cook') { setDish(null); setPanel('cook'); tell("Let's cook! Put food in the pan."); return; }
     if (kind === 'mirror' || kind === 'wardrobe') { setPanel('style'); return; }
@@ -709,7 +750,7 @@ export default function IslandGame() {
   const petAct = (kind: 'pet' | 'feed' | 'ball') => { const sx = sc.current; if (!sx || !save.pet) return; lifeEv(`pet:${kind}`); const nm = save.petName || 'my pet'; sx.petTrick(); sx.bubble(kind === 'pet' ? 'Good boy!' : kind === 'feed' ? 'Yummy!' : 'Fetch!'); tell(kind === 'pet' ? `I'm stroking ${nm}. ${nm === 'my pet' ? 'It' : nm} looks so happy!` : kind === 'feed' ? `I'm feeding ${nm}.` : `I'm playing ball with ${nm}. Fetch!`); addNeeds({ fun: kind === 'ball' ? 20 : 10 }); setPanel(null); };
   const giveGift = (id: string) => {
     if (npcI === null) return; const f = foodOf(id); if (!f || !takeItem(id)) return; sc.current?.npcBubble(npcI, 'Thank you!'); tell(`I'm giving ${npcName} ${f.a ? `${f.a} ${f.en}` : f.en}.`);
-    setTimeout(() => addFriend(npcName, 2, `${npcName} loves your present!`), 50); setGiveMode(false); setPanel(null);
+    setTimeout(() => addFriend(npcName, 2, `${npcName} loves your present!`), 50); setGiveMode(false); setPanel(null); lifeEv('gift');
   };
   const emote = (id: string) => {
     const e = EMOTES.find((x) => x.id === id); const sx = sc.current; if (!e || !sx) return;
@@ -1100,7 +1141,8 @@ export default function IslandGame() {
         {seek && <div className="il-task"><b>Hide and seek:</b> {seek.name} says: &ldquo;{seek.text}&rdquo;</div>}
         {boating && <div className="il-task"><b>Boat:</b> sail around the island. Come back to the pier and press the yellow button to get off.</div>}
       </div>}
-      {!panel && (delivery || taxi?.driving || lost || errand) && <div className="il-tasks">
+      {!panel && (delivery || taxi?.driving || lost || errand || (inviteAddr && !inside)) && <div className="il-tasks">
+      {inviteAddr && !inside && <div className="il-task"><b>Tea party:</b> {inviteText} <button type="button" className="il-mini" onClick={() => say(inviteText)}>Listen</button><button type="button" className="il-mini" onClick={() => { const p = sc.current?.spotPos(`door-${inviteAddr.id}`); if (p) { sc.current?.setMarker(p.x, p.z); sc.current?.walkTo(p.x, p.z); } }}>Show me</button></div>}
       {lost && <div className="il-task"><b>{lost.found ? 'Take it back:' : 'Lost:'}</b> {lost.found ? `Bring the ${lost.thing.en} to the notice board near the fountain.` : `${lost.thing.en}, ${lost.place.en}.`} <button type="button" className="il-mini" onClick={() => say(lost.found ? `Bring the ${lost.thing.en} to the notice board.` : `${lost.thing.en}, ${lost.place.en}.`)}>Listen</button></div>}
       {errand && <div className="il-task"><b>Grandma Rose:</b> {errand.stage === 'get' ? `Get ${errand.item} at the ${errand.place}.` : `Take ${errand.item} to Grandma Rose (any house).`}</div>}
       {delivery && (
@@ -1252,6 +1294,16 @@ export default function IslandGame() {
                 </div>))}</div>
               <button type="button" className="il-go" onClick={giveFruit}>Give the bag</button>
               <div className="il-snacks"><span>Buy a snack for your bag:</span><button type="button" onClick={() => buySnack('apple', 1)}>apple <i className="il-coin" /> 1</button><button type="button" onClick={() => buySnack('banana', 1)}>banana <i className="il-coin" /> 1</button><button type="button" onClick={() => buySnack('carrot', 1)}>carrot <i className="il-coin" /> 1</button></div>
+            </>}
+
+            {panel === 'tea' && tea && <>
+              <h2>Tea with {tea.host}</h2>
+              <p className="il-who">{tea.host} says:</p>
+              <p className="il-say">&ldquo;{tea.text}&rdquo; <button type="button" className="il-mini" onClick={() => say(tea.text)}>Listen</button></p>
+              <p className="il-sub">On the table: {tea.got.length} / {tea.want.length}</p>
+              <div className="il-teatable">{tea.want.map((w, i) => { const t = TABLEWARE.find((x) => x.id === w)!; const on = tea.got.includes(w); return <span key={i} className={on ? 'on' : ''}>{on ? <><img src={thumbs[`ic-${w}`] ?? ''} alt="" />{t.en}</> : '?'}</span>; })}</div>
+              <p className="il-sub">The kitchen cupboard: tap the right things</p>
+              <div className="il-teagrid">{TABLEWARE.map((t) => <button key={t.id} type="button" className={tea.got.includes(t.id) ? 'on' : ''} onClick={() => pickTea(t.id)} aria-label="kitchen thing">{thumbs[`ic-${t.id}`] ? <img src={thumbs[`ic-${t.id}`]} alt="" /> : <i />}{tea.got.includes(t.id) && <b>{t.en}</b>}</button>)}</div>
             </>}
 
             {panel === 'life' && <>
