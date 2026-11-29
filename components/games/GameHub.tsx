@@ -10,6 +10,7 @@ import HangmanGame from './HangmanGame';
 import SpellGame from './SpellGame';
 import MemoryGame from './MemoryGame';
 import ListenGame from './ListenGame';
+import CrosswordGame from './CrosswordGame';
 import { useT } from '../LangProvider';
 import type { T } from '@/lib/i18n';
 
@@ -21,6 +22,7 @@ export const TEMPLATES: { id: GameTemplate; title: T; icon: string; text: T }[] 
   { id: 'spell', title: { uk: 'Напиши слово', ru: 'Напиши слово', en: 'Spell it' }, icon: 'e-abc', text: { uk: 'Бачиш переклад, чуєш слово, пишеш сам', ru: 'Видишь перевод, слышишь слово, пишешь сам', en: 'See the translation, hear it, type it' } },
   { id: 'listen', title: { uk: 'Слово на слух', ru: 'Слово на слух', en: 'Listen and pick' }, icon: 'e-speak', text: { uk: 'Слухай і обирай переклад', ru: 'Слушай и выбирай перевод', en: 'Listen and choose the translation' } },
   { id: 'memory', title: { uk: 'Пари на час', ru: 'Пары на время', en: 'Memory race' }, icon: 'd-cup', text: { uk: 'Знайди всі пари якнайшвидше', ru: 'Найди все пары как можно быстрее', en: 'Find all the pairs fast' } },
+  { id: 'crossword', title: { uk: 'Кросворд', ru: 'Кроссворд', en: 'Crossword' }, icon: 'e-abc', text: { uk: 'Впиши слова в сітку, можна роздрукувати', ru: 'Впиши слова в сетку, можно распечатать', en: 'Fill in the grid, printable too' } },
   { id: 'cards', title: { uk: 'Картки', ru: 'Карточки', en: 'Flashcards' }, icon: 'e-book', text: { uk: 'Перевертай і запам’ятовуй', ru: 'Переворачивай и запоминай', en: 'Flip and remember' } },
 ];
 
@@ -60,6 +62,7 @@ export default function GameHub({ sets }: { sets: GameSet[] }) {
         {tpl === 'spell' && <SpellGame key={set.id} items={set.items} />}
         {tpl === 'listen' && <ListenGame key={set.id} items={set.items} />}
         {tpl === 'memory' && <MemoryGame key={set.id} items={set.items} />}
+        {tpl === 'crossword' && <CrosswordGame key={set.id} items={set.items} title={set.title} />}
       </div>
     </div>
   );
