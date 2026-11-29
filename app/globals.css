@@ -5135,3 +5135,52 @@ textarea.t-parent__url { width: 300px; font: inherit; font-size: 13px; }
 
 /* шапка не росте, коли підвантажується кнопка «Почати» / «Мій кабінет» (CLS) */
 @media (min-width: 1081px) { .mu-nav__cta { min-height: 52px; } }
+
+/* острів: бажання як у Sims, історії, словничок */
+.il-chip .il-ico { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 3px; }
+.il-wishes { position: absolute; left: 12px; bottom: 132px; z-index: 4; display: grid; gap: 6px; width: 230px; }
+.il-wish { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 8px; padding: 5px 9px 5px 5px; text-align: left; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2; color: #1A1A1A; background: #fff; border: 2.5px solid #1A1A1A; border-radius: 22px 22px 22px 6px; box-shadow: 0 3px 0 #1A1A1A; cursor: pointer; animation: il-wish-in .45s ease-out both; }
+.il-wish:active { transform: translateY(2px); box-shadow: 0 1px 0 #1A1A1A; }
+.il-wish img, .il-wish .il-wish-w { width: 40px; height: 40px; border-radius: 50%; background: #EAF6FF; object-fit: contain; }
+.il-wish em { display: flex; align-items: center; gap: 2px; font-style: normal; font-weight: 900; font-size: 12px; }
+.il-wish em .il-coin { width: 13px; height: 13px; }
+.il-wish-w { display: grid; place-items: center; font-style: normal; font-size: 9.5px; font-weight: 900; text-align: center; line-height: 1.05; padding: 2px; overflow: hidden; color: #1D4F91; }
+.il-wish--story { grid-template-columns: 1fr; gap: 1px; padding: 7px 11px; background: #FFF6D0; border-radius: 16px; }
+.il-wish--story b { font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: #8A6A10; }
+@keyframes il-wish-in { from { opacity: 0; transform: translateY(8px) scale(.9); } to { opacity: 1; transform: none; } }
+@media (max-width: 720px) { .il-wishes { bottom: 118px; width: 200px; } .il-wishes .il-wish:nth-child(n+3) { display: none; } }
+.il-wlist, .il-slist { display: grid; gap: 8px; }
+.il-wcard { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; padding: 10px; background: #fff; border: 2px solid #1A1A1A; border-radius: 16px; }
+.il-wcard > img, .il-wcard > .il-wish-w { width: 64px; height: 64px; border-radius: 14px; background: #EAF6FF; object-fit: contain; font-size: 12px; }
+.il-wcard > div:nth-child(2) { display: grid; gap: 3px; }
+.il-wcard small { color: #4A4A4A; font-size: 12.5px; }
+.il-wword { justify-self: start; padding: 2px 9px; border-radius: 99px; background: #E8F7EC; border: 1.5px solid #1A1A1A; font-weight: 800; font-size: 12.5px; }
+.il-wword i { font-style: normal; font-weight: 600; color: #4A4A4A; margin-left: 4px; }
+.il-wbtn { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.il-wbtn > span { display: flex; gap: 3px; align-items: center; font-weight: 900; margin-right: auto; }
+.il-story { display: grid; gap: 4px; padding: 10px 12px; background: #fff; border: 2px solid #1A1A1A; border-radius: 16px; }
+.il-story p { margin: 0; font-size: 13px; color: #4A4A4A; }
+.il-story small { font-size: 12px; color: #55606E; display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.il-story .il-mini { justify-self: start; margin-top: 4px; }
+.il-story.on { background: #FFF6D0; }
+.il-story.fin { background: #F3FBF5; }
+.il-story b { display: flex; gap: 6px; align-items: center; }
+.il-story b .il-star { width: 18px; height: 18px; }
+.il-story ol { margin: 4px 0; padding-left: 22px; display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+.il-story li.done { color: #30A46C; text-decoration: line-through; }
+.il-story li.now { color: #1A1A1A; }
+.il-story li:not(.done):not(.now) { color: #8A8A8A; }
+.il-story li small { display: block; font-weight: 500; color: #4A4A4A; }
+.il-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.il-wordc { display: grid; justify-items: center; gap: 2px; padding: 8px 6px; font: inherit; background: #fff; border: 2px solid #1A1A1A; border-radius: 14px; cursor: pointer; }
+.il-wordc img, .il-wordc > i { width: 54px; height: 54px; object-fit: contain; }
+.il-wordc > i { display: none; }
+.il-wordc b { font-size: 13.5px; }
+.il-wordc small { font-size: 11.5px; color: #55606E; }
+.il.is-touch .il-wishes { bottom: auto; top: 222px; width: auto; display: flex; }
+.il:has(.il-guide).is-touch .il-wishes { top: 342px; }
+.il.is-touch .il-wish { grid-template-columns: 40px; padding: 3px; border-radius: 50%; }
+.il.is-touch .il-wish span, .il.is-touch .il-wish em { display: none; }
+.il.is-touch .il-wishes .il-wish:nth-child(n+3) { display: grid; }
+.il.is-touch .il-wish--story { display: none; }
+.il-chip--ico { display: inline-flex; align-items: center; white-space: nowrap; }
