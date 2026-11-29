@@ -79,6 +79,20 @@ function tagMesh(name: string, price: number, w = 0.5) {
   return m;
 }
 const menuPrice = (id: string) => CAFE_MENU.find((x) => x.id === id) ?? PRODUCTS.find((x) => x.id === id);
+// кофтинка на плічках для вішаків у бутику: силует футболки, плічка з гачком, смужки або капюшон
+function clothesOnHanger(color: string, stripes = false, hood = false) {
+  const g = new THREE.Group();
+  const s = new THREE.Shape();
+  s.moveTo(-0.07, 0); s.lineTo(-0.15, -0.02); s.lineTo(-0.25, -0.11); s.lineTo(-0.2, -0.19); s.lineTo(-0.14, -0.14); s.lineTo(-0.14, -0.44);
+  s.lineTo(0.14, -0.44); s.lineTo(0.14, -0.14); s.lineTo(0.2, -0.19); s.lineTo(0.25, -0.11); s.lineTo(0.15, -0.02); s.lineTo(0.07, 0); s.quadraticCurveTo(0, -0.06, -0.07, 0);
+  const shirt = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.012, bevelSegments: 2 }), toon(color));
+  shirt.position.z = -0.015; g.add(shirt);
+  if (stripes) [-0.2, -0.3].forEach((y) => { const st = box(0.29, 0.035, 0.05, '#FFFFFF'); st.position.set(0, y, 0); g.add(st); });
+  if (hood) { const h = mesh(new THREE.TorusGeometry(0.07, 0.03, 8, 16, Math.PI), toon(color)); h.rotation.z = Math.PI; h.position.set(0, -0.005, -0.03); g.add(h); }
+  const bar = cyl(0.008, 0.008, 0.36, '#8B5E34', 6); bar.rotation.z = Math.PI / 2; bar.position.set(0, -0.005, 0.03); g.add(bar);
+  const hook = mesh(new THREE.TorusGeometry(0.03, 0.006, 6, 12, Math.PI * 1.3), toon('#C9CED6')); hook.position.set(0, 0.04, 0.03); g.add(hook);
+  return g;
+}
 // меню на дошці: ціни беремо з тих самих даних, що й у грі (щоб дошка не розходилася з касою)
 const boardLines = (rows: [string, string][]) => rows.map(([id, name]) => { const it = menuPrice(id); return it ? `${name}|${it.price}` : name; });
 function sign(text: string, bg = '#1A1A1A', fg = '#FFFFFF', w = 4) {
@@ -1423,7 +1437,7 @@ export class IslandScene {
       const mir = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.9), new THREE.MeshStandardMaterial({ color: '#DCEFFA', roughness: 0.05, metalness: 0.3 })); mir.position.set(LX + 0.02, 1.2, 0.6); mir.rotation.y = R; g.add(mir);
       const fr = box(0.06, 2.05, 1.15, '#FFC53D'); fr.position.set(LX - 0.01, 1.2, 0.6); g.add(fr);
       // одяг на вішаках з цінниками (ціни з магазину STYLE)
-      [[-4.8, -4.6], [-3.6, -4.6], [-2.4, -4.6], [3.4, -4.6], [4.6, -4.6], [5.4, 0.4]].forEach(([x, z], i) => { const sh = box(0.32, 0.4, 0.06, ['#F76AA8', '#3E7BFA', '#FFC53D', '#30A46C', '#7C66DC', '#E5484D'][i]); sh.position.set(x, 1.25, z + 0.2); g.add(sh);
+      [[-4.8, -4.6], [-3.6, -4.6], [-2.4, -4.6], [3.4, -4.6], [4.6, -4.6], [5.4, 0.4]].forEach(([x, z], i) => { const sh = clothesOnHanger(['#F76AA8', '#3E7BFA', '#FFC53D', '#30A46C', '#7C66DC', '#E5484D'][i], i === 3, i === 0); sh.position.set(x, 1.55, z + 0.22); g.add(sh);
         const it = STYLE.find((q) => q.id === ['top-hoodie', 'top-jumper', 'top-jacket', 'top-stripes', 'top-fluffy', 'top-sporty'][i]); if (it) { const tg = new THREE.Sprite(new THREE.SpriteMaterial({ map: priceTag(it.en, it.price) })); tg.scale.set(0.6, 0.24, 1); tg.position.set(x, 0.85, z + 0.3); g.add(tg); } });
       this.lamps(g, [-1, 1], -2.6, '#30A46C');
     }
