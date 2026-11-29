@@ -52,7 +52,7 @@ export default function GamesPage() {
       <section className="mu-page-hero" data-stickers="4">
         <div className="mu-container">
           <Kit id="st-boy-cap" className="kit-hero" />
-          <h1>{t({ uk: 'Грай і', ru: 'Играй и', en: 'Play and' })} <em>{t({ uk: 'говори.', ru: 'говори.', en: 'speak.' })}</em></h1>
+          <h1>{t({ uk: 'Ігри англійською', ru: 'Игры на английском', en: 'English games' })} <em>{t({ uk: 'онлайн.', ru: 'онлайн.', en: 'online.' })}</em></h1>
         </div>
       </section>
       <section className="mu-section" style={{ paddingTop: 8, paddingBottom: 48 }}>
