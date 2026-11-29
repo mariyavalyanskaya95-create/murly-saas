@@ -5200,3 +5200,15 @@ textarea.t-parent__url { width: 300px; font: inherit; font-size: 13px; }
 .il-ring span { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px 2px 3px; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1.5px solid #1A1A1A; }
 .il-ring span.y { background: #DFF5E6; } .il-ring span.n { background: #FFE1E1; }
 .il-ring img { width: 20px; height: 20px; object-fit: contain; }
+
+.il-teatable { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px; background: #F7E9D7; border: 2px solid #1A1A1A; border-radius: 16px; }
+.il-teatable span { display: grid; place-items: center; width: 86px; height: 86px; border-radius: 50%; background: #fff; border: 2px dashed #C68A4A; font-size: 26px; font-weight: 900; color: #C68A4A; }
+.il-teatable span.on { border-style: solid; border-color: #30A46C; font-size: 12px; color: #1A1A1A; }
+.il-teatable img { width: 54px; height: 54px; object-fit: contain; }
+.il-teagrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.il-teagrid button { display: grid; justify-items: center; gap: 2px; padding: 8px; background: #fff; border: 2px solid #1A1A1A; border-radius: 14px; cursor: pointer; font: inherit; box-shadow: 0 3px 0 #1A1A1A; min-height: 92px; }
+.il-teagrid button:active { transform: translateY(2px); box-shadow: 0 1px 0 #1A1A1A; }
+.il-teagrid button.on { background: #DFF5E6; }
+.il-teagrid img { width: 64px; height: 64px; object-fit: contain; }
+.il-teagrid b { font-size: 13px; }
+@media (max-width: 520px) { .il-teagrid { grid-template-columns: repeat(2, 1fr); } }
