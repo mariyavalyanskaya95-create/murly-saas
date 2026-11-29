@@ -12,6 +12,7 @@ import HangmanGame from '../games/HangmanGame';
 import SpellGame from '../games/SpellGame';
 import MemoryGame from '../games/MemoryGame';
 import ListenGame from '../games/ListenGame';
+import CrosswordGame from '../games/CrosswordGame';
 import { GameFinishContext } from '../games/finish';
 import ExerciseView, { WritingAttach } from '../exercise/ExerciseView';
 import { grade, type Answers, type Section } from '@/lib/exercise';
@@ -75,7 +76,7 @@ function HomeworkRow({ h, words, open, onToggle, onPatch, passOk = false }: {
   const [err, setErr] = useState(false);
   const overdue = h.status === 'assigned' && h.due && new Date(h.due) < new Date();
 
-  const items = useMemo(() => (h.wordList?.length ? h.wordList : words).map((w) => (h.direction === 'uk' ? { q: w.uk, a: w.en } : { q: w.en, a: w.uk })), [words, h.direction]);
+  const items = useMemo(() => (h.wordList?.length ? h.wordList : words).map((w) => (h.direction === 'uk' || h.game === 'crossword' ? { q: w.uk, a: w.en } : { q: w.en, a: w.uk })), [words, h.direction, h.game]);
   const onFinish = async (score: number, total: number) => {
     onPatch({ score, total, status: h.status === 'checked' ? 'checked' : 'done' });
     gainXp(`hw:${h.id}:game`, Math.max(10, Math.min(50, Math.round(total ? (score / total) * 50 : 20))), 'homework', 'homework');
@@ -115,7 +116,7 @@ function HomeworkRow({ h, words, open, onToggle, onPatch, passOk = false }: {
             items.length >= 4
               ? <GameFinishContext.Provider value={onFinish}>
                   <div className="g-stage">
-                    {h.game === 'match' ? <MatchGame items={items} /> : h.game === 'anagram' ? <AnagramGame items={items} /> : h.game === 'cards' ? <CardsGame items={items} /> : h.game === 'hangman' ? <HangmanGame items={items} /> : h.game === 'spell' ? <SpellGame items={items} /> : h.game === 'memory' ? <MemoryGame items={items} /> : h.game === 'listen' ? <ListenGame items={items} /> : <QuizGame items={items} />}
+                    {h.game === 'match' ? <MatchGame items={items} /> : h.game === 'anagram' ? <AnagramGame items={items} /> : h.game === 'cards' ? <CardsGame items={items} /> : h.game === 'hangman' ? <HangmanGame items={items} /> : h.game === 'spell' ? <SpellGame items={items} /> : h.game === 'memory' ? <MemoryGame items={items} /> : h.game === 'listen' ? <ListenGame items={items} /> : h.game === 'crossword' ? <CrosswordGame items={items} /> : <QuizGame items={items} />}
                   </div>
                 </GameFinishContext.Provider>
               : <p className="t-muted">{t({ uk: 'У словнику поки замало слів для гри.', ru: 'В словаре пока мало слов для игры.', en: 'There are not enough words in your dictionary for a game yet.' })}</p>
