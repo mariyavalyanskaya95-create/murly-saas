@@ -10,7 +10,8 @@ const KEY = 'murly:decor-off';
 
 export function seasonNow(d = new Date()): Kind | null {
   const m = d.getMonth() + 1, day = d.getDate();
-  if (m === 12 || (m === 1) || (m === 2 && day <= 1)) return 'snow';
+  // зима (сніг) з 30 листопада
+  if (m === 12 || (m === 11 && day >= 30) || (m === 1) || (m === 2 && day <= 1)) return 'snow';
   if (m === 2 && day <= 15) return 'hearts';
   if (m === 2) return 'snow';
   if ((m === 4) || (m === 5 && day <= 20)) return 'petals';

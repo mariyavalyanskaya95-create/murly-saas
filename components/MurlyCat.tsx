@@ -18,7 +18,8 @@ const SAY: Record<Pose, string[]> = {
 };
 // Сезонний одяг: восени шарф, у білого котика кленовий листок, у персикової береток і какао; взимку шапка й шарф
 type Season = 'autumn' | 'winter' | null;
-const seasonOf = (d = new Date()): Season => { const m = d.getMonth() + 1; return m >= 9 && m <= 11 ? 'autumn' : m === 12 || m <= 2 ? 'winter' : null; };
+// зимовий одяг з 30 листопада, як і сніг на сайті
+const seasonOf = (d = new Date()): Season => { const m = d.getMonth() + 1; if (m === 11 && d.getDate() >= 30) return 'winter'; return m >= 9 && m <= 11 ? 'autumn' : m === 12 || m <= 2 ? 'winter' : null; };
 const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)];
 const hello = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning!' : h < 18 ? 'Good afternoon!' : 'Good evening!'; };
 
@@ -37,7 +38,12 @@ export default function MurlyCat({ className = '', skin = 'white', greet = 0, hi
   const [n, setN] = useState(0);
   const [season, setSeason] = useState<Season>(null);
   useEffect(() => { setSeason(seasonOf()); }, []);
-  const scarf = season === 'autumn' ? ['#E07B39', '#F2C14E'] : season === 'winter' ? ['#9DB4EE', '#FFFFFF'] : null;
+  const knit = skin === 'peach' ? { main: '#F4A6C1', dark: '#D97C9E', stripe: '#FFFFFF' } : { main: '#9DB4EE', dark: '#6F86C8', stripe: '#FFFFFF' };
+  const scarf = season === 'autumn' ? ['#E07B39', '#F2C14E'] : season === 'winter' ? [knit.main, knit.stripe] : null;
+  const winter = season === 'winter';
+  // рукавички взимку: лапки в колір шапки
+  const paw = (fill: string) => (winter ? knit.main : fill);
+  const pawLine = winter ? knit.dark : k.line;
   // плавне стеження: ціль з мишки, поточне значення наближається до неї в кожному кадрі
   useEffect(() => {
     const el = box.current; if (!el) return;
@@ -65,7 +71,8 @@ export default function MurlyCat({ className = '', skin = 'white', greet = 0, hi
     return () => clearTimeout(id);
   }, [pose, n]);
   const AUTUMN = ['Cosy autumn vibes!', 'Pumpkin spice and English!', 'Look, a maple leaf!', 'Hot cocoa time!', 'I love autumn!'];
-  const show = (p: Pose, text?: string) => { setPose(p); setLine(text ?? (season === 'autumn' && Math.random() < 0.45 ? pick(AUTUMN) : pick(SAY[p]))); setN((x) => x + 1); };
+  const WINTER = ['Let it snow!', 'Hot cocoa with marshmallows!', 'Stay cosy!', 'Snowball fight?', 'I love winter!'];
+  const show = (p: Pose, text?: string) => { setPose(p); setLine(text ?? (season && Math.random() < 0.45 ? pick(season === 'autumn' ? AUTUMN : WINTER) : pick(SAY[p]))); setN((x) => x + 1); };
   const next = () => show(POSES[n % POSES.length]);
   // вітається сам, коли заходиш на сайт, і зрідка щось каже (не більше трьох разів)
   useEffect(() => {
@@ -111,15 +118,25 @@ export default function MurlyCat({ className = '', skin = 'white', greet = 0, hi
                 <g className="mcat__cup">
                   <path d="M50 150h26l-3 32h-20z" fill="#FFFFFF" stroke="#C9A07E" strokeWidth="2" />
                   <rect x="51" y="160" width="24" height="10" rx="2" fill="#C8875A" />
-                  <rect x="47" y="145" width="32" height="7" rx="3.5" fill="#F4C0D1" stroke="#D97C9E" strokeWidth="1.5" />
+                  {winter ? (
+                    <g className="mcat__marsh">
+                      <ellipse cx="63" cy="151" rx="15" ry="4" fill="#8A5634" />
+                      <rect x="51" y="141" width="10" height="9" rx="3" fill="#FFFFFF" stroke="#E3D6CF" strokeWidth="1.2" transform="rotate(-12 56 145)" />
+                      <rect x="61" y="139" width="10" height="9" rx="3" fill="#FCE1EA" stroke="#E9BFCF" strokeWidth="1.2" transform="rotate(10 66 143)" />
+                      <rect x="68" y="143" width="9" height="8" rx="3" fill="#FFFFFF" stroke="#E3D6CF" strokeWidth="1.2" transform="rotate(-6 72 147)" />
+                    </g>
+                  ) : (
+                    <rect x="47" y="145" width="32" height="7" rx="3.5" fill="#F4C0D1" stroke="#D97C9E" strokeWidth="1.5" />
+                  )}
                   <g className="mcat__steam" fill="none" stroke="#C9D3F3" strokeWidth="2.5" strokeLinecap="round"><path d="M58 138q-4-6 0-12" /><path d="M68 138q-4-6 0-12" /></g>
                 </g>
               )}
-              <ellipse cx="72" cy="184" rx="11" ry="14" fill={k.paw} stroke={k.line} strokeWidth="2.5" transform="rotate(18 72 184)" />
+              <ellipse cx="72" cy="184" rx="11" ry="14" fill={paw(k.paw)} stroke={pawLine} strokeWidth="2.5" transform="rotate(18 72 184)" />
+              {winter && <path d="M63 174q9 4 18 1" fill="none" stroke={knit.stripe} strokeWidth="4" strokeLinecap="round" transform="rotate(18 72 184)" />}
             </g>
             <g className="mcat__arm">
-              <ellipse cx="150" cy="182" rx="11" ry="15" fill={k.paw} stroke={k.line} strokeWidth="2.5" transform="rotate(-20 150 182)" />
-              <ellipse cx="153" cy="192" rx="7" ry="4" fill="#F4C0D1" opacity=".7" />
+              <ellipse cx="150" cy="182" rx="11" ry="15" fill={paw(k.paw)} stroke={pawLine} strokeWidth="2.5" transform="rotate(-20 150 182)" />
+              {winter ? <path d="M141 171q9 3 18-1" fill="none" stroke={knit.stripe} strokeWidth="4" strokeLinecap="round" transform="rotate(-20 150 182)" /> : <ellipse cx="153" cy="192" rx="7" ry="4" fill="#F4C0D1" opacity=".7" />}
               <g className="mcat__pencil"><rect x="156" y="150" width="9" height="40" rx="3" fill="#F4C0D1" transform="rotate(22 160 170)" /><path d="M160 192l4 10 4-10z" fill="#3A4378" transform="rotate(22 160 170)" /></g>
             </g>
             {scarf ? (
@@ -142,9 +159,9 @@ export default function MurlyCat({ className = '', skin = 'white', greet = 0, hi
                 <g className="mcat__beret"><ellipse cx="100" cy="44" rx="40" ry="14" fill="#C8553D" stroke="#9E3B28" strokeWidth="2" transform="rotate(-10 100 44)" /><ellipse cx="96" cy="40" rx="30" ry="7" fill="#D96A50" opacity=".6" transform="rotate(-10 96 40)" /><circle cx="104" cy="29" r="4" fill="#9E3B28" /></g>
               )}
               {season === 'winter' && (
-                <g className="mcat__beanie"><path d="M62 58c6-30 30-42 48-42s42 12 48 42z" fill="#9DB4EE" stroke="#6F86C8" strokeWidth="2" /><rect x="58" y="52" width="104" height="14" rx="7" fill="#FFFFFF" stroke="#C9D3F3" strokeWidth="2" /><circle cx="110" cy="14" r="10" fill="#FFFFFF" stroke="#C9D3F3" strokeWidth="2" /></g>
+                <g className="mcat__beanie"><path d="M62 58c6-30 30-42 48-42s42 12 48 42z" fill={knit.main} stroke={knit.dark} strokeWidth="2" /><path d="M78 30q32-8 64 0M68 44q42-8 84 0" fill="none" stroke={knit.stripe} strokeWidth="3" strokeOpacity=".7" strokeLinecap="round" /><rect x="58" y="52" width="104" height="14" rx="7" fill="#FFFFFF" stroke="#C9D3F3" strokeWidth="2" /><circle cx="110" cy="14" r="10" fill="#FFFFFF" stroke="#C9D3F3" strokeWidth="2" /></g>
               )}
-              {skin === 'peach' && season !== 'autumn' && <g className="mcat__bow"><path d="M150 36c-14-14-30-8-26 6 3 10 20 8 26-6zm0 0c14-14 30-8 26 6-3 10-20 8-26-6z" fill="#F4A6C1" stroke="#D97C9E" strokeWidth="2" /><circle cx="150" cy="36" r="6" fill="#E98DAF" /></g>}
+              {skin === 'peach' && !season && <g className="mcat__bow"><path d="M150 36c-14-14-30-8-26 6 3 10 20 8 26-6zm0 0c14-14 30-8 26 6-3 10-20 8-26-6z" fill="#F4A6C1" stroke="#D97C9E" strokeWidth="2" /><circle cx="150" cy="36" r="6" fill="#E98DAF" /></g>}
               <g className="mcat__face">
                 {closed ? (
                   <g fill="none" stroke="#1B2140" strokeWidth="4" strokeLinecap="round">
