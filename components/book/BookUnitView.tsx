@@ -22,7 +22,7 @@ export default function BookUnitView({ unit, book, prev, next }: { unit: BookUni
       <article className="gb-page gb-page--rule">
         <header className="gb-head">
           <span className="gb-num">Unit {unit.n}</span>
-          <h1>{unit.title}</h1>
+          <h1>{unit.slug === 'am-is-are' ? 'Am, is, are' : unit.title}</h1>
           <p className="gb-topic">{t(unit.topic)}</p>
         </header>
         <figure className="gb-fig">
