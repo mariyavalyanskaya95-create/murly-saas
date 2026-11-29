@@ -41,6 +41,33 @@ const LD = {
   ],
 };
 const GA = process.env.NEXT_PUBLIC_GA_ID;
+
+// Clerk: свої підказки в полях і короткі підзаголовки (у ukUA підказки порожні, тому в полях був англійський текст)
+const UK = {
+  ...ukUA,
+  formFieldInputPlaceholder__firstName: "Ім'я",
+  formFieldInputPlaceholder__lastName: 'Прізвище',
+  formFieldInputPlaceholder__emailAddress: 'Ваша пошта',
+  formFieldInputPlaceholder__emailAddress_username: 'Ваша пошта',
+  formFieldInputPlaceholder__password: 'Пароль',
+  signUp: { ...ukUA.signUp, start: { ...ukUA.signUp?.start, title: 'Створіть акаунт', subtitle: 'Через Google або пошту, за хвилину' }, emailCode: { ...ukUA.signUp?.emailCode, subtitle: 'Ми надіслали код на вашу пошту' } },
+  signIn: { ...ukUA.signIn, start: { ...ukUA.signIn?.start, subtitle: 'Через Google або пошту' }, emailCode: { ...ukUA.signIn?.emailCode, subtitle: 'Ми надіслали код на вашу пошту' } },
+};
+const RU = {
+  ...ruRU,
+  formFieldInputPlaceholder__firstName: 'Имя',
+  formFieldInputPlaceholder__lastName: 'Фамилия',
+  formFieldInputPlaceholder__emailAddress: 'Ваша почта',
+  formFieldInputPlaceholder__emailAddress_username: 'Ваша почта',
+  formFieldInputPlaceholder__password: 'Пароль',
+  signUp: { ...ruRU.signUp, start: { ...ruRU.signUp?.start, title: 'Создайте аккаунт', subtitle: 'Через Google или почту, за минуту' }, emailCode: { ...ruRU.signUp?.emailCode, subtitle: 'Мы отправили код на вашу почту' } },
+  signIn: { ...ruRU.signIn, start: { ...ruRU.signIn?.start, subtitle: 'Через Google или почту' }, emailCode: { ...ruRU.signIn?.emailCode, subtitle: 'Мы отправили код на вашу почту' } },
+};
+const EN = {
+  formFieldInputPlaceholder__emailAddress: 'Your email',
+  signUp: { start: { title: 'Create an account', subtitle: 'With Google or email, in a minute' }, emailCode: { subtitle: 'We sent a code to your email' } },
+  signIn: { start: { subtitle: 'With Google or email' }, emailCode: { subtitle: 'We sent a code to your email' } },
+};
 // Google Tag Manager: усі лічильники (GA4, Meta Pixel тощо) налаштовуються вже в GTM, без змін коду
 const GTM = 'GTM-NKKFJ46T';
 
@@ -51,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       signInUrl="/sign-in"
       signUpUrl="/sign-up"
       afterSignOutUrl="/"
-      localization={lang === 'ru' ? ruRU : lang === 'en' ? undefined : ukUA}
+      localization={lang === 'ru' ? RU : lang === 'en' ? EN : UK}
       appearance={{
         variables: {
           colorPrimary: '#1B2140',
