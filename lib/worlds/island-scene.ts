@@ -1929,8 +1929,8 @@ export class IslandScene {
   // сніговик біля дому (тільки взимку): 0 купа снігу, 1 низ, 2 середина, 3 готовий
   snowGroup: THREE.Group | null = null;
   setSnowman(stage: number) {
-    if (!this.winter) return; const X = HOME.x + 3.5, Z = HOME.z + 6.3;
-    if (!this.snowGroup) { this.snowGroup = new THREE.Group(); this.snowGroup.position.set(X, 0, Z); this.scene.add(this.snowGroup); this.addUse("snowman", X, Z + 1.3, 0, Math.PI, "out", 1.5); this.colliders.push({ x: X, z: Z, r: 0.7 }); }
+    if (!this.winter) return; const X = HOME.x + 3.8, Z = HOME.z - 5.8;
+    if (!this.snowGroup) { this.snowGroup = new THREE.Group(); this.snowGroup.position.set(X, 0, Z); this.snowGroup.rotation.y = Math.PI; this.scene.add(this.snowGroup); this.addUse("snowman", X, Z - 1.3, 0, 0, "out", 1.5); this.colliders.push({ x: X, z: Z, r: 0.7 }); }
     const g = this.snowGroup; g.clear(); const W = '#FFFFFF';
     const pile = sph(0.9, '#F4F8FC', 16); pile.scale.set(1.4, 0.3, 1.2); pile.position.set(0.9, 0, 0.3); g.add(pile);
     if (stage < 1) { const sp = sph(0.25, W, 12); sp.position.set(0, 0.2, 0); g.add(sp); return; }
