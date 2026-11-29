@@ -18,6 +18,7 @@ import { BATCH_6 } from '@/lib/lessons/batch-6';
 import { BATCH_7 } from '@/lib/lessons/batch-7';
 import { BATCH_8 } from '@/lib/lessons/batch-8';
 import { BATCH_9 } from '@/lib/lessons/batch-9';
+import { BATCH_10 } from '@/lib/lessons/batch-10';
 import { SITE_URL } from '@/lib/seo';
 import { BLOG } from '@/lib/blog';
 import { GAME_LESSONS } from '@/lib/game-lessons';
@@ -35,7 +36,7 @@ const STATIC: [string, number][] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lessons = [...BATCH_1, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7, ...BATCH_8, ...BATCH_9];
+  const lessons = [...BATCH_1, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7, ...BATCH_8, ...BATCH_9, ...BATCH_10];
   const dyn: [string, number][] = [
     ...ACTIVITIES.map((a) => [`/activities/${a.slug}`, 0.7] as [string, number]),
     ...GRAMMAR.map((g) => [`/grammar/${g.slug}`, 0.7] as [string, number]),
