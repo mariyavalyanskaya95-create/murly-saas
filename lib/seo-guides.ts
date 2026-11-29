@@ -193,9 +193,142 @@ const be = (L: 'uk' | 'ru'): Guide => {
   };
 };
 
+
+// ---------- Listening A1 / A2 / B1 ----------
+type LvInfo = { can: [string, string][]; tasks: [string, string][]; tips: [string, string][]; mins: string };
+const LV: Record<'A1' | 'A2' | 'B1', LvInfo> = {
+  A1: {
+    mins: '1–2',
+    can: [
+      ['розуміти прості слова й фрази про себе, сім’ю, їжу, кольори і числа', 'понимать простые слова и фразы о себе, семье, еде, цветах и числах'],
+      ['розібрати повільне знайомство: ім’я, вік, звідки людина', 'разобрать медленное знакомство: имя, возраст, откуда человек'],
+      ['почути число, час і ціну в короткому діалозі', 'услышать число, время и цену в коротком диалоге'],
+    ],
+    tasks: [['вибрати картинку', 'выбрать картинку'], ['так / ні', 'да / нет'], ['вписати одне слово або число', 'вписать одно слово или число']],
+    tips: [
+      ['Слухайте одне аудіо 2–3 рази: спершу без тексту, потім зі скриптом.', 'Слушайте одно аудио 2–3 раза: сначала без текста, потом со скриптом.'],
+      ['Повторюйте фрази вголос услід за диктором.', 'Повторяйте фразы вслух за диктором.'],
+      ['Вчіть слова теми до прослуховування, а не після.', 'Учите слова темы до прослушивания, а не после.'],
+    ],
+  },
+  A2: {
+    mins: '2–3',
+    can: [
+      ['зрозуміти головне в короткому діалозі в магазині, кафе, на вокзалі', 'понять главное в коротком диалоге в магазине, кафе, на вокзале'],
+      ['почути деталі в оголошенні: час, номер платформи, ціну', 'услышать детали в объявлении: время, номер платформы, цену'],
+      ['стежити за простою розповіддю про вихідні, плани чи подорож', 'следить за простым рассказом о выходных, планах или поездке'],
+    ],
+    tasks: [['true / false', 'true / false'], ['вибір з трьох варіантів', 'выбор из трёх вариантов'], ['заповнити пропуски в нотатках', 'заполнить пропуски в заметках']],
+    tips: [
+      ['Перед прослуховуванням прочитайте питання: так ви знаєте, що шукати.', 'Перед прослушиванием прочитайте вопросы: так вы знаете, что искать.'],
+      ['Не зупиняйтеся на незнайомому слові, слухайте далі.', 'Не останавливайтесь на незнакомом слове, слушайте дальше.'],
+      ['Після відповіді відкрийте скрипт і знайдіть, де була підказка.', 'После ответа откройте скрипт и найдите, где была подсказка.'],
+    ],
+  },
+  B1: {
+    mins: '3–5',
+    can: [
+      ['зрозуміти основну думку розмови на знайомі теми: школа, робота, хобі', 'понять основную мысль разговора на знакомые темы: учёба, работа, хобби'],
+      ['вловити думку й аргументи мовця в інтерв’ю чи подкасті', 'уловить мнение и аргументы говорящего в интервью или подкасте'],
+      ['розуміти інструкції й новини, якщо говорять чітко', 'понимать инструкции и новости, если говорят чётко'],
+    ],
+    tasks: [['відповідність мовців і тверджень', 'соответствие говорящих и утверждений'], ['вибір з чотирьох варіантів', 'выбор из четырёх вариантов'], ['короткі відповіді на питання', 'короткие ответы на вопросы']],
+    tips: [
+      ['Слухайте без субтитрів, а скрипт відкривайте лише для перевірки.', 'Слушайте без субтитров, а скрипт открывайте только для проверки.'],
+      ['Записуйте ключові слова, а не цілі речення.', 'Записывайте ключевые слова, а не целые предложения.'],
+      ['Звертайте увагу на слова but, however, actually: після них часто правильна відповідь.', 'Обращайте внимание на слова but, however, actually: после них часто правильный ответ.'],
+    ],
+  },
+};
+const listening = (lv: 'A1' | 'A2' | 'B1', L: 'uk' | 'ru'): Guide => {
+  const u = L === 'uk'; const i = u ? 0 : 1; const x = LV[lv];
+  const next = lv === 'A1' ? 'A2' : lv === 'A2' ? 'B1' : 'B2';
+  return {
+    title: u ? `Listening ${lv}: що вміти і як тренувати` : `Listening ${lv}: что уметь и как тренировать`,
+    blocks: [
+      { t: 'p', text: u ? `**Listening ${lv}** це аудіювання англійською рівня ${lv}. Кожне аудіо на сторінці триває ${x.mins} хвилини, має скрипт, переклад і завдання з автоперевіркою. Реєстрація не потрібна.` : `**Listening ${lv}** это аудирование на английском уровня ${lv}. Каждое аудио на странице длится ${x.mins} минуты, есть скрипт, перевод и задания с автопроверкой. Регистрация не нужна.` },
+      { t: 'h2', text: u ? `Що вміє учень рівня ${lv} в аудіюванні` : `Что умеет ученик уровня ${lv} в аудировании` },
+      { t: 'ul', items: x.can.map((c) => c[i]) },
+      { t: 'h2', text: u ? `Які завдання є в listening ${lv}` : `Какие задания есть в listening ${lv}` },
+      { t: 'ul', items: x.tasks.map((c) => c[i]) },
+      { t: 'h2', text: u ? 'Як тренувати аудіювання' : 'Как тренировать аудирование' },
+      { t: 'ul', items: x.tips.map((c) => c[i]) },
+    ],
+    faq: [
+      { q: u ? `Що таке listening ${lv}?` : `Что такое listening ${lv}?`, a: u ? `Це завдання на розуміння англійської на слух для рівня ${lv} за шкалою CEFR. Ви слухаєте діалог чи оголошення і відповідаєте на питання.` : `Это задания на понимание английского на слух для уровня ${lv} по шкале CEFR. Вы слушаете диалог или объявление и отвечаете на вопросы.` },
+      { q: u ? 'Чи є відповіді й текст аудіо?' : 'Есть ли ответы и текст аудио?', a: u ? 'Так. Після перевірки видно правильні відповіді, а скрипт і переклад відкриваються під аудіо.' : 'Да. После проверки видны правильные ответы, а скрипт и перевод открываются под аудио.' },
+      { q: u ? 'Чи потрібна реєстрація?' : 'Нужна ли регистрация?', a: u ? 'Ні. Слухати й виконувати завдання можна безкоштовно без реєстрації.' : 'Нет. Слушать и выполнять задания можно бесплатно без регистрации.' },
+      { q: u ? 'Як зрозуміти, що мій рівень вже вищий?' : 'Как понять, что мой уровень уже выше?', a: u ? `Якщо в більшості аудіо ${lv} ви відповідаєте правильно з першого разу, переходьте на ${next} або пройдіть тест на рівень.` : `Если в большинстве аудио ${lv} вы отвечаете правильно с первого раза, переходите на ${next} или пройдите тест на уровень.` },
+    ],
+    links: [
+      { href: `/learn/listening?level=${next}`, label: `Listening ${next}` },
+      { href: '/level-test', label: u ? 'Тест на рівень англійської' : 'Тест на уровень английского' },
+      { href: '/songs', label: u ? 'Англійська через пісні' : 'Английский через песни' },
+    ],
+  };
+};
+
+// ---------- Present Continuous ----------
+const PC_EX: [string, string, string][] = [
+  ['I am reading a book now.', 'Я зараз читаю книжку.', 'Я сейчас читаю книгу.'],
+  ['She is cooking dinner.', 'Вона готує вечерю.', 'Она готовит ужин.'],
+  ['They are playing football in the park.', 'Вони грають у футбол у парку.', 'Они играют в футбол в парке.'],
+  ['It is raining.', 'Іде дощ.', 'Идёт дождь.'],
+  ['We are not watching TV.', 'Ми не дивимося телевізор.', 'Мы не смотрим телевизор.'],
+  ['He isn’t sleeping, he’s doing homework.', 'Він не спить, він робить домашку.', 'Он не спит, он делает домашку.'],
+  ['Are you listening to me?', 'Ти мене слухаєш?', 'Ты меня слушаешь?'],
+  ['What are you doing?', 'Що ти робиш?', 'Что ты делаешь?'],
+  ['I’m meeting Anna tomorrow.', 'Завтра я зустрічаюся з Анною.', 'Завтра я встречаюсь с Анной.'],
+  ['My brother is learning to drive this month.', 'Мій брат цього місяця вчиться водити.', 'Мой брат в этом месяце учится водить.'],
+];
+const pc = (L: 'uk' | 'ru'): Guide => {
+  const u = L === 'uk';
+  const tr = (r: [string, string, string]) => [r[0], u ? r[1] : r[2]] as [string, string];
+  return {
+    title: u ? 'Present Continuous: таблиця, приклади й вправи' : 'Present Continuous: таблица, примеры и упражнения',
+    blocks: [
+      { t: 'p', text: u ? '**Present Continuous** (теперішній тривалий час) описує дію, яка відбувається зараз або в цей період, а також заплановане на найближчий час. Формула: **am / is / are + дієслово з -ing**.' : '**Present Continuous** (настоящее длительное время) описывает действие, которое происходит сейчас или в этот период, а также запланированное на ближайшее время. Формула: **am / is / are + глагол с -ing**.' },
+      { t: 'h2', text: u ? 'Таблиця Present Continuous' : 'Таблица Present Continuous' },
+      { t: 'table', head: u ? ['', 'Ствердження', 'Заперечення', 'Питання'] : ['', 'Утверждение', 'Отрицание', 'Вопрос'], rows: [
+        ['I', 'I am (I’m) working', 'I am not working', 'Am I working?'],
+        ['he / she / it', 'She is (she’s) working', 'She isn’t working', 'Is she working?'],
+        ['you / we / they', 'They are (they’re) working', 'They aren’t working', 'Are they working?'],
+      ] },
+      { t: 'h2', text: u ? 'Як додати -ing' : 'Как добавить -ing' },
+      { t: 'ul', items: u ? ['Звичайно просто -ing: read → reading, play → playing.', 'Німа -e зникає: make → making, write → writing.', 'Коротке слово на приголосну після голосної: подвоюємо, run → running, sit → sitting.', '-ie → -y: lie → lying, die → dying.'] : ['Обычно просто -ing: read → reading, play → playing.', 'Немая -e исчезает: make → making, write → writing.', 'Короткое слово на согласную после гласной: удваиваем, run → running, sit → sitting.', '-ie → -y: lie → lying, die → dying.'] },
+      { t: 'h2', text: u ? '10 прикладів з перекладом' : '10 примеров с переводом' },
+      { t: 'ex', items: PC_EX.map(tr) },
+      { t: 'h2', text: u ? 'Present Continuous чи Present Simple' : 'Present Continuous или Present Simple' },
+      { t: 'p', text: u ? 'Present Simple про звички й факти: **I play tennis on Mondays.** Present Continuous про те, що відбувається зараз: **I am playing tennis now.** Дієслова стану (know, like, want, need) зазвичай не мають -ing: I know, а не I am knowing. Детальніше в [тренажері Simple чи Continuous](/grammar/trainer/simple-vs-continuous).' : 'Present Simple про привычки и факты: **I play tennis on Mondays.** Present Continuous про то, что происходит сейчас: **I am playing tennis now.** Глаголы состояния (know, like, want, need) обычно не имеют -ing: I know, а не I am knowing. Подробнее в [тренажёре Simple или Continuous](/grammar/trainer/simple-vs-continuous).' },
+      { t: 'quiz', title: u ? 'Міні-тест' : 'Мини-тест', items: [
+        ['Look! The baby ___ (sleep).', 'is sleeping'],
+        ['They ___ (not / watch) TV now.', 'aren’t watching'],
+        ['___ you ___ (listen) to music?', 'Are you listening'],
+        ['I ___ (write) a letter at the moment.', 'am writing'],
+        ['She ___ (run) in the park.', 'is running'],
+      ] },
+    ],
+    faq: [
+      { q: u ? 'Коли вживається Present Continuous?' : 'Когда употребляется Present Continuous?', a: u ? 'Коли дія відбувається зараз (I am reading), у цей період (I am learning Spanish this year) або запланована на найближчий час (I am meeting Tom tomorrow).' : 'Когда действие происходит сейчас (I am reading), в этот период (I am learning Spanish this year) или запланировано на ближайшее время (I am meeting Tom tomorrow).' },
+      { q: u ? 'Яка формула Present Continuous?' : 'Какая формула Present Continuous?', a: u ? 'am / is / are + дієслово з закінченням -ing: I am working, she is working, they are working.' : 'am / is / are + глагол с окончанием -ing: I am working, she is working, they are working.' },
+      { q: u ? 'Які слова-маркери Present Continuous?' : 'Какие слова-маркеры Present Continuous?', a: 'now, right now, at the moment, today, this week, Look!, Listen!' },
+      { q: u ? 'Чому не можна сказати I am knowing?' : 'Почему нельзя сказать I am knowing?', a: u ? 'Know, like, love, want, need, understand описують стан, а не дію, тому в Present Continuous їх зазвичай не ставлять.' : 'Know, like, love, want, need, understand описывают состояние, а не действие, поэтому в Present Continuous их обычно не ставят.' },
+    ],
+    links: [
+      { href: '/grammar-book/beginner/present-continuous', label: u ? 'Present Continuous для початківців' : 'Present Continuous для начинающих' },
+      { href: '/grammar/present-simple', label: 'Present Simple' },
+      { href: '/grammar/trainer/simple-vs-continuous', label: u ? 'Тренажер Simple чи Continuous' : 'Тренажёр Simple или Continuous' },
+    ],
+  };
+};
+
 export const GUIDES: Record<string, Both> = {
   'lesson:gr-have-you-ever': { uk: hye('uk'), ru: hye('ru') },
   'book:am-is-are': { uk: be('uk'), ru: be('ru') },
+  'listening:A1': { uk: listening('A1', 'uk'), ru: listening('A1', 'ru') },
+  'listening:A2': { uk: listening('A2', 'uk'), ru: listening('A2', 'ru') },
+  'listening:B1': { uk: listening('B1', 'uk'), ru: listening('B1', 'ru') },
+  'grammar:present-continuous': { uk: pc('uk'), ru: pc('ru') },
 };
 export function guideFor(key: string, lang: string): Guide | null {
   const g = GUIDES[key]; if (!g) return null;
