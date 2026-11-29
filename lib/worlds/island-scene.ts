@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { ADDRS, CAFE_MENU, CARS, DISHES, FUR, HOME, HOME_SIZE, HOUSES, PLACES, PRODUCTS, SHELVES, SHOP, SPEED, STYLE, type HomeRooms, type Outfit, type RoomItem, type Spot, ROOM_TYPES } from './island-data';
+import { HOME_ITEMS } from './home-items';
+import { ADDRS, CODE_FURN, CAFE_MENU, CARS, DISHES, FUR, HOME, HOME_SIZE, HOUSES, PLACES, PRODUCTS, SHELVES, SHOP, SPEED, STYLE, type HomeRooms, type Outfit, type RoomItem, type Spot, ROOM_TYPES } from './island-data';
 import { makeHuman, dressHuman } from './island-human';
 import type { HumanLook } from './island-data';
 import { chalkTex, graffitiTex, neonTex, posterTex, wallpaperTex } from './island-art';
@@ -358,6 +359,41 @@ function codeItem(f: string): THREE.Group {
   if (f === 'x-aquarium') { const st = box(1.6, 0.7, 0.7, '#8B5E34'); st.position.y = 0.35; g.add(st); const gl = mesh(new THREE.BoxGeometry(1.5, 0.9, 0.6), new THREE.MeshPhysicalMaterial({ color: '#8EE0F5', transparent: true, opacity: 0.45, roughness: 0.05 }), false); gl.position.y = 1.15; g.add(gl); const sand = box(1.45, 0.08, 0.55, '#F3DFA7'); sand.position.y = 0.75; g.add(sand); ['#F5862D', '#FFC53D', '#3E7BFA'].forEach((c, i) => { const fi = sph(0.08, c, 8); fi.scale.set(1.5, 1, 0.6); fi.position.set(-0.4 + i * 0.4, 1.0 + (i % 2) * 0.2, 0); fi.name = 'fishy'; g.add(fi); }); const pl = mesh(new THREE.ConeGeometry(0.08, 0.5, 5), toon('#30A46C')); pl.position.set(0.55, 1.0, 0); g.add(pl); }
   if (f === 'x-drums') { const bd = cyl(0.45, 0.45, 0.5, '#E5484D', 18); bd.rotation.x = Math.PI / 2; bd.position.set(0, 0.45, 0); g.add(bd); [[-0.55, 0.75], [0.55, 0.75]].forEach(([x, y]) => { const t = cyl(0.22, 0.22, 0.25, '#E5484D', 14); t.position.set(x, y, 0.2); g.add(t); const sk = cyl(0.21, 0.21, 0.02, '#FFFFFF', 14); sk.position.set(x, y + 0.13, 0.2); g.add(sk); }); const cy = cyl(0.3, 0.3, 0.02, '#FFC53D', 16); cy.position.set(0.8, 1.3, -0.2); g.add(cy); const cp = cyl(0.02, 0.02, 1.3, '#B8C2CC', 6); cp.position.set(0.8, 0.65, -0.2); g.add(cp); const sto = cyl(0.2, 0.2, 0.45, '#2B2B2B', 12); sto.position.set(0, 0.22, 0.8); g.add(sto); }
   if (f === 'x-arcade') { const b = box(0.9, 1.9, 0.8, '#7C66DC'); b.position.y = 0.95; g.add(b); const sc = box(0.7, 0.55, 0.05, '#1E2A4A'); sc.position.set(0, 1.45, 0.41); g.add(sc); const glow = box(0.62, 0.45, 0.02, '#30A46C'); glow.position.set(0, 1.45, 0.44); (glow.material as THREE.MeshToonMaterial).emissive = new THREE.Color('#30A46C'); g.add(glow); const pnl = box(0.9, 0.1, 0.4, '#2B2B2B'); pnl.position.set(0, 1.0, 0.5); g.add(pnl); const st = sph(0.06, '#E5484D', 8); st.position.set(-0.2, 1.1, 0.5); g.add(st); [0.1, 0.25].forEach((x) => { const bt = sph(0.05, '#FFC53D', 8); bt.position.set(x, 1.07, 0.55); g.add(bt); }); }
+  if (f === 'x-fireplace') {
+    const br = box(1.7, 1.3, 0.55, '#B5533C'); br.position.y = 0.65; g.add(br);
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { if (i > 0 && i < 4 && j < 2) continue; const b0 = box(0.3, 0.03, 0.02, '#8E3B2A'); b0.position.set(-0.6 + i * 0.3, 0.2 + j * 0.42, 0.28); g.add(b0); }
+    const top = box(1.95, 0.12, 0.7, '#F3E7D3'); top.position.y = 1.36; g.add(top);
+    const hole = box(0.95, 0.75, 0.3, '#2B1A14'); hole.position.set(0, 0.48, 0.15); g.add(hole);
+    [-0.15, 0.15].forEach((x, i) => { const lg = cyl(0.07, 0.07, 0.6, '#6B4F2A', 8); lg.rotation.z = Math.PI / 2; lg.rotation.y = i ? 0.4 : -0.4; lg.position.set(x * 0.3, 0.2, 0.2); g.add(lg); });
+    ['#FF7A1A', '#FFC53D', '#FF4D2E'].forEach((c, i) => { const fl = mesh(new THREE.ConeGeometry(0.13 - i * 0.02, 0.45 - i * 0.08, 8), new THREE.MeshBasicMaterial({ color: c }), false); fl.position.set(-0.16 + i * 0.16, 0.45, 0.22); const ph = i * 1.7; fl.onBeforeRender = () => { const k = performance.now() / 140 + ph; fl.scale.set(1 + Math.sin(k * 1.3) * 0.08, 1 + Math.sin(k) * 0.18, 1); }; g.add(fl); });
+    ['#E5484D', '#30A46C'].forEach((c, i) => { const sk = box(0.16, 0.26, 0.05, c); sk.position.set(-0.5 + i * 1.0, 1.15, 0.36); g.add(sk); const toe = box(0.14, 0.08, 0.05, c); toe.position.set(-0.45 + i * 1.0, 1.04, 0.36); g.add(toe); const cuff = box(0.18, 0.06, 0.06, '#FFFFFF'); cuff.position.set(-0.5 + i * 1.0, 1.27, 0.36); g.add(cuff); });
+    const cl = box(0.3, 0.22, 0.12, '#FFC53D'); cl.position.set(0.55, 1.53, 0); g.add(cl); const face = cyl(0.08, 0.08, 0.02, '#FFFFFF', 14); face.rotation.x = Math.PI / 2; face.position.set(0.55, 1.53, 0.07); g.add(face);
+  }
+  if (f === 'x-xmastree') {
+    const pot = cyl(0.3, 0.24, 0.35, '#B5533C', 14); pot.position.y = 0.17; g.add(pot); const tr = cyl(0.08, 0.08, 0.4, '#6B4F2A', 8); tr.position.y = 0.5; g.add(tr);
+    [[0.85, 0.9, 0.8], [0.68, 0.8, 1.3], [0.48, 0.7, 1.75]].forEach(([r, h, y]) => { const c = mesh(new THREE.ConeGeometry(r, h, 14), toon('#2E8B4A')); c.position.y = y; g.add(c); });
+    const cols = ['#E5484D', '#FFC53D', '#3E7BFA', '#F76AA8', '#FFFFFF'];
+    for (let i = 0; i < 16; i++) { const y = 0.75 + (i / 16) * 1.35; const r = 0.82 - (i / 16) * 0.62; const a = i * 2.4; const b0 = mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshStandardMaterial({ color: cols[i % 5], emissive: cols[i % 5], emissiveIntensity: 0.3, roughness: 0.3 })); b0.position.set(Math.cos(a) * r * 0.85, y, Math.sin(a) * r * 0.85); const ph = i * 0.9; b0.onBeforeRender = () => { (b0.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.2 + (Math.sin(performance.now() / 400 + ph) > 0.3 ? 0.7 : 0); }; g.add(b0); }
+    const st = mesh(new THREE.OctahedronGeometry(0.16), new THREE.MeshStandardMaterial({ color: '#FFC53D', emissive: '#FFC53D', emissiveIntensity: 0.8 })); st.position.y = 2.2; st.scale.y = 1.3; g.add(st);
+    [['#E5484D', -0.55, 0.3], ['#3E7BFA', 0.5, 0.4], ['#30A46C', 0.1, 0.65]].forEach(([c, x, z]) => { const pr = box(0.32, 0.26, 0.32, c as string); pr.position.set(x as number, 0.13, z as number); g.add(pr); const rb = box(0.34, 0.27, 0.06, '#FFC53D'); rb.position.copy(pr.position); g.add(rb); const rb2 = box(0.06, 0.27, 0.34, '#FFC53D'); rb2.position.copy(pr.position); g.add(rb2); });
+  }
+  if (f === 'x-toybox') {
+    const bx = box(1.1, 0.55, 0.6, '#3E7BFA'); bx.position.y = 0.28; g.add(bx); const band = box(1.12, 0.08, 0.62, '#FFC53D'); band.position.y = 0.45; g.add(band);
+    const lid = box(1.1, 0.07, 0.6, '#3E7BFA'); lid.position.set(0, 0.75, -0.42); lid.rotation.x = -1.2; g.add(lid);
+    const ball = sph(0.17, '#E5484D', 14); ball.position.set(-0.3, 0.6, 0.05); g.add(ball); const str = mesh(new THREE.TorusGeometry(0.17, 0.02, 6, 18), toon('#FFFFFF')); str.position.copy(ball.position); str.rotation.y = 0.6; g.add(str);
+    const rb = box(0.2, 0.22, 0.16, '#B8C2CC'); rb.position.set(0.1, 0.66, 0); g.add(rb); const rh = box(0.16, 0.14, 0.14, '#B8C2CC'); rh.position.set(0.1, 0.85, 0); g.add(rh); [-1, 1].forEach((d) => { const e = sph(0.025, '#30A46C', 6); (e.material as THREE.MeshToonMaterial).emissive = new THREE.Color('#30A46C'); e.position.set(0.1 + d * 0.04, 0.87, 0.07); g.add(e); }); const an = sph(0.03, '#E5484D', 6); an.position.set(0.1, 0.96, 0); g.add(an);
+    const tb = sph(0.13, '#C68A4A', 12); tb.position.set(0.38, 0.62, 0.02); g.add(tb); [-1, 1].forEach((d) => { const e = sph(0.045, '#C68A4A', 8); e.position.set(0.38 + d * 0.1, 0.73, 0); g.add(e); });
+  }
+  if (f === 'x-sewing') {
+    const tb = box(1.2, 0.06, 0.6, '#C68A4A'); tb.position.y = 0.75; g.add(tb); [[-0.55, -0.25], [0.55, -0.25], [-0.55, 0.25], [0.55, 0.25]].forEach(([x, z]) => { const l = box(0.06, 0.75, 0.06, '#8B5E34'); l.position.set(x, 0.37, z); g.add(l); });
+    const base = box(0.6, 0.1, 0.3, '#F4F1E8'); base.position.y = 0.83; g.add(base); const col = box(0.12, 0.32, 0.22, '#F4F1E8'); col.position.set(0.22, 1.02, 0); g.add(col);
+    const arm = box(0.55, 0.12, 0.22, '#F4F1E8'); arm.position.set(0.02, 1.2, 0); g.add(arm); const head = box(0.1, 0.18, 0.2, '#F4F1E8'); head.position.set(-0.22, 1.08, 0); g.add(head);
+    const stripe = box(0.56, 0.03, 0.23, '#F76AA8'); stripe.position.set(0.02, 1.2, 0); g.add(stripe); const ndl = cyl(0.008, 0.008, 0.1, '#55606E', 4); ndl.position.set(-0.22, 0.95, 0.04); g.add(ndl);
+    const wh = cyl(0.08, 0.08, 0.03, '#55606E', 14); wh.rotation.z = Math.PI / 2; wh.position.set(0.31, 1.1, 0); g.add(wh);
+    const sp = cyl(0.04, 0.04, 0.08, '#E5484D', 10); sp.position.set(0.05, 1.3, 0); g.add(sp);
+    const fab = box(0.4, 0.01, 0.3, '#30A46C'); fab.position.set(-0.3, 0.885, 0.05); fab.rotation.y = 0.3; g.add(fab);
+    const spl = cyl(0.04, 0.04, 0.07, '#3E7BFA', 10); spl.position.set(0.45, 0.82, 0.15); g.add(spl);
+  }
   if (f === 'x-telescope') { [-1, 0, 1].forEach((k) => { const l = cyl(0.03, 0.03, 1.2, '#55606E', 6); const a = (k / 3) * Math.PI * 2; l.position.set(Math.sin(a) * 0.25, 0.55, Math.cos(a) * 0.25); l.rotation.set(Math.cos(a) * 0.25, 0, -Math.sin(a) * 0.25); g.add(l); }); const tb = cyl(0.12, 0.18, 1.3, '#3E7BFA', 14); tb.position.set(0, 1.35, 0.1); tb.rotation.x = 1.0; g.add(tb); }
   return g;
 }
@@ -596,9 +632,10 @@ export const USE: Record<string, string> = {
   wardrobe: 'Try on clothes', marsh: 'Roast marshmallows', swing: 'Swing', swim: 'Go for a swim', wish: 'Make a wish', lamp: 'Turn on the lamp',
   piano: 'Play the piano', paint: 'Paint a picture', aquarium: 'Feed the fish', drums: 'Play the drums', arcade: 'Play the arcade game', telescope: 'Look through the telescope',
   hoops: 'Shoot some hoops', sunbathe: 'Lie in the sun', sand: 'Build a sandcastle', picnic: 'Have a picnic', garden: 'Look after the garden', table: 'Sit and have a snack',
+  fire: 'Warm up by the fireplace', tree: 'Decorate the tree', toys: 'Play with the toys', sew: 'Use the sewing machine',
 };
 export function useKind(f: string): string | null {
-  const X: Record<string, string> = { 'x-piano': 'piano', 'x-easel': 'paint', 'x-aquarium': 'aquarium', 'x-drums': 'drums', 'x-arcade': 'arcade', 'x-telescope': 'telescope' };
+  const X: Record<string, string> = { 'x-piano': 'piano', 'x-easel': 'paint', 'x-aquarium': 'aquarium', 'x-drums': 'drums', 'x-arcade': 'arcade', 'x-telescope': 'telescope', 'x-fireplace': 'fire', 'x-xmastree': 'tree', 'x-toybox': 'toys', 'x-sewing': 'sew' };
   if (X[f]) return X[f];
   if (/^(chair|stoolBar|loungeSofa|loungeChair|loungeDesign|bench|chairDesk)/.test(f)) return 'sit';
   if (/^bed(Single|Double|Bunk)/.test(f)) return 'sleep';
@@ -623,7 +660,24 @@ export function useKind(f: string): string | null {
   if (/^lamp/.test(f)) return 'lamp';
   return null;
 }
-export type UseMeta = { kind: string; x: number; z: number; y: number; rot: number; room: string };
+export type UseMeta = { kind: string; x: number; z: number; y: number; rot: number; room: string; name?: string };
+// назви предметів англійською: для табличок над речами і словничка
+const NAMES: Record<string, string> = Object.fromEntries([...HOME_ITEMS.map((h) => [h.file, h.en]), ...CODE_FURN.map((c) => [c.f, c.en])]);
+export const itemName = (f: string) => NAMES[f] ?? null;
+const wordTexCache = new Map<string, THREE.CanvasTexture>();
+function wordTag(text: string) {
+  let t = wordTexCache.get(text);
+  if (!t) {
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 112; const x = cv.getContext('2d')!;
+    x.font = '800 54px system-ui, sans-serif'; const w = Math.min(496, x.measureText(text).width + 56);
+    x.fillStyle = '#1A1A1A'; x.beginPath(); x.roundRect(256 - w / 2, 8, w, 92, 30); x.fill();
+    x.fillStyle = '#FFF6D0'; x.beginPath(); x.roundRect(256 - w / 2 + 5, 13, w - 10, 82, 26); x.fill();
+    x.fillStyle = '#1A1A1A'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 256, 56, 470);
+    t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; wordTexCache.set(text, t);
+  }
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, depthWrite: false, transparent: true }));
+  sp.scale.set(1.5, 0.33, 1); sp.renderOrder = 20; sp.visible = false; sp.userData.word = text; return sp;
+}
 export type Pose = { kind: 'sit' | 'sleep' | 'use' | 'swim' | 'swing' | 'ground'; x: number; z: number; y: number; rot: number };
 // інтер'єри будівель: [файл меблів, x, z, поворот, на чому стоїть (індекс)]
 type IItem = [string, number, number, number, number?];
@@ -736,7 +790,7 @@ export class IslandScene {
     for (const h of hits) { if (h.object.userData.prop !== undefined) continue; const n = h.face?.normal.clone().transformDirection(h.object.matrixWorld); if (n && n.y > 0.7 && h.point.distanceTo(this.heroPos) < 7) return h.point.clone(); }
     return null;
   }
-  pose: Pose | null = null; useMeta: Record<string, UseMeta> = {}; useN = 0; bubbleObj: THREE.Sprite | null = null; bubbleT = 0; nameTag: THREE.Sprite | null = null;
+  pose: Pose | null = null; useMeta: Record<string, UseMeta> = {}; useN = 0; tags: THREE.Sprite[] = []; showNames = false; tagT = 0; bubbleObj: THREE.Sprite | null = null; bubbleT = 0; nameTag: THREE.Sprite | null = null;
   followers = new Set<number>(); npcDanceT: number[] = []; npcBubbles: (THREE.Sprite | null)[] = [];
   placing: string | null = null; decorate = false; roomList: RoomItem[] = []; roomSeq = 0;
   stars: { id: string; obj: THREE.Group }[] = []; got = new Set<string>();
@@ -1346,11 +1400,12 @@ export class IslandScene {
       const sz = b.getSize(new THREE.Vector3());
       const y = on !== undefined ? tops[on] ?? 0 : 0;
       it.position.set(x, y, z); it.rotation.y = r; g.add(it); tops.push(y + sz.y);
+      const nm = itemName(f); if (nm && !/^rug/.test(f)) { const tg = wordTag(nm); tg.position.set(0, sz.y + 0.35, 0); it.add(tg); this.tags.push(tg); }
       const kind = useKind(f);
       if (kind && !(d.id !== 'house' && d.id !== 'tent' && d.id !== 'lighthouse' && kind === 'sit' && Math.hypot(x - d.spot[0], z - d.spot[1]) < 1.2)) {
         const seatY = kind === 'sit' ? y + sz.y * (/^(loungeSofa|loungeChair|loungeDesign)/.test(f) ? 0.38 : /^stoolBar/.test(f) ? 0.85 : 0.42) : y + sz.y;
         const front = kind === 'sit' || kind === 'sleep' ? 0 : 0.9;
-        this.addUse(kind, o.x + x + Math.sin(r) * front, o.z + z + Math.cos(r) * front, seatY, kind === 'sit' || kind === 'sleep' ? r : r + Math.PI, d.id, kind === 'sit' ? 1.0 : 1.3);
+        this.addUse(kind, o.x + x + Math.sin(r) * front, o.z + z + Math.cos(r) * front, seatY, kind === 'sit' || kind === 'sleep' ? r : r + Math.PI, d.id, kind === 'sit' ? 1.0 : 1.3, nm ?? undefined);
       }
       if (on === undefined && !/^rug/.test(f) && sz.y > 0.4) cols.push({ x: o.x + x, z: o.z + z, r: Math.max(0.3, Math.min(sz.x, sz.z) / 2 * 0.95) });
     });
@@ -1567,8 +1622,8 @@ export class IslandScene {
     }
   }
   // ---- предмети, якими можна користуватися ----
-  addUse(kind: string, x: number, z: number, y: number, rot: number, room: string, r = 1.3) {
-    const id = `use:${this.useN++}`; this.useMeta[id] = { kind, x, z, y, rot, room };
+  addUse(kind: string, x: number, z: number, y: number, rot: number, room: string, r = 1.3, name?: string) {
+    const id = `use:${this.useN++}`; this.useMeta[id] = { kind, x, z, y, rot, room, name };
     this.spots.push({ id, x, z, r, label: USE[kind] ?? kind }); return id;
   }
   clearUses(room: string) { const ids = Object.keys(this.useMeta).filter((k) => this.useMeta[k].room === room); ids.forEach((k) => delete this.useMeta[k]); this.spots = this.spots.filter((s) => !ids.includes(s.id)); }
@@ -1681,7 +1736,8 @@ export class IslandScene {
       g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.userData.idx = i; (Array.isArray(m.material) ? m.material : [m.material]).forEach((mt) => { const st = mt as THREE.MeshStandardMaterial; if (st.metalness !== undefined) { st.metalness = Math.min(st.metalness, 0.15); st.roughness = Math.max(st.roughness ?? 1, 0.45); if (st.map) st.map.anisotropy = 8; } }); } });
       g.position.set(it.x, 0, it.z); g.rotation.y = it.r; g.userData.idx = i; this.roomItems.add(g);
       { const kind = useKind(it.f); const hb = new THREE.Box3().setFromObject(inner); const hh = hb.max.y - hb.min.y;
-        if (kind) { const front = kind === 'sit' || kind === 'sleep' ? 0 : 0.9; this.addUse(kind, ROOM.x + it.x + Math.sin(it.r) * front, ROOM.z + it.z + Math.cos(it.r) * front, kind === 'sit' ? hh * (/^lounge/.test(it.f) ? 0.38 : 0.42) : hh, kind === 'sit' || kind === 'sleep' ? it.r : it.r + Math.PI, 'home', kind === 'sit' ? 1.0 : 1.3); } }
+        const nm = itemName(it.f); if (nm && !/^rug/.test(it.f)) { const tg = wordTag(nm); tg.position.set(0, hh + 0.35, 0); g.add(tg); this.tags.push(tg); }
+        if (kind) { const front = kind === 'sit' || kind === 'sleep' ? 0 : 0.9; this.addUse(kind, ROOM.x + it.x + Math.sin(it.r) * front, ROOM.z + it.z + Math.cos(it.r) * front, kind === 'sit' ? hh * (/^lounge/.test(it.f) ? 0.38 : 0.42) : hh, kind === 'sit' || kind === 'sleep' ? it.r : it.r + Math.PI, 'home', kind === 'sit' ? 1.0 : 1.3, nm ?? undefined); } }
       const sz = b.getSize(new THREE.Vector3()); const r = Math.min(sz.x, sz.z) / 2;
       if (!/^rug/.test(it.f) && sz.y > 0.4) this.roomCol.push({ x: ROOM.x + it.x, z: ROOM.z + it.z, r: Math.max(0.2, r * 0.9) });
     });
@@ -1815,10 +1871,21 @@ export class IslandScene {
     this.raf = requestAnimationFrame(this.loop);
     const dt = Math.min(this.clock.getDelta(), 0.05); const t = this.clock.elapsedTime;
     this.step(dt, t);
+    this.tagT += dt; if (this.tagT > 0.25) { this.tagT = 0; this.updateTags(); }
     this.renderer.render(this.scene, this.cam);
     this.frames++; this.fpsT += dt;
     if (this.fpsT > 3) { const fps = this.frames / this.fpsT; this.frames = 0; this.fpsT = 0; if (fps < 28 && this.renderer.shadowMap.enabled && this.renderer.getPixelRatio() > 1) { this.renderer.setPixelRatio(1); this.ev.onFps?.(true); } }
   };
+  // таблички з назвами речей англійською: видно поруч із котиком, коли ввімкнено «Names»
+  setNames(on: boolean) { this.showNames = on; this.updateTags(); }
+  updateTags() {
+    const v = new THREE.Vector3();
+    this.tags = this.tags.filter((tg) => { let o: THREE.Object3D = tg; while (o.parent) o = o.parent; return o === this.scene; });
+    for (const tg of this.tags) {
+      if (!this.showNames) { tg.visible = false; continue; }
+      tg.getWorldPosition(v); tg.visible = Math.hypot(v.x - this.heroPos.x, v.z - this.heroPos.z) < 4.2;
+    }
+  }
   step(dt: number, t: number) {
     const k = this.keys;
     let ix = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0) + this.joy.x;

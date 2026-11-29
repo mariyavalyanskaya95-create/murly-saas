@@ -95,7 +95,7 @@ export type RoomItem = { f: string; x: number; z: number; r: number };
 export type Daily = { date: string; ids: string[]; prog: Record<string, number>; paid?: boolean };
 export type Save = { v: number; owned: string[]; outfit: Outfit; ride: string | null; pet: string | null; house: number; yard: string[]; jobs: Record<string, number>; name?: string; localCoins?: number; stars?: string[]; starBonus?: boolean; talks?: number;
   furn?: string[]; room?: RoomItem[]; daily?: Daily; fish?: Record<string, number>; badges?: string[];
-  prof?: string; friends?: Record<string, number>; needs?: { food: number; energy: number; fun: number }; bag?: Record<string, number>; hero?: string; skills?: Record<string, number>; pantry?: Record<string, number>; homeWall?: string; homeFloor?: string; rooms?: HomeRooms; tut?: string[]; tutOff?: boolean; avatar?: 'cat' | 'human'; look?: HumanLook; goal?: { id: string; en: string; price: number } | null; props?: { f: string; x: number; y: number; z: number; room: string }[]; garden?: ({ crop: string; at: number; water?: boolean } | null)[]; petName?: string; dialogs?: string[]; pos?: { x: number; z: number; room?: string | null }; tasks?: Record<string, unknown>; last?: { at: string; place: string; doing?: string } };
+  prof?: string; friends?: Record<string, number>; needs?: { food: number; energy: number; fun: number }; bag?: Record<string, number>; hero?: string; skills?: Record<string, number>; pantry?: Record<string, number>; homeWall?: string; homeFloor?: string; rooms?: HomeRooms; tut?: string[]; tutOff?: boolean; avatar?: 'cat' | 'human'; look?: HumanLook; goal?: { id: string; en: string; price: number } | null; props?: { f: string; x: number; y: number; z: number; room: string }[]; garden?: ({ crop: string; at: number; water?: boolean } | null)[]; petName?: string; dialogs?: string[]; pos?: { x: number; z: number; room?: string | null }; tasks?: Record<string, unknown>; life?: import('./island-life').Life; last?: { at: string; place: string; doing?: string } };
 export const START: Save = { v: 2, owned: ['fur-ginger', 'house-1', 'floor-light'], outfit: { fur: 'fur-ginger' }, ride: null, pet: null, house: 1, yard: [], jobs: {}, tut: [] };
 
 // ---------- карта ----------
@@ -337,6 +337,9 @@ export const BADGES: Badge[] = [
   { id: 'b-school', en: 'Top student', what: 'Have 10 lessons at school', need: 10, of: (s) => s.jobs.school ?? 0 },
   { id: 'b-treasure', en: 'Treasure hunter', what: 'Find 5 treasure chests', need: 5, of: (s) => s.jobs.treasure ?? 0 },
   { id: 'b-home', en: 'Home designer', what: 'Put 8 things in your room', need: 8, of: (s) => (s.room ?? []).length },
+  { id: 'b-wish', en: 'Dreamer', what: 'Make 20 wishes come true', need: 20, of: (s) => s.life?.done ?? 0 },
+  { id: 'b-words', en: 'Word collector', what: 'Collect 50 words', need: 50, of: (s) => Object.keys(s.life?.words ?? {}).length },
+  { id: 'b-story', en: 'Storyteller', what: 'Finish 3 stories', need: 3, of: (s) => (s.life?.stories ?? []).length },
 ];
 
 
@@ -518,6 +521,10 @@ export const ACT: Record<string, { say: string; pose: 'sit' | 'sleep' | 'use' | 
   paint: { say: "I'm painting a picture.", pose: 'use', secs: 6, fun: 25, bubble: 'Art!' },
   guitar: { say: "I'm playing the guitar.", pose: 'use', secs: 5, fun: 20, bubble: 'Strum!' },
   computer: { say: "I'm playing a word game on the computer.", pose: 'use', secs: 0, fun: 0, bubble: 'Click!' },
+  fire: { say: "I'm warming my paws by the fireplace. It's warm and cosy.", pose: 'use', secs: 6, energy: 30, fun: 10, bubble: 'So warm!' },
+  tree: { say: "I'm decorating the Christmas tree with red and gold balls.", pose: 'use', secs: 5, fun: 30, bubble: 'So pretty!' },
+  toys: { say: "I'm playing with my toys: a robot, a ball and a little car.", pose: 'use', secs: 5, fun: 30, bubble: 'Vroom!' },
+  sew: { say: "I'm making a new scarf on the sewing machine.", pose: 'use', secs: 5, fun: 20, bubble: 'Stitch, stitch!' },
 };
 export const EMOTES: { id: string; en: string; bubble: string; say: string }[] = [
   { id: 'wave', en: 'Wave', bubble: 'Hi!', say: "I'm waving hello." }, { id: 'dance', en: 'Dance', bubble: 'Yeah!', say: "I'm dancing." },
@@ -532,6 +539,8 @@ export const CODE_FURN = [
   { f: 'x-piano', en: 'piano', price: 60, cat: 'special' }, { f: 'x-easel', en: 'easel for painting', price: 30, cat: 'special' },
   { f: 'x-aquarium', en: 'aquarium', price: 45, cat: 'special' }, { f: 'x-drums', en: 'drum kit', price: 55, cat: 'special' },
   { f: 'x-arcade', en: 'arcade game', price: 70, cat: 'special' }, { f: 'x-telescope', en: 'telescope', price: 50, cat: 'special' },
+  { f: 'x-fireplace', en: 'fireplace', price: 45, cat: 'special' }, { f: 'x-xmastree', en: 'Christmas tree', price: 35, cat: 'special' },
+  { f: 'x-toybox', en: 'toy box', price: 20, cat: 'special' }, { f: 'x-sewing', en: 'sewing machine', price: 40, cat: 'special' },
 ];
 const FCAT: Record<string, string> = Object.fromEntries(HOME_ITEMS.map((h) => [h.file, h.cat]));
 export const FURN_ALL: { f: string; en: string; price: number; cat: string }[] = [
@@ -552,7 +561,7 @@ export const SKILL_OF: Record<string, [string, number]> = {
   cook: ['cooking', 6], toast: ['cooking', 2], micro: ['cooking', 1], coffee: ['cooking', 2], marsh: ['cooking', 2], picnic: ['cooking', 2],
   music: ['music', 3], piano: ['music', 6], drums: ['music', 5], guitar: ['music', 5],
   read: ['reading', 5], homework: ['reading', 4], telescope: ['reading', 3],
-  paint: ['art', 6], sand: ['art', 4],
+  paint: ['art', 6], sand: ['art', 4], sew: ['art', 5], tree: ['art', 3], toys: ['games', 3], fire: ['reading', 1],
   hoops: ['fitness', 5], swim: ['fitness', 5], swing: ['fitness', 1], sunbathe: ['fitness', 1],
   garden: ['gardening', 5], plant: ['gardening', 2], aquarium: ['gardening', 2],
   friend: ['social', 3], dialog: ['social', 6],
