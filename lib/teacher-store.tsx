@@ -128,7 +128,7 @@ function useStore(userId: string) {
       } catch { /* офлайн: спробуємо наступного разу */ }
     };
     document.addEventListener('visibilitychange', pull); window.addEventListener('focus', pull);
-    const iv = window.setInterval(pull, 60000);
+    const iv = window.setInterval(pull, 180000);
     return () => { document.removeEventListener('visibilitychange', pull); window.removeEventListener('focus', pull); window.clearInterval(iv); };
   }, []);
 
