@@ -8,6 +8,8 @@ import MockTest from '@/components/mock/MockTest';
 import { getMock, FREE } from '@/lib/mock';
 import { localizeMock } from '@/lib/mock/ru';
 import { tr } from '@/lib/i18n-server';
+import { auth } from '@clerk/nextjs/server';
+import { isTeacher } from '@/lib/student-data';
 
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {
   const t = tr();
@@ -18,16 +20,20 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   };
 }
 
-export default function MockPage({ params }: { params: { id: string } }) {
+export default async function MockPage({ params }: { params: { id: string } }) {
   const t = tr();
   const v = getMock(params.id);
   if (!v) notFound();
+  // вчителю кнопка на пульт з відповідями й перекладами
+  const { userId } = await auth();
+  const teacher = userId ? await isTeacher(userId).catch(() => false) : false;
   return (
     <>
       <SiteNav />
       <main className="mu-container" style={{ padding: '28px 0 60px' }}>
         <p className="muted" style={{ margin: '0 0 6px' }}><Link href="/nmt/mock">{t({ uk: 'Пробний НМТ', ru: 'Пробный НМТ', en: 'Mock NMT' })}</Link> / {t({ uk: `Варіант ${v.id}`, ru: `Вариант ${v.id}`, en: `Test ${v.id}` })}</p>
         <h1 style={{ margin: '0 0 16px', fontSize: 'clamp(28px, 4vw, 44px)' }}>{t({ uk: `Пробний НМТ з англійської, варіант ${v.id}`, ru: `Пробный НМТ по английскому, вариант ${v.id}`, en: `NMT English mock test ${v.id}` })}</h1>
+        {teacher && <p style={{ margin: '0 0 14px' }}><Link href={`/teacher/nmt/${v.id}`} target="_blank" className="mu-btn mu-btn--lime t-btn-sm">{t({ uk: 'Пульт вчителя: відповіді й переклади', ru: 'Пульт учителя: ответы и переводы', en: 'Teacher key: answers' })}</Link></p>}
         <MockTest v={localizeMock(v, t.lang)} />
       </main>
       <SiteFooter />
