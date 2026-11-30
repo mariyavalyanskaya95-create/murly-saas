@@ -4,6 +4,7 @@ import { L, SITE, esc, notifyParent, tgReady, tgSend } from '@/lib/telegram';
 import { teacherBalances } from '@/lib/tg-menu';
 import { PAID_ENABLED } from '@/lib/plans';
 import { sendWeekly } from '@/lib/weekly';
+import { sendMonthly } from '@/lib/monthly';
 import { welcomeEmails } from '@/lib/welcome-mail';
 import { helloTeachers } from '@/lib/hello-mail';
 
@@ -26,6 +27,8 @@ export async function GET(req: Request) {
   // по понеділках власниці приходить зведення за тиждень
   const wd = new Date().toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'Europe/Kyiv' });
   if (wd === 'Mon') await sendWeekly().catch((e) => console.error(e));
+  // 1-го числа батькам приходить звіт за минулий місяць
+  await sendMonthly().catch((e) => console.error(e));
   // Ранкові повідомлення учням і вчителям тепер у /api/cron/morning (за місцевим часом кожного)
   return NextResponse.json({ ok: true });
 }
