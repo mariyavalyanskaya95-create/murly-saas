@@ -5323,3 +5323,17 @@ details.t-fold:not(.t-card) > summary { color: var(--mu-ink-soft); font-size: 15
 /* Картка учня не вилазить за свою колонку, текст останнього уроку переноситься */
 .t-students > .t-student-wrap { min-width: 0; }
 .t-student__last span { min-width: 0; overflow-wrap: anywhere; }
+/* «Як підключити»: хрестик згортає блок в один рядок */
+.t-access { position: relative; }
+.t-access__x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 2px solid var(--mu-ink); border-radius: 50%; background: #fff; font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.t-access__x:hover { background: var(--mu-lime); }
+.t-access > h2 { padding-right: 44px; }
+.t-access--shut { display: flex; align-items: center; gap: 10px; width: 100%; padding: 14px 20px; text-align: left; font: inherit; cursor: pointer; color: inherit; }
+.t-access--shut .mu-ic { width: 22px; height: 22px; }
+.t-access__more { margin-left: auto; font-weight: 700; font-size: 14px; color: var(--mu-ink-soft); }
+/* Режим уроку: спливаюче вікно внизу замість плашки */
+.t-lesson-pop { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; width: min(440px, calc(100vw - 32px)); padding: 14px 16px; background: #fff; border: 2px solid var(--mu-ink); border-radius: 16px; box-shadow: var(--mu-shadow-stamp-lg, 0 6px 0 var(--mu-ink)); animation: t-pop-in .25s ease-out; }
+.t-lesson-pop p { margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+.t-lesson-pop__row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+@keyframes t-pop-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .t-lesson-pop { animation: none; } }
