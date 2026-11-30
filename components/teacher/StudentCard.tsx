@@ -1152,6 +1152,11 @@ function AccessCard({ id, fresh }: { id: string; fresh?: boolean }) {
   const [pin] = useState(s.loginPin ?? randomPin());
   const [busy, setBusy] = useState(false); const [err, setErr] = useState(''); const [edit, setEdit] = useState(false); const [showPin, setShowPin] = useState(false);
   useEffect(() => { fetch(`/api/tg-links?student=${id}&lang=${lang}`).then((r) => r.json()).then(setTg).catch(() => setTg({ ready: false })); }, [id, lang]);
+  // блок можна згорнути хрестиком; пам'ятаємо для кожного учня окремо
+  const shutKey = `murly:access-shut:${id}`;
+  const [shut, setShut] = useState(false);
+  useEffect(() => { try { setShut(localStorage.getItem(shutKey) === '1'); } catch { /* */ } }, [shutKey]);
+  const toggleShut = (v: boolean) => { setShut(v); try { if (v) localStorage.setItem(shutKey, '1'); else localStorage.removeItem(shutKey); } catch { /* */ } };
   if (mode !== 'cloud') return null;
   const url = typeof window !== 'undefined' ? `${window.location.origin}/login` : 'https://murly.com.ua/login';
   const copy = async (key: string, text: string) => { try { await navigator.clipboard.writeText(text); } catch { window.prompt('', text); } setCopied(key); window.setTimeout(() => setCopied(''), 2500); };
@@ -1209,8 +1214,13 @@ function AccessCard({ id, fresh }: { id: string; fresh?: boolean }) {
       {body}
       <div className="t-access__tg"><TelegramButton who="parent" id={s.id} name={s.name} lang={lang} /><TelegramButton who="student" id={s.id} name={s.name} lang={lang} /></div>
     </details>
+  ) : shut && !fresh ? (
+    <button type="button" className="t-card t-access t-access--shut t-private" onClick={() => toggleShut(false)} aria-expanded={false}>
+      <Icon id="d-send" /><b>{t({ uk: `Як підключити ${s.name}`, ru: `Как подключить: ${s.name}`, en: `How to connect ${s.name}` })}</b><span className="t-access__more">{t({ uk: 'Розгорнути', ru: 'Развернуть', en: 'Expand' })} ▾</span>
+    </button>
   ) : (
     <div className={`t-card t-access t-private ${fresh ? 't-access--fresh' : ''}`}>
+      <button type="button" className="t-access__x" onClick={() => toggleShut(true)} aria-label={t({ uk: 'Згорнути', ru: 'Свернуть', en: 'Collapse' })} title={t({ uk: 'Згорнути', ru: 'Свернуть', en: 'Collapse' })}>×</button>
       {fresh
         ? <h2><Icon id="d-send" />{t({ uk: `Готово, ${s.name} у списку! Тепер надішли доступ`, ru: `Готово, ${s.name} в списке! Теперь отправь доступ`, en: `Done, ${s.name} is added! Now send the access` })}</h2>
         : <h2><Icon id="d-send" />{t({ uk: `Як підключити ${s.name}`, ru: `Как подключить: ${s.name}`, en: `How to connect ${s.name}` })}</h2>}

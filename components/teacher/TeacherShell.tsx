@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { LessonModeProvider, useLessonMode } from '@/lib/lesson-mode';
 import { UserButton } from '@clerk/nextjs';
 import Icon from '../Icon';
@@ -68,7 +68,7 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
           </nav>
           <main className="t-main">
             <SyncBanner />
-            {lesson.on && <div className="t-lesson-note" role="status">{t({ uk: 'Увімкнено режим уроку: ціни, оплати, розклад і доступи учнів сховані, щоб учень не побачив їх на екрані.', ru: 'Включён режим урока: цены, оплаты, расписание и доступы учеников скрыты, чтобы ученик не увидел их на экране.', en: 'Lesson mode is on: prices, payments, the schedule and student access are hidden so the student does not see them on screen.' })}<button type="button" className="mu-btn t-btn-sm" onClick={lesson.toggle}>{t({ uk: 'Вимкнути', ru: 'Выключить', en: 'Turn off' })}</button></div>}
+            <LessonNote on={lesson.on} />
             {lesson.on && privPage ? null : children}
           </main>
         </div>
@@ -105,4 +105,31 @@ function ReviewBadge() {
   const { data, ready } = useTeacher();
   const n = ready ? data.homework.filter((h) => h.status === 'done').length : 0;
   return n ? <span className="t-side__badge" aria-label={String(n)}>{n}</span> : null;
+}
+
+// Режим уроку: коротке спливаюче вікно замість жовтої плашки. «Зрозуміло» ховає до наступного вмикання,
+// «Більше не показувати» ховає назавжди на цьому пристрої.
+function LessonNote({ on }: { on: boolean }) {
+  const t = useT();
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    try {
+      if (!on) { sessionStorage.removeItem('murly:lesson-note-seen'); setShow(false); return; }
+      setShow(localStorage.getItem('murly:lesson-note-off') !== '1' && sessionStorage.getItem('murly:lesson-note-seen') !== '1');
+    } catch { setShow(on); }
+  }, [on]);
+  if (!show) return null;
+  const close = (forever: boolean) => {
+    setShow(false);
+    try { sessionStorage.setItem('murly:lesson-note-seen', '1'); if (forever) localStorage.setItem('murly:lesson-note-off', '1'); } catch { /* */ }
+  };
+  return (
+    <div className="t-lesson-pop" role="dialog" aria-live="polite" aria-label={t({ uk: 'Режим уроку', ru: 'Режим урока', en: 'Lesson mode' })}>
+      <p>{t({ uk: 'Режим уроку увімкнено: ціни, оплати й доступи сховані. Вимкнути можна кнопкою з оком угорі.', ru: 'Режим урока включён: цены, оплаты и доступы скрыты. Выключить можно кнопкой с глазом вверху.', en: 'Lesson mode is on: prices, payments and access are hidden. Turn it off with the eye button at the top.' })}</p>
+      <div className="t-lesson-pop__row">
+        <button type="button" className="mu-btn mu-btn--lime t-btn-sm" onClick={() => close(false)}>{t({ uk: 'Зрозуміло', ru: 'Понятно', en: 'Got it' })}</button>
+        <button type="button" className="t-link-btn" onClick={() => close(true)}>{t({ uk: 'Більше не показувати', ru: 'Больше не показывать', en: "Don't show again" })}</button>
+      </div>
+    </div>
+  );
 }
