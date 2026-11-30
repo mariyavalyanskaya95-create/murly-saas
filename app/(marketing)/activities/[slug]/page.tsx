@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { fitMeta } from '@/lib/seo-text';
 import { alt } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -11,7 +12,7 @@ import { tr } from '@/lib/i18n-server';
 
 export function generateStaticParams() { return ACTIVITIES.map((a) => ({ slug: a.slug })); }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+function rawMetadata({ params }: { params: { slug: string } }): Metadata {
   const a = getActivity(params.slug);
   if (!a) return {};
   const t = tr();
@@ -47,4 +48,8 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
       <SiteFooter />
     </>
   );
+}
+
+export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+  return fitMeta(await rawMetadata(...a));
 }
