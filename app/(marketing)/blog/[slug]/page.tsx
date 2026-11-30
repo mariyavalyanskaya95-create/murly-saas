@@ -1,4 +1,5 @@
 // Стаття блогу з розміткою Article і хлібними крихтами
+import { fitMeta } from '@/lib/seo-text';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -13,7 +14,7 @@ import { BLOG, getPost, type Block, type Lang2 } from '@/lib/blog';
 
 export const dynamic = 'force-dynamic';
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+function rawMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getPost(params.slug);
   if (!p) return {};
   const l: Lang2 = tr().lang === 'ru' ? 'ru' : 'uk';
@@ -97,4 +98,8 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       <SiteFooter />
     </>
   );
+}
+
+export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+  return fitMeta(await rawMetadata(...a));
 }
