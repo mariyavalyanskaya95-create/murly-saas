@@ -22,8 +22,9 @@ export default function StudentsPage() {
   return (
     <div className="t-page">
       <div className="t-head">
-        <div><p className="t-eyebrow">{t({ uk: 'Учні', ru: 'Ученики', en: 'Students' })}</p><h1>{t({ uk: 'Мої учні', ru: 'Мои ученики', en: 'My students' })}</h1></div>
+        <div><h1>{t({ uk: 'Мої учні', ru: 'Мои ученики', en: 'My students' })}</h1></div>
         <div className="t-head__actions">
+          <Link href="/teacher/groups" className="mu-btn"><Icon id="d-team" />{t({ uk: 'Групи', ru: 'Группы', en: 'Groups' })}</Link>
           <button className="mu-btn mu-btn--lime" onClick={() => setOpen(!open)}>{open ? t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' }) : t({ uk: '+ Додати учня', ru: '+ Добавить ученика', en: '+ Add student' })}</button>
         </div>
       </div>
@@ -64,9 +65,7 @@ export default function StudentsPage() {
               </div>
             </Link>
             <div className="t-student__acts">
-              <Link href={`/teacher/students/${s.id}?tab=hw`} className="mu-btn t-btn-sm"><Icon id="e-board" />{t({ uk: 'Домашка', ru: 'Домашка', en: 'Homework' })}</Link>
-              <Link href={`/teacher/students/${s.id}?tab=pay`} className="mu-btn t-btn-sm t-private"><Icon id="d-money" />{t({ uk: 'Оплата', ru: 'Оплата', en: 'Payment' })}</Link>
-              <Link href={`/teacher/students/${s.id}/lesson`} className="mu-btn mu-btn--lime t-btn-sm"><Icon id="d-phone" />{t({ uk: 'Урок', ru: 'Урок', en: 'Lesson' })}</Link>
+              <Link href={`/teacher/students/${s.id}/lesson`} className="mu-btn mu-btn--lime t-btn-sm"><Icon id="d-phone" />{t({ uk: 'Почати урок', ru: 'Начать урок', en: 'Start lesson' })}</Link>
             </div>
             </div>
           );
