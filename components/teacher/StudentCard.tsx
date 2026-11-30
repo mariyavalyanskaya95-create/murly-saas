@@ -36,10 +36,9 @@ type Tab = 'overview' | 'lessons' | 'hw' | 'words' | 'notes' | 'pay' | 'profile'
 const PRIV_TABS: Tab[] = ['pay', 'profile'];
 const TABS: { id: Tab; label: T; icon: string }[] = [
   { id: 'overview', label: { uk: 'Огляд', ru: 'Обзор', en: 'Overview' }, icon: 'd-smile' },
-  { id: 'lessons', label: { uk: 'Заняття', ru: 'Занятия', en: 'Lessons' }, icon: 'e-cal' },
+  { id: 'lessons', label: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' }, icon: 'e-cal' },
   { id: 'hw', label: { uk: 'Домашка', ru: 'Домашка', en: 'Homework' }, icon: 'e-board' },
   { id: 'words', label: { uk: 'Словник', ru: 'Словарь', en: 'Vocabulary' }, icon: 'e-abc' },
-  { id: 'notes', label: { uk: 'Що було на уроці', ru: 'Что было на уроке', en: 'Lesson log' }, icon: 'e-pencil' },
   { id: 'pay', label: { uk: 'Оплати', ru: 'Оплаты', en: 'Payments' }, icon: 'd-money' },
   { id: 'profile', label: { uk: 'Профіль', ru: 'Профиль', en: 'Profile' }, icon: 'd-smile' },
 ];
@@ -54,7 +53,8 @@ export default function StudentCard({ id }: { id: string }) {
   useEffect(() => { if (lesson.on && PRIV_TABS.includes(tab)) setTab('words'); }, [lesson.on, tab]);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get('tab') as Tab | null;
-    if (q && TABS.some((x) => x.id === q)) setTab(q);
+    if (q === 'notes') setTab('lessons');
+    else if (q && TABS.some((x) => x.id === q)) setTab(q);
   }, []);
 
   if (!ready) return null;
@@ -125,7 +125,7 @@ export default function StudentCard({ id }: { id: string }) {
             return last ? (
               <div className="t-card t-last t-private">
                 <div className="t-card__head"><h2>{tt({ uk: 'Останній урок', ru: 'Последний урок', en: 'Last lesson' })}: {fmtDate(last.at, tt.lang)}</h2>
-                  <button type="button" className="mu-btn t-btn-sm" onClick={() => { setTab('notes'); }}>{tt({ uk: 'Увесь журнал', ru: 'Весь журнал', en: 'Full log' })}</button></div>
+                  <button type="button" className="mu-btn t-btn-sm" onClick={() => { setTab('lessons'); }}>{tt({ uk: 'Увесь журнал', ru: 'Весь журнал', en: 'Full log' })}</button></div>
                 {last.text && <p>{last.text.length > 280 ? `${last.text.slice(0, 280)}…` : last.text}</p>}
                 {last.images && last.images.length > 0 && <div className="t-log-thumbs">{last.images.slice(0, 4).map((u) => <a key={u} href={u} target="_blank" rel="noreferrer" className="t-log-thumb"><img src={u} alt="" loading="lazy" /></a>)}</div>}
               </div>
@@ -139,13 +139,11 @@ export default function StudentCard({ id }: { id: string }) {
       {tab === 'lessons' && <LessonsTab id={s.id} />}
       {tab === 'hw' && <HomeworkTab id={s.id} />}
       {tab === 'words' && <WordsTab id={s.id} />}
-      {tab === 'notes' && <NotesTab id={s.id} />}
       {tab === 'pay' && <PayTab id={s.id} />}
-      {tab === 'profile' && <StudentTz id={s.id} />}
-      {tab === 'profile' && <div className="t-card"><h2>{tt({ uk: 'Колір учня', ru: 'Цвет ученика', en: 'Student colour' })}</h2><p className="t-muted">{tt({ uk: 'Цим кольором учень позначений у розкладі й списках.', ru: 'Этим цветом ученик отмечен в расписании и списках.', en: 'This colour marks the student in the schedule and lists.' })}</p><StudentColor id={s.id} /></div>}
       {tab === 'profile' && (
         <ProfileTab id={s.id} onDelete={() => { t.removeStudent(s.id); router.push('/teacher/students'); }} />
       )}
+      {tab === 'profile' && <div className="t-card t-prof-extra"><StudentTz id={s.id} /><div><h3>{tt({ uk: 'Колір у розкладі', ru: 'Цвет в расписании', en: 'Colour in the schedule' })}</h3><StudentColor id={s.id} /></div></div>}
       <QuickWords studentId={s.id} name={s.name} />
     </div>
   );
@@ -158,11 +156,10 @@ function StudentTz({ id }: { id: string }) {
   const s = data.students.find((x) => x.id === id);
   if (!s) return null;
   return (
-    <div className="t-card">
-        <h2>{t({ uk: 'Часовий пояс учня', ru: 'Часовой пояс ученика', en: 'Student’s time zone' })}</h2>
-        <p className="t-muted">{t({ uk: 'Нагадування в Telegram учню і батькам приходять у їхньому часі. У розкладі ти бачиш час і свій, і учня.', ru: 'Напоминания в Telegram ученику и родителям приходят в их времени. В расписании ты видишь время и своё, и ученика.', en: 'Telegram reminders reach the student and parents in their local time. The schedule shows both your time and theirs.' })}</p>
-        <TzSelect value={s.tz} onChange={(tz) => updateStudent(id, { tz })} />
-      </div>
+    <div>
+      <h3>{t({ uk: 'Часовий пояс учня', ru: 'Часовой пояс ученика', en: 'Student’s time zone' })}</h3>
+      <TzSelect value={s.tz} onChange={(tz) => updateStudent(id, { tz })} />
+    </div>
   );
 }
 
@@ -181,8 +178,9 @@ function LessonsTab({ id }: { id: string }) {
         {open && <LessonForm studentId={id} onDone={() => setOpen(false)} />}
         {upcoming.length ? upcoming.map((l) => <LessonRow key={l.id} l={l} showStudent={false} />) : <p className="t-empty">{t({ uk: 'Немає запланованих занять.', ru: 'Нет запланированных занятий.', en: 'No upcoming lessons.' })}</p>}
       </div>
+      <NotesTab id={id} />
       {past.length > 0 && (
-        <div className="t-card"><h2>{t({ uk: 'Історія', ru: 'История', en: 'History' })}</h2>{past.map((l) => <LessonRow key={l.id} l={l} showStudent={false} />)}</div>
+        <details className="t-card t-hist"><summary><h2>{t({ uk: 'Минулі заняття', ru: 'Прошедшие занятия', en: 'Past lessons' })} ({past.length})</h2></summary>{past.map((l) => <LessonRow key={l.id} l={l} showStudent={false} />)}</details>
       )}
     </>
   );

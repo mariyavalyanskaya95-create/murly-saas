@@ -45,7 +45,7 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
           <span className="t-top__badge">{t({ uk: 'Кабінет вчителя', ru: 'Кабинет учителя', en: 'Teacher dashboard' })}</span>
           <button type="button" className={`t-lesson-btn ${lesson.on ? 'is-on' : ''}`} onClick={lesson.toggle} aria-pressed={lesson.on}
             title={t({ uk: 'Ховає ціни, оплати, розклад і нотатки, поки ти показуєш екран учню', ru: 'Скрывает цены, оплаты, расписание и заметки, пока ты показываешь экран ученику', en: 'Hides prices, payments, schedule and notes while you share your screen' })}>
-            <EyeIcon off={lesson.on} />{lesson.on ? t({ uk: 'Режим уроку: увімкнено', ru: 'Режим урока: включён', en: 'Lesson mode: on' }) : t({ uk: 'Режим уроку: сховати ціни', ru: 'Режим урока: скрыть цены', en: 'Lesson mode: hide prices' })}
+            <EyeIcon off={lesson.on} />{t({ uk: 'Режим уроку', ru: 'Режим урока', en: 'Lesson mode' })}
           </button>
           <TrialPill />
           <div className="t-top__user">
