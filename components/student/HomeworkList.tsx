@@ -45,7 +45,7 @@ export default function HomeworkList({ homework, words, passOk = false }: { home
   useEffect(() => {
     const pull = () => { if (document.visibilityState !== 'visible' || Date.now() - last.current < 20000) return; last.current = Date.now(); router.refresh(); };
     document.addEventListener('visibilitychange', pull); window.addEventListener('focus', pull);
-    const iv = window.setInterval(pull, 60000);
+    const iv = window.setInterval(pull, 180000);
     return () => { document.removeEventListener('visibilitychange', pull); window.removeEventListener('focus', pull); window.clearInterval(iv); };
   }, [router]);
   // спочатку те, що здати найближчим часом
