@@ -6,6 +6,7 @@ import ProfileCard from '@/components/ProfileCard';
 import { InviteCard } from '@/components/teacher/Growth';
 import type { T } from '@/lib/i18n';
 import TzSelect, { browserTz } from '@/components/TzSelect';
+import ScheduleTheme from '@/components/teacher/ScheduleTheme';
 
 const KINDS: { id: Settings['linkKind']; label: T; hint: T }[] = [
   { id: 'zoom', label: { uk: 'Zoom' }, hint: { uk: 'https://zoom.us/j/1234567890' } },
@@ -66,6 +67,7 @@ export default function SettingsPage() {
           </div>
         </div>
       </form>
+      <ScheduleTheme />
       <InviteCard />
     </div>
   );
