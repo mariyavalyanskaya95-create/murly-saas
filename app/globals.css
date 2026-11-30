@@ -5337,3 +5337,7 @@ details.t-fold:not(.t-card) > summary { color: var(--mu-ink-soft); font-size: 15
 .t-lesson-pop__row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 @keyframes t-pop-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .t-lesson-pop { animation: none; } }
+@media (max-width: 640px) {
+  .t-access > h2 { font-size: 18px; }
+  .t-access__x { width: 32px; height: 32px; top: 10px; right: 10px; }
+}
