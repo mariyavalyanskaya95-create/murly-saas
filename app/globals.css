@@ -5281,3 +5281,16 @@ h2 .nk-tr{display:inline;font-weight:500}
 .t-more__menu button:hover { background: var(--mu-paper, #f6f1e7); }
 .t-access__tg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .t-earn .t-earn__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+/* Згорнуті додаткові поля форм і списки */
+.t-form__more > summary, .t-fold > summary, .t-hist > summary { cursor: pointer; font-weight: 700; list-style: none; }
+.t-form__more > summary::-webkit-details-marker, .t-fold > summary::-webkit-details-marker, .t-hist > summary::-webkit-details-marker { display: none; }
+.t-form__more > summary { color: var(--mu-ink-soft); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.t-form__more[open] > summary { margin-bottom: 10px; }
+.t-fold > summary h2, .t-hist > summary h2 { display: inline-flex; margin: 0; }
+.t-fold > summary::after, .t-hist > summary::after { content: ' ▾'; }
+.t-fold[open] > summary::after, .t-hist[open] > summary::after { content: ' ▴'; }
+details.t-fold:not(.t-card) { margin-top: 8px; }
+details.t-fold:not(.t-card) > summary { color: var(--mu-ink-soft); font-size: 15px; padding: 6px 0; }
+.t-prof-extra { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.t-prof-extra h3 { margin: 0 0 8px; font-size: 17px; }
+.t-viewsw { display: flex; justify-content: flex-start; }
