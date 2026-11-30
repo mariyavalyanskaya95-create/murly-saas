@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { fitMeta } from '@/lib/seo-text';
 import type { Metadata } from 'next';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
@@ -9,7 +10,7 @@ import { BOOKS, BOOK_UNITS, RED_NEXT } from '@/lib/grammar-book';
 import { tr } from '@/lib/i18n-server';
 import { alt } from '@/lib/seo';
 
-export function generateMetadata(): Metadata {
+function rawMetadata(): Metadata {
   const t = tr();
   return {
     title: t({ uk: 'Граматика англійської з картинками: книга для початківців A1-A2 | Murly', ru: 'Грамматика английского с картинками: книга для начинающих A1-A2 | Murly', en: 'English grammar with pictures: a beginner book A1-A2 | Murly' }),
@@ -63,4 +64,8 @@ export default function GrammarBookPage() {
       <SiteFooter />
     </>
   );
+}
+
+export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+  return fitMeta(await rawMetadata(...a));
 }
