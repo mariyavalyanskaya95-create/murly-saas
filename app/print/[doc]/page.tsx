@@ -11,9 +11,9 @@ import PrintView from '@/components/shop/PrintView';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Murly', robots: { index: false, follow: false } };
 
-export default async function PrintPage({ params, searchParams }: { params: { doc: string }; searchParams: { t?: string } }) {
+export default async function PrintPage({ params, searchParams }: { params: { doc: string }; searchParams: { t?: string; lang?: string } }) {
   const t = tr();
-  const lang = t.lang === 'ru' ? 'ru' : 'uk';
+  const lang = searchParams.lang === 'ru' || searchParams.lang === 'uk' ? searchParams.lang : t.lang === 'ru' ? 'ru' : 'uk';
   const doc = getDoc(params.doc);
   let ok = false;
   if (doc && searchParams.t) {
@@ -34,5 +34,6 @@ export default async function PrintPage({ params, searchParams }: { params: { do
       </main>
     );
   }
-  return <PrintView doc={doc} lang={lang} />;
+  const base = `/print/${doc.id}?${searchParams.t ? `t=${encodeURIComponent(searchParams.t)}&` : ''}lang=`;
+  return <PrintView doc={doc} lang={lang} base={base} />;
 }
