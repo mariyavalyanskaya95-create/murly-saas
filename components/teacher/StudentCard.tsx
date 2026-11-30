@@ -1,4 +1,5 @@
 'use client';
+import { WhenPicker, WhoPicker } from './AssignPicker';
 import StudentColor from './StudentColor';
 import LinkText from '../LinkText';
 import TzSelect from '@/components/TzSelect';
@@ -36,7 +37,8 @@ type Tab = 'overview' | 'lessons' | 'hw' | 'words' | 'notes' | 'pay' | 'profile'
 const PRIV_TABS: Tab[] = ['pay', 'profile'];
 const TABS: { id: Tab; label: T; icon: string }[] = [
   { id: 'overview', label: { uk: 'Огляд', ru: 'Обзор', en: 'Overview' }, icon: 'd-smile' },
-  { id: 'lessons', label: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' }, icon: 'e-cal' },
+  { id: 'notes', label: { uk: 'Що було на уроці', ru: 'Что было на уроке', en: 'Lesson log' }, icon: 'e-pencil' },
+  { id: 'lessons', label: { uk: 'Заняття', ru: 'Занятия', en: 'Lessons' }, icon: 'e-cal' },
   { id: 'hw', label: { uk: 'Домашка', ru: 'Домашка', en: 'Homework' }, icon: 'e-board' },
   { id: 'words', label: { uk: 'Словник', ru: 'Словарь', en: 'Vocabulary' }, icon: 'e-abc' },
   { id: 'pay', label: { uk: 'Оплати', ru: 'Оплаты', en: 'Payments' }, icon: 'd-money' },
@@ -49,12 +51,13 @@ export default function StudentCard({ id }: { id: string }) {
   const { data, ready } = t;
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('overview');
+  const [fresh, setFresh] = useState(false);
   const lesson = useLessonMode();
   useEffect(() => { if (lesson.on && PRIV_TABS.includes(tab)) setTab('words'); }, [lesson.on, tab]);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get('tab') as Tab | null;
-    if (q === 'notes') setTab('lessons');
-    else if (q && TABS.some((x) => x.id === q)) setTab(q);
+    if (new URLSearchParams(window.location.search).get('new')) { setFresh(true); window.history.replaceState(null, '', window.location.pathname); }
+    if (q && TABS.some((x) => x.id === q)) setTab(q);
   }, []);
 
   if (!ready) return null;
@@ -93,7 +96,7 @@ export default function StudentCard({ id }: { id: string }) {
           </div>
         </div>
       ) : (
-        <AccessCard id={s.id} />
+        <AccessCard id={s.id} fresh={fresh} />
       )}
 
       <div className="t-tabs" role="tablist">
@@ -125,7 +128,7 @@ export default function StudentCard({ id }: { id: string }) {
             return last ? (
               <div className="t-card t-last t-private">
                 <div className="t-card__head"><h2>{tt({ uk: 'Останній урок', ru: 'Последний урок', en: 'Last lesson' })}: {fmtDate(last.at, tt.lang)}</h2>
-                  <button type="button" className="mu-btn t-btn-sm" onClick={() => { setTab('lessons'); }}>{tt({ uk: 'Увесь журнал', ru: 'Весь журнал', en: 'Full log' })}</button></div>
+                  <button type="button" className="mu-btn t-btn-sm" onClick={() => { setTab('notes'); }}>{tt({ uk: 'Увесь журнал', ru: 'Весь журнал', en: 'Full log' })}</button></div>
                 {last.text && <p>{last.text.length > 280 ? `${last.text.slice(0, 280)}…` : last.text}</p>}
                 {last.images && last.images.length > 0 && <div className="t-log-thumbs">{last.images.slice(0, 4).map((u) => <a key={u} href={u} target="_blank" rel="noreferrer" className="t-log-thumb"><img src={u} alt="" loading="lazy" /></a>)}</div>}
               </div>
@@ -137,6 +140,7 @@ export default function StudentCard({ id }: { id: string }) {
         </div>
       )}
       {tab === 'lessons' && <LessonsTab id={s.id} />}
+      {tab === 'notes' && <NotesTab id={s.id} />}
       {tab === 'hw' && <HomeworkTab id={s.id} />}
       {tab === 'words' && <WordsTab id={s.id} />}
       {tab === 'pay' && <PayTab id={s.id} />}
@@ -178,7 +182,6 @@ function LessonsTab({ id }: { id: string }) {
         {open && <LessonForm studentId={id} onDone={() => setOpen(false)} />}
         {upcoming.length ? upcoming.map((l) => <LessonRow key={l.id} l={l} showStudent={false} />) : <p className="t-empty">{t({ uk: 'Немає запланованих занять.', ru: 'Нет запланированных занятий.', en: 'No upcoming lessons.' })}</p>}
       </div>
-      <NotesTab id={id} />
       {past.length > 0 && (
         <details className="t-card t-hist"><summary><h2>{t({ uk: 'Минулі заняття', ru: 'Прошедшие занятия', en: 'Past lessons' })} ({past.length})</h2></summary>{past.map((l) => <LessonRow key={l.id} l={l} showStudent={false} />)}</details>
       )}
@@ -879,7 +882,7 @@ export function HomeworkForm({ studentIds, groupId, onDone }: { studentIds: stri
       )}
       <div className="t-form">
         <label>{t({ uk: 'Назва', ru: 'Название', en: 'Title' })}<input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={kind === 'game' ? t({ uk: 'Напр. Слова з Unit 5', ru: 'Напр. Слова из Unit 5', en: 'e.g. Words from Unit 5' }) : kind === 'exercise' ? t({ uk: 'Напр. Past Simple, Unit 3', ru: 'Напр. Past Simple, Unit 3', en: 'e.g. Past Simple, Unit 3' }) : t({ uk: 'Напр. Твір про літо', ru: 'Напр. Сочинение о лете', en: 'e.g. Essay about summer' })} /></label>
-        <label>{t({ uk: 'Здати до', ru: 'Сдать до', en: 'Due' })}<input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /></label>
+        <div className="t-form__wide"><WhenPicker value={due} onChange={setDue} /></div>
         <label className="t-form__wide">{kind === 'text' ? t({ uk: 'Завдання', ru: 'Задание', en: 'Task' }) : t({ uk: 'Коментар для учня (необов’язково)', ru: 'Комментарий для ученика (необязательно)', en: 'Comment for the student (optional)' })}
           <textarea rows={3} value={instructions} onChange={(e) => setInstructions(e.target.value)}
             placeholder={kind === 'text' ? t({ uk: 'Напр. Напиши 5 речень у Present Perfect про свій тиждень', ru: 'Напр. Напиши 5 предложений в Present Perfect о своей неделе', en: 'e.g. Write 5 sentences in Present Perfect about your week' }) : t({ uk: 'Напр. Пройди двічі, поки не буде без помилок', ru: 'Напр. Пройди дважды, пока не будет без ошибок', en: 'e.g. Do it twice until there are no mistakes' })} required={kind === 'text'} />
@@ -1031,12 +1034,9 @@ function CopyHomework({ hwId, onDone }: { hwId: string; onDone: () => void }) {
   if (!others.length) return <p className="t-muted">{t({ uk: 'Інших учнів поки немає.', ru: 'Других учеников пока нет.', en: 'No other students yet.' })}</p>;
   return (
     <div className="t-hw-copy">
-      <small>{t({ uk: 'Кому ще задати', ru: 'Кому ещё задать', en: 'Who else gets it' })}</small>
-      <div className="g-chips" style={{ justifyContent: 'flex-start' }}>
-        {others.map((o) => <button key={o.id} type="button" className={`g-chip ${pick.includes(o.id) ? 'is-on' : ''}`} aria-pressed={pick.includes(o.id)} onClick={() => setPick((x) => (x.includes(o.id) ? x.filter((y) => y !== o.id) : [...x, o.id]))}>{o.name}</button>)}
-      </div>
+      <WhoPicker students={others} groups={data.groups.map((g) => ({ ...g, studentIds: g.studentIds.filter((x) => x !== h.studentId) }))} ids={pick} setIds={setPick} />
       <div className="t-form">
-        <label>{t({ uk: 'Здати до', ru: 'Сдать до', en: 'Due' })}<input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /></label>
+        <div className="t-form__wide"><WhenPicker value={due} onChange={setDue} /></div>
         {kids.length > 0 && <ParentToggle on={parentOn} set={setToParent} kids={kids} />}
         <div className="t-form__actions">
           {done > 0 ? <span className="t-pos">{t({ uk: `Задано: ${done}`, ru: `Задано: ${done}`, en: `Assigned: ${done}` })}</span>
@@ -1141,7 +1141,7 @@ No email or password needed. Your homework, words and games are there.`,
 
 // Один зрозумілий блок «як підключити учня»: вхід по номеру і PIN, бот для батьків, бот для учня.
 // Кожен крок: одна кнопка, яка копіює готове повідомлення. Коли все підключено, блок згортається.
-function AccessCard({ id }: { id: string }) {
+function AccessCard({ id, fresh }: { id: string; fresh?: boolean }) {
   const t = useT();
   const { data, mode, setLogin } = useTeacher();
   const s = data.students.find((x) => x.id === id)!;
@@ -1210,8 +1210,10 @@ function AccessCard({ id }: { id: string }) {
       <div className="t-access__tg"><TelegramButton who="parent" id={s.id} name={s.name} lang={lang} /><TelegramButton who="student" id={s.id} name={s.name} lang={lang} /></div>
     </details>
   ) : (
-    <div className="t-card t-access t-private">
-      <h2><Icon id="d-send" />{t({ uk: `Як підключити ${s.name}`, ru: `Как подключить: ${s.name}`, en: `How to connect ${s.name}` })}</h2>
+    <div className={`t-card t-access t-private ${fresh ? 't-access--fresh' : ''}`}>
+      {fresh
+        ? <h2><Icon id="d-send" />{t({ uk: `Готово, ${s.name} у списку! Тепер надішли доступ`, ru: `Готово, ${s.name} в списке! Теперь отправь доступ`, en: `Done, ${s.name} is added! Now send the access` })}</h2>
+        : <h2><Icon id="d-send" />{t({ uk: `Як підключити ${s.name}`, ru: `Как подключить: ${s.name}`, en: `How to connect ${s.name}` })}</h2>}
       {body}{other}
     </div>
   );

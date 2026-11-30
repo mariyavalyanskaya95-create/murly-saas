@@ -14,6 +14,7 @@ import { MOCKS } from '@/lib/mock';
 import { coverOf } from '@/lib/lesson-covers';
 import GameLessonCards from '@/components/game-lessons/GameLessonCards';
 import LessonCard, { readFavs } from '@/components/lesson/LessonCard';
+import MaterialTiles from '@/components/teacher/MaterialTiles';
 
 // Підписи віку для показу (значення в AGES лишаються як є)
 const AGE_T: Record<string, T> = {
@@ -27,7 +28,11 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
   const LIBRARY = libCards[t.lang] ?? libCards.uk;
   const { data, ready, addPlan } = useTeacher();
   const router = useRouter();
-  const [tab, setTab] = useState<'mine' | 'lib'>('mine');
+  const [tab, setTab] = useState<'mine' | 'lib' | 'games'>('lib');
+  const [picked, setPicked] = useState(false);
+  useEffect(() => { const q0 = new URLSearchParams(window.location.search).get('tab'); if (q0 === 'mine' || q0 === 'games' || q0 === 'lib') { setTab(q0); setPicked(true); } }, []);
+  // свої уроки є: відкриваємо їх першими
+  useEffect(() => { if (ready && !picked && data.plans.length) { setTab('mine'); setPicked(true); } }, [ready, picked, data.plans.length]);
   const [age, setAge] = useState<Age | ''>('');
   const [level, setLevel] = useState('');
   const [q, setQ] = useState('');
@@ -52,16 +57,17 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
   return (
     <div className="t-page">
       <div className="t-head">
-        <div><p className="t-eyebrow">{t({ uk: 'Уроки', ru: 'Уроки', en: 'Lessons' })}</p><h1>{t({ uk: 'Уроки', ru: 'Уроки', en: 'Lessons' })}</h1></div>
+        <div><h1>{t({ uk: 'Бібліотека', ru: 'Библиотека', en: 'Library' })}</h1></div>
         <div className="t-head__actions"><button className="mu-btn mu-btn--lime" onClick={create}>{t({ uk: '+ Новий урок', ru: '+ Новый урок', en: '+ New lesson' })}</button></div>
       </div>
 
       <div className="t-tabs" role="tablist">
+        <button role="tab" aria-selected={tab === 'lib'} className={`t-tab ${tab === 'lib' ? 'is-on' : ''}`} onClick={() => setTab('lib')}><Icon id="e-book" />{t({ uk: 'Готові уроки', ru: 'Готовые уроки', en: 'Ready lessons' })}</button>
+        <button role="tab" aria-selected={tab === 'games'} className={`t-tab ${tab === 'games' ? 'is-on' : ''}`} onClick={() => setTab('games')}><Icon id="e-trophy" />{t({ uk: 'Ігри та вправи', ru: 'Игры и упражнения', en: 'Games and practice' })}</button>
         <button role="tab" aria-selected={tab === 'mine'} className={`t-tab ${tab === 'mine' ? 'is-on' : ''}`} onClick={() => setTab('mine')}><Icon id="e-pencil" />{t({ uk: 'Мої уроки', ru: 'Мои уроки', en: 'My lessons' })} ({data.plans.length})</button>
-        <button role="tab" aria-selected={tab === 'lib'} className={`t-tab ${tab === 'lib' ? 'is-on' : ''}`} onClick={() => setTab('lib')}><Icon id="e-book" />{t({ uk: 'Бібліотека Murly', ru: 'Библиотека Murly', en: 'Murly library' })} ({LIBRARY.length + MOCKS.length})</button>
       </div>
 
-      <div className="le-filters">
+      {tab !== 'games' && <div className="le-filters">
         <label className="v-search"><Icon id="d-seo" /><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t({ uk: 'Пошук за назвою або темою', ru: 'Поиск по названию или теме', en: 'Search by title or topic' })} aria-label={t({ uk: 'Пошук уроку', ru: 'Поиск урока', en: 'Search lessons' })} /></label>
         <div className="g-chips" style={{ justifyContent: 'flex-start' }}>
           <button className={`g-chip ${!age ? 'is-on' : ''}`} onClick={() => setAge('')}>{t({ uk: 'Будь-який вік', ru: 'Любой возраст', en: 'Any age' })}</button>
@@ -71,12 +77,15 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
           <button className={`g-chip ${!level ? 'is-on' : ''}`} onClick={() => setLevel('')}>{t({ uk: 'Усі рівні', ru: 'Все уровни', en: 'All levels' })}</button>
           {LEVELS.map((l) => <button key={l} className={`g-chip ${level === l ? 'is-on' : ''}`} onClick={() => setLevel(l)}>{l}</button>)}
         </div>
-        <div className="g-chips" style={{ justifyContent: 'flex-start' }}>
-          <button className={`g-chip ${!focus ? 'is-on' : ''}`} onClick={() => setFocus('')}>{t({ uk: 'Будь-який фокус', ru: 'Любой фокус', en: 'Any focus' })}</button>
-          {FOCUS.map((f) => <button key={f} className={`g-chip ${focus === f ? 'is-on' : ''}`} onClick={() => setFocus(f)}>{f}</button>)}
-          <button className={`g-chip ${onlyFav ? 'is-on' : ''}`} onClick={() => setOnlyFav(!onlyFav)}>&#9829; {t({ uk: 'Обране', ru: 'Избранное', en: 'Favourites' })}{favs.length ? ` (${favs.length})` : ''}</button>
-        </div>
-      </div>
+        <details className="t-form__more" open={Boolean(focus || onlyFav)}>
+          <summary>{t({ uk: 'Ще фільтри: фокус, обране', ru: 'Ещё фильтры: фокус, избранное', en: 'More filters: focus, favourites' })}</summary>
+          <div className="g-chips" style={{ justifyContent: 'flex-start' }}>
+            <button className={`g-chip ${!focus ? 'is-on' : ''}`} onClick={() => setFocus('')}>{t({ uk: 'Будь-який фокус', ru: 'Любой фокус', en: 'Any focus' })}</button>
+            {FOCUS.map((f) => <button key={f} className={`g-chip ${focus === f ? 'is-on' : ''}`} onClick={() => setFocus(f)}>{f}</button>)}
+            <button className={`g-chip ${onlyFav ? 'is-on' : ''}`} onClick={() => setOnlyFav(!onlyFav)}>&#9829; {t({ uk: 'Обране', ru: 'Избранное', en: 'Favourites' })}{favs.length ? ` (${favs.length})` : ''}</button>
+          </div>
+        </details>
+      </div>}
 
       {tab === 'mine' && (
         mine.length
@@ -94,6 +103,7 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
             </div>
           )
       )}
+      {tab === 'games' && <MaterialTiles />}
       {tab === 'lib' && (
         lib.length || showMocks ? <div className="lc-grid">{!onlyFav && <GameLessonCards />}{lib.map((p) => <LessonCard key={p.id} p={p} href={`/teacher/lessons/${p.id}`} lib />)}{showMocks && !onlyFav && <MockCards />}</div> : <p className="t-empty">{t({ uk: 'Під ці фільтри уроків поки немає. Бібліотека поповнюється.', ru: 'Под эти фильтры уроков пока нет. Библиотека пополняется.', en: 'No lessons match these filters yet. The library keeps growing.' })}</p>
       )}

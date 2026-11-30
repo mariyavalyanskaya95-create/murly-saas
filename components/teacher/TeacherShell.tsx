@@ -17,7 +17,7 @@ const NAV: { href: string; icon: string; label: T; short?: T; priv?: boolean }[]
   { href: '/teacher', icon: 'e-cal', label: { uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' }, priv: true },
   { href: '/teacher/students', icon: 'd-kid', label: { uk: 'Учні', ru: 'Ученики', en: 'Students' } },
   { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Перевірити домашку', ru: 'Проверить домашку', en: 'Check homework' }, short: { uk: 'Перевірка', ru: 'Проверка', en: 'Review' } },
-  { href: '/teacher/lessons', icon: 'e-book', label: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' } },
+  { href: '/teacher/lessons', icon: 'e-book', label: { uk: 'Бібліотека', ru: 'Библиотека', en: 'Library' } },
   { href: '/teacher/schedule', icon: 'd-clock', label: { uk: 'Розклад', ru: 'Расписание', en: 'Schedule' }, priv: true },
   { href: '/teacher/payments', icon: 'd-money', label: { uk: 'Оплати', ru: 'Оплаты', en: 'Payments' }, priv: true },
   { href: '/teacher/settings', icon: 'd-log', label: { uk: 'Налаштування', ru: 'Настройки', en: 'Settings' }, short: { uk: 'Ще', ru: 'Ещё', en: 'More' }, priv: true },
@@ -63,7 +63,6 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
               </Link>
             ))}
             <div className="t-side__sep" />
-            <Link href="/teacher/materials" className={`t-side__link t-side__extra ${active('/teacher/materials') ? 'is-on' : ''}`}><Icon id="e-trophy" />{t({ uk: 'Матеріали та ігри', ru: 'Материалы и игры', en: 'Materials and games' })}</Link>
             <Link href="/teacher/guide" className={`t-side__link t-side__extra ${active('/teacher/guide') ? 'is-on' : ''}`}><Icon id="d-bulb" />{t({ uk: 'Допомога', ru: 'Помощь', en: 'Help' })}</Link>
             <FeedbackButton name={name} />
           </nav>

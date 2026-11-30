@@ -1,4 +1,5 @@
 'use client';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useTeacher } from '@/lib/teacher-store';
 import { useT } from '../LangProvider';
@@ -8,6 +9,7 @@ const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'НМТ'];
 export function StudentForm({ onDone }: { onDone?: (id: string) => void }) {
   const t = useT();
   const { addStudent } = useTeacher();
+  const router = useRouter();
   const [f, setF] = useState({ name: '', level: 'A2', price: '400', contact: '', parent: '', link: '', payMode: 'pre' });
   const [adult, setAdult] = useState(false);
   const [nmt, setNmt] = useState(false);
@@ -24,6 +26,8 @@ export function StudentForm({ onDone }: { onDone?: (id: string) => void }) {
     });
     setF({ name: '', level: 'A2', price: f.price, contact: '', parent: '', link: '', payMode: f.payMode });
     onDone?.(id);
+    // одразу в картку учня: там перший блок «Як підключити» з кнопками «Копіювати повідомлення»
+    if (id) router.push(`/teacher/students/${id}?new=1`);
   };
 
   return (
@@ -32,14 +36,19 @@ export function StudentForm({ onDone }: { onDone?: (id: string) => void }) {
       <AudienceToggles adult={adult} nmt={nmt} onAdult={setAdult} onNmt={setNmt} />
       <label>{t({ uk: 'Рівень', ru: 'Уровень', en: 'Level' })}<select value={f.level} onChange={set('level')}>{LEVELS.map((l) => <option key={l}>{l}</option>)}</select></label>
       <label>{t({ uk: 'Ціна заняття, ₴', ru: 'Цена занятия, ₴', en: 'Price per lesson, ₴' })}<input type="number" min="0" step="10" value={f.price} onChange={set('price')} /></label>
-      <label>{t({ uk: 'Як платить', ru: 'Как платит', en: 'How they pay' })}<select value={f.payMode} onChange={set('payMode')}>
-        <option value="pre">{t({ uk: 'Наперед (пакетом)', ru: 'Заранее (пакетом)', en: 'In advance (pack)' })}</option>
-        <option value="post">{t({ uk: 'Після занять', ru: 'После занятий', en: 'After lessons' })}</option>
-        <option value="once">{t({ uk: 'Разово перед кожним уроком', ru: 'Разово перед каждым уроком', en: 'Before each lesson' })}</option>
-      </select></label>
-      <label>{t({ uk: 'Контакт учня', ru: 'Контакт ученика', en: 'Student contact' })}<input value={f.contact} onChange={set('contact')} placeholder={t({ uk: 'Telegram або телефон', ru: 'Telegram или телефон', en: 'Telegram or phone' })} /></label>
-      <label>{t({ uk: 'Контакт батьків', ru: 'Контакт родителей', en: 'Parent contact' })}<input value={f.parent} onChange={set('parent')} placeholder={t({ uk: 'Для дітей і підлітків', ru: 'Для детей и подростков', en: 'For kids and teens' })} /></label>
-      <label className="t-form__wide">{t({ uk: 'Посилання на дзвінок для цього учня', ru: 'Ссылка на звонок для этого ученика', en: 'Call link for this student' })}<input value={f.link} onChange={set('link')} placeholder={t({ uk: 'Якщо порожньо, візьмемо твоє посилання з налаштувань', ru: 'Если пусто, возьмём твою ссылку из настроек', en: 'If empty, we will use your link from Settings' })} /></label>
+      <details className="t-form__wide t-form__more">
+        <summary>{t({ uk: 'Ще: як платить, контакти, посилання на дзвінок', ru: 'Ещё: как платит, контакты, ссылка на звонок', en: 'More: payment, contacts, call link' })}</summary>
+        <div className="t-form">
+          <label>{t({ uk: 'Як платить', ru: 'Как платит', en: 'How they pay' })}<select value={f.payMode} onChange={set('payMode')}>
+            <option value="pre">{t({ uk: 'Наперед (пакетом)', ru: 'Заранее (пакетом)', en: 'In advance (pack)' })}</option>
+            <option value="post">{t({ uk: 'Після занять', ru: 'После занятий', en: 'After lessons' })}</option>
+            <option value="once">{t({ uk: 'Разово перед кожним уроком', ru: 'Разово перед каждым уроком', en: 'Before each lesson' })}</option>
+          </select></label>
+          <label>{t({ uk: 'Контакт учня', ru: 'Контакт ученика', en: 'Student contact' })}<input value={f.contact} onChange={set('contact')} placeholder={t({ uk: 'Telegram або телефон', ru: 'Telegram или телефон', en: 'Telegram or phone' })} /></label>
+          <label>{t({ uk: 'Контакт батьків', ru: 'Контакт родителей', en: 'Parent contact' })}<input value={f.parent} onChange={set('parent')} placeholder={t({ uk: 'Для дітей і підлітків', ru: 'Для детей и подростков', en: 'For kids and teens' })} /></label>
+          <label className="t-form__wide">{t({ uk: 'Посилання на дзвінок для цього учня', ru: 'Ссылка на звонок для этого ученика', en: 'Call link for this student' })}<input value={f.link} onChange={set('link')} placeholder={t({ uk: 'Якщо порожньо, візьмемо твоє посилання з налаштувань', ru: 'Если пусто, возьмём твою ссылку из настроек', en: 'If empty, we will use your link from Settings' })} /></label>
+        </div>
+      </details>
       <div className="t-form__actions"><button className="mu-btn mu-btn--lime" type="submit">{t({ uk: 'Додати учня', ru: 'Добавить ученика', en: 'Add student' })}</button></div>
     </form>
   );
