@@ -81,8 +81,8 @@ export default function StudentCard({ id }: { id: string }) {
         <TelegramButton who="parent" id={s.id} name={s.name} lang={(s.trLang ?? (tt.lang as ML))} />
         <TelegramButton who="student" id={s.id} name={s.name} lang={(s.trLang ?? (tt.lang as ML))} />
         <button type="button" className="mu-btn t-btn-sm t-hero__edit t-private" onClick={() => { setTab('profile'); setTimeout(() => document.querySelector('.t-tabs')?.scrollIntoView({ behavior: 'smooth' }), 50); }}><Icon id="e-pencil" />{tt({ uk: 'Змінити дані', ru: 'Изменить данные', en: 'Edit details' })}</button>
-        <div className={`t-hero__bal t-private ${b < 0 ? (s.payMode === 'post' ? 't-warn' : 't-neg') : ''}`}>
-          <small>{b < 0 ? (s.payMode === 'post' ? tt({ uk: 'До оплати', ru: 'К оплате', en: 'To pay' }) : tt({ uk: 'Борг', ru: 'Долг', en: 'Owes' })) : tt({ uk: 'Баланс', ru: 'Баланс', en: 'Balance' })}</small><b>{fmtMoney(Math.abs(b), tt.lang)}</b>
+        <div className={`t-hero__bal t-private ${b < 0 ? (s.payMode === 'post' || s.payMode === 'once' ? 't-warn' : 't-neg') : ''}`}>
+          <small>{b < 0 ? (s.payMode === 'once' ? tt({ uk: 'Оплата перед уроком', ru: 'Оплата перед уроком', en: 'Pay before the lesson' }) : s.payMode === 'post' ? tt({ uk: 'До оплати', ru: 'К оплате', en: 'To pay' }) : tt({ uk: 'Борг', ru: 'Долг', en: 'Owes' })) : tt({ uk: 'Баланс', ru: 'Баланс', en: 'Balance' })}</small><b>{fmtMoney(Math.abs(b), tt.lang)}</b>
         </div>
       </div>
 
@@ -535,9 +535,9 @@ function PayTab({ id }: { id: string }) {
   const t = useT();
   const { data, addPayment, removePayment, updateStudent } = useTeacher();
   const s = data.students.find((x) => x.id === id)!;
-  const post = s.payMode === 'post';
+  const post = s.payMode === 'post' || s.payMode === 'once';
   const owed0 = Math.max(0, -balanceOf(data, id));
-  const [amount, setAmount] = useState(String(post ? (owed0 || s.price || '') : (s.price * 4 || '')));
+  const [amount, setAmount] = useState(String(s.payMode === 'once' ? (owed0 || s.price || '') : post ? (owed0 || s.price || '') : (s.price * 4 || '')));
   const [note, setNote] = useState('');
   const pays = data.payments.filter((p) => p.studentId === id);
   const done = data.lessons.filter((l) => l.studentId === id && (l.status === 'done' || l.status === 'charged')).length + (s.owedLessons ?? 0);
@@ -614,7 +614,7 @@ function ProfileTab({ id, onDelete }: { id: string; onDelete: () => void }) {
       <h2>{t({ uk: 'Профіль учня', ru: 'Профиль ученика', en: 'Student profile' })}</h2>
       <form className="t-form" onSubmit={(e) => {
         e.preventDefault();
-        updateStudent(id, { name: f.name.trim() || s.name, level: f.level, price: Number(f.price) || 0, contact: f.contact.trim() || undefined, parent: f.parent.trim() || undefined, link: f.link.trim() || undefined, song: f.song.trim() || undefined, songUrl: f.songUrl.trim() || undefined, about: f.about.trim() || undefined, payMode: f.payMode === 'post' ? 'post' : 'pre', adult, nmt, owedLessons: Math.max(0, Number(f.owed) || 0), prepaidLessons: Math.max(0, Number(f.prepaid) || 0) });
+        updateStudent(id, { name: f.name.trim() || s.name, level: f.level, price: Number(f.price) || 0, contact: f.contact.trim() || undefined, parent: f.parent.trim() || undefined, link: f.link.trim() || undefined, song: f.song.trim() || undefined, songUrl: f.songUrl.trim() || undefined, about: f.about.trim() || undefined, payMode: f.payMode === 'post' || f.payMode === 'once' ? f.payMode : 'pre', adult, nmt, owedLessons: Math.max(0, Number(f.owed) || 0), prepaidLessons: Math.max(0, Number(f.prepaid) || 0) });
         setSaved(true);
       }}>
         <AudienceToggles adult={adult} nmt={nmt} onAdult={(v) => { setAdult(v); setSaved(false); }} onNmt={(v) => { setNmt(v); setSaved(false); }} />
@@ -624,6 +624,7 @@ function ProfileTab({ id, onDelete }: { id: string; onDelete: () => void }) {
         <label>{t({ uk: 'Як платить', ru: 'Как платит', en: 'How they pay' })}<select value={f.payMode} onChange={set('payMode')}>
           <option value="pre">{t({ uk: 'Наперед (пакетом)', ru: 'Заранее (пакетом)', en: 'In advance (pack)' })}</option>
           <option value="post">{t({ uk: 'Після занять', ru: 'После занятий', en: 'After lessons' })}</option>
+          <option value="once">{t({ uk: 'Разово перед кожним уроком', ru: 'Разово перед каждым уроком', en: 'Before each lesson' })}</option>
         </select></label>
         <fieldset className="t-form__wide t-start">
           <legend>{t({ uk: 'Стартовий баланс (уроки до Murly)', ru: 'Стартовый баланс (уроки до Murly)', en: 'Opening balance (lessons before Murly)' })}</legend>

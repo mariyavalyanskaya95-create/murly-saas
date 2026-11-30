@@ -19,7 +19,7 @@ export function StudentForm({ onDone }: { onDone?: (id: string) => void }) {
     const id = addStudent({
       name: f.name.trim(), level: f.level, price: Number(f.price) || 0,
       contact: f.contact.trim() || undefined, parent: f.parent.trim() || undefined, link: f.link.trim() || undefined,
-      payMode: f.payMode === 'post' ? 'post' : 'pre',
+      payMode: f.payMode === 'post' || f.payMode === 'once' ? f.payMode : 'pre',
       adult, nmt: nmt || f.level === 'НМТ',
     });
     setF({ name: '', level: 'A2', price: f.price, contact: '', parent: '', link: '', payMode: f.payMode });
@@ -35,6 +35,7 @@ export function StudentForm({ onDone }: { onDone?: (id: string) => void }) {
       <label>{t({ uk: 'Як платить', ru: 'Как платит', en: 'How they pay' })}<select value={f.payMode} onChange={set('payMode')}>
         <option value="pre">{t({ uk: 'Наперед (пакетом)', ru: 'Заранее (пакетом)', en: 'In advance (pack)' })}</option>
         <option value="post">{t({ uk: 'Після занять', ru: 'После занятий', en: 'After lessons' })}</option>
+        <option value="once">{t({ uk: 'Разово перед кожним уроком', ru: 'Разово перед каждым уроком', en: 'Before each lesson' })}</option>
       </select></label>
       <label>{t({ uk: 'Контакт учня', ru: 'Контакт ученика', en: 'Student contact' })}<input value={f.contact} onChange={set('contact')} placeholder={t({ uk: 'Telegram або телефон', ru: 'Telegram или телефон', en: 'Telegram or phone' })} /></label>
       <label>{t({ uk: 'Контакт батьків', ru: 'Контакт родителей', en: 'Parent contact' })}<input value={f.parent} onChange={set('parent')} placeholder={t({ uk: 'Для дітей і підлітків', ru: 'Для детей и подростков', en: 'For kids and teens' })} /></label>
