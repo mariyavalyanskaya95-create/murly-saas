@@ -5230,3 +5230,13 @@ textarea.t-parent__url { width: 300px; font: inherit; font-size: 13px; }
 .t-access__other > summary { cursor: pointer; color: #55606E; }
 .t-access__other .t-card { margin-top: 8px; }
 .t-lesson-note { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; padding: 10px 14px; border: 2px solid #1A1A1A; border-radius: 14px; background: #FFF6D0; font-weight: 600; }
+
+/* пробний НМТ: панель вчителя */
+.mk-tbar { display: grid; gap: 8px; margin: 0 0 12px; padding: 12px 14px; border: 2px solid #1A1A1A; border-radius: 16px; background: #FFF6D0; }
+.mk-tbar__row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mk-tbar__row > b { display: inline-flex; gap: 6px; align-items: center; }
+.mk-tbar__row .icon, .mk-tbar__row svg { width: 18px; height: 18px; }
+.mk-tbar select { font: inherit; padding: 6px 10px; border: 2px solid #1A1A1A; border-radius: 10px; background: #fff; }
+.mk-tbar__mark { font-size: 14px; color: #55606E; }
+.mk-tbar__msg { margin: 0; font-weight: 700; color: #1E7A45; }
+.t-onb__hint { display: block; font-size: 13px; font-weight: 500; color: #55606E; margin-top: 2px; }
