@@ -56,8 +56,15 @@ export default function SchedulePage() {
           <button className="mu-btn t-btn-sm" onClick={() => setOffset(offset - 1)} aria-label={t({ uk: 'Попередній тиждень', ru: 'Предыдущая неделя', en: 'Previous week' })}>←</button>
           {offset !== 0 && <button className="mu-btn t-btn-sm" onClick={() => setOffset(0)}>{t({ uk: 'Цей тиждень', ru: 'Эта неделя', en: 'This week' })}</button>}
           <button className="mu-btn t-btn-sm" onClick={() => setOffset(offset + 1)} aria-label={t({ uk: 'Наступний тиждень', ru: 'Следующая неделя', en: 'Next week' })}>→</button>
-          <button className="mu-btn" onClick={() => { setExt(!ext); setImp(false); setOpen(false); }}>{ext ? t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' }) : t({ uk: 'Продовжити розклад', ru: 'Продлить расписание', en: 'Extend schedule' })}</button>
-          <button className="mu-btn" onClick={() => { setImp(!imp); setOpen(false); setExt(false); }}>{imp ? t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' }) : t({ uk: 'Списком або зі скріну', ru: 'Списком или со скрина', en: 'From a list or screenshot' })}</button>
+          {ext || imp ? <button className="mu-btn" onClick={() => { setExt(false); setImp(false); }}>{t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' })}</button> : (
+            <details className="t-more">
+              <summary className="mu-btn">{t({ uk: 'Ще ▾', ru: 'Ещё ▾', en: 'More ▾' })}</summary>
+              <div className="t-more__menu">
+                <button type="button" onClick={(e) => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; setExt(true); setOpen(false); }}>{t({ uk: 'Продовжити розклад наперед', ru: 'Продлить расписание вперёд', en: 'Extend the schedule' })}</button>
+                <button type="button" onClick={(e) => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; setImp(true); setOpen(false); }}>{t({ uk: 'Додати списком або зі скріну', ru: 'Добавить списком или со скрина', en: 'Add from a list or screenshot' })}</button>
+              </div>
+            </details>
+          )}
           <button className="mu-btn mu-btn--lime" onClick={() => { setOpen(!open); setImp(false); }}>{open ? t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' }) : t({ uk: '+ Заняття', ru: '+ Занятие', en: '+ Lesson' })}</button>
         </div>
       </div>
