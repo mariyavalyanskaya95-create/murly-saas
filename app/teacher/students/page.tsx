@@ -7,6 +7,12 @@ import { StudentForm } from '@/components/teacher/forms';
 import { balanceOf, balanceText, fmtDate, fmtMoney, fmtTime, plural, useTeacher } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
 
+// Коротко про останній урок: посилання замінюємо словом, щоб довгий URL не розпирав картку
+const noteShort = (text: string, link: string) => {
+  const s = text.replace(/https?:\/\/\S+/g, `(${link})`).replace(/\s+/g, ' ').trim();
+  return s.length > 90 ? `${s.slice(0, 90)}…` : s;
+};
+
 export default function StudentsPage() {
   const t = useT();
   const { data, ready } = useTeacher();
@@ -67,7 +73,7 @@ export default function StudentsPage() {
             </Link>
             {last && (
               <Link href={`/teacher/students/${s.id}?tab=notes`} className="t-student__last t-private">
-                <Icon id="e-pencil" /><span><b>{fmtDate(last.at, t.lang)}:</b> {(last.text || (last.files?.[0]?.name ?? '')).slice(0, 90)}{(last.text ?? '').length > 90 ? '…' : ''}{last.images?.length ? ` · ${last.images.length} ${t({ uk: 'фото', ru: 'фото', en: 'photos' })}` : ''}</span>
+                <Icon id="e-pencil" /><span><b>{fmtDate(last.at, t.lang)}:</b> {noteShort(last.text || (last.files?.[0]?.name ?? ''), t({ uk: 'посилання', ru: 'ссылка', en: 'link' }))}{last.images?.length ? ` · ${last.images.length} ${t({ uk: 'фото', ru: 'фото', en: 'photos' })}` : ''}</span>
               </Link>
             )}
             <div className="t-student__acts">
