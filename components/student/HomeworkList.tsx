@@ -122,7 +122,7 @@ function HomeworkRow({ h, words, open, onToggle, onPatch, passOk = false }: {
               : <p className="t-muted">{t({ uk: 'У словнику поки замало слів для гри.', ru: 'В словаре пока мало слов для игры.', en: 'There are not enough words in your dictionary for a game yet.' })}</p>
           )}
           {h.kind === 'mock' && h.game && (
-            <p><a className="mu-btn mu-btn--lime" href={`/nmt/mock/${h.game}?hw=${encodeURIComponent(h.id)}`}>{h.status === 'assigned' ? t({ uk: 'Пройти тест', ru: 'Пройти тест', en: 'Take the test' }) : t({ uk: 'Пройти ще раз', ru: 'Пройти ещё раз', en: 'Take it again' })}</a>
+            <p><a className="mu-btn mu-btn--lime" href={`/nmt/mock/${h.game}?hw=${encodeURIComponent(h.id)}${h.direction && /^q\d+$/.test(h.direction) ? `&q=${h.direction.slice(1)}` : ''}`}>{h.status === 'assigned' ? t({ uk: 'Пройти тест', ru: 'Пройти тест', en: 'Take the test' }) : t({ uk: 'Пройти ще раз', ru: 'Пройти ещё раз', en: 'Take it again' })}</a>
               <span className="t-muted" style={{ display: 'block', marginTop: 8 }}>{t({ uk: 'Коли завершиш тест, бал сам потрапить у домашку.', ru: 'Когда завершишь тест, балл сам попадёт в домашку.', en: 'When you finish, your score is saved here automatically.' })}</span></p>
           )}
           <WritingAttach.Provider value={() => <InlineFiles h={h} onPatch={onPatch} />}>
