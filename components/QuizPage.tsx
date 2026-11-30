@@ -19,6 +19,7 @@ export default function QuizPage({ slug }: { slug: string }) {
   const n = QUIZZES[QUIZZES.findIndex((q) => q.slug === slug) + 1];
   return (
     <main data-stickers="6" style={{ minHeight: '100vh' }}>
+      <h1 className="sr-only">{quiz.title}</h1>
       <Quiz quiz={quiz} next={n ? { slug: n.slug, title: n.title, number: n.number } : undefined} />
       <Stickers />
     </main>
