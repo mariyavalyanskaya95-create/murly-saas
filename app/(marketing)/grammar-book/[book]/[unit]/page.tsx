@@ -1,4 +1,5 @@
 import { notFound, permanentRedirect } from 'next/navigation';
+import { fitMeta } from '@/lib/seo-text';
 import type { Metadata } from 'next';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
@@ -14,7 +15,7 @@ export function generateStaticParams() {
   return (Object.keys(BOOK_UNITS) as BookId[]).flatMap((book) => BOOK_UNITS[book].map((u) => ({ book, unit: u.slug })));
 }
 
-export function generateMetadata({ params }: { params: { book: string; unit: string } }): Metadata {
+function rawMetadata({ params }: { params: { book: string; unit: string } }): Metadata {
   const u = getUnit(params.book, params.unit); if (!u) return {};
   const t = tr();
   // сторінки з показами в Google: заголовок і опис під реальні запити
@@ -52,4 +53,8 @@ export default function BookUnitPage({ params }: { params: { book: string; unit:
       <SiteFooter />
     </>
   );
+}
+
+export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+  return fitMeta(await rawMetadata(...a));
 }
