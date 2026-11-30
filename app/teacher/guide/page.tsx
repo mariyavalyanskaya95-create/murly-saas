@@ -1,6 +1,7 @@
 import Guide from '@/components/Guide';
+import TourButton from '@/components/teacher/TourButton';
 
-// Мануал для вчителя: чому Murly і як почати
+// Допомога вчителю: підказки по кабінету і мануал
 export default function TeacherGuidePage() {
-  return <div className="t-page"><Guide who="teacher" /></div>;
+  return <div className="t-page"><TourButton /><Guide who="teacher" /></div>;
 }
