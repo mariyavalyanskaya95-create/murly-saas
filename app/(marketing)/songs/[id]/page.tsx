@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { fitMeta } from '@/lib/seo-text';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { alt } from '@/lib/seo';
@@ -12,7 +13,7 @@ import { SONG_LESSONS } from '@/lib/songs-more';
 
 export function generateStaticParams() { return SONGS.map((s) => ({ id: s.id })); }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+function rawMetadata({ params }: { params: { id: string } }): Metadata {
   const s = songById(params.id); const t = tr();
   if (!s) return {};
   return {
@@ -124,4 +125,8 @@ export default function SongPage({ params }: { params: { id: string } }) {
       <SiteFooter />
     </>
   );
+}
+
+export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+  return fitMeta(await rawMetadata(...a));
 }
