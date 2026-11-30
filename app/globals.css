@@ -5294,3 +5294,29 @@ details.t-fold:not(.t-card) > summary { color: var(--mu-ink-soft); font-size: 15
 .t-prof-extra { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
 .t-prof-extra h3 { margin: 0 0 8px; font-size: 17px; }
 .t-viewsw { display: flex; justify-content: flex-start; }
+.t-access--fresh { outline: 4px solid var(--mu-lime); outline-offset: 3px; animation: t-fresh 1.2s ease-out 2; }
+@keyframes t-fresh { 0% { outline-color: var(--mu-lime); } 50% { outline-color: transparent; } 100% { outline-color: var(--mu-lime); } }
+@media (prefers-reduced-motion: reduce) { .t-access--fresh { animation: none; } }
+/* Єдине «Кому / До коли» для домашки */
+.t-assign { display: grid; gap: 10px; padding: 12px 14px; margin-top: 8px; background: #fff; border: 2px solid var(--mu-ink); border-radius: 14px; }
+.t-assign__row { display: grid; gap: 6px; }
+.t-assign__row > small { font-weight: 700; color: var(--mu-ink-soft); }
+.t-assign__row input[type="datetime-local"] { padding: 6px 10px; border: 2px solid var(--mu-ink); border-radius: 10px; font: inherit; }
+.t-assign__group { font-weight: 700; border-style: dashed; }
+.t-assign__go { display: flex; gap: 8px; justify-content: flex-end; }
+/* Кабінет учня: усе другорядне під «Ще» */
+.s-more > summary { cursor: pointer; list-style: none; }
+.s-more > summary::-webkit-details-marker { display: none; }
+.s-more > summary h2 { display: inline-flex; margin: 0; font-size: 19px; }
+.s-more > summary::after { content: ' ▾'; font-weight: 700; }
+.s-more[open] > summary::after { content: ' ▴'; }
+.s-more__body { display: grid; gap: 16px; margin-top: 14px; }
+.s-more__body > .mu-btn { justify-self: start; }
+/* Один вхід: перемикач «За номером / Пошта» */
+.login-tabs__sw { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border: 2px solid var(--mu-ink); border-radius: 999px; background: #fff; margin-bottom: 8px; }
+.login-tabs__sw button { border: 0; border-radius: 999px; padding: 10px 12px; font: inherit; font-weight: 700; background: transparent; cursor: pointer; }
+.login-tabs__sw button.is-on { background: var(--mu-ink); color: var(--mu-lime); }
+.login-tabs__hint { margin: 0 0 12px; font-size: 14px; color: var(--mu-ink-soft); }
+.t-student__last { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; margin-top: 6px; border: 2px dashed var(--mu-ink); border-radius: 12px; background: #fff; color: inherit; text-decoration: none; font-size: 14px; line-height: 1.35; }
+.t-student__last .mu-ic { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.t-student__last:hover { background: var(--mu-paper); }
