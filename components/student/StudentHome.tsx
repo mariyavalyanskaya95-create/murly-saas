@@ -21,7 +21,7 @@ const LOCALE: Record<Lang, string> = { uk: 'uk-UA', ru: 'ru-RU', en: 'en-GB' };
 const fmtDay = (iso: string, lang: Lang) => new Date(iso).toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long' });
 const fmtTime = (iso: string, lang: Lang) => new Date(iso).toLocaleTimeString(LOCALE[lang], { hour: '2-digit', minute: '2-digit' });
 
-export default function StudentHome({ enrollments, name }: { enrollments: Enrollment[]; name: string }) {
+export default function StudentHome({ enrollments, name, top, children }: { enrollments: Enrollment[]; name: string; top?: React.ReactNode; children?: React.ReactNode }) {
   const t = useT();
   const lang = t.lang;
   const [idx, setIdx] = useState(0);
@@ -60,10 +60,6 @@ export default function StudentHome({ enrollments, name }: { enrollments: Enroll
         )}
       </div>
 
-      <nav className="s-jump" aria-label={t({ uk: 'Швидкий перехід', ru: 'Быстрый переход', en: 'Quick links' })}>
-        <a href={`/student/board?s=${e.studentId}`} className="mu-btn mu-btn--lime"><Icon id="e-pencil" />{t({ uk: 'Дошка', ru: 'Доска', en: 'Board' })}</a>
-        {e.materials.length > 0 && <a href="#materials" className="mu-btn"><Icon id="e-book" />{t({ uk: 'Матеріали з уроків', ru: 'Материалы с уроков', en: 'Lesson materials' })}</a>}
-      </nav>
 
       <section className={`t-card s-next ${next ? '' : 's-next--empty'}`}>
         <h2><Icon id="e-cal" />{t({ uk: 'Наступне заняття', ru: 'Следующее занятие', en: 'Next lesson' })}</h2>
@@ -88,17 +84,13 @@ export default function StudentHome({ enrollments, name }: { enrollments: Enroll
         )}
       </section>
 
-      {/* спершу те, що треба зробити сьогодні: домашка і слова на повторення */}
+      {/* «Сьогодні»: спершу те, що треба зробити: домашка, слова на повторення, гра */}
       <HomeworkList key={e.studentId} homework={e.homework} words={e.words} passOk={e.passOk} />
 
       <WordReview key={`r${e.studentId}`} words={e.words} adult={e.adult} />
 
-      {!e.adult && <XpCard />}
-      <Progress e={e} />
-
-      {!e.adult && <CoinsCard />}
       {!e.adult && <IslandCard />}
-
+      {top}
       <section className="t-card" id="words">
         <div className="t-card__head">
           <h2><Icon id="e-abc" />{t({ uk: 'Мій словник', ru: 'Мой словарь', en: 'My dictionary' })} ({e.words.length})</h2>
@@ -111,17 +103,6 @@ export default function StudentHome({ enrollments, name }: { enrollments: Enroll
           <VocabList words={e.words} onSpeak={(en) => speakEn(en, 0.9)} />
         ) : <p className="t-empty">{t({ uk: 'Тут з’являться слова, які додасть учитель.', ru: 'Здесь появятся слова, которые добавит учитель.', en: 'Words from your teacher will appear here.' })}</p>}
       </section>
-
-      <section className="t-card">
-        <h2><Icon id="d-spark" />{t({ uk: 'Тренуйся сам', ru: 'Тренируйся сам', en: 'Practise on your own' })}</h2>
-        <div className="t-head__actions">
-          <a href="/learn" className="mu-btn mu-btn--lime">{t({ uk: 'Усі матеріали за рівнем', ru: 'Все материалы по уровню', en: 'All materials by level' })}</a>
-          <a href="/grammar" className="mu-btn">{t({ uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' })}</a>
-          <a href="/stories" className="mu-btn">{t({ uk: 'Читання і слухання', ru: 'Чтение и аудирование', en: 'Reading and listening' })}</a>
-          <a href="/quiz/teen-life" className="mu-btn">{t({ uk: 'Квізи', ru: 'Квизы', en: 'Quizzes' })}</a>
-        </div>
-      </section>
-
       {e.materials.length > 0 && (
         <section className="t-card" id="materials">
           <h2><Icon id="e-book" />{t({ uk: 'Матеріали з уроків', ru: 'Материалы с уроков', en: 'Lesson materials' })}</h2>
@@ -133,6 +114,26 @@ export default function StudentHome({ enrollments, name }: { enrollments: Enroll
           ))}
         </section>
       )}
+      <details className="t-card s-more">
+        <summary><h2>{t({ uk: 'Ще: прогрес, монетки, налаштування', ru: 'Ещё: прогресс, монетки, настройки', en: 'More: progress, coins, settings' })}</h2></summary>
+        <div className="s-more__body">
+          <a href={`/student/board?s=${e.studentId}`} className="mu-btn"><Icon id="e-pencil" />{t({ uk: 'Моя дошка', ru: 'Моя доска', en: 'My board' })}</a>
+      {!e.adult && <XpCard />}
+      <Progress e={e} />
+
+      {!e.adult && <CoinsCard />}
+
+
+      <section className="t-card">
+        <h2><Icon id="d-spark" />{t({ uk: 'Тренуйся сам', ru: 'Тренируйся сам', en: 'Practise on your own' })}</h2>
+        <div className="t-head__actions">
+          <a href="/learn" className="mu-btn mu-btn--lime">{t({ uk: 'Усі матеріали за рівнем', ru: 'Все материалы по уровню', en: 'All materials by level' })}</a>
+          <a href="/grammar" className="mu-btn">{t({ uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' })}</a>
+          <a href="/stories" className="mu-btn">{t({ uk: 'Читання і слухання', ru: 'Чтение и аудирование', en: 'Reading and listening' })}</a>
+          <a href="/quiz/teen-life" className="mu-btn">{t({ uk: 'Квізи', ru: 'Квизы', en: 'Quizzes' })}</a>
+        </div>
+      </section>
+
 
       {e.tgLink && (
         <section className="t-card s-tg">
@@ -149,6 +150,9 @@ export default function StudentHome({ enrollments, name }: { enrollments: Enroll
       <MyTz key={'tz' + e.studentId} studentId={e.studentId} tz0={e.tz} />
 
       <MyLogin key={e.studentId} phone={e.loginPhone} pin={e.loginPin} />
+          {children}
+        </div>
+      </details>
     </div>
   );
 }
