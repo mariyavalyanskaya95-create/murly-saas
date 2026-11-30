@@ -4150,6 +4150,7 @@ a.pr-mini__card{color:inherit;text-decoration:none}
 .shop-admin{padding:24px;max-width:1100px}
 .pv{background:#e9ebf3;min-height:100vh;padding:20px 12px 40px}
 .pv-bar{max-width:794px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.pv-lang{display:flex;gap:4px;margin-left:auto}.pv-lang a{padding:6px 10px;border:2px solid #222;border-radius:10px;font-weight:700;text-decoration:none;color:#222;font-size:13px}.pv-lang a.on{background:#d9f36b}
 .pv-page{max-width:794px;margin:0 auto;background:#fff;padding:48px 56px;color:#1B2140;font-size:13.5px;line-height:1.5;box-shadow:0 2px 12px rgba(27,33,64,.12)}
 .pv-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #534AB7;padding-bottom:8px;margin-bottom:16px}
 .pv-logo{font-weight:800;color:#534AB7;letter-spacing:.04em}
@@ -4186,6 +4187,28 @@ a.pr-mini__card{color:inherit;text-decoration:none}
   .pv-break{border:0;margin:0;break-after:page}
   .pv-card,.pv-table tr,.pv-tasks li{break-inside:avoid}
 }
+/* Веселіший вигляд друкованих чек-листів (стиль Krackerz: товсті обводки, тіні-плашки, лайм) */
+.pv-page{position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:6px;overflow:hidden}
+.pv-page::before{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#d9f36b 0 55%,transparent 56%);opacity:.7}
+.pv-page::after{content:'';position:absolute;left:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#ffd6e7 0 55%,transparent 56%);opacity:.8}
+.pv-page>*{position:relative;z-index:1}
+.pv-logo{background:#1B2140;color:#d9f36b;padding:3px 12px;border-radius:999px}
+.pv-page h1{font-size:28px;line-height:1.15;display:inline;background:linear-gradient(transparent 62%,#d9f36b 62%)}
+.pv-page h1+.pv-sub{margin-top:10px}
+.pv-page h2{display:inline-block;background:#EEF0FA;border:2px solid #1B2140;border-radius:12px;padding:3px 12px;box-shadow:3px 3px 0 #534AB7;color:#1B2140;margin:22px 0 10px}
+.pv-table{border:2px solid #1B2140;border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.pv-table th,.pv-table td{border:0;border-bottom:1px solid #dfe2ee}
+.pv-table th{background:#d9f36b;font-weight:800}
+.pv-table tr:nth-child(even) td{background:#f7f8fd}
+.pv-table td:first-child{font-weight:700}
+.pv-check li{padding:3px 0}
+.pv-box{flex:0 0 15px;height:15px;border:2px solid #1B2140;border-radius:5px;background:#fff;box-shadow:2px 2px 0 #d9f36b}
+.pv-tip{border:2px solid #1B2140;border-radius:14px;background:#fff8d6;box-shadow:3px 3px 0 #1B2140;padding:10px 14px}
+.pv-tasks{border:2px solid #1B2140;border-radius:16px;padding:10px 16px 12px;margin:14px 0;background:#fff;box-shadow:4px 4px 0 #534AB7}
+.pv-tasks h3{margin:2px 0 8px;font-size:15px}
+.pv-tasks li{margin:6px 0;padding-bottom:6px;border-bottom:1px dashed #dfe2ee}
+.pv-tasks li:last-child{border-bottom:0}
+.pv-answers{border:2px dashed #8a90a8;border-radius:14px;padding:8px 14px;margin-top:12px}
 @media (max-width:640px){.pv-page{padding:24px 18px}.pv-break{margin:20px -18px}}
 
 /* SEO: рядок «безкоштовно» і крос-сел на безкоштовних сторінках, блоки сторінки продукту, «Що таке Murly» на головній */
