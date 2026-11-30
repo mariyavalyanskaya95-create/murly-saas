@@ -6,6 +6,7 @@ import { VERBS_30 } from './verbs-30';
 import { EXTRAS } from './extras';
 import { TEACHERS } from './teachers';
 import { KIDS } from './kids';
+import { FUN } from './fun';
 import { GRAMMAR } from '../grammar';
 
 // Граматика A1-B1 з наших тем: правило, приклади, помилки, вправи; ключі в кінці
@@ -30,6 +31,6 @@ function grammarDoc(): PrintDoc {
 }
 
 export const DOCS: Record<string, PrintDoc> = Object.fromEntries(
-  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, grammarDoc()].map((d) => [d.id, d]),
+  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, ...FUN, grammarDoc()].map((d) => [d.id, d]),
 );
 export const getDoc = (id: string) => DOCS[id];
