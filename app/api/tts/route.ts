@@ -16,7 +16,7 @@ export async function GET(req: Request) {
   const slow = url.searchParams.get('s') === '1';
   if (!text || !isPreset(v) || !ttsReady()) return new NextResponse(null, { status: 404 });
   const { pub } = ttsPath(text, v, slow);
-  if (await ttsCached(pub)) return NextResponse.redirect(pub, { status: 302, headers: { 'Cache-Control': 'public, max-age=86400' } });
+  if (await ttsCached(pub)) return NextResponse.redirect(pub, { status: 302, headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=2592000' } });
   // нові фрази синтезуємо лише для тих, хто увійшов (щоб ніхто не витрачав ліміт)
   const { userId } = await auth();
   if (!userId) return new NextResponse(null, { status: 404 });
