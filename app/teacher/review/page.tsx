@@ -21,9 +21,9 @@ export default function ReviewPage() {
   const list = view === 'done' ? done : view === 'late' ? late : checked;
 
   const tabs: { id: View; label: string; n: number }[] = [
-    { id: 'done', label: t({ uk: 'Чекають перевірки', ru: 'Ждут проверки', en: 'To review' }), n: done.length },
-    { id: 'late', label: t({ uk: 'Прострочені', ru: 'Просроченные', en: 'Overdue' }), n: late.length },
-    { id: 'checked', label: t({ uk: 'Перевірені', ru: 'Проверенные', en: 'Checked' }), n: checked.length },
+    { id: 'done', label: t({ uk: 'Чекають', ru: 'Ждут', en: 'Waiting' }), n: done.length },
+    { id: 'late', label: t({ uk: 'Прострочені', ru: 'Просрочены', en: 'Overdue' }), n: late.length },
+    { id: 'checked', label: t({ uk: 'Перевірені', ru: 'Проверены', en: 'Checked' }), n: checked.length },
   ];
 
   return (
@@ -33,7 +33,7 @@ export default function ReviewPage() {
       <div className="g-chips" style={{ justifyContent: 'flex-start', marginBottom: 16 }}>
         {tabs.map((x) => <button key={x.id} type="button" className={`g-chip ${view === x.id ? 'is-on' : ''}`} onClick={() => setView(x.id)}>{x.label} ({x.n})</button>)}
       </div>
-      {!list.length && <div className="t-card"><p className="t-empty">{view === 'done' ? t({ uk: 'Усе перевірено. Нові здані домашки з’являться тут.', ru: 'Всё проверено. Новые сданные домашки появятся здесь.', en: 'All caught up. New homework will appear here.' }) : view === 'late' ? t({ uk: 'Прострочених немає.', ru: 'Просроченных нет.', en: 'Nothing overdue.' }) : t({ uk: 'Ще нічого не перевірено.', ru: 'Пока ничего не проверено.', en: 'Nothing checked yet.' })}</p></div>}
+      {!list.length && <div className="t-card"><p className="t-empty">{view === 'done' ? t({ uk: 'Усе перевірено.', ru: 'Всё проверено.', en: 'All caught up. New homework will appear here.' }) : view === 'late' ? t({ uk: 'Прострочених немає.', ru: 'Просроченных нет.', en: 'Nothing overdue.' }) : t({ uk: 'Ще нічого не перевірено.', ru: 'Пока ничего не проверено.', en: 'Nothing checked yet.' })}</p></div>}
       {list.map((h) => <HomeworkItem key={h.id} hwId={h.id} showStudent />)}
     </div>
   );
