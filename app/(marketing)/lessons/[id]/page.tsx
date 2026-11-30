@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { fitMeta } from '@/lib/seo-text';
 import { alt } from '@/lib/seo';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { auth, currentUser } from '@clerk/nextjs/server';
@@ -56,7 +57,7 @@ const SEO: Record<string, { title: T3; desc: T3; intro: T3 }> = {
   },
 };
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+function rawMetadata({ params }: { params: { id: string } }): Metadata {
   const p = find(params.id);
   if (!p) return {};
   const aims = (p.aims ?? '').split('\n').filter(Boolean).slice(0, 2).join('. ');
@@ -93,4 +94,8 @@ export default async function LessonPage({ params }: { params: { id: string } })
       <Stickers />
     </>
   );
+}
+
+export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+  return fitMeta(await rawMetadata(...a));
 }
