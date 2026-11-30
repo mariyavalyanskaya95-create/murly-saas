@@ -1,4 +1,5 @@
 'use client';
+import { WhenPicker, WhoPicker } from '@/components/teacher/AssignPicker';
 import Link from 'next/link';
 import { kitUrl } from '@/lib/kit-lessons';
 import { useRouter } from 'next/navigation';
@@ -55,18 +56,6 @@ function useAddWords() {
   };
 }
 
-function StudentPicker({ ids, setIds }: { ids: string[]; setIds: (v: string[]) => void }) {
-  const { data } = useTeacher();
-  return (
-    <div className="g-chips" style={{ justifyContent: 'flex-start' }}>
-      {data.students.map((s) => (
-        <button key={s.id} className={`g-chip ${ids.includes(s.id) ? 'is-on' : ''}`}
-          onClick={() => setIds(ids.includes(s.id) ? ids.filter((x) => x !== s.id) : [...ids, s.id])}>{s.name}</button>
-      ))}
-    </div>
-  );
-}
-
 function WordsBox({ words, setWords, onClose }: { words: PickWord[]; setWords: (w: PickWord[]) => void; onClose: () => void }) {
   const t = useT();
   const { data } = useTeacher();
@@ -86,7 +75,7 @@ function WordsBox({ words, setWords, onClose }: { words: PickWord[]; setWords: (
       {msg ? <div className="t-head__actions"><p className="t-pos">{msg}</p><button className="mu-btn t-btn-sm" onClick={() => { setMsg(''); setWords(words.map((w) => ({ ...w, on: false }))); }}>{t({ uk: 'Додати ще', ru: 'Добавить ещё', en: 'Add more' })}</button><button className="mu-btn t-btn-sm" onClick={onClose}>{t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' })}</button></div> : (
         <>
           <p className="t-muted">{t({ uk: 'Обери учня і слова. Кожне слово можна обрати окремо, виправити переклад або додати своє. Щоб додати слово з тексту уроку, просто виділи його мишкою.', ru: 'Выбери ученика и слова. Каждое слово можно выбрать отдельно, исправить перевод или добавить своё. Чтобы добавить слово из текста урока, просто выдели его мышкой.', en: 'Choose a student and words. You can pick each word, fix the translation or add your own. To add a word from the lesson text, just select it with the mouse.' })}</p>
-          <StudentPicker ids={ids} setIds={setIds} />
+          <WhoPicker students={data.students} groups={data.groups} ids={ids} setIds={setIds} />
           <WordPicker words={words} setWords={setWords} studentIds={ids} />
           {noUk > 0 && <p className="t-neg">{t({ uk: `Допиши переклад (${wordsN(noUk, 'uk')} без перекладу).`, ru: `Допиши перевод (${wordsN(noUk, 'ru')} без перевода).`, en: `Add the translation (${wordsN(noUk, 'en')} without translation).` })}</p>}
           <div className="t-form__actions">
@@ -125,13 +114,13 @@ function SendBox({ plan, onClose }: { plan: Plan; onClose: () => void }) {
         <><p className="t-pos">{t({ uk: 'Готово! Урок з’явився в кабінеті учнів як домашка.', ru: 'Готово! Урок появился в кабинете учеников как домашка.', en: 'Done! The lesson is now in the students’ accounts as homework.' })}</p><button className="mu-btn t-btn-sm" onClick={onClose}>{t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' })}</button></>
       ) : (
         <>
-          <StudentPicker ids={ids} setIds={setIds} />
+          <WhoPicker students={data.students} groups={data.groups} ids={ids} setIds={setIds} />
           {words.length > 0 && (
             <label className="le-check"><input type="checkbox" checked={withWords} onChange={(e) => setWithWords(e.target.checked)} />{t({ uk: 'Додати слова уроку в словник учня', ru: 'Добавить слова урока в словарь ученика', en: 'Add the lesson words to the student’s dictionary' })} ({chosen.length})</label>
           )}
           {withWords && words.length > 0 && <WordPicker words={words} setWords={setWords} studentIds={ids} />}
           <div className="t-form">
-            <label>{t({ uk: 'Здати до', ru: 'Сдать до', en: 'Due' })}<input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /></label>
+            <div className="t-form__wide"><WhenPicker value={due} onChange={setDue} /></div>
             <div className="t-form__actions">
               <button className="mu-btn t-btn-sm" onClick={onClose}>{t({ uk: 'Скасувати', ru: 'Отмена', en: 'Cancel' })}</button>
               <button className="mu-btn mu-btn--lime" disabled={!ids.length} onClick={send}>{t({ uk: 'Відправити', ru: 'Отправить', en: 'Send' })}{ids.length > 1 ? ` (${ids.length})` : ''}</button>
