@@ -78,9 +78,6 @@ export default function StudentCard({ id }: { id: string }) {
         </div>
         <Link href={`/teacher/students/${s.id}/lesson`} className="mu-btn mu-btn--lime t-btn-sm t-hero__board"><Icon id="d-phone" />{tt({ uk: 'Почати урок', ru: 'Начать урок', en: 'Start lesson' })}</Link>
         <Link href={`/teacher/students/${s.id}/board`} className="mu-btn t-btn-sm t-hero__board"><Icon id="e-board" />{tt({ uk: 'Дошка', ru: 'Доска', en: 'Board' })}</Link>
-        <TelegramButton who="parent" id={s.id} name={s.name} lang={(s.trLang ?? (tt.lang as ML))} />
-        <TelegramButton who="student" id={s.id} name={s.name} lang={(s.trLang ?? (tt.lang as ML))} />
-        <button type="button" className="mu-btn t-btn-sm t-hero__edit t-private" onClick={() => { setTab('profile'); setTimeout(() => document.querySelector('.t-tabs')?.scrollIntoView({ behavior: 'smooth' }), 50); }}><Icon id="e-pencil" />{tt({ uk: 'Змінити дані', ru: 'Изменить данные', en: 'Edit details' })}</button>
         <div className={`t-hero__bal t-private ${b < 0 ? (s.payMode === 'post' || s.payMode === 'once' ? 't-warn' : 't-neg') : ''}`}>
           <small>{b < 0 ? (s.payMode === 'once' ? tt({ uk: 'Оплата перед уроком', ru: 'Оплата перед уроком', en: 'Pay before the lesson' }) : s.payMode === 'post' ? tt({ uk: 'До оплати', ru: 'К оплате', en: 'To pay' }) : tt({ uk: 'Борг', ru: 'Долг', en: 'Owes' })) : tt({ uk: 'Баланс', ru: 'Баланс', en: 'Balance' })}</small><b>{fmtMoney(Math.abs(b), tt.lang)}</b>
         </div>
@@ -99,8 +96,6 @@ export default function StudentCard({ id }: { id: string }) {
         <AccessCard id={s.id} />
       )}
 
-      <StudentStats id={s.id} />
-
       <div className="t-tabs" role="tablist">
         {TABS.map((x) => (
           <button key={x.id} role="tab" aria-selected={tab === x.id} className={`t-tab ${tab === x.id ? 'is-on' : ''} ${PRIV_TABS.includes(x.id) ? 't-private' : ''}`} onClick={() => setTab(x.id)}>
@@ -111,6 +106,7 @@ export default function StudentCard({ id }: { id: string }) {
 
       {tab === 'overview' && (
         <div className="t-overview">
+          <StudentStats id={s.id} />
           <StudentDossier s={s} />
       {(s.song || s.about || s.selfSong || s.selfAbout) && (
             <div className="t-card t-about t-private">
@@ -1212,7 +1208,8 @@ function AccessCard({ id }: { id: string }) {
   return allDone ? (
     <details className="t-card t-access t-private">
       <summary><i className="t-check" />{t({ uk: `${s.name}: вхід і бот підключені`, ru: `${s.name}: вход и бот подключены`, en: `${s.name}: login and bot connected` })} <span className="t-muted">{t({ uk: '(показати)', ru: '(показать)', en: '(show)' })}</span></summary>
-      {body}{other}
+      {body}
+      <div className="t-access__tg"><TelegramButton who="parent" id={s.id} name={s.name} lang={lang} /><TelegramButton who="student" id={s.id} name={s.name} lang={lang} /></div>
     </details>
   ) : (
     <div className="t-card t-access t-private">

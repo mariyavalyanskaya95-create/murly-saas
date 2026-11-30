@@ -10,13 +10,12 @@ import { LangSwitch, useT } from '../LangProvider';
 import type { T } from '@/lib/i18n';
 import Kit from '@/components/Kit';
 import { FeedbackButton, TrialPill } from './Growth';
-import Tour, { startTour } from '../Tour';
+import Tour from '../Tour';
 import { TEACHER_TOUR } from '@/lib/tours';
 
 const NAV: { href: string; icon: string; label: T; short?: T; priv?: boolean }[] = [
   { href: '/teacher', icon: 'e-cal', label: { uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' }, priv: true },
   { href: '/teacher/students', icon: 'd-kid', label: { uk: 'Учні', ru: 'Ученики', en: 'Students' } },
-  { href: '/teacher/groups', icon: 'd-team', label: { uk: 'Групи', ru: 'Группы', en: 'Groups' } },
   { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Перевірити домашку', ru: 'Проверить домашку', en: 'Check homework' }, short: { uk: 'Перевірка', ru: 'Проверка', en: 'Review' } },
   { href: '/teacher/lessons', icon: 'e-book', label: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' } },
   { href: '/teacher/schedule', icon: 'd-clock', label: { uk: 'Розклад', ru: 'Расписание', en: 'Schedule' }, priv: true },
@@ -33,7 +32,7 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
   const path = usePathname();
   const router = useRouter();
   const lesson = useLessonMode();
-  const active = (href: string) => (href === '/teacher' ? path === href : path.startsWith(href));
+  const active = (href: string) => (href === '/teacher' ? path === href : path.startsWith(href) || (href === '/teacher/students' && path.startsWith('/teacher/groups')));
   const privPage = NAV.some((n) => n.priv && (n.href === '/teacher' ? path === '/teacher' : path.startsWith(n.href)));
   // у режимі уроку зі сторінок з розкладом і грошима переходимо до учнів
   useEffect(() => { if (lesson.ready && lesson.on && privPage) router.replace('/teacher/students'); }, [lesson.ready, lesson.on, privPage, router]);
@@ -64,16 +63,9 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
               </Link>
             ))}
             <div className="t-side__sep" />
-            <Link href="/teacher/team-game" className={`t-side__link t-side__extra ${active('/teacher/team-game') ? 'is-on' : ''}`}><Icon id="d-team" />{t({ uk: 'Командна гра', ru: 'Командная игра', en: 'Team game' })}</Link>
-            <Link href="/game-lessons" className="t-side__link t-side__extra"><Icon id="e-trophy" />{t({ uk: 'Уроки за іграми', ru: 'Уроки по играм', en: 'Game-based lessons' })}</Link>
-            <Link href="/activities" className="t-side__link t-side__extra"><Icon id="e-speak" />{t({ uk: 'Розмовні activities', ru: 'Разговорные activities', en: 'Speaking activities' })}</Link>
-            <Link href="/teacher/games" className={`t-side__link t-side__extra ${active('/teacher/games') ? 'is-on' : ''}`}><Icon id="d-spark" />{t({ uk: 'Конструктор ігор', ru: 'Конструктор игр', en: 'Game maker' })}</Link>
-            <Link href="/games" className="t-side__link t-side__extra"><Icon id="e-trophy" />{t({ uk: 'Ігри для учнів', ru: 'Игры для учеников', en: 'Games for students' })}</Link>
-            <Link href="/grammar" className="t-side__link t-side__extra"><Icon id="e-book" />{t({ uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' })}</Link>
-            <div className="t-side__sep" />
-            <Link href="/teacher/guide" className={`t-side__link t-side__extra ${active('/teacher/guide') ? 'is-on' : ''}`}><Icon id="c-cat" />{t({ uk: 'Чому Murly: мануал', ru: 'Почему Murly: мануал', en: 'Why Murly: guide' })}</Link>
+            <Link href="/teacher/materials" className={`t-side__link t-side__extra ${active('/teacher/materials') ? 'is-on' : ''}`}><Icon id="e-trophy" />{t({ uk: 'Матеріали та ігри', ru: 'Материалы и игры', en: 'Materials and games' })}</Link>
+            <Link href="/teacher/guide" className={`t-side__link t-side__extra ${active('/teacher/guide') ? 'is-on' : ''}`}><Icon id="d-bulb" />{t({ uk: 'Допомога', ru: 'Помощь', en: 'Help' })}</Link>
             <FeedbackButton name={name} />
-            <button type="button" className="t-side__link t-side__extra t-fb-btn" onClick={() => startTour('teacher')}><Icon id="d-bulb" />{t({ uk: 'Як користуватися', ru: 'Как пользоваться', en: 'How to use' })}</button>
           </nav>
           <main className="t-main">
             <SyncBanner />
