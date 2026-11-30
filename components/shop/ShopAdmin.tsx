@@ -36,7 +36,7 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
         ))}</tbody>
       </table>
       <h2>Перегляд матеріалів</h2>
-      <ul>{Object.values(DOCS).map((d) => <li key={d.id}><Link href={`/print/${d.id}`} target="_blank">{d.title.uk}</Link></li>)}</ul>
+      <ul>{Object.values(DOCS).map((d) => <li key={d.id}>{d.title.uk} · <Link href={`/print/${d.id}?lang=uk`} target="_blank">УКР</Link> · <Link href={`/print/${d.id}?lang=ru`} target="_blank">РУС</Link></li>)}</ul>
     </div>
   );
 }

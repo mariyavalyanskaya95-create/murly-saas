@@ -2,7 +2,7 @@
 import type { Block, L2, PrintDoc } from '@/lib/printables/types';
 import PrintButton from './PrintButton';
 
-export default function PrintView({ doc, lang }: { doc: PrintDoc; lang: 'uk' | 'ru' }) {
+export default function PrintView({ doc, lang, base }: { doc: PrintDoc; lang: 'uk' | 'ru'; base?: string }) {
   const s = (x: L2 | string) => (typeof x === 'string' ? x : x[lang] || x.uk);
   const answers = doc.blocks.filter((b): b is Extract<Block, { answers: unknown }> => 'answers' in b);
   const body = doc.blocks.filter((b) => !('answers' in b));
@@ -30,6 +30,12 @@ export default function PrintView({ doc, lang }: { doc: PrintDoc; lang: 'uk' | '
     <div className="pv">
       <div className="pv-bar no-print">
         <span>{lang === 'ru' ? 'Нажми «Печать», в окне печати можно выбрать «Сохранить как PDF».' : 'Натисни «Друк», у вікні друку можна обрати «Зберегти як PDF».'}</span>
+        {base && (
+          <span className="pv-lang">
+            <a href={`${base}uk`} className={lang === 'uk' ? 'on' : ''}>УКР</a>
+            <a href={`${base}ru`} className={lang === 'ru' ? 'on' : ''}>РУС</a>
+          </span>
+        )}
         <PrintButton label={lang === 'ru' ? 'Печать или PDF' : 'Друк або PDF'} />
       </div>
       <article className="pv-page">
