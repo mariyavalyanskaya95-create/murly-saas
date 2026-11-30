@@ -19,7 +19,8 @@ const META = {
 export function generateMetadata(): Metadata {
   const m = META[getLang()];
   const path = headers().get('x-path') || '/';
-  const priv = PRIVATE_PREFIXES.some((x) => path.startsWith(x.replace(/\/$/, '')));
+  // '/p/' не повинно ловити /play, /pricing, /practice: порівнюємо цілий сегмент шляху
+  const priv = PRIVATE_PREFIXES.some((x) => { const b = x.replace(/\/$/, ''); return path === b || path.startsWith(`${b}/`) || path.startsWith(`${b}?`); });
   return {
     metadataBase: new URL(SITE_URL),
     title: m.title,
