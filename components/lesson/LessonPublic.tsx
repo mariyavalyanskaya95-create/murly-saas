@@ -72,7 +72,7 @@ export default function LessonPublic({ plan, isTeacher, signedIn }: { plan: Plan
       ) : (
         <div className={`lp-body ${teacherView ? 'is-teacher' : ''}`}>
           {teacherView && <div className="lp-banner"><Icon id="d-team" />{t({ uk: 'Версія вчителя: нотатки до етапів і правильні відповіді вже вписані.', ru: 'Версия учителя: заметки к этапам и правильные ответы уже вписаны.', en: 'Teacher’s version: stage notes and the correct answers are filled in.' })}</div>}
-          <LessonView key={ver} plan={plan} teacher={teacherView} answerKey={teacherView} xpScope={teacherView ? undefined : `lesson:${plan.id}`} />
+          <LessonView key={ver} subTitle plan={plan} teacher={teacherView} answerKey={teacherView} xpScope={teacherView ? undefined : `lesson:${plan.id}`} />
         </div>
       )}
       {!teacherView && <XpHud persist={signedIn} />}

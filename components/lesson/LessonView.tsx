@@ -48,7 +48,8 @@ function VocabBlock({ b, onWord }: { b: Extract<Block, { type: 'vocab' }>; onWor
   );
 }
 
-export default function LessonView({ plan, interactive = true, initialAnswers, onSubmit, submitLabel, overrides, teacher = false, slides = false, onExit, onWord, answerKey: showKey = false , xpScope}: {
+export default function LessonView({ plan, interactive = true, initialAnswers, onSubmit, submitLabel, overrides, teacher = false, slides = false, onExit, onWord, answerKey: showKey = false , xpScope, subTitle = false}: {
+  subTitle?: boolean; // заголовок уроку як h2, коли H1 уже є на сторінці
   plan: Pick<Plan, 'title' | 'blocks'> & Partial<Plan>;
   interactive?: boolean;
   initialAnswers?: Answers;
@@ -168,7 +169,7 @@ export default function LessonView({ plan, interactive = true, initialAnswers, o
 
   return (
     <article className="ls">
-      {plan.title && <h2 className="ls-title">{plan.title}</h2>}
+      {plan.title && (subTitle ? <h2 className="ls-title">{plan.title}</h2> : <h1 className="ls-title">{plan.title}</h1>)}
       {(plan.level || plan.topic) && <div className="ls-meta">{[plan.level, plan.topic, ...(plan.focus ?? [])].filter(Boolean).join(' · ')}</div>}
       {plan.aims && (
         <div className="ls-aims"><b>{t({ uk: 'На цьому уроці', ru: 'На этом уроке', en: 'In this lesson' })}</b><ul>{plan.aims.split('\n').filter((x) => x.trim()).map((a, i) => <li key={i}>{a}</li>)}</ul></div>
