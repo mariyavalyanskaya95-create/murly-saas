@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { fitMeta } from '@/lib/seo-text';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { alt } from '@/lib/seo';
@@ -10,7 +11,7 @@ import { BOOKS, bookById } from '@/lib/books';
 
 export function generateStaticParams() { return BOOKS.map((b) => ({ id: b.id })); }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+function rawMetadata({ params }: { params: { id: string } }): Metadata {
   const b = bookById(params.id); const t = tr();
   if (!b) return {};
   return {
@@ -43,4 +44,8 @@ export default function BookPage({ params }: { params: { id: string } }) {
       <SiteFooter />
     </>
   );
+}
+
+export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+  return fitMeta(await rawMetadata(...a));
 }
