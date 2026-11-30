@@ -40,10 +40,8 @@ export default async function StudentPage() {
   }
 
   return (
-    <>
-      <StudentHome enrollments={enrollments} name={first} />
-      {(enrollments.some((x) => x.nmt) || track === 'nmt') && <div className="t-page" style={{ paddingTop: 0 }}><MockResults all={MOCKS.map((m) => m.id)} /></div>}
-      <div className="t-page" style={{ paddingTop: 0 }}><ProfileCard /></div>
-    </>
+    <StudentHome enrollments={enrollments} name={first} top={(enrollments.some((x) => x.nmt) || track === 'nmt') ? <MockResults all={MOCKS.map((m) => m.id)} /> : null}>
+      <ProfileCard />
+    </StudentHome>
   );
 }
