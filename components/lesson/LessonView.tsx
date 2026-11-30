@@ -168,7 +168,7 @@ export default function LessonView({ plan, interactive = true, initialAnswers, o
 
   return (
     <article className="ls">
-      {plan.title && <h1 className="ls-title">{plan.title}</h1>}
+      {plan.title && <h2 className="ls-title">{plan.title}</h2>}
       {(plan.level || plan.topic) && <div className="ls-meta">{[plan.level, plan.topic, ...(plan.focus ?? [])].filter(Boolean).join(' · ')}</div>}
       {plan.aims && (
         <div className="ls-aims"><b>{t({ uk: 'На цьому уроці', ru: 'На этом уроке', en: 'In this lesson' })}</b><ul>{plan.aims.split('\n').filter((x) => x.trim()).map((a, i) => <li key={i}>{a}</li>)}</ul></div>
