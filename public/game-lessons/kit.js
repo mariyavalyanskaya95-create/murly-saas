@@ -396,7 +396,7 @@
       };
     });
   }
-  const dueDefault = () => { const d = new Date(); d.setDate(d.getDate() + 2); d.setHours(20, 0, 0, 0); const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const dueDefault = (n = 3) => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(20, 0, 0, 0); const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
   const hwCount = (id) => (HW[id] || []).reduce((n, b) => n + String(b.text || '').split('\n').filter((x) => x.trim()).length, 0);
   function hwModal(preset) {
     if (!D || D.local) { toastMk(T('Задати домашку можна на murly.com.ua, коли ви увійшли як учитель.', 'Задать домашку можно на murly.com.ua, когда вы вошли как учитель.')); return; }
@@ -406,12 +406,19 @@
       <label>${T('Учень', 'Ученик')}</label>${studentSelect()}
       <label>${T('Що задати', 'Что задать')}</label>
       ${ids.map((k) => { const s = info(k); return `<label class="mk-ch"><input type="checkbox" value="${k}"${pre.has(k) ? ' checked' : ''}><span>${esc(s.n)}. ${esc(s.title)} <small>· ${hwCount(k)} ${T('завд.', 'зад.')}</small></span></label>`; }).join('')}
-      <label>${T('Здати до', 'Сдать до')}</label><input type="datetime-local" value="${dueDefault()}">
+      <label>${T('Здати до', 'Сдать до')}</label>
+      <div class="mk-due">${[[1, T('Завтра', 'Завтра')], [3, T('Через 3 дні', 'Через 3 дня')], [7, T('Через тиждень', 'Через неделю')]].map(([d, l]) => `<button type="button" data-due="${d}"${d === 3 ? ' class="on"' : ''}>${l}</button>`).join('')}<button type="button" data-due="x">${T('Інша дата', 'Другая дата')}</button></div>
+      <input type="datetime-local" value="${dueDefault(3)}" hidden>
       <label class="mk-ch"><input type="checkbox" data-parent><span>${T('Повідомити батьків у Telegram', 'Сообщить родителям в Telegram')}</span></label>
       <small>${T('Учень отримає завдання в кабінеті з автоперевіркою, а в описі буде посилання на урок.', 'Ученик получит задания в кабинете с автопроверкой, а в описании будет ссылка на урок.')}</small>
       <div class="mk-msg" role="status"></div>
       <div class="mk-row"><button type="button" data-close>${T('Скасувати', 'Отмена')}</button><button type="button" class="go">${T('Задати', 'Задать')}</button></div>`, (m) => {
       const msg = m.querySelector('.mk-msg');
+      const dueIn = m.querySelector('input[type=datetime-local]');
+      m.querySelectorAll('[data-due]').forEach((b) => { b.onclick = () => {
+        m.querySelectorAll('[data-due]').forEach((x) => x.classList.toggle('on', x === b));
+        if (b.dataset.due === 'x') { dueIn.hidden = false; dueIn.focus(); } else { dueIn.hidden = true; dueIn.value = dueDefault(Number(b.dataset.due)); }
+      }; });
       m.querySelector('.go').onclick = async () => {
         const sid = m.querySelector('[data-mk-student]').value;
         const pick = [...m.querySelectorAll('input[type=checkbox][value]')].filter((x) => x.checked).map((x) => x.value);
