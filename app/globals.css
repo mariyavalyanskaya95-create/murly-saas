@@ -5212,3 +5212,21 @@ textarea.t-parent__url { width: 300px; font: inherit; font-size: 13px; }
 .il-teagrid img { width: 64px; height: 64px; object-fit: contain; }
 .il-teagrid b { font-size: 13px; }
 @media (max-width: 520px) { .il-teagrid { grid-template-columns: repeat(2, 1fr); } }
+
+/* кабінет: простий блок «як підключити учня» */
+.t-access h2 { margin-bottom: 6px; }
+.t-access > summary { cursor: pointer; font-weight: 800; display: flex; gap: 8px; align-items: center; list-style: none; }
+.t-steps { list-style: none; counter-reset: st; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.t-steps > li { counter-increment: st; position: relative; padding: 12px 14px 12px 52px; border: 2px solid #1A1A1A; border-radius: 16px; background: #fff; display: grid; gap: 6px; justify-items: start; }
+.t-steps > li::before { content: counter(st); position: absolute; left: 12px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: #D7F36B; border: 2px solid #1A1A1A; display: grid; place-items: center; font-weight: 900; }
+.t-steps > li.is-done { background: #F3FBF5; }
+.t-steps > li.is-done::before { background: #9BE0B0; }
+.t-steps p { margin: 0; }
+.t-step__head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 16px; }
+.t-step__ok { display: inline-flex; align-items: center; gap: 4px; padding: 1px 10px; border-radius: 99px; background: #DFF5E6; font-size: 13px; font-weight: 800; color: #1E7A45; }
+.t-step__small { font-size: 13px; color: #55606E; }
+.t-check { display: inline-block; width: 7px; height: 12px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -2px); margin-right: 2px; }
+.t-access__other { margin-top: 10px; font-size: 14px; }
+.t-access__other > summary { cursor: pointer; color: #55606E; }
+.t-access__other .t-card { margin-top: 8px; }
+.t-lesson-note { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; padding: 10px 14px; border: 2px solid #1A1A1A; border-radius: 14px; background: #FFF6D0; font-weight: 600; }
