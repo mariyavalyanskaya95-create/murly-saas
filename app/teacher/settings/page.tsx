@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Settings, useTeacher } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
@@ -32,15 +31,6 @@ export default function SettingsPage() {
       <div className="t-head"><div><p className="t-eyebrow">{t({ uk: 'Налаштування', ru: 'Настройки', en: 'Settings' })}</p><h1>{t({ uk: 'Твій кабінет', ru: 'Твой кабинет', en: 'Your dashboard' })}</h1></div></div>
       <ProfileCard />
       <TelegramCard />
-      <div className="t-card t-mobile-only">
-        <h2>{t({ uk: 'Матеріали', ru: 'Материалы', en: 'Materials' })}</h2>
-        <div className="t-head__actions">
-          <Link href="/teacher/games" className="mu-btn mu-btn--lime t-btn-sm">{t({ uk: 'Мої ігри', ru: 'Мои игры', en: 'My games' })}</Link>
-          <Link href="/irregular-verbs/games" className="mu-btn t-btn-sm">{t({ uk: 'Ігри', ru: 'Игры', en: 'Games' })}</Link>
-          <Link href="/irregular-verbs" className="mu-btn t-btn-sm">{t({ uk: 'Дієслова', ru: 'Глаголы', en: 'Verbs' })}</Link>
-          <Link href="/grammar" className="mu-btn t-btn-sm">{t({ uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' })}</Link>
-        </div>
-      </div>
       <form className="t-card" onSubmit={(e) => { e.preventDefault(); if (validLink) { saveSettings({ ...f, link: f.link.trim(), name: f.name.trim(), payInfo: (f.payInfo ?? '').trim() }); setSaved(true); } }}>
         <h2>{t({ uk: 'Як до тебе звертатися', ru: 'Как к тебе обращаться', en: 'What should we call you' })}</h2>
         <div className="t-form">
@@ -48,11 +38,11 @@ export default function SettingsPage() {
         </div>
 
         <h2>{t({ uk: 'Твій часовий пояс', ru: 'Твой часовой пояс', en: 'Your time zone' })}</h2>
-        <p className="t-muted">{t({ uk: 'У цьому часі бот надсилає тобі розклад і ранкові нагадування. Учням пояс задаєш у картці учня.', ru: 'В этом времени бот присылает тебе расписание и утренние напоминания. Ученикам пояс задаёшь в карточке ученика.', en: 'The bot sends you the schedule and morning reminders in this time. Set each student’s zone on their card.' })}</p>
+        <p className="t-muted">{t({ uk: 'У цьому часі бот пише тобі.', ru: 'В этом времени бот пишет тебе.', en: 'The bot writes to you in this time.' })}</p>
         <div className="t-form" style={{ marginBottom: 14 }}><label className="t-form__wide">{t({ uk: 'Країна / пояс', ru: 'Страна / пояс', en: 'Country / zone' })}<TzSelect value={f.tz} onChange={(tz) => { setF({ ...f, tz }); setSaved(false); }} /></label></div>
 
         <h2>{t({ uk: 'Реквізити для оплати', ru: 'Реквизиты для оплаты', en: 'Payment details' })}</h2>
-        <p className="t-muted">{t({ uk: 'Учні й батьки побачать їх у боті в розділі «Оплата» разом із сумою до сплати. Можна вказати номер карти, IBAN або посилання на банку.', ru: 'Ученики и родители увидят их в боте в разделе «Оплата» вместе с суммой к оплате. Можно указать номер карты, IBAN или ссылку на банку.', en: 'Students and parents will see this in the bot under “Payments” together with the amount due. A card number, IBAN or a payment link.' })}</p>
+        <p className="t-muted">{t({ uk: 'Учні й батьки побачать їх у боті поруч із сумою.', ru: 'Ученики и родители увидят их в боте рядом с суммой.', en: 'Students and parents see this in the bot next to the amount.' })}</p>
         <div className="t-form" style={{ marginBottom: 14 }}><label className="t-form__wide">{t({ uk: 'Карта або посилання', ru: 'Карта или ссылка', en: 'Card or link' })}
           <textarea rows={2} maxLength={300} value={f.payInfo ?? ''} onChange={(e) => { setF({ ...f, payInfo: e.target.value }); setSaved(false); }} placeholder={t({ uk: 'Напр. Monobank 0000 0000 0000 0000, Марія', ru: 'Напр. Monobank 0000 0000 0000 0000, Мария', en: 'e.g. card 0000 0000 0000 0000' })} />
         </label></div>
