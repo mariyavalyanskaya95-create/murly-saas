@@ -77,6 +77,7 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
           </nav>
           <main className="t-main">
             <SyncBanner />
+            {lesson.on && <div className="t-lesson-note" role="status">{t({ uk: 'Увімкнено режим уроку: ціни, оплати, розклад і доступи учнів сховані, щоб учень не побачив їх на екрані.', ru: 'Включён режим урока: цены, оплаты, расписание и доступы учеников скрыты, чтобы ученик не увидел их на экране.', en: 'Lesson mode is on: prices, payments, the schedule and student access are hidden so the student does not see them on screen.' })}<button type="button" className="mu-btn t-btn-sm" onClick={lesson.toggle}>{t({ uk: 'Вимкнути', ru: 'Выключить', en: 'Turn off' })}</button></div>}
             {lesson.on && privPage ? null : children}
           </main>
         </div>

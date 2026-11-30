@@ -96,10 +96,7 @@ export default function StudentCard({ id }: { id: string }) {
           </div>
         </div>
       ) : (
-        <>
-          {!s.joined && <InviteBox id={s.id} />}
-          {!s.joined && !s.loginPin && <LoginBox id={s.id} />}
-        </>
+        <AccessCard id={s.id} />
       )}
 
       <StudentStats id={s.id} />
@@ -138,13 +135,6 @@ export default function StudentCard({ id }: { id: string }) {
               </div>
             ) : null;
           })()}
-          {(s.joined || s.loginPin) && (
-            <details className="t-card t-more">
-              <summary>{tt({ uk: 'Код і доступ учня', ru: 'Код и доступ ученика', en: 'Student code and access' })}</summary>
-              {s.joined && <p className="t-pos">{tt({ uk: 'Учень уже підключений до Murly.', ru: 'Ученик уже подключён к Murly.', en: 'The student is already connected to Murly.' })}</p>}
-              <LoginBox id={s.id} />
-            </details>
-          )}
           {!s.adult && <CoinsBox studentId={s.id} joined={s.joined} />}
           {s.joined && s.nmt && <MockResults student={s.id} all={MOCKS.map((m) => m.id)} />}
           {!s.song && !s.about && !s.selfSong && !s.selfAbout && !data.notes.some((n) => n.studentId === s.id) && s.adult && !s.joined && <p className="t-muted">{tt({ uk: 'Тут з’являться останній урок і нотатки про учня.', ru: 'Здесь появятся последний урок и заметки об ученике.', en: 'The last lesson and notes about the student will appear here.' })}</p>}
@@ -569,7 +559,7 @@ function PayTab({ id }: { id: string }) {
             <button className="mu-btn mu-btn--lime" type="submit">{t({ uk: 'Записати', ru: 'Записать', en: 'Record' })}</button>
           </div>
         </form>
-        {(() => { const n = Number(amount); const pu = n > 0 ? paidUntil(data, id, n) : null; return pu ? <p className="t-pay-until">{pu.until ? t({ uk: `Після цієї оплати: оплачено до ${fmtDate(pu.until, t.lang)} (${pu.n} зан. за розкладом)`, ru: `После этой оплаты: оплачено до ${fmtDate(pu.until, t.lang)} (${pu.n} зан. по расписанию)`, en: `After this payment: paid until ${fmtDate(pu.until, t.lang)} (${pu.n} scheduled lessons)` }) : ''}{pu.more > 0 ? (pu.until ? t({ uk: ` Ще ${pu.more} зан. понад розклад.`, ru: ` Ещё ${pu.more} зан. сверх расписания.`, en: ` Plus ${pu.more} more lessons beyond the schedule.` }) : t({ uk: `Вистачить на ${pu.more} зан. Додай уроки в розклад, і тут з’явиться дата «оплачено до».`, ru: `Хватит на ${pu.more} зан. Добавь уроки в расписание, и здесь появится дата «оплачено до».`, en: `Enough for ${pu.more} lessons. Add lessons to the schedule to see the paid-until date.` })) : ''}</p> : null; })()}
+        {(() => { const n = Number(amount); const pu = n > 0 ? paidUntil(data, id, n) : null; const k = s.price ? Math.floor(n / s.price) : 0; const adv = pu ? pu.n + pu.more - k : 0; return pu ? <p className="t-pay-until">{k > 0 ? t({ uk: `${fmtMoney(n, t.lang)} = ${k} зан. `, ru: `${fmtMoney(n, t.lang)} = ${k} зан. `, en: `${fmtMoney(n, t.lang)} = ${k} ${k === 1 ? 'lesson' : 'lessons'}. ` }) : ''}{pu.until ? (adv > 0 ? t({ uk: `Разом з авансом (${adv} зан.) буде оплачено ${pu.n} зан. наперед, до ${fmtDate(pu.until, t.lang)}.`, ru: `Вместе с авансом (${adv} зан.) будет оплачено ${pu.n} зан. вперёд, до ${fmtDate(pu.until, t.lang)}.`, en: `With the advance (${adv}), ${pu.n} lessons will be paid ahead, until ${fmtDate(pu.until, t.lang)}.` }) : t({ uk: `Оплачено до ${fmtDate(pu.until, t.lang)}.`, ru: `Оплачено до ${fmtDate(pu.until, t.lang)}.`, en: `Paid until ${fmtDate(pu.until, t.lang)}.` })) : ''}{pu.more > 0 ? (pu.until ? t({ uk: ` Ще ${pu.more} зан. понад розклад.`, ru: ` Ещё ${pu.more} зан. сверх расписания.`, en: ` Plus ${pu.more} more lessons beyond the schedule.` }) : t({ uk: `Вистачить на ${pu.more} зан. Додай уроки в розклад, і тут з’явиться дата «оплачено до».`, ru: `Хватит на ${pu.more} зан. Добавь уроки в расписание, и здесь появится дата «оплачено до».`, en: `Enough for ${pu.more} lessons. Add lessons to the schedule to see the paid-until date.` })) : ''}</p> : null; })()}
         <p className="t-muted">{t({ uk: 'Оплати мінус проведені заняття.', ru: 'Оплаты минус проведённые занятия.', en: 'Payments minus lessons held.' })}</p>
       </div>
       <label className="t-card t-remind">
@@ -1130,6 +1120,107 @@ const studentMsg = (l: ML, url: string) => pickL(l, {
   ru: `Подключи бота Murly в Telegram, он:\n• напомнит об уроке\n• пришлёт новую домашку\n• покажет твои монетки и успехи\n\nНажми на ссылку и «Start»:\n${url}`,
   en: `Connect the Murly bot in Telegram. It will:\n• remind you about lessons\n• send new homework\n• show your coins and progress\n\nTap the link and press Start:\n${url}`,
 });
+
+const loginMsg = (l: ML, url: string, phone: string, pin: string) => pickL(l, {
+  uk: `Привіт! Це вхід у твій кабінет Murly з англійської.
+
+1. Відкрий посилання: ${url}
+2. Введи номер: ${phone}
+3. Введи PIN: ${pin}
+
+Пошта й пароль не потрібні. Там твоя домашка, слова й ігри.`,
+  ru: `Привет! Это вход в твой кабинет Murly по английскому.
+
+1. Открой ссылку: ${url}
+2. Введи номер: ${phone}
+3. Введи PIN: ${pin}
+
+Почта и пароль не нужны. Там твоя домашка, слова и игры.`,
+  en: `Hi! Here is how to open your Murly English account.
+
+1. Open the link: ${url}
+2. Enter the number: ${phone}
+3. Enter the PIN: ${pin}
+
+No email or password needed. Your homework, words and games are there.`,
+});
+
+// Один зрозумілий блок «як підключити учня»: вхід по номеру і PIN, бот для батьків, бот для учня.
+// Кожен крок: одна кнопка, яка копіює готове повідомлення. Коли все підключено, блок згортається.
+function AccessCard({ id }: { id: string }) {
+  const t = useT();
+  const { data, mode, setLogin } = useTeacher();
+  const s = data.students.find((x) => x.id === id)!;
+  const lang = (s.trLang ?? (t.lang as ML)) as ML;
+  const [tg, setTg] = useState<{ ready?: boolean; student?: { linked: boolean; link: string }; parent?: { linked: boolean; link: string } } | null>(null);
+  const [copied, setCopied] = useState('');
+  const [phone, setPhone] = useState(s.loginPhone ? `+${s.loginPhone}` : (s.contact && /\d{9,}/.test(s.contact.replace(/\D/g, '')) ? s.contact : '') || (s.parent && /\d{9,}/.test(s.parent.replace(/\D/g, '')) ? s.parent : ''));
+  const [pin] = useState(s.loginPin ?? randomPin());
+  const [busy, setBusy] = useState(false); const [err, setErr] = useState(''); const [edit, setEdit] = useState(false); const [showPin, setShowPin] = useState(false);
+  useEffect(() => { fetch(`/api/tg-links?student=${id}&lang=${lang}`).then((r) => r.json()).then(setTg).catch(() => setTg({ ready: false })); }, [id, lang]);
+  if (mode !== 'cloud') return null;
+  const url = typeof window !== 'undefined' ? `${window.location.origin}/login` : 'https://murly.com.ua/login';
+  const copy = async (key: string, text: string) => { try { await navigator.clipboard.writeText(text); } catch { window.prompt('', text); } setCopied(key); window.setTimeout(() => setCopied(''), 2500); };
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault(); setBusy(true); setErr('');
+    const r = await setLogin(id, phone, s.loginPin && !edit ? s.loginPin : pin); setBusy(false);
+    if (r.ok) { setEdit(false); return; }
+    setErr(r.error === 'bad_phone' ? t({ uk: 'Перевір номер телефону.', ru: 'Проверь номер телефона.', en: 'Check the phone number.' })
+      : r.error === 'pin_taken' ? t({ uk: 'На цьому номері вже є учень з таким PIN. Спробуй ще раз.', ru: 'На этом номере уже есть ученик с таким PIN. Попробуй ещё раз.', en: 'Another student on this number has this PIN. Try again.' })
+      : t({ uk: 'Не вдалося зберегти. Спробуй ще раз.', ru: 'Не удалось сохранить. Попробуй ещё раз.', en: 'Could not save. Please try again.' }));
+  };
+  const hasLogin = !!(s.loginPhone && s.loginPin);
+  const loginDone = s.joined || hasLogin;
+  const parentDone = s.adult || !!tg?.parent?.linked;
+  const allDone = loginDone && parentDone;
+  const ok = <span className="t-step__ok"><i className="t-check" />{t({ uk: 'Готово', ru: 'Готово', en: 'Done' })}</span>;
+
+  const body = (
+    <ol className="t-steps">
+      <li className={loginDone ? 'is-done' : ''}>
+        <div className="t-step__head"><b>{t({ uk: 'Вхід учня в кабінет', ru: 'Вход ученика в кабинет', en: 'Student login' })}</b>{loginDone && ok}</div>
+        {s.joined && !hasLogin ? <p className="t-muted">{t({ uk: 'Учень уже зайшов у свій кабінет.', ru: 'Ученик уже зашёл в свой кабинет.', en: 'The student has already signed in.' })}</p>
+          : hasLogin && !edit ? <>
+            <p className="t-muted">{t({ uk: 'Натисни кнопку: скопіюється готове повідомлення. Встав його учню або батькам у Telegram чи Viber. Учень відкриє посилання, введе номер і PIN і потрапить у свій кабінет.', ru: 'Нажми кнопку: скопируется готовое сообщение. Вставь его ученику или родителям в Telegram или Viber. Ученик откроет ссылку, введёт номер и PIN и попадёт в свой кабинет.', en: 'Press the button to copy a ready message. Paste it to the student or parents in Telegram or Viber. They open the link, enter the number and PIN, and they are in.' })}</p>
+            <button type="button" className="mu-btn mu-btn--lime" onClick={() => copy('login', loginMsg(lang, url, fmtPhone(s.loginPhone!), s.loginPin!))}>{copied === 'login' ? t({ uk: 'Скопійовано! Встав у месенджер', ru: 'Скопировано! Вставь в мессенджер', en: 'Copied! Paste it in a messenger' }) : t({ uk: 'Копіювати повідомлення для учня', ru: 'Копировать сообщение для ученика', en: 'Copy the message for the student' })}</button>
+            <p className="t-step__small">{t({ uk: 'Номер', ru: 'Номер', en: 'Number' })}: <b>{fmtPhone(s.loginPhone!)}</b> · PIN: <b>{showPin ? s.loginPin : '•'.repeat(s.loginPin!.length)}</b> <button type="button" className="t-link-btn" onClick={() => setShowPin((v) => !v)}>{showPin ? t({ uk: 'сховати', ru: 'скрыть', en: 'hide' }) : t({ uk: 'показати', ru: 'показать', en: 'show' })}</button> · <button type="button" className="t-link-btn" onClick={() => setEdit(true)}>{t({ uk: 'змінити номер', ru: 'изменить номер', en: 'change the number' })}</button></p>
+          </> : <>
+            <p className="t-muted">{t({ uk: 'Учень заходитиме за номером телефону і PIN-кодом, без пошти й пароля. Впиши номер учня або когось із батьків, PIN ми придумаємо самі.', ru: 'Ученик будет заходить по номеру телефона и PIN-коду, без почты и пароля. Впиши номер ученика или кого-то из родителей, PIN мы придумаем сами.', en: 'The student will log in with a phone number and a PIN, no email or password. Enter the student’s or a parent’s number, we will make the PIN.' })}</p>
+            <form className="t-login__form" onSubmit={save}>
+              <label>{t({ uk: 'Номер телефону', ru: 'Номер телефона', en: 'Phone number' })}<input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+380 67 123 45 67" required /></label>
+              <button type="submit" className="mu-btn mu-btn--lime" disabled={busy}>{busy ? '…' : t({ uk: 'Створити вхід', ru: 'Создать вход', en: 'Create the login' })}</button>
+              {edit && <button type="button" className="t-link-btn" onClick={() => setEdit(false)}>{t({ uk: 'Скасувати', ru: 'Отмена', en: 'Cancel' })}</button>}
+            </form>
+            {err && <p className="t-neg">{err}</p>}
+          </>}
+      </li>
+      {!s.adult && <li className={parentDone ? 'is-done' : ''}>
+        <div className="t-step__head"><b>{t({ uk: 'Бот для батьків у Telegram', ru: 'Бот для родителей в Telegram', en: 'Parent bot in Telegram' })}</b>{parentDone && ok}</div>
+        <p className="t-muted">{t({ uk: 'Батьки самі бачитимуть розклад, домашку й оплату, а нагадування прийдуть без тебе. Натисни кнопку і встав повідомлення батькам.', ru: 'Родители сами будут видеть расписание, домашку и оплату, а напоминания придут без тебя. Нажми кнопку и вставь сообщение родителям.', en: 'Parents will see the schedule, homework and payments, and reminders arrive on their own. Press the button and paste the message to the parents.' })}</p>
+        {tg?.ready && tg.parent ? <button type="button" className={`mu-btn ${parentDone ? '' : 'mu-btn--lime'}`} onClick={() => copy('parent', parentMsg(lang, s.name, tg.parent!.link))}>{copied === 'parent' ? t({ uk: 'Скопійовано! Встав батькам', ru: 'Скопировано! Вставь родителям', en: 'Copied! Paste it to the parents' }) : t({ uk: 'Копіювати повідомлення для батьків', ru: 'Копировать сообщение для родителей', en: 'Copy the message for the parents' })}</button>
+          : <p className="t-muted">{tg ? t({ uk: 'Бот ще не налаштований.', ru: 'Бот ещё не настроен.', en: 'The bot is not set up yet.' }) : '…'}</p>}
+      </li>}
+      <li className={tg?.student?.linked ? 'is-done' : ''}>
+        <div className="t-step__head"><b>{t({ uk: 'Бот для учня (за бажанням)', ru: 'Бот для ученика (по желанию)', en: 'Student bot (optional)' })}</b>{tg?.student?.linked && ok}</div>
+        <p className="t-muted">{t({ uk: 'Нагадує учню про урок і надсилає нову домашку.', ru: 'Напоминает ученику об уроке и присылает новую домашку.', en: 'Reminds the student about lessons and sends new homework.' })}</p>
+        {tg?.ready && tg.student && <button type="button" className="mu-btn" onClick={() => copy('student', studentMsg(lang, tg.student!.link))}>{copied === 'student' ? t({ uk: 'Скопійовано!', ru: 'Скопировано!', en: 'Copied!' }) : t({ uk: 'Копіювати повідомлення для учня', ru: 'Копировать сообщение для ученика', en: 'Copy the message for the student' })}</button>}
+      </li>
+    </ol>
+  );
+  const other = !s.joined && <details className="t-access__other"><summary>{t({ uk: 'Інший спосіб: посилання-запрошення (для тих, хто входить через пошту або Google)', ru: 'Другой способ: ссылка-приглашение (для тех, кто входит через почту или Google)', en: 'Another way: an invite link (for those who sign in with email or Google)' })}</summary><InviteBox id={id} /></details>;
+
+  return allDone ? (
+    <details className="t-card t-access t-private">
+      <summary><i className="t-check" />{t({ uk: `${s.name}: вхід і бот підключені`, ru: `${s.name}: вход и бот подключены`, en: `${s.name}: login and bot connected` })} <span className="t-muted">{t({ uk: '(показати)', ru: '(показать)', en: '(show)' })}</span></summary>
+      {body}{other}
+    </details>
+  ) : (
+    <div className="t-card t-access t-private">
+      <h2><Icon id="d-send" />{t({ uk: `Як підключити ${s.name}`, ru: `Как подключить: ${s.name}`, en: `How to connect ${s.name}` })}</h2>
+      {body}{other}
+    </div>
+  );
+}
 
 // Бот Murly для учня або батьків: копіюємо повідомлення з поясненням, що робить бот
 function TelegramButton({ who, id, name, lang }: { who: 'student' | 'parent'; id: string; name: string; lang: ML }) {
