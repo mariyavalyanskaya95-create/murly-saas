@@ -51,6 +51,7 @@ export default function StudentsPage() {
           const b = balanceOf(data, s.id);
           const n = nextLesson(s.id);
           const words = data.words.filter((w) => w.studentId === s.id).length;
+          const last = data.notes.filter((x) => x.studentId === s.id).sort((a, z) => z.at.localeCompare(a.at))[0];
           return (
             <div key={s.id} className="t-student-wrap">
             <Link href={`/teacher/students/${s.id}`} className={`t-student t-student--${s.color}`}>
@@ -64,6 +65,11 @@ export default function StudentsPage() {
                 {(() => { const bt = balanceText(s, b, t.lang); return <span className={`${bt.cls} t-private`}><Icon id="d-money" />{bt.text.charAt(0).toUpperCase() + bt.text.slice(1)}</span>; })()}
               </div>
             </Link>
+            {last && (
+              <Link href={`/teacher/students/${s.id}?tab=notes`} className="t-student__last t-private">
+                <Icon id="e-pencil" /><span><b>{fmtDate(last.at, t.lang)}:</b> {(last.text || (last.files?.[0]?.name ?? '')).slice(0, 90)}{(last.text ?? '').length > 90 ? '…' : ''}{last.images?.length ? ` · ${last.images.length} ${t({ uk: 'фото', ru: 'фото', en: 'photos' })}` : ''}</span>
+              </Link>
+            )}
             <div className="t-student__acts">
               <Link href={`/teacher/students/${s.id}/lesson`} className="mu-btn mu-btn--lime t-btn-sm"><Icon id="d-phone" />{t({ uk: 'Почати урок', ru: 'Начать урок', en: 'Start lesson' })}</Link>
             </div>
