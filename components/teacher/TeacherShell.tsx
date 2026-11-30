@@ -17,7 +17,7 @@ const NAV: { href: string; icon: string; label: T; short?: T; priv?: boolean }[]
   { href: '/teacher', icon: 'e-cal', label: { uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' }, priv: true },
   { href: '/teacher/students', icon: 'd-kid', label: { uk: 'Учні', ru: 'Ученики', en: 'Students' } },
   { href: '/teacher/groups', icon: 'd-team', label: { uk: 'Групи', ru: 'Группы', en: 'Groups' } },
-  { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Перевірка', ru: 'Проверка', en: 'Review' } },
+  { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Перевірити домашку', ru: 'Проверить домашку', en: 'Check homework' }, short: { uk: 'Перевірка', ru: 'Проверка', en: 'Review' } },
   { href: '/teacher/lessons', icon: 'e-book', label: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' } },
   { href: '/teacher/schedule', icon: 'd-clock', label: { uk: 'Розклад', ru: 'Расписание', en: 'Schedule' }, priv: true },
   { href: '/teacher/payments', icon: 'd-money', label: { uk: 'Оплати', ru: 'Оплаты', en: 'Payments' }, priv: true },
@@ -46,7 +46,7 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
           <span className="t-top__badge">{t({ uk: 'Кабінет вчителя', ru: 'Кабинет учителя', en: 'Teacher dashboard' })}</span>
           <button type="button" className={`t-lesson-btn ${lesson.on ? 'is-on' : ''}`} onClick={lesson.toggle} aria-pressed={lesson.on}
             title={t({ uk: 'Ховає ціни, оплати, розклад і нотатки, поки ти показуєш екран учню', ru: 'Скрывает цены, оплаты, расписание и заметки, пока ты показываешь экран ученику', en: 'Hides prices, payments, schedule and notes while you share your screen' })}>
-            <EyeIcon off={lesson.on} />{lesson.on ? t({ uk: 'Режим уроку: увімкнено', ru: 'Режим урока: включён', en: 'Lesson mode: on' }) : t({ uk: 'Режим уроку', ru: 'Режим урока', en: 'Lesson mode' })}
+            <EyeIcon off={lesson.on} />{lesson.on ? t({ uk: 'Режим уроку: увімкнено', ru: 'Режим урока: включён', en: 'Lesson mode: on' }) : t({ uk: 'Режим уроку: сховати ціни', ru: 'Режим урока: скрыть цены', en: 'Lesson mode: hide prices' })}
           </button>
           <TrialPill />
           <div className="t-top__user">
@@ -78,6 +78,7 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
           </nav>
           <main className="t-main">
             <SyncBanner />
+            {lesson.on && <div className="t-lesson-note" role="status">{t({ uk: 'Увімкнено режим уроку: ціни, оплати, розклад і доступи учнів сховані, щоб учень не побачив їх на екрані.', ru: 'Включён режим урока: цены, оплаты, расписание и доступы учеников скрыты, чтобы ученик не увидел их на экране.', en: 'Lesson mode is on: prices, payments, the schedule and student access are hidden so the student does not see them on screen.' })}<button type="button" className="mu-btn t-btn-sm" onClick={lesson.toggle}>{t({ uk: 'Вимкнути', ru: 'Выключить', en: 'Turn off' })}</button></div>}
             {lesson.on && privPage ? null : children}
           </main>
         </div>
