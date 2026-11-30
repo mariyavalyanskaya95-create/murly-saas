@@ -21,7 +21,7 @@ export type Student = {
   owedLessons?: number; prepaidLessons?: number; // стартовий баланс: уроки до Murly (борг / оплачено наперед)
   song?: string; songUrl?: string; about?: string; // заповнює вчитель
   profile?: StudentProfile; // нотатки вчителя: ДР, що любить, цілі
-  payMode?: 'pre' | 'post'; // pre: платить наперед пакетом, post: платить після занять
+  payMode?: 'pre' | 'post' | 'once'; // pre: наперед пакетом, post: після занять, once: разово перед кожним уроком
   nick?: string; avatar?: string; image?: string; selfSong?: string; selfSongUrl?: string; selfAbout?: string; // з профілю учня (лише для показу)
 };
 export type LessonStatus = 'planned' | 'done' | 'missed' | 'charged' | 'cancelled'; // missed: не прийшов без оплати; charged: не прийшов, оплата списана
@@ -346,7 +346,8 @@ export function useTeacher() {
 // Підпис балансу з урахуванням того, як учень платить (наперед чи після занять)
 export function balanceText(s: Student | undefined, b: number, lang: Lang): { text: string; cls: string } {
   const T = (o: { uk: string; ru: string; en: string }) => (lang === 'ru' ? o.ru : lang === 'en' ? o.en : o.uk);
-  const post = s?.payMode === 'post';
+  const post = s?.payMode === 'post'; const once = s?.payMode === 'once';
+  if (b < 0 && once) return { text: `${T({ uk: 'оплата перед уроком', ru: 'оплата перед уроком', en: 'pay before the lesson' })} ${fmtMoney(-b, lang)}`, cls: 't-warn' };
   if (b < 0) {
     const n = s?.price ? Math.round(-b / s.price) : 0;
     return post

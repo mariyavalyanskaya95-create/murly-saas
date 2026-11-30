@@ -87,7 +87,7 @@ export async function menuAnswer(kind: string, lang: Lang, links: Link[]): Promi
       const start = ((Number(k.s.prepaid_lessons) || 0) - (Number(k.s.owed_lessons) || 0)) * price;
       const b = paid - billedUnits(done) * price + start;
       const lessons = price ? Math.round(Math.abs(b) / price) : 0;
-      const post = k.s.pay_mode === 'post';
+      const post = k.s.pay_mode === 'post' || k.s.pay_mode === 'once';
       let line: string;
       if (b < 0) line = post
         ? t({ uk: `До оплати: <b>${money(-b, lang)}</b>`, ru: `К оплате: <b>${money(-b, lang)}</b>`, en: `To pay: <b>${money(-b, lang)}</b>` })

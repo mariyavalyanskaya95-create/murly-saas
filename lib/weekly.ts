@@ -8,7 +8,8 @@ import { gscLines } from './gsc';
 
 const enc = encodeURIComponent;
 // свої люди, не нові клієнти (Марія попросила не рахувати)
-const OWN = ['annakosinskaa96@gmail.com', 'xanax76829@gmail.com'];
+// тестові акаунти Марії і наші перевірки: не рахуємо в статистиці
+const OWN = ['annakosinskaa96@gmail.com', 'xanax76829@gmail.com', 'mariavalyanskaya@gmail.com'];
 
 export async function ownerChat(): Promise<string | null> {
   const r = OWNER_TEACHER_ID
@@ -41,12 +42,12 @@ export async function weeklyText(): Promise<string> {
   for (const x of students) { const v = get(String(x.teacher_id)); v.st++; if (x.user_id) v.acc++; if (Date.parse(String(x.created_at)) >= since) v.stNew++; }
   for (const l of lessonsAll) { const v = get(String(l.teacher_id)); v.ls++; if (Date.parse(String(l.start)) >= since && Date.parse(String(l.start)) <= now) v.lsWeek++; }
   for (const h of hwWeek) get(String(h.teacher_id)).hw++;
-  const lessonsWeek = lessonsAll.filter((l) => { const t = Date.parse(String(l.start)); return t >= since && t <= now; }).length;
+
 
   // нові акаунти з Clerk + імена активних учителів
   const names = new Map<string, string>();
   const fresh: { id: string; name: string; mail: string; at: number }[] = [];
-  let pupilsNew = 0; let total = 0; let clerkOk = true;
+  let pupilsNew = 0; let total = 0; let clerkOk = true; const ownIds = new Set<string>();
   try {
     const c = await clerkClient();
     const list = await c.users.getUserList({ orderBy: '-created_at', limit: 100 });
@@ -54,7 +55,7 @@ export async function weeklyText(): Promise<string> {
     for (const u of list.data) {
       const mail = (u.primaryEmailAddress?.emailAddress || u.emailAddresses?.[0]?.emailAddress || '').toLowerCase();
       const name = [u.firstName, u.lastName].filter(Boolean).join(' ') || mail.split('@')[0];
-      names.set(u.id, name);
+      names.set(u.id, name); if (OWN.includes(mail)) ownIds.add(u.id);
       if (u.createdAt < since) continue;
       if (mail.endsWith('@pupil.murly.com.ua')) { pupilsNew++; continue; }
       if (OWN.includes(mail)) continue;
@@ -75,11 +76,12 @@ export async function weeklyText(): Promise<string> {
 
   // активні вчителі тижня, крім вас
   const active = [...per.entries()]
-    .filter(([id, v]) => id !== owner && (v.lsWeek || v.stNew || v.hw))
+    .filter(([id, v]) => id !== owner && !ownIds.has(id) && (v.lsWeek || v.stNew || v.hw))
     .sort((a, b) => b[1].lsWeek - a[1].lsWeek)
     .map(([id, v]) => `• ${esc(names.get(id) || 'Учитель')}: уроков ${v.lsWeek}, новых учеников ${v.stNew}, домашек ${v.hw}`);
   const mine = owner ? per.get(owner) : undefined;
 
+  const lessonsWeek = lessonsAll.filter((l) => { const t = Date.parse(String(l.start)); return t >= since && t <= now && !ownIds.has(String(l.teacher_id)); }).length;
   const google = await gscLines().catch(() => [] as string[]);
   return [
     `📊 <b>Murly за неделю</b> (${day(from)} – ${day(new Date(now))})`,
@@ -97,7 +99,7 @@ export async function weeklyText(): Promise<string> {
     `• домашек сдано: ${hwDone}`,
     `• учились на сайте (получали XP): ${xpUsers.size}`,
     fb.length ? `• идей от учителей: ${fb.length}` : '',
-    `• аккаунтов всего: ${total}, учеников в кабинетах: ${students.length}`,
+    `• аккаунтов всего: ${total - ownIds.size}, учеников в кабинетах: ${students.filter((x) => !ownIds.has(String(x.teacher_id))).length}`,
     ...(google.length ? ['', ...google] : []),
   ].filter((x) => x !== '').join('\n');
 }
