@@ -17,13 +17,14 @@ export default function GroupsPage() {
   const groups = data.groups ?? [];
   return (
     <div className="t-page">
+      <Link href="/teacher/students" className="t-back">← {t({ uk: 'Учні', ru: 'Ученики', en: 'Students' })}</Link>
       <div className="t-head">
         <div><h1>{t({ uk: 'Групи', ru: 'Группы', en: 'Groups' })}</h1>
           </div>
         <div className="t-head__actions"><button type="button" className="mu-btn mu-btn--lime" onClick={() => setAdding(!adding)}>{adding ? t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' }) : t({ uk: '+ Нова група', ru: '+ Новая группа', en: '+ New group' })}</button></div>
       </div>
       {adding && <GroupForm onDone={() => setAdding(false)} />}
-      {!groups.length && !adding && <div className="t-card"><p className="t-empty">{t({ uk: 'Груп поки немає. Створи групу, обери учнів, і зможеш планувати заняття та задавати домашку всім разом.', ru: 'Групп пока нет. Создай группу, выбери учеников, и сможешь планировать занятия и задавать домашку всем вместе.', en: 'No groups yet. Create one, pick students, then schedule lessons and assign homework to everyone at once.' })}</p></div>}
+      {!groups.length && !adding && <div className="t-card"><p className="t-empty">{t({ uk: 'Груп поки немає.', ru: 'Групп пока нет.', en: 'No groups yet.' })}</p></div>}
       {groups.map((g) => <GroupCard key={g.id} g={g} />)}
     </div>
   );
@@ -100,14 +101,19 @@ function GroupCard({ g }: { g: Group }) {
       {mode === 'lesson' && (
         <form className="t-form" onSubmit={(e) => { e.preventDefault(); addGroupLessons(g.id, { start: new Date(f.start).toISOString(), duration: Number(f.duration) || 60, topic: f.topic.trim() || undefined }, Number(f.repeat)); setMode(null); }}>
           <label>{t({ uk: 'Дата і час', ru: 'Дата и время', en: 'Date and time' })}<input type="datetime-local" value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} required /></label>
-          <label>{t({ uk: 'Тривалість', ru: 'Длительность', en: 'Duration' })}<select value={f.duration} onChange={(e) => setF({ ...f, duration: e.target.value })}>{['45', '60', '90'].map((m) => <option key={m} value={m}>{m} {t({ uk: 'хв', ru: 'мин', en: 'min' })}</option>)}</select></label>
           <label>{t({ uk: 'Повторювати', ru: 'Повторять', en: 'Repeat' })}<select value={f.repeat} onChange={(e) => setF({ ...f, repeat: e.target.value })}>
             <option value="1">{t({ uk: 'Один раз', ru: 'Один раз', en: 'Once' })}</option>
             <option value="4">{t({ uk: 'Щотижня, 4 тижні', ru: 'Еженедельно, 4 недели', en: 'Weekly, 4 weeks' })}</option>
             <option value="8">{t({ uk: 'Щотижня, 8 тижнів', ru: 'Еженедельно, 8 недель', en: 'Weekly, 8 weeks' })}</option>
             <option value="12">{t({ uk: 'Щотижня, 12 тижнів', ru: 'Еженедельно, 12 недель', en: 'Weekly, 12 weeks' })}</option>
           </select></label>
-          <label className="t-form__wide">{t({ uk: 'Тема (необов’язково)', ru: 'Тема (необязательно)', en: 'Topic (optional)' })}<input value={f.topic} onChange={(e) => setF({ ...f, topic: e.target.value })} /></label>
+          <details className="t-form__wide t-form__more">
+            <summary>{t({ uk: 'Ще: тривалість, тема', ru: 'Ещё: длительность, тема', en: 'More: length, topic' })}</summary>
+            <div className="t-form">
+            <label>{t({ uk: 'Тривалість', ru: 'Длительность', en: 'Duration' })}<select value={f.duration} onChange={(e) => setF({ ...f, duration: e.target.value })}>{['45', '60', '90'].map((m) => <option key={m} value={m}>{m} {t({ uk: 'хв', ru: 'мин', en: 'min' })}</option>)}</select></label>
+            <label className="t-form__wide">{t({ uk: 'Тема (необов’язково)', ru: 'Тема (необязательно)', en: 'Topic (optional)' })}<input value={f.topic} onChange={(e) => setF({ ...f, topic: e.target.value })} /></label>
+            </div>
+          </details>
           <div className="t-form__actions"><button className="mu-btn mu-btn--lime" type="submit" disabled={!members.length}>{t({ uk: 'Запланувати для групи', ru: 'Запланировать для группы', en: 'Schedule for the group' })}</button></div>
         </form>
       )}
