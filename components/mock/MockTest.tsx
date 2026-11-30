@@ -6,6 +6,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
 import Kit from '@/components/Kit';
 import Poster from './Poster';
+import MockTeacherBar from './MockTeacherBar';
 import { useT } from '@/components/LangProvider';
 import Link from 'next/link';
 import { useUser } from '@clerk/nextjs';
@@ -50,6 +51,9 @@ export default function MockTest({ v }: { v: MockVariant }) {
 
   useEffect(() => {
     try { const s = JSON.parse(localStorage.getItem(store) || '{}'); if (s.ans) setAns(s.ans); if (s.exam) setExam(true); if (typeof s.cur === 'number') setCur(s.cur); } catch { /* немає сховища */ }
+    // ?q=12: відкрити тест на завданні 12 (закладка вчителя або домашка з одним Task)
+    const q = Number(new URLSearchParams(window.location.search).get('q') || 0);
+    if (q >= 1) setCur(Math.min(q - 1, v.tasks.reduce((n, x) => n + x.items.length, 0) - 1));
   }, [store]);
   useEffect(() => {
     try { localStorage.setItem(store, JSON.stringify({ ans, exam, cur })); } catch { /* немає сховища */ }
@@ -71,6 +75,8 @@ export default function MockTest({ v }: { v: MockVariant }) {
   const k = key(ti, qi);
   const item = tk.items[qi];
   const ord = ords[ti][qi];
+  const first = flat.findIndex((f) => f.ti === ti) + 1;
+  const range: [number, number] = [first, first + tk.items.length - 1];
 
   const choose = (opt: number) => {
     if (done || (!exam && ans[k] !== undefined)) return;
@@ -113,6 +119,8 @@ export default function MockTest({ v }: { v: MockVariant }) {
         <span className="mk-top__time"><Icon id="d-clock" />{String(Math.floor(sec / 60)).padStart(2, '0')}:{String(sec % 60).padStart(2, '0')}</span>
         <span>{t({ uk: 'Відповіді', ru: 'Ответы', en: 'Answered' })}: <b>{answered} / {total}</b></span>
       </div>
+
+      <MockTeacherBar v={v} cur={cur} ti={ti} range={range} onGo={go} />
 
       <nav className="mk-nav" aria-label={t({ uk: 'Завдання', ru: 'Задания', en: 'Questions' })}>
         {flat.map((f, n) => {
