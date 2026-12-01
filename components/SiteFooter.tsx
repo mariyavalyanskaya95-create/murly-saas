@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SOCIALS } from '@/lib/seo';
 import Icon from './Icon';
 import { LangSwitch } from './LangProvider';
 import { tr } from '@/lib/i18n-server';
@@ -93,6 +94,9 @@ export default function SiteFooter() {
             ))}
           </div>
         )}
+        <div className="mu-footer__social">
+          {SOCIALS.map((x) => <a key={x.name} href={x.url} target="_blank" rel="me noopener">{x.name}</a>)}
+        </div>
         <div className="mu-footer__bottom">
           <Icon id="c-cat-sleep" className="mu-ic mu-ic--sleep" />© {new Date().getFullYear()} Murly{t({ uk: ' (Мурлі)', ru: ' (Мурли)', en: '' })} · {t({ uk: 'Зроблено в Україні', ru: 'Сделано в Украине', en: 'Made in Ukraine' })}
         </div>
