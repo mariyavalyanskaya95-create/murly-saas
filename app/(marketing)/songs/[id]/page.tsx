@@ -1,3 +1,4 @@
+// Сторінка пісні: кліп, повний сенс, вирази, вправи.
 import type { Metadata } from 'next';
 import { fitMeta } from '@/lib/seo-text';
 import Link from 'next/link';
