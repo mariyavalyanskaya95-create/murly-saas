@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { SignedIn, SignedOut, UserButton } from '@clerk/nextjs';
 import Icon from './Icon';
 import NavSearch from './NavSearch';
-import { LangSwitch, useT } from './LangProvider';
+import { LangSelect, LangSwitch, useT } from './LangProvider';
 import type { T } from '@/lib/i18n';
 import Kit from '@/components/Kit';
 
@@ -91,6 +91,7 @@ export default function SiteNav() {
         <div className="mu-nav__cta">
           <NavSearch open={search} onOpen={() => { setSearch(true); setOpen(false); }} onClose={closeSearch} />
           <LangSwitch className="mu-nav__desk" />
+          <LangSelect className="mu-nav__mob" />
           <SignedOut>
             <Link href="/sign-in" className="mu-nav__login"><Icon id="c-paw" />{t({ uk: 'Увійти', ru: 'Войти', en: 'Log in' })}</Link>
             <Link href="/sign-up" className="mu-btn mu-btn--lime mu-nav__desk">

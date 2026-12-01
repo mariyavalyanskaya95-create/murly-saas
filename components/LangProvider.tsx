@@ -34,11 +34,11 @@ export function useT() {
 }
 
 // Перемикач мови: УКР / РУС / ENG
-export function LangSwitch({ className = '' }: { className?: string }) {
+function useSetLang() {
   const lang = useLang();
   const router = useRouter();
   const { user } = useUser();
-  const set = (l: Lang) => {
+  return (l: Lang) => {
     if (l === lang) return;
     setCookie(l);
     try { sessionStorage.setItem('murly:lang-sync', l); } catch { /* */ }
@@ -49,11 +49,30 @@ export function LangSwitch({ className = '' }: { className?: string }) {
     if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); router.replace(u.pathname + u.search + u.hash); }
     router.refresh();
   };
+}
+
+export function LangSwitch({ className = '' }: { className?: string }) {
+  const lang = useLang();
+  const set = useSetLang();
   return (
     <div className={`mu-lang ${className}`} role="group" aria-label="Мова / Язык / Language">
       {LANGS.map((l) => (
         <button key={l.id} type="button" lang={l.id} aria-pressed={lang === l.id} title={l.name} className={lang === l.id ? 'is-on' : ''} onClick={() => set(l.id)}>{l.short}</button>
       ))}
     </div>
+  );
+}
+
+// Компактний вибір мови для телефона: одна кнопка в шапці
+export function LangSelect({ className = '' }: { className?: string }) {
+  const lang = useLang();
+  const set = useSetLang();
+  return (
+    <label className={`mu-lang-sel ${className}`}>
+      <span>{LANGS.find((l) => l.id === lang)?.short}</span>
+      <select aria-label="Мова / Язык / Language" value={lang} onChange={(e) => set(e.target.value as Lang)}>
+        {LANGS.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+      </select>
+    </label>
   );
 }
