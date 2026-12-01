@@ -139,5 +139,6 @@ export default function SongPage({ params }: { params: { id: string } }) {
 }
 
 export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
-  return fitMeta(await rawMetadata(...a));
+  const s = songById(a[0].params.id);
+  return fitMeta(await rawMetadata(...a), { image: s ? `https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg` : undefined });
 }
