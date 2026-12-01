@@ -10,6 +10,7 @@ import { SONGS, songById } from '@/lib/songs';
 import { SongChoice, SongDeepList, SongGap, SongPhrases, SongQuiz, SongVideo, SongVocab } from '@/components/songs/SongParts';
 import { SONG_DEEP } from '@/lib/songs-deep';
 import { SONG_LESSONS } from '@/lib/songs-more';
+import { MEANING } from '@/lib/songs-gaga';
 
 export function generateStaticParams() { return SONGS.map((s) => ({ id: s.id })); }
 
@@ -31,6 +32,7 @@ export default function SongPage({ params }: { params: { id: string } }) {
   const next = SONGS[(i + 1) % SONGS.length];
   const L = SONG_LESSONS[s.id];
   const D = SONG_DEEP[s.id];
+  const M = MEANING[s.id];
   const url = `https://murly.com.ua/songs/${s.id}`;
   const ld = {
     '@context': 'https://schema.org',
@@ -64,6 +66,14 @@ export default function SongPage({ params }: { params: { id: string } }) {
           <p className="sg-about">{t(s.about)}</p>
           {L && <ul className="sg-facts">{L.facts.map((f, k) => <li key={k}>{t(f)}</li>)}</ul>}
 
+          {M && (<>
+            <h2>{t({ uk: 'Повний сенс пісні', ru: 'Полный смысл песни', en: 'The full meaning' })}</h2>
+            <div className="sg-meaning">{M.story.map((p, k) => <p key={k}>{t(p)}</p>)}</div>
+            <h3>{t({ uk: 'Що зашифровано', ru: 'Что зашифровано', en: 'Hidden meanings' })}</h3>
+            <dl className="sg-codes">{M.codes.map((c) => (<div key={c.en}><dt>{c.en}</dt><dd>{t(c.m)}</dd></div>))}</dl>
+            <p className="t-muted">{t({ uk: 'Пояснення наші, своїми словами. Сам текст пісні шукай в офіційних джерелах.', ru: 'Объяснения наши, своими словами. Сам текст песни ищи в официальных источниках.', en: 'These explanations are ours, in our own words. Find the lyrics in official sources.' })}</p>
+          </>)}
+
           {L && (<>
             <h2>{t({ uk: 'Розминка', ru: 'Разминка', en: 'Warm-up' })}</h2>
             <ol className="sg-talk">{L.warmup.map((q) => <li key={q}>{q}</li>)}</ol>
@@ -82,7 +92,7 @@ export default function SongPage({ params }: { params: { id: string } }) {
 
           {D && (<>
             <h2>{t({ uk: 'Розбір виразів', ru: 'Разбор выражений', en: 'Phrase deep-dive' })}</h2>
-            <p className="t-muted">{t({ uk: '10 виразів на тему пісні: що означають, коли їх кажуть носії, приклади й типові помилки. Додавай потрібні у свій словник.', ru: '10 выражений на тему песни: что значат, когда их говорят носители, примеры и типичные ошибки. Добавляй нужные в свой словарь.', en: '10 expressions on the song’s theme: meaning, when natives use them, examples and common mistakes. Save the ones you need.' })}</p>
+            <p className="t-muted">{t({ uk: 'Вирази на тему пісні: що означають, коли їх кажуть носії, приклади й типові помилки. Додавай потрібні у свій словник.', ru: 'Выражения на тему песни: что значат, когда их говорят носители, примеры и типичные ошибки. Добавляй нужные в свой словарь.', en: 'Expressions on the song’s theme: meaning, when natives use them, examples and common mistakes. Save the ones you need.' })}</p>
             <SongDeepList phrases={D.phrases} />
             <h2>{t({ uk: 'Цікаво знати', ru: 'Интересно знать', en: 'Good to know' })}</h2>
             <ul className="sg-facts">{D.culture.map((c, k) => <li key={k}>{t(c)}</li>)}</ul>
