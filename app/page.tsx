@@ -16,10 +16,10 @@ import { SITE_TOUR } from '@/lib/tours';
 
 export function generateMetadata(): Metadata {
   const t = tr();
-  const title = t({ uk: 'Murly: англійська для дітей, підлітків і дорослих онлайн', ru: 'Murly: английский для детей, подростков и взрослых онлайн', en: 'Murly: online English for kids, teens and adults' });
+  const title = t({ uk: 'Murly (Мурлі): англійська онлайн для дітей і дорослих', ru: 'Murly (Мурли): английский онлайн для детей и взрослых', en: 'Murly: online English for kids, teens and adults' });
   const description = t({
-    uk: 'Платформа англійської: граматика, неправильні дієслова, пробні НМТ, ігри і кабінет вчителя з розкладом і домашкою. Багато чого безкоштовно.',
-    ru: 'Платформа английского: грамматика, неправильные глаголы, пробные НМТ, игры и кабинет учителя с расписанием и домашкой. Многое бесплатно.',
+    uk: 'Мурлі (Murly), платформа англійської: граматика, неправильні дієслова, пробні НМТ, ігри і кабінет вчителя з розкладом і домашкою. Багато чого безкоштовно.',
+    ru: 'Мурли (Murly), платформа английского: грамматика, неправильные глаголы, пробные НМТ, игры и кабинет учителя с расписанием и домашкой. Многое бесплатно.',
     en: 'An English platform: grammar, irregular verbs, NMT mock tests, games and a teacher dashboard with schedule and homework. Lots of it is free.',
   });
   return {
