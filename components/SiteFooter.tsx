@@ -94,7 +94,7 @@ export default function SiteFooter() {
           </div>
         )}
         <div className="mu-footer__bottom">
-          <Icon id="c-cat-sleep" className="mu-ic mu-ic--sleep" />© {new Date().getFullYear()} Murly · {t({ uk: 'Зроблено в Україні', ru: 'Сделано в Украине', en: 'Made in Ukraine' })}
+          <Icon id="c-cat-sleep" className="mu-ic mu-ic--sleep" />© {new Date().getFullYear()} Murly{t({ uk: ' (Мурлі)', ru: ' (Мурли)', en: '' })} · {t({ uk: 'Зроблено в Україні', ru: 'Сделано в Украине', en: 'Made in Ukraine' })}
         </div>
       </div>
     </footer>
