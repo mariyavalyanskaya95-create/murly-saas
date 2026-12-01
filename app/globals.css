@@ -5382,3 +5382,5 @@ details.t-fold:not(.t-card) > summary { color: var(--mu-ink-soft); font-size: 15
 .sg-codes>div{border:2px solid var(--mu-ink);border-radius:16px;padding:10px 14px;background:#fff;box-shadow:3px 3px 0 var(--mu-ink)}
 .sg-codes dt{font-weight:800}
 .sg-codes dd{margin:2px 0 0}
+.mu-footer__social{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 0 12px;font-weight:700}
+.mu-footer__social a{text-decoration:underline;text-underline-offset:3px}

@@ -7,7 +7,7 @@ import { ruRU, ukUA } from '@clerk/localizations';
 import LangProvider from '@/components/LangProvider';
 import { getLang } from '@/lib/i18n-server';
 import { headers } from 'next/headers';
-import { alt, PRIVATE_PREFIXES, SITE_URL } from '@/lib/seo';
+import { alt, PRIVATE_PREFIXES, SITE_URL, SOCIALS } from '@/lib/seo';
 import './globals.css';
 
 const META = {
@@ -37,7 +37,7 @@ export function generateMetadata(): Metadata {
 const LD = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Murly', alternateName: ['Мурлі', 'Мурли', 'Murly English', 'murly.com.ua'], url: SITE_URL, logo: `${SITE_URL}/favicon.svg` },
+    { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Murly', alternateName: ['Мурлі', 'Мурли', 'Murly English', 'murly.com.ua'], url: SITE_URL, sameAs: SOCIALS.map((x) => x.url), logo: `${SITE_URL}/favicon.svg` },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, name: 'Murly', alternateName: ['Мурлі', 'Мурли', 'murly.com.ua'], url: SITE_URL, inLanguage: ['uk', 'ru', 'en'], publisher: { '@id': `${SITE_URL}/#org` } },
   ],
 };
