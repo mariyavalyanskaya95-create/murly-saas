@@ -21,3 +21,10 @@ export const PRIVATE_PREFIXES = ['/teacher', '/student', '/dashboard', '/api', '
 
 // Повна адреса сторінки поточною мовою (для JSON-LD)
 export const absUrl = (path: string, lang: string = getLang()) => `${SITE_URL}${withLang(path, lang)}`;
+
+// Наші соцмережі: для розмітки (sameAs) і підвалу
+export const SOCIALS = [
+  { name: 'Instagram', url: 'https://www.instagram.com/murly.com.ua/' },
+  { name: 'Threads', url: 'https://www.threads.com/@murly.com.ua' },
+  { name: 'Facebook', url: 'https://www.facebook.com/murly.com.ua' },
+];
