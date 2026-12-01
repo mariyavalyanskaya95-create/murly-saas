@@ -56,15 +56,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const u = (p: string, l?: string) => `${SITE_URL}${p}${l ? `?lang=${l}` : ''}`;
   // статті блогу: тільки uk і ru
-  const blog = BLOG.filter((b) => b.slug !== 'tablycya-nepravylnyh-diyesliv').map((b) => ({ url: u(`/blog/${b.slug}`), lastModified: new Date(b.date), changeFrequency: 'monthly' as const, priority: 0.8,
-    alternates: { languages: { 'uk-UA': u(`/blog/${b.slug}`), 'ru-UA': u(`/blog/${b.slug}`, 'ru') } } }));
+  // кожна мовна версія окремим записом (так радить Google), з повним набором hreflang
+  const blog = BLOG.filter((b) => b.slug !== 'tablycya-nepravylnyh-diyesliv').flatMap((b) => {
+    const languages = { 'uk-UA': u(`/blog/${b.slug}`), 'ru-UA': u(`/blog/${b.slug}`, 'ru') };
+    return [undefined, 'ru'].map((l) => ({ url: u(`/blog/${b.slug}`, l), lastModified: new Date(b.date), changeFrequency: 'monthly' as const, priority: 0.8, alternates: { languages } }));
+  });
   // уроки за іграми: окремі англомовні сторінки
   const games = GAME_LESSONS.filter((g) => g.ready).map((g) => ({ url: `${SITE_URL}/game-lessons/${g.id}.html`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 }));
-  return [...blog, ...games, ...[...STATIC, ...dyn].map(([path, priority]) => ({
-    url: u(path),
-    lastModified: now,
-    changeFrequency: 'weekly' as const,
-    priority,
-    alternates: { languages: { 'uk-UA': u(path), 'ru-UA': u(path, 'ru'), en: u(path, 'en') } },
-  }))];
+  return [...blog, ...games, ...[...STATIC, ...dyn].flatMap(([path, priority]) => {
+    const languages = { 'uk-UA': u(path), 'ru-UA': u(path, 'ru'), en: u(path, 'en') };
+    return [undefined, 'ru', 'en'].map((l) => ({ url: u(path, l), lastModified: now, changeFrequency: 'weekly' as const, priority: l === 'en' ? Math.round(priority * 7) / 10 : priority, alternates: { languages } }));
+  })];
 }
