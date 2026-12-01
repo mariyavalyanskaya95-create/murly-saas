@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In, at, on 2: at home, in hospital, on a train (B1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="B1 lesson on in, at, on (Murphy Units 124-125): at home, at work, in bed, in hospital, on a train, in a car, arrive in / at. Memory tricks, 60+ exercises, a story with mistakes, translation and speaking.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/in-at-on-2.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1554123168-b400f9c806ca?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">Murphy Blue · Units 124-125 · B1</div>
+  <h1>In, at, <span>on</span> 2</h1>
+  <p>at home · in hospital · on a train · arrive in / at · 60-75 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Revise in / at / on from the last lesson.</li><li>Learn at home, at work, in bed, in hospital, on a train, in a car.</li><li>Remember the rules with funny pictures in your head.</li><li>Never say «arrive to» again.</li><li>Practise with 60+ sentences, a story with 8 mistakes and translation.</li><li>Talk about work and travel.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+  <section id="s1" data-stage="warm-up" data-min="5">
+    <h2><span class="lk-n">1</span>Where were you? <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+
+    <img class="photo" src="https://images.unsplash.com/photo-1554123168-b400f9c806ca?w=900&q=70&auto=format&fit=crop" alt="An airport" loading="lazy" style="height:230px"><div class="cap">Photo: Unsplash</div>
+    <p class="lk-ins">Answer fast. Listen to the little word before each place: <b>in</b>, <b>at</b> or <b>on</b>?</p>
+    <div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;Where were you at 8 o&amp;#39;clock this morning?&quot;, &quot;Where were you at this time yesterday?&quot;, &quot;Where do you usually have lunch on a working day?&quot;, &quot;Where were you last Saturday night?&quot;, &quot;Do you prefer to work at home or in the office?&quot;, &quot;What do you usually do on a train or on a plane?&quot;, &quot;When did you last stay in bed all day?&quot;, &quot;When were you last at a party or at a concert?&quot;]" data-target="wCard">Random question</button></div>
+    <p class="lk-tnote" data-ru="Заметка: 4-5 минут, заодно повторяем времена с прошлого урока (Past Simple / Past Continuous). Не исправляйте сразу: запишите 2-3 ошибки с предлогами и вернитесь к ним после правила.&lt;br&gt;&lt;b&gt;Образец:&lt;/b&gt; At 8 this morning I was on the bus. Yesterday at this time I was at work, in a meeting.&lt;br&gt;&lt;b&gt;Типичные ошибки:&lt;/b&gt; «in home» (нужно at home), «in the bus» (on the bus), «on the party» (at a party).">Нотатка: 4-5 хвилин, заодно повторюємо часи з минулого уроку (Past Simple / Past Continuous). Не виправляйте одразу: запишіть 2-3 помилки з прийменниками й поверніться до них після правила.<br><b>Зразок:</b> At 8 this morning I was on the bus. Yesterday at this time I was at work, in a meeting.<br><b>Типові помилки:</b> «in home» (треба at home), «in the bus» (on the bus), «on the party» (at a party).</p>
+  </section>
+  <section id="s2" data-stage="revision" data-min="5">
+    <h2><span class="lk-n">2</span>Quick revision: in, at, on (part 1) <span class="tag">revision</span><span class="lk-mode">teacher + student</span></h2>
+
+    <p class="lk-ins">Do you remember the last lesson? <b>IN</b> = inside, <b>AT</b> = a point, <b>ON</b> = a surface.</p>
+    <div class="ch" data-a="on"><span class="n">1</span><span class="s">There&#39;s a label ___ the bottle.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">2</span><span class="s">Turn left ___ the traffic lights.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">3</span><span class="s">There is some water ___ the bottle.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="on"><span class="n">4</span><span class="s">There&#39;s a notice ___ the door.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">5</span><span class="s">Somebody is ___ the door. Can you open it?</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">6</span><span class="s">We spent a week ___ Paris.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">7</span><span class="s">Please leave your key ___ reception.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="on"><span class="n">8</span><span class="s">There&#39;s a fly ___ the ceiling!</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="on"><span class="n">9</span><span class="s">The kids are playing ___ the beach.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">10</span><span class="s">I&#39;ve got something ___ my eye.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; on · at · in · on · at · in · at · on · on · in.&lt;br&gt;Это Murphy Blue, Unit 123 (прошлый урок 10.11). Если Олег ошибается больше чем в трёх, коротко вернитесь к картинкам: бутылка (in = вода внутри, on = этикетка), дверь (at = стоишь у двери, on = табличка)."><b>Відповіді:</b> on · at · in · on · at · in · at · on · on · in.<br>Це Murphy Blue, Unit 123 (минулий урок 10.11). Якщо Олег помиляється більше ніж у трьох, коротко поверніться до картинок: пляшка (in = вода всередині, on = етикетка), двері (at = стоїш біля, on = табличка).</p>
+  </section>
+  <section id="s3" data-stage="grammar" data-min="8">
+    <h2><span class="lk-n">3</span>The rule: home, work, hospital, train <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+
+    <div class="gram">
+      <div class="gb g1"><h3>AT + no «the»</h3><span class="f">where you do something</span><p><b>at home</b>, <b>at work</b>, <b>at school</b>, <b>at university</b><br>I&#39;m <b>at work</b> till six. She&#39;s <b>at university</b>.</p></div>
+      <div class="gb g2"><h3>AT an event</h3><span class="f">a party, a concert, a meeting point</span><p><b>at a party</b>, <b>at a concert</b>, <b>at a conference</b>, <b>at a wedding</b>, <b>at the station</b>, <b>at the airport</b>, <b>at Kate&#39;s</b> (= at Kate&#39;s house)</p></div>
+      <div class="gb g3"><h3>IN + no «the»</h3><span class="f">you lie or stay inside</span><p><b>in bed</b>, <b>in hospital</b>, <b>in prison</b><br>He&#39;s <b>in hospital</b> with a broken leg.</p></div>
+    </div>
+    <div class="gram">
+      <div class="gb g2"><h3>ON big transport</h3><span class="f">you can stand up and walk</span><p><b>on</b> a bus / a train / a plane / a ship / a ferry<br><b>on</b> a bike / a horse / a scooter (you sit on top)</p></div>
+      <div class="gb g1"><h3>IN a car</h3><span class="f">you can&#39;t stand up</span><p><b>in</b> a car / a taxi / a small boat<br>get <b>in</b> the car, get <b>on</b> the bus</p></div>
+      <div class="gb g3"><h3>Other ON / IN / AT</h3><span class="f">from Murphy Unit 124</span><p><b>on</b> the left/right, <b>on</b> the ground floor, <b>on</b> the menu, <b>on</b> a list, <b>on</b> a map, <b>on</b> TV, <b>on</b> a farm<br><b>in</b> the front row, <b>in</b> the sky, <b>in</b> a magazine<br><b>at</b> the top / bottom / end, <b>at</b> the back of the cinema</p></div>
+    </div>
+    <h3 class="lk-sub">ARRIVE: never «to»!</h3>
+    <div class="gram">
+      <div class="gb g1"><h3>arrive IN</h3><span class="f">a city or a country</span><p>We arrived <b>in</b> London at nine.</p></div>
+      <div class="gb g2"><h3>arrive AT</h3><span class="f">a building, a place, an event</span><p>I arrived <b>at</b> the airport / <b>at</b> work / <b>at</b> the party.</p></div>
+      <div class="gb g3"><h3>arrive home</h3><span class="f">no preposition</span><p>I arrived <b>home</b> late. (not «at home», not «to home»)</p></div>
+    </div>
+    <div class="warn"><b>Trap:</b> «arrive to London» doesn&#39;t exist. But <b>go to</b> London, <b>get to</b> work.</div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Как объяснить просто:&lt;/b&gt; AT = точка в расписании дня: «где я сейчас занят делом» (дома, на работе, на вечеринке, на вокзале). IN bed / in hospital = «лежу внутри», без the. Транспорт: если можно встать и пройтись, это ON (автобус, поезд, самолёт). Если сидишь согнувшись, это IN (машина, такси). Велосипед и лошадь тоже ON, потому что сидишь сверху.&lt;br&gt;&lt;b&gt;Перевод:&lt;/b&gt; at home = дома · at work = на работе · in hospital = в больнице · in bed = в кровати · on the menu = в меню · on TV = по телевизору · in the front row = в первом ряду · on the ground floor = на первом этаже (британское) · arrive in / at = прибыть в / на.&lt;br&gt;&lt;b&gt;Нюанс:&lt;/b&gt; in the hospital говорят американцы или когда речь о конкретном здании: «I visited her in the hospital»."><b>Як пояснити просто:</b> AT = точка в розкладі дня: «де я зараз зайнятий справою» (вдома, на роботі, на вечірці, на вокзалі). IN bed / in hospital = «лежу всередині», без the. Транспорт: якщо можна встати й пройтися, це ON (автобус, поїзд, літак). Якщо сидиш зігнувшись, це IN (машина, таксі). Велосипед і кінь теж ON, бо сидиш зверху.<br><b>Переклад:</b> at home = вдома · at work = на роботі · in hospital = в лікарні · in bed = в ліжку · on the menu = в меню · on TV = по телевізору · in the front row = в першому ряду · on the ground floor = на першому поверсі (британське) · arrive in / at = прибути в / на.<br><b>Нюанс:</b> in the hospital вживають американці або коли мова про конкретну будівлю: «I visited her in the hospital».</p>
+  </section>
+  <section id="s4" data-stage="memory tricks" data-min="4">
+    <h2><span class="lk-n">4</span>Funny ways to remember <span class="tag">memory tricks</span><span class="lk-mode">teacher + student</span></h2>
+
+    <div class="hwb">
+      <div class="hwc"><h3>IN = a hug</h3><p>Something is all around you: walls, water, a city, a blanket. <b>In bed</b> = the blanket hugs you. <b>In a car</b> = the car hugs you (too tight to stand up!).</p></div>
+      <div class="hwc"><h3>AT = a pin on Google Maps</h3><p>A point where you stop or meet. You can&#39;t live inside a pin, you just <b>arrive at</b> it: at the bus stop, at the airport, at Kate&#39;s party.</p></div>
+      <div class="hwc"><h3>ON = a sticker</h3><p>It sits on a surface or a line: on the wall, on the menu, on the list, on the screen, on TV. And on the bus: you stand <b>on</b> its floor like a sticker.</p></div>
+      <div class="hwc"><h3>The bus test</h3><p>Can you walk to the toilet? <b>ON</b> (train, plane, ship). Can&#39;t even stand up? <b>IN</b> (car, taxi). Sitting on top like a cowboy? <b>ON</b> (bike, horse).</p></div>
+      <div class="hwc"><h3>Lazy words, no «the»</h3><p>home, work, school, bed, hospital: they are so lazy they don&#39;t even take «the». <b>At home</b>, <b>at work</b>, <b>in bed</b>.</p></div>
+      <div class="hwc"><h3>arrive to = pineapple on pizza</h3><p>For an English speaker «arrive to» sounds as wrong as pineapple pizza sounds to an Italian. <b>Arrive in</b> a city, <b>arrive at</b> a place.</p></div>
+    </div>
+    <p class="lk-ins">Now your turn: invent your own funny picture for one of the rules and tell it in English.</p>
+    <p class="lk-tnote" data-ru="Заметка: прочитайте карточки вместе, попросите Олега выбрать самую смешную и пересказать своими словами. Потом пусть придумает собственную ассоциацию (например: «on the menu: блюдо лежит на бумаге, как наклейка»). Своя ассоциация запоминается лучше всего.">Нотатка: прочитайте картки разом, попросіть Олега вибрати найсмішнішу й переказати своїми словами. Потім нехай придумає власну асоціацію (наприклад: «on the menu: страва лежить на папері, як наліпка»). Своя асоціація запам&#39;ятовується найкраще.</p>
+  </section>
+  <section id="sb" data-stage="grammar book" data-min="15">
+    <h2><span class="lk-n">5</span>The book: Murphy 124.1-125.3 <span class="tag">grammar book</span><span class="lk-mode">teacher + student</span></h2>
+
+    <p class="lk-ins">Open Murphy, Units 124 and 125. Do the exercises out loud: say the full sentence, then check.</p>
+    <p class="lk-tnote" data-ru="&lt;b&gt;124.1:&lt;/b&gt; 1 In the sales department. 2 On the second floor. 3 At / On the corner. 4 In the corner. 5 At the top of the stairs. 6 In the back of the car. 7 At the front. 8 On the left. 9 In the back row. 10 On a farm.&lt;br&gt;&lt;b&gt;124.2:&lt;/b&gt; 1 in the sky 2 on the right 3 in the world 4 on the way to work 5 on the west coast 6 in the front row 7 at the back of the class 8 on the back of this card.&lt;br&gt;&lt;b&gt;124.3:&lt;/b&gt; 1 at 2 in 3 in 4 at 5 in 6 on 7 At 8 in 9 in 10 on 11 in 12 on 13 in 14 on, on.&lt;br&gt;&lt;b&gt;125.1:&lt;/b&gt; 1 at the airport 2 Dave is on a train 3 Karen is at a conference 4 Martin is in hospital 5 Judy is at the hairdresser&amp;#39;s 6 I saw Gary on his bike 7 We spent a few days in New York 8 We went to a show at the Savoy Theatre.&lt;br&gt;&lt;b&gt;125.2:&lt;/b&gt; 1 at the station 2 in a taxi 3 at the cinema 4 in prison 5 at school 6 at the sports centre 7 in hospital 8 at the airport 9 on the plane 10 in Tokyo.&lt;br&gt;&lt;b&gt;125.3:&lt;/b&gt; 1 at 2 at 3 in 4 at 5 at (или in), in 6 in 7 on 8 at 9 in 10 at (или in) 11 in 12 at, at 13 in 14 in, at.&lt;br&gt;&lt;b&gt;Ловушки:&lt;/b&gt; 124.1 №6 in the back of a car, но №9 in the back row; 125.3 №5 и №10 подходят оба (здание), №12 at home / at work."><b>124.1:</b> 1 In the sales department. 2 On the second floor. 3 At / On the corner. 4 In the corner. 5 At the top of the stairs. 6 In the back of the car. 7 At the front. 8 On the left. 9 In the back row. 10 On a farm.<br><b>124.2:</b> 1 in the sky 2 on the right 3 in the world 4 on the way to work 5 on the west coast 6 in the front row 7 at the back of the class 8 on the back of this card.<br><b>124.3:</b> 1 at 2 in 3 in 4 at 5 in 6 on 7 At 8 in 9 in 10 on 11 in 12 on 13 in 14 on, on.<br><b>125.1:</b> 1 at the airport 2 Dave is on a train 3 Karen is at a conference 4 Martin is in hospital 5 Judy is at the hairdresser&#39;s 6 I saw Gary on his bike 7 We spent a few days in New York 8 We went to a show at the Savoy Theatre.<br><b>125.2:</b> 1 at the station 2 in a taxi 3 at the cinema 4 in prison 5 at school 6 at the sports centre 7 in hospital 8 at the airport 9 on the plane 10 in Tokyo.<br><b>125.3:</b> 1 at 2 at 3 in 4 at 5 at (або in), in 6 in 7 on 8 at 9 in 10 at (або in) 11 in 12 at, at 13 in 14 in, at.<br><b>Пастки:</b> 124.1 №6 in the back of a car, але №9 in the back row; 125.3 №5 і №10 підходять обидва (будівля), №12 at home / at work.</p>
+  </section>
+  <section id="s5" data-stage="grammar" data-min="6">
+    <h2><span class="lk-n">6</span>Exercise A: home, work, hospital, party <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+
+    <div class="ch" data-a="at"><span class="n">1</span><span class="s">I&#39;m not at the office today. I&#39;m working ___ home.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">2</span><span class="s">My grandad is ___ hospital. He broke his leg.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">3</span><span class="s">It&#39;s 11 p.m. The kids are already ___ bed.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">4</span><span class="s">My sister is ___ university. She studies law.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">5</span><span class="s">We met ___ a party last summer.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">6</span><span class="s">I&#39;ll meet you ___ the station at six.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">7</span><span class="s">There were two thousand people ___ the concert.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">8</span><span class="s">He spent three years ___ prison.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">9</span><span class="s">Were you ___ school yesterday?</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">10</span><span class="s">She&#39;s ___ a conference in Leeds this week.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">11</span><span class="s">We had dinner ___ Kate&#39;s last night.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">12</span><span class="s">I stayed ___ bed all Sunday.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">13</span><span class="s">There was a long queue ___ the airport.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="on"><span class="n">14</span><span class="s">My parents are ___ holiday in Spain.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="at"><span class="n">15</span><span class="s">Is Tom ___ work today?</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; at · in · in · at · at · at · at · in · at · at · at · in · at · on · at.&lt;br&gt;&lt;b&gt;Ловушка 14:&lt;/b&gt; on holiday (в отпуске) — устойчивое выражение, как on business (в командировке).&lt;br&gt;После упражнения: попросите составить 3 предложения о себе: «Last week I was at ... / in ... / on ...»."><b>Відповіді:</b> at · in · in · at · at · at · at · in · at · at · at · in · at · on · at.<br><b>Пастка 14:</b> on holiday (у відпустці) — стійкий вираз, як on business (у відрядженні).<br>Після вправи: попросіть скласти 3 речення про себе: «Last week I was at ... / in ... / on ...».</p>
+  </section>
+  <section id="s6" data-stage="grammar" data-min="4">
+    <h2><span class="lk-n">7</span>Exercise B: in a car or on a train? <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+
+    <img class="photo" src="https://images.unsplash.com/photo-1596921368667-58ca20ac44dc?w=900&q=70&auto=format&fit=crop" alt="A red car on an empty road" loading="lazy" style="height:200px"><div class="cap">Photo: Unsplash</div>
+    <div class="ch" data-a="on"><span class="n">1</span><span class="s">I&#39;m ___ the bus now. I&#39;ll be ten minutes late.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">2</span><span class="s">She was ___ a taxi when I called her.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="on"><span class="n">3</span><span class="s">We met ___ a plane to New York.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">4</span><span class="s">Get ___ the car, it&#39;s raining!</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="on"><span class="n">5</span><span class="s">He goes to work ___ his bike.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="on"><span class="n">6</span><span class="s">There wasn&#39;t a free seat ___ the train.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">7</span><span class="s">I always fall asleep ___ the car.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="on"><span class="n">8</span><span class="s">We spent the night ___ a ferry.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="on"><span class="n">9</span><span class="s">Is there wifi ___ this bus?</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">10</span><span class="s">Three of us sat ___ the back of the car.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">on</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; on · in · on · in · on · on · in · on · on · in.&lt;br&gt;Правило «тест автобуса»: можно встать и пройтись = on. Но in the back of a car (на заднем сиденье). Get in / get out of a car, get on / get off a bus."><b>Відповіді:</b> on · in · on · in · on · on · in · on · on · in.<br>Правило «тест автобуса»: можна встати й пройтися = on. Але in the back of a car (на задньому сидінні). Get in / get out of a car, get on / get off a bus.</p>
+  </section>
+  <section id="s7" data-stage="grammar" data-min="10">
+    <h2><span class="lk-n">8</span>Exercise C: write in, at or on (20) <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+
+    <p class="lk-ins">Type the preposition. Some are from Murphy Unit 124: rows, floors, menus, maps.</p>
+    <div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Who&#39;s the woman ___ the left in this photo?</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="in"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>We sat ___ the front row.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Our flat is ___ the ground floor.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Is fish soup ___ the menu today?</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="at"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>Write your name ___ the top of the form.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="at"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>The toilets are ___ the end of the corridor.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="in"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>Look at all the stars ___ the sky!</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>My cousin lives ___ a farm.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">9</span><span>Is my name ___ the list?</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">10</span><span>There&#39;s a pretty town ___ the coast.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">11</span><span>Sorry, I&#39;m ___ my way to the office.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="in"><span class="n" style="font-weight:800;color:var(--violet)">12</span><span>The children were sitting ___ a row.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="at"><span class="n" style="font-weight:800;color:var(--violet)">13</span><span>I&#39;d like a seat ___ the back of the plane.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">14</span><span>Did you see her ___ TV last night?</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="in"><span class="n" style="font-weight:800;color:var(--violet)">15</span><span>I read about it ___ a magazine.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">16</span><span>Can you find Leeds ___ this map?</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="at"><span class="n" style="font-weight:800;color:var(--violet)">17</span><span>The answers are ___ the back of the book.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">18</span><span>Our room was ___ the 25th floor.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="at"><span class="n" style="font-weight:800;color:var(--violet)">19</span><span>I saw Jack ___ the wedding.</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="at|on"><span class="n" style="font-weight:800;color:var(--violet)">20</span><span>Who&#39;s that man ___ the corner of the street?</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; 1 on · 2 in · 3 on · 4 on · 5 at · 6 at · 7 in · 8 on · 9 on · 10 on · 11 on · 12 in · 13 at · 14 on · 15 in · 16 on · 17 at · 18 on · 19 at · 20 at или on.&lt;br&gt;&lt;b&gt;Перевод сложных:&lt;/b&gt; on the coast = на побережье · on my way = по дороге · in a row = в ряд · at the back of the plane = в хвосте самолёта · on a farm = на ферме.&lt;br&gt;&lt;b&gt;Совет:&lt;/b&gt; после каждых 5 предложений спрашивайте «почему?»: inside / a point / a surface."><b>Відповіді:</b> 1 on · 2 in · 3 on · 4 on · 5 at · 6 at · 7 in · 8 on · 9 on · 10 on · 11 on · 12 in · 13 at · 14 on · 15 in · 16 on · 17 at · 18 on · 19 at · 20 at або on.<br><b>Переклад складних:</b> on the coast = на узбережжі · on my way = по дорозі · in a row = в ряд · at the back of the plane = в хвості літака · on a farm = на фермі.<br><b>Порада:</b> після кожних 5 речень питайте «чому?»: inside / a point / a surface.</p>
+  </section>
+  <section id="s8" data-stage="grammar" data-min="4">
+    <h2><span class="lk-n">9</span>Arrive in, arrive at or arrive home? <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+
+    <div class="ch" data-a="in"><span class="n">1</span><span class="s">We arrived ___ London at nine.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">to</button><button type="button">—</button></span></div>
+<div class="ch" data-a="at"><span class="n">2</span><span class="s">What time did you arrive ___ the airport?</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">to</button><button type="button">—</button></span></div>
+<div class="ch" data-a="at"><span class="n">3</span><span class="s">When I arrived ___ work, the meeting had already started.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">to</button><button type="button">—</button></span></div>
+<div class="ch" data-a="in"><span class="n">4</span><span class="s">They arrived ___ Spain last night.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">to</button><button type="button">—</button></span></div>
+<div class="ch" data-a="—"><span class="n">5</span><span class="s">We arrived ___ home very late.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">to</button><button type="button">—</button></span></div>
+<div class="ch" data-a="at"><span class="n">6</span><span class="s">I&#39;ll call you when I arrive ___ the hotel.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">to</button><button type="button">—</button></span></div>
+<div class="ch" data-a="at"><span class="n">7</span><span class="s">She arrived ___ the party at midnight.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">to</button><button type="button">—</button></span></div>
+<div class="ch" data-a="in"><span class="n">8</span><span class="s">The plane arrives ___ Paris at ten.</span><span class="o"><button type="button">in</button><button type="button">at</button><button type="button">to</button><button type="button">—</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; in · at · at · in · — (arrive home) · at · at · in.&lt;br&gt;Вариант «to» здесь не правильный никогда. Связь с прошлым уроком: предложение 3 в Past Perfect (the meeting had already started), попросите объяснить, почему had started."><b>Відповіді:</b> in · at · at · in · — (arrive home) · at · at · in.<br>Варіант «to» тут не правильний ніколи. Зв&#39;язок з минулим уроком: речення 3 у Past Perfect (the meeting had already started), попросіть пояснити, чому had started.</p>
+  </section>
+  <section id="s9" data-stage="reading" data-min="10">
+    <h2><span class="lk-n">10</span>Reading: Mark&#39;s terrible business trip <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+
+    <img class="photo" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=70&auto=format&fit=crop" alt="A hotel room" loading="lazy" style="height:200px"><div class="cap">Photo: Unsplash</div>
+    <p class="lk-ins">Mark&#39;s colleague wrote this story, but she made <b>8 mistakes</b> with prepositions. The highlighted parts are suspicious: find the 8 mistakes and correct them.</p>
+    <div class="text"><h3>Mark&#39;s terrible business trip</h3><p>Last Monday Mark had a big meeting in Edinburgh. He woke up at 5 a.m., but he stayed <mark>on bed</mark> for ten more minutes. Then he jumped in a taxi and went to the station.</p><p>He arrived <mark>to the station</mark> at 6.15, but his train had already gone. The next train was full, so he stood in the corridor for two hours, next to a man with a huge, very friendly dog.</p><p>When he arrived <mark>at Edinburgh</mark>, it was raining. He ran to the office. The receptionist said: «Mr Brown is <mark>on a meeting</mark>. Please wait <mark>in reception</mark>.»</p><p>Mark sat down and looked at a big photo <mark>at the wall</mark>: it was Mr Brown with the same huge dog! At eleven Mr Brown came out and said: «Mark? Our meeting is tomorrow! Look, it&#39;s <mark>at the first page</mark> of my diary.»</p><p>Mark spent the night in a hotel on the tenth floor. The next day he felt ill and stayed <mark>at bed</mark> all morning. Now he is at home, and he says he never wants to travel on a train again.</p></div>
+    <h3 class="lk-sub">Correct the mistakes</h3>
+    <div class="ty" data-a="in"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>stayed ___ bed</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="at"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>arrived ___ the station</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="in"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>arrived ___ Edinburgh</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="in"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Mr Brown is ___ a meeting</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="at"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>wait ___ reception</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>a photo ___ the wall</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>___ the first page of my diary</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="in"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>stayed ___ bed all morning</span><input type="text" autocomplete="off" spellcheck="false" style="width:90px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+    <h3 class="lk-sub">Did you understand the story?</h3>
+    <div class="ch" data-a="He stayed in bed too long."><span class="n">1</span><span class="s">Why did Mark miss his train?</span><span class="o"><button type="button">He stayed in bed too long.</button><button type="button">His taxi was late.</button><button type="button">He went to the wrong station.</button></span></div>
+<div class="ch" data-a="In the corridor."><span class="n">2</span><span class="s">Where did he stand on the next train?</span><span class="o"><button type="button">In the corridor.</button><button type="button">At the door.</button><button type="button">In the front row.</button></span></div>
+<div class="ch" data-a="Mr Brown and the dog."><span class="n">3</span><span class="s">Who was in the photo on the wall?</span><span class="o"><button type="button">Mr Brown and the dog.</button><button type="button">The receptionist.</button><button type="button">Mark&#39;s family.</button></span></div>
+<div class="ch" data-a="The next day."><span class="n">4</span><span class="s">When was the meeting really?</span><span class="o"><button type="button">The next day.</button><button type="button">At eleven.</button><button type="button">Last Monday.</button></span></div>
+<div class="ch" data-a="He never wants to travel on one again."><span class="n">5</span><span class="s">How does Mark feel about trains now?</span><span class="o"><button type="button">He never wants to travel on one again.</button><button type="button">He loves them.</button><button type="button">He wants a train with dogs.</button></span></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;8 ошибок:&lt;/b&gt; on bed → in bed · arrived to the station → at the station · arrived at Edinburgh → in Edinburgh · on a meeting → in a meeting · in reception → at reception · at the wall → on the wall · at the first page → on the first page · at bed → in bed.&lt;br&gt;&lt;b&gt;Правильные (ловушки):&lt;/b&gt; in a taxi, in the corridor, in a hotel, on the tenth floor, at home, on a train.&lt;br&gt;&lt;b&gt;Перевод:&lt;/b&gt; В прошлый понедельник у Марка была важная встреча в Эдинбурге. Он проснулся в 5, но повалялся в кровати ещё 10 минут. Приехал на вокзал в 6:15, а поезд уже ушёл. Следующий был полный, и он два часа стоял в коридоре рядом с мужчиной и огромным очень дружелюбным псом. В Эдинбурге шёл дождь. Секретарь сказала: «Мистер Браун на совещании, подождите на ресепшене». На стене висело фото мистера Брауна с тем самым псом! В 11 Браун вышел: «Марк? Встреча завтра! Смотрите, на первой странице ежедневника». Марк ночевал в отеле на 10 этаже, следующим утром заболел и пролежал в кровати. Теперь он дома и больше никогда не хочет ездить поездом.&lt;br&gt;&lt;b&gt;Обсуждение:&lt;/b&gt; Has anything like this ever happened to you? What&amp;#39;s your worst trip?"><b>8 помилок:</b> on bed → in bed · arrived to the station → at the station · arrived at Edinburgh → in Edinburgh · on a meeting → in a meeting · in reception → at reception · at the wall → on the wall · at the first page → on the first page · at bed → in bed.<br><b>Правильні (пастки):</b> in a taxi, in the corridor, in a hotel, on the tenth floor, at home, on a train.<br><b>Переклад:</b> Минулого понеділка в Марка була важлива зустріч в Единбурзі. Він прокинувся о 5, але повалявся в ліжку ще 10 хвилин. Приїхав на вокзал о 6:15, а поїзд уже пішов. Наступний був повний, і він дві години стояв у коридорі поряд із чоловіком і величезним дуже дружнім псом. В Единбурзі йшов дощ. Секретарка сказала: «Містер Браун на нараді, зачекайте на рецепції». На стіні висіло фото містера Брауна з тим самим псом! Об 11 Браун вийшов: «Марку? Зустріч завтра! Дивіться, на першій сторінці щоденника». Марк ночував у готелі на 10 поверсі, наступного ранку захворів і пролежав у ліжку. Тепер він удома й більше ніколи не хоче їздити поїздом.<br><b>Обговорення:</b> Has anything like this ever happened to you? What&#39;s your worst trip?</p>
+  </section>
+  <section id="s10" data-stage="translation" data-min="10">
+    <h2><span class="lk-n">11</span>Translate into English <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+
+    <p class="lk-ins">No hints. Think first: inside, a point or a surface? Then say it out loud and type it.</p>
+    <div class="ty" data-a="I&#x27;m on the train now I&#x27;ll call you back later|I am on the train now I will call you back later|I&#x27;m on the train now I&#x27;ll call you later|I&#x27;m on a train now I&#x27;ll call you back later"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Я зараз у поїзді, передзвоню пізніше." data-tr-ru="Я сейчас в поезде, перезвоню позже.">Я зараз у поїзді, передзвоню пізніше.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="My brother is in hospital|My brother is in the hospital|My brother&#x27;s in hospital"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Мій брат у лікарні." data-tr-ru="Мой брат в больнице.">Мій брат у лікарні.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="We met at Kate&#x27;s party|We met at a party at Kate&#x27;s"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Ми познайомилися на вечірці в Кейт." data-tr-ru="Мы познакомились на вечеринке у Кейт.">Ми познайомилися на вечірці в Кейт.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="The children are already in bed|The kids are already in bed"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Діти вже в ліжку." data-tr-ru="Дети уже в кровати.">Діти вже в ліжку.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I&#x27;m working at home today|Today I&#x27;m working at home|I&#x27;m working from home today|I work at home today|Today I work from home|I work from home today"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Сьогодні я працюю вдома." data-tr-ru="Сегодня я работаю дома.">Сьогодні я працюю вдома.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="What time did you arrive at the airport|What time did you get to the airport"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="О котрій ти приїхав в аеропорт?" data-tr-ru="Во сколько ты приехал в аэропорт?">О котрій ти приїхав в аеропорт?</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="We arrived in London in the evening|We got to London in the evening"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Ми приїхали до Лондона ввечері." data-tr-ru="Мы приехали в Лондон вечером.">Ми приїхали до Лондона ввечері.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="She sat in the front row|She was sitting in the front row|She sat in the first row|She was sitting in the first row"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Вона сиділа в першому ряду." data-tr-ru="Она сидела в первом ряду.">Вона сиділа в першому ряду.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Our office is on the ground floor|Our office is on the first floor"><span class="n" style="font-weight:800;color:var(--violet)">9</span><span style="flex:1 1 100%"><span data-tr-uk="Наш офіс на першому поверсі." data-tr-ru="Наш офис на первом этаже.">Наш офіс на першому поверсі.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="What&#x27;s on the menu today|What is on the menu today"><span class="n" style="font-weight:800;color:var(--violet)">10</span><span style="flex:1 1 100%"><span data-tr-uk="Що сьогодні в меню?" data-tr-ru="Что сегодня в меню?">Що сьогодні в меню?</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I saw him on TV|I saw him on television"><span class="n" style="font-weight:800;color:var(--violet)">11</span><span style="flex:1 1 100%"><span data-tr-uk="Я бачив його по телевізору." data-tr-ru="Я видел его по телевизору.">Я бачив його по телевізору.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Look at the stars in the sky"><span class="n" style="font-weight:800;color:var(--violet)">12</span><span style="flex:1 1 100%"><span data-tr-uk="Подивись на зірки в небі." data-tr-ru="Посмотри на звёзды в небе.">Подивись на зірки в небі.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I fell asleep in the taxi|I fell asleep in a taxi"><span class="n" style="font-weight:800;color:var(--violet)">13</span><span style="flex:1 1 100%"><span data-tr-uk="Я заснув у таксі." data-tr-ru="Я уснул в такси.">Я заснув у таксі.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Wait for me at the station"><span class="n" style="font-weight:800;color:var(--violet)">14</span><span style="flex:1 1 100%"><span data-tr-uk="Зачекай на мене на вокзалі." data-tr-ru="Подожди меня на вокзале.">Зачекай на мене на вокзалі.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Her name is at the end of the list|Her name is at the bottom of the list"><span class="n" style="font-weight:800;color:var(--violet)">15</span><span style="flex:1 1 100%"><span data-tr-uk="Її ім&amp;#39;я в кінці списку." data-tr-ru="Её имя в конце списка.">Її ім&#39;я в кінці списку.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="He was at a conference in Manchester"><span class="n" style="font-weight:800;color:var(--violet)">16</span><span style="flex:1 1 100%"><span data-tr-uk="Він був на конференції в Манчестері." data-tr-ru="Он был на конференции в Манчестере.">Він був на конференції в Манчестері.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; 1 I&amp;#39;m on the train now, I&amp;#39;ll call you back later. 2 My brother is in hospital. 3 We met at Kate&amp;#39;s party. 4 The children are already in bed. 5 I&amp;#39;m working at home / from home today. 6 What time did you arrive at the airport? 7 We arrived in London in the evening. 8 She was sitting in the front row. 9 Our office is on the ground floor (британское; first floor = второй этаж в Британии, но первый в Америке). 10 What&amp;#39;s on the menu today? 11 I saw him on TV. 12 Look at the stars in the sky. 13 I fell asleep in the taxi. 14 Wait for me at the station. 15 Her name is at the end of the list. 16 He was at a conference in Manchester.&lt;br&gt;&lt;b&gt;Совет:&lt;/b&gt; сначала устно, потом печатает. На 9 обязательно обсудите ground floor / first floor."><b>Відповіді:</b> 1 I&#39;m on the train now, I&#39;ll call you back later. 2 My brother is in hospital. 3 We met at Kate&#39;s party. 4 The children are already in bed. 5 I&#39;m working at home / from home today. 6 What time did you arrive at the airport? 7 We arrived in London in the evening. 8 She was sitting in the front row. 9 Our office is on the ground floor (британське; first floor = другий поверх у Британії, але перший в Америці). 10 What&#39;s on the menu today? 11 I saw him on TV. 12 Look at the stars in the sky. 13 I fell asleep in the taxi. 14 Wait for me at the station. 15 Her name is at the end of the list. 16 He was at a conference in Manchester.<br><b>Порада:</b> спершу усно, потім друкує. На 9 обов&#39;язково обговоріть ground floor / first floor.</p>
+  </section>
+  <section id="s11" data-stage="reading + translation" data-min="8">
+    <h2><span class="lk-n">12</span>A long text: translate together <span class="tag">reading + translation</span><span class="lk-mode">teacher + student</span></h2>
+
+    <p class="lk-ins">Read the text together and translate it into Russian or Ukrainian paragraph by paragraph. Notice every highlighted phrase.</p>
+    <div class="text"><h3>A travelling engineer</h3><p>I work as an engineer, so I spend a lot of time <mark>on the road</mark>. On a normal day I&#39;m <mark>at work</mark> by eight. Our office is <mark>on the third floor</mark> of an old building <mark>in the city centre</mark>, and my desk is <mark>by the window</mark>, so I can see the river.</p>
+<p>Twice a month I travel to clients. I usually go <mark>by train</mark>, because I can work <mark>on the train</mark>: I answer emails and read reports. I don&#39;t like driving: <mark>in a car</mark> I can only listen to podcasts. When I arrive <mark>in a new city</mark>, I go straight to the client&#39;s office and wait <mark>at reception</mark>.</p>
+<p>Last month I was <mark>at a conference</mark> in Birmingham. There were five hundred people <mark>in the hall</mark>, and I sat <mark>in the front row</mark>, because my name was <mark>on the list</mark> of speakers. I was so nervous! After my talk, we had dinner <mark>at a restaurant</mark> <mark>on the corner</mark> of the main square. I arrived <mark>home</mark> after midnight and went straight to bed.</p></div>
+    <h3 class="lk-sub">Questions</h3>
+    <div class="qs"><div>Where is his desk and what can he see?</div><div>Why does he prefer the train to the car?</div><div>Where does he wait when he arrives?</div><div>Why did he sit in the front row at the conference?</div><div>What time did he arrive home?</div><div>Your turn: describe your workplace in 4-5 sentences with in, at, on.</div></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Перевод:&lt;/b&gt; Я работаю инженером, поэтому много времени в дороге. В обычный день я на работе к восьми. Наш офис на третьем этаже старого здания в центре города, а мой стол у окна, так что я вижу реку. Дважды в месяц я езжу к клиентам, обычно поездом, потому что в поезде можно работать: отвечаю на письма и читаю отчёты. Не люблю водить: в машине могу только слушать подкасты. Когда приезжаю в новый город, сразу иду в офис клиента и жду на ресепшене. В прошлом месяце я был на конференции в Бирмингеме. В зале было пятьсот человек, я сидел в первом ряду, потому что моё имя было в списке докладчиков. Я так волновался! После доклада мы ужинали в ресторане на углу главной площади. Домой я добрался после полуночи и сразу лёг спать.&lt;br&gt;&lt;b&gt;Новые слова:&lt;/b&gt; on the road = в дороге · by the window = у окна · by train = поездом (by без артикля!) · a talk = доклад · a speaker = докладчик · the main square = главная площадь."><b>Переклад:</b> Я працюю інженером, тому багато часу в дорозі. Звичайного дня я на роботі до восьмої. Наш офіс на третьому поверсі старої будівлі в центрі міста, а мій стіл біля вікна, тож я бачу річку. Двічі на місяць я їжджу до клієнтів, зазвичай поїздом, бо в поїзді можна працювати: відповідаю на листи й читаю звіти. Не люблю кермувати: в машині можу тільки слухати подкасти. Коли приїжджаю в нове місто, одразу йду в офіс клієнта й чекаю на рецепції. Минулого місяця я був на конференції в Бірмінгемі. У залі було п&#39;ятсот людей, я сидів у першому ряду, бо моє ім&#39;я було в списку доповідачів. Я так хвилювався! Після доповіді ми вечеряли в ресторані на розі головної площі. Додому я дістався після півночі й одразу ліг спати.<br><b>Нові слова:</b> on the road = в дорозі · by the window = біля вікна · by train = поїздом (by без артикля!) · a talk = доповідь · a speaker = доповідач · the main square = головна площа.</p>
+  </section>
+  <section id="s12" data-stage="speaking" data-min="7">
+    <h2><span class="lk-n">13</span>Where are they? What happened? <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+
+    <div class="pics"><figure><img src="https://images.unsplash.com/photo-1554123168-b400f9c806ca?w=600&q=70&auto=format&fit=crop" alt="Photo 1: the airport" loading="lazy"><figcaption>Photo 1: the airport<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1758874573615-a4fa078b1980?w=600&q=70&auto=format&fit=crop" alt="Photo 2: asleep at work" loading="lazy"><figcaption>Photo 2: asleep at work<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1782471714754-4d0197e7570e?w=600&q=70&auto=format&fit=crop" alt="Photo 3: the stadium" loading="lazy"><figcaption>Photo 3: the stadium<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1777372307632-e5a1db376415?w=600&q=70&auto=format&fit=crop" alt="Photo 4: the coffee shop" loading="lazy"><figcaption>Photo 4: the coffee shop<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1667981663831-c395f9505e1d?w=600&q=70&auto=format&fit=crop" alt="Photo 5: a rainy street" loading="lazy"><figcaption>Photo 5: a rainy street<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=70&auto=format&fit=crop" alt="Photo 6: the hotel room" loading="lazy"><figcaption>Photo 6: the hotel room<small>Photo: Unsplash</small></figcaption></figure></div>
+    <p class="lk-ins">For each photo: <b>Where are they?</b> (in / at / on) <b>What were they doing an hour ago? What will happen next?</b> Invent a funny story!</p>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Образцы:&lt;/b&gt; 1 They are at the airport. An hour ago they were on the train. Next they will be on a plane to Spain. 2 He is at work, asleep at his desk. He was at a party until 3 a.m.! 3 Thousands of people are at a football match, in the stadium. 4 She is in a coffee shop, sitting at a table by the window. 5 People are in the street, in the rain. 6 This is a hotel room; there is a bag on the bed.&lt;br&gt;Повторяем времена: was / were doing (Past Continuous), will / be going to. Просите хотя бы 3 предложения к каждому фото."><b>Зразки:</b> 1 They are at the airport. An hour ago they were on the train. Next they will be on a plane to Spain. 2 He is at work, asleep at his desk. He was at a party until 3 a.m.! 3 Thousands of people are at a football match, in the stadium. 4 She is in a coffee shop, sitting at a table by the window. 5 People are in the street, in the rain. 6 This is a hotel room; there is a bag on the bed.<br>Повторюємо часи: was / were doing (Past Continuous), will / be going to. Просіть хоча б 3 речення до кожного фото.</p>
+  </section>
+  <section id="s13" data-stage="speaking" data-min="7">
+    <h2><span class="lk-n">14</span>Let&#39;s talk: work and travel <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+
+    <div class="spin"><div class="card" id="sCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;Where do you work best: at home, in the office or in a café? Why?&quot;, &quot;Have you ever fallen asleep on a train, on a plane or at work?&quot;, &quot;Where do you like to sit on a plane: at the front, at the back or by the window?&quot;, &quot;What do you usually do on a long train journey?&quot;, &quot;Describe the last time you were at a conference, a meeting or a big event.&quot;, &quot;When were you last in hospital or ill in bed? What did you do all day?&quot;, &quot;What is your favourite thing on the menu in your favourite café?&quot;, &quot;What was the strangest place you have ever had a meeting?&quot;, &quot;Would you like to live on a farm, on an island or in a big city?&quot;]" data-target="sCard">Random question</button></div>
+    <p class="lk-tnote" data-ru="&lt;b&gt;Наводящие вопросы:&lt;/b&gt; Why? How often? What happened next? Who were you with?&lt;br&gt;&lt;b&gt;Образец ответа:&lt;/b&gt; «I work best at home, at my kitchen table, because it&amp;#39;s quiet. But on Fridays I like working in a café on the corner.»&lt;br&gt;Записывайте ошибки с предлогами и разберите 3 самые важные в конце."><b>Навідні питання:</b> Why? How often? What happened next? Who were you with?<br><b>Зразок відповіді:</b> «I work best at home, at my kitchen table, because it&#39;s quiet. But on Fridays I like working in a café on the corner.»<br>Записуйте помилки з прийменниками й розберіть 3 найважливіші в кінці.</p>
+  </section>
+  <section id="s14" data-stage="game" data-min="3">
+    <h2><span class="lk-n">15</span>Speed game: find the pairs <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+
+    <div class="mt" data-mt="m1" data-pairs="[[&quot;at home&quot;, &quot;вдома&quot;], [&quot;in hospital&quot;, &quot;в лікарні&quot;], [&quot;on the train&quot;, &quot;в поїзді&quot;], [&quot;in a taxi&quot;, &quot;в таксі&quot;], [&quot;at a party&quot;, &quot;на вечірці&quot;], [&quot;in bed&quot;, &quot;в ліжку&quot;], [&quot;on the menu&quot;, &quot;в меню&quot;], [&quot;at the end&quot;, &quot;в кінці&quot;]]" data-pairs-uk="[[&quot;at home&quot;, &quot;вдома&quot;], [&quot;in hospital&quot;, &quot;в лікарні&quot;], [&quot;on the train&quot;, &quot;в поїзді&quot;], [&quot;in a taxi&quot;, &quot;в таксі&quot;], [&quot;at a party&quot;, &quot;на вечірці&quot;], [&quot;in bed&quot;, &quot;в ліжку&quot;], [&quot;on the menu&quot;, &quot;в меню&quot;], [&quot;at the end&quot;, &quot;в кінці&quot;]]" data-pairs-ru="[[&quot;at home&quot;, &quot;дома&quot;], [&quot;in hospital&quot;, &quot;в больнице&quot;], [&quot;on the train&quot;, &quot;в поезде&quot;], [&quot;in a taxi&quot;, &quot;в такси&quot;], [&quot;at a party&quot;, &quot;на вечеринке&quot;], [&quot;in bed&quot;, &quot;в кровати&quot;], [&quot;on the menu&quot;, &quot;в меню&quot;], [&quot;at the end&quot;, &quot;в конце&quot;]]"></div><div class="score" data-mtres="m1"></div>
+    <p class="lk-tnote" data-ru="На время: кто быстрее, вы или ученик. Потом наоборот: вы говорите перевод, ученик английское выражение.">На час: хто швидше, ви чи учень. Потім навпаки: ви кажете переклад, учень англійський вираз.</p>
+  </section>
+  <section id="s15" data-stage="homework" data-min="0">
+    <h2><span class="lk-n">16</span>Homework: my trip from A to B <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+
+    <div class="hwb">
+      <div class="hwc"><h3>Write 8-10 sentences</h3><p>Describe a real trip (to work, to another city, on holiday). Where were you at each moment? Use at least 8 phrases with <b>in / at / on</b> and one <b>arrive in / at</b>.</p><textarea id="hwText" placeholder="Last Friday I was at work till six. Then I got on the train..."></textarea></div>
+      <div class="hwc"><h3>Bonus</h3><p>Finish Murphy Unit 123 exercises 123.1-123.3 (the book) and the homework from the last lesson.</p></div>
+    </div>
+  </section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "in-at-on-2", "title": "In, at, on 2: at home, in hospital, on a train", "homework": ["s5", "s6", "s7", "s8", "s10", "s15"], "hw": {"s5": [{"type": "choice", "instruction": "Choose in, at or on.", "text": "I'm working {at|in|on} home today.\nMy grandad is {in|at|on} hospital.\nWe met {at|in|on} a party.\nThe kids are {in|at|on} bed.\nShe's {at|in|on} a conference this week.\nMy parents are {on|in|at} holiday."}], "s6": [{"type": "choice", "instruction": "In a car or on a train?", "text": "I'm {on|in|at} the bus now.\nShe was {in|on|at} a taxi.\nHe goes to work {on|in|at} his bike.\nI fell asleep {in|on|at} the car."}], "s7": [{"type": "gap", "instruction": "Write in, at or on.", "text": "We sat [in] the front row.\nOur flat is [on] the ground floor.\nIs soup [on] the menu?\nWrite your name [at] the top of the form.\nLook at the stars [in] the sky.\nMy cousin lives [on] a farm.\nDid you see her [on] TV?\nI read about it [in] a magazine.\nThe answers are [at] the back of the book.\nI saw Jack [at] the wedding."}], "s8": [{"type": "choice", "instruction": "Arrive in, at or home?", "text": "We arrived {in|at|to} London at nine.\nWhat time did you arrive {at|in|to} the airport?\nWe arrived {home|at home|to home} very late.\nThe plane arrives {in|at|to} Paris at ten."}], "s10": [{"type": "open", "instruction": "Translate into English.", "text": "Я сейчас в поезде, перезвоню позже.\nМой брат в больнице.\nМы познакомились на вечеринке у Кейт.\nВо сколько ты приехал в аэропорт?\nМы приехали в Лондон вечером.\nЧто сегодня в меню?"}], "s15": [{"type": "open", "instruction": "Describe a real trip in 8-10 sentences. Use in / at / on and arrive in / at.", "text": "Last Friday I was at work till six..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
