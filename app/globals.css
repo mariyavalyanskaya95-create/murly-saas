@@ -5384,3 +5384,36 @@ details.t-fold:not(.t-card) > summary { color: var(--mu-ink-soft); font-size: 15
 .sg-codes dd{margin:2px 0 0}
 .mu-footer__social{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 0 12px;font-weight:700}
 .mu-footer__social a{text-decoration:underline;text-underline-offset:3px}
+
+/* QR на онлайн-тренажер у друкованому матеріалі */
+.pv-qr{display:flex;gap:14px;align-items:center;border:2px solid #1B2140;border-radius:16px;padding:10px 14px;margin:12px 0 16px;background:#fff;box-shadow:3px 3px 0 #d9f36b;text-decoration:none;color:#1B2140;break-inside:avoid}
+.pv-qr__code{flex:0 0 92px;width:92px;height:92px;display:block}
+.pv-qr__code svg{width:100%;height:100%;display:block}
+.pv-qr__text{font-size:13px;line-height:1.45}
+.pv-qr__text b{display:block;font-size:15px;margin-bottom:2px}
+/* Онлайн-тренажер */
+.sheet-wrap{max-width:760px}
+.sheet-kicker{font-weight:800;color:#534AB7;margin:0 0 4px}
+.sheet-score{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border:2px solid var(--mu-ink);border-radius:16px;padding:12px 16px;background:#fff;box-shadow:3px 3px 0 #d9f36b;margin:14px 0 8px}
+.sheet-score b{font-size:24px}
+.sheet-score span{color:#5b6075;font-size:14px}
+.sheet-note{color:#5b6075;font-size:14px;margin:0 0 18px}
+.sheet-part{margin:26px 0}
+.sheet-part h2{font-size:19px;line-height:1.35;margin:0 0 12px}
+.sheet-items{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.sheet-item{border:2px solid var(--mu-ink);border-radius:16px;padding:12px 14px;background:#fff}
+.sheet-item.is-ok{border-color:#2f8f4e;background:#f1fbf3}
+.sheet-item.is-bad{border-color:#c8553d;background:#fff5f2}
+.sheet-q{margin:0 0 8px;font-weight:600}
+.sheet-opts{display:flex;flex-wrap:wrap;gap:8px}
+.sheet-opts button{border:2px solid var(--mu-ink);border-radius:999px;padding:7px 14px;background:#fff;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.sheet-opts button.is-picked{background:#EEF0FA}
+.sheet-item.is-ok .sheet-opts button.is-picked{background:#d9f36b}
+.sheet-gap{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.sheet-gap input,.sheet-gap textarea{flex:1 1 220px;border:2px solid var(--mu-ink);border-radius:12px;padding:9px 12px;font:inherit;font-size:16px;background:#fff;min-width:0}
+.sheet-fb{margin:8px 0 0;font-weight:700;font-size:14px}
+.sheet-check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.sheet-check label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--mu-ink);border-radius:12px;padding:9px 12px;background:#fff;cursor:pointer}
+.sheet-check label.is-on{background:#f1fbf3;border-color:#2f8f4e}
+.sheet-check input{width:20px;height:20px;margin-top:2px;flex:0 0 auto;accent-color:#534AB7}
+.sheet-lock{border:2px dashed var(--mu-ink);border-radius:16px;padding:16px;margin:24px 0;display:grid;gap:12px;justify-items:start}
