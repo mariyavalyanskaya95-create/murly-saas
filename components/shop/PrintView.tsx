@@ -2,7 +2,7 @@
 import type { Block, L2, PrintDoc } from '@/lib/printables/types';
 import PrintButton from './PrintButton';
 
-export default function PrintView({ doc, lang, base }: { doc: PrintDoc; lang: 'uk' | 'ru'; base?: string }) {
+export default function PrintView({ doc, lang, base, qr }: { doc: PrintDoc; lang: 'uk' | 'ru'; base?: string; qr?: { svg: string; url: string } }) {
   const s = (x: L2 | string) => (typeof x === 'string' ? x : x[lang] || x.uk);
   const answers = doc.blocks.filter((b): b is Extract<Block, { answers: unknown }> => 'answers' in b);
   const body = doc.blocks.filter((b) => !('answers' in b));
@@ -42,6 +42,15 @@ export default function PrintView({ doc, lang, base }: { doc: PrintDoc; lang: 'u
         <header className="pv-head"><span className="pv-logo">Murly</span>{doc.level && <span className="pv-level">{doc.level}</span>}</header>
         <h1>{doc.title[lang]}</h1>
         {doc.subtitle && <p className="pv-sub">{doc.subtitle[lang]}</p>}
+        {qr && (
+          <a className="pv-qr" href={qr.url} target="_blank" rel="noopener">
+            <span className="pv-qr__code" dangerouslySetInnerHTML={{ __html: qr.svg }} />
+            <span className="pv-qr__text">
+              <b>{lang === 'ru' ? 'Тренируйся онлайн' : 'Тренуйся онлайн'}</b>
+              {lang === 'ru' ? 'Наведи камеру телефона: все задания с проверкой, твои ответы сохраняются, можно вернуться в любой момент.' : 'Наведи камеру телефону: усі завдання з перевіркою, твої відповіді зберігаються, можна повернутися будь-коли.'}
+            </span>
+          </a>
+        )}
         {body.map(render)}
         {answers.length > 0 && <div className="pv-break" />}
         {answers.map((a, i) => (

@@ -35,8 +35,42 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
           </tr>
         ))}</tbody>
       </table>
+      <SheetAnswers />
       <h2>Перегляд матеріалів</h2>
       <ul>{Object.values(DOCS).map((d) => <li key={d.id}>{d.title.uk} · <Link href={`/print/${d.id}?lang=uk`} target="_blank">УКР</Link> · <Link href={`/print/${d.id}?lang=ru`} target="_blank">РУС</Link></li>)}</ul>
     </div>
+  );
+}
+
+// Що люди пишуть в онлайн-тренажерах до матеріалів (QR-код у PDF)
+type A = { doc: string; sid: string; item: string; answer: string; ok: boolean | null; updated_at: string; email?: string | null };
+function SheetAnswers() {
+  const [rows, setRows] = useState<A[] | null>(null);
+  useEffect(() => {
+    fetch('/api/sheet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'admin' }) }).then((r) => r.json()).then((j) => setRows(j.rows || [])).catch(() => setRows([]));
+  }, []);
+  if (!rows) return null;
+  const people = Object.values(rows.reduce<Record<string, { key: string; doc: string; who: string; last: string; n: number; right: number; texts: A[] }>>((acc, r) => {
+    const k = `${r.doc}|${r.sid}`;
+    const g = acc[k] ||= { key: k, doc: r.doc, who: r.email || `анонім ${r.sid.slice(0, 4)}`, last: r.updated_at, n: 0, right: 0, texts: [] };
+    if (r.item.startsWith('t')) { g.n++; if (r.ok) g.right++; if (r.ok === null || r.ok === false) g.texts.push(r); }
+    return acc;
+  }, {}));
+  return (
+    <>
+      <h2>Тренажери: що пишуть люди</h2>
+      {people.length === 0 ? <p>Поки ніхто не відповідав.</p> : (
+        <table className="pv-table">
+          <thead><tr><th>Коли</th><th>Хто</th><th>Матеріал</th><th>Відповіді</th><th>Що писали (свої речення і помилки)</th></tr></thead>
+          <tbody>{people.map((g) => (
+            <tr key={g.key}>
+              <td>{new Date(g.last).toLocaleString('uk-UA')}</td><td>{g.who}</td><td>{DOCS[g.doc]?.title.uk || g.doc}</td>
+              <td>{g.right} правильно з {g.n}</td>
+              <td>{g.texts.slice(0, 6).map((x) => <div key={x.item}>{x.ok === false ? '(помилка) ' : ''}{x.answer}</div>)}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      )}
+    </>
   );
 }
