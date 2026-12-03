@@ -6,7 +6,9 @@ import { PRODUCTS } from '@/lib/shop';
 import { orderByToken } from '@/lib/shop-server';
 import { isOwnerTeacher } from '@/lib/ai-check';
 import { tr } from '@/lib/i18n-server';
+import QRCode from 'qrcode';
 import PrintView from '@/components/shop/PrintView';
+import { hasSheet } from '@/lib/sheet';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Murly', robots: { index: false, follow: false } };
@@ -35,5 +37,12 @@ export default async function PrintPage({ params, searchParams }: { params: { do
     );
   }
   const base = `/print/${doc.id}?${searchParams.t ? `t=${encodeURIComponent(searchParams.t)}&` : ''}lang=`;
-  return <PrintView doc={doc} lang={lang} base={base} />;
+  // QR на онлайн-тренажер: вправи з перевіркою, відповіді зберігаються
+  let qr: { svg: string; url: string } | undefined;
+  if (hasSheet(doc)) {
+    const url = `https://murly.com.ua/sheet/${doc.id}?${searchParams.t ? `t=${encodeURIComponent(searchParams.t)}&` : ''}lang=${lang}`;
+    const svg = await QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1B2140', light: '#ffffff' } }).catch(() => '');
+    if (svg) qr = { svg, url };
+  }
+  return <PrintView doc={doc} lang={lang} base={base} qr={qr} />;
 }
