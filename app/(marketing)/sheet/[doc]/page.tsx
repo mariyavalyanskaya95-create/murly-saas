@@ -20,7 +20,7 @@ export default async function SheetPage({ params, searchParams }: { params: { do
   const lang = searchParams.lang === 'ru' || searchParams.lang === 'uk' ? searchParams.lang : t.lang === 'ru' ? 'ru' : 'uk';
   const acc = await sheetAccess(doc.id, searchParams.t);
   const { parts } = buildSheet(doc, lang);
-  const shown = acc.full ? parts : [parts.find((p) => p.type === 'tasks') ?? parts[0]];
+  const shown = acc.full ? parts : parts.slice(0, 1);
   const product = PRODUCTS.find((p) => p.docs.includes(doc.id) && !p.bundle);
   return (
     <>
