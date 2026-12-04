@@ -53,7 +53,7 @@ function SheetAnswers() {
   const people = Object.values(rows.reduce<Record<string, { key: string; doc: string; who: string; last: string; n: number; right: number; texts: A[] }>>((acc, r) => {
     const k = `${r.doc}|${r.sid}`;
     const g = acc[k] ||= { key: k, doc: r.doc, who: r.email || `анонім ${r.sid.slice(0, 4)}`, last: r.updated_at, n: 0, right: 0, texts: [] };
-    if (r.item.startsWith('t')) { g.n++; if (r.ok) g.right++; if (r.ok === null || r.ok === false) g.texts.push(r); }
+    if (!r.item.startsWith('c')) { g.n++; if (r.ok) g.right++; if (r.ok === null || r.ok === false) g.texts.push(r); }
     return acc;
   }, {}));
   return (
