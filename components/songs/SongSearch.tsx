@@ -3,9 +3,11 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useT } from '@/components/LangProvider';
+import { XMAS_IDS } from '@/lib/songs-xmas-ids';
 
 export type SongCard = { id: string; artist: string; title: string; yt: string; level: string; age: 'all' | 'teens' };
 
+const XMAS = '__xmas';
 const norm = (s: string) => s.toLowerCase().replace(/[’'`.,!?()&-]/g, ' ').replace(/\s+/g, ' ').trim();
 // головний виконавець: «Lady Gaga, Bruno Mars» рахується і для Lady Gaga, і для Bruno Mars
 const artistsOf = (a: string) => a.split(/,|&| feat\.? | ft\.? | x /i).map((x) => x.trim()).filter(Boolean);
@@ -24,7 +26,7 @@ export default function SongSearch({ songs }: { songs: SongCard[] }) {
   const list = useMemo(() => {
     const nq = norm(q);
     return songs.filter((s) => {
-      if (artist && !artistsOf(s.artist).includes(artist)) return false;
+      if (artist === XMAS ? !XMAS_IDS.includes(s.id) : artist && !artistsOf(s.artist).includes(artist)) return false;
       if (!nq) return true;
       const hay = norm(`${s.title} ${s.artist}`);
       return nq.split(' ').every((w) => hay.includes(w));
@@ -43,6 +45,7 @@ export default function SongSearch({ songs }: { songs: SongCard[] }) {
         />
         <div className="sg-chips">
           <button type="button" className={`g-chip ${!artist ? 'is-on' : ''}`} onClick={() => setArtist('')}>{t({ uk: 'Усі', ru: 'Все', en: 'All' })}</button>
+          <button type="button" className={`g-chip ${artist === XMAS ? 'is-on' : ''}`} onClick={() => setArtist(artist === XMAS ? '' : XMAS)}>{t({ uk: 'Новорічні', ru: 'Новогодние', en: 'Christmas' })}</button>
           {top.map((a) => (
             <button key={a} type="button" className={`g-chip ${artist === a ? 'is-on' : ''}`} onClick={() => setArtist(artist === a ? '' : a)}>{a}</button>
           ))}
