@@ -24,7 +24,28 @@ function parseItem(raw: string): { text: string; kind: SheetItem['kind']; option
   return { text: body, kind: 'gap' };
 }
 
-type Built = { parts: SheetPart[]; keys: Record<string, string> };
+type Built = { parts: SheetPart[]; keys: Record<string, string>; shows: Record<string, string> };
+
+// Таблиці слів і виразів теж стають вправою: бачиш переклад, згадуєш англійською
+const VOCAB_HEAD = /^(english|phrasal verb|вираз|выражение)$/i;
+function vocabPart(b: Extract<Block, { table: unknown }>, idx: number, lang: Lang2, title: string) {
+  const head = b.table.head.map((h) => s(h, 'ru'));
+  if (!VOCAB_HEAD.test(head[0].trim())) return null;
+  const col = head.length >= 4 ? (lang === 'uk' ? 1 : 2) : 1;
+  const keys: Record<string, string> = {};
+  const shows: Record<string, string> = {};
+  const items: SheetItem[] = b.table.rows.map((r, k) => {
+    const id = `w${idx}-${k}`;
+    const en = s(r[0], lang).replace(NUM, '').trim();
+    const alts = en.split(/\s*\/\s*/).flatMap((a) => { const m = a.match(/^(to|a|an|the) (.+)$/); return m ? [a, m[2]] : [a]; });
+    keys[id] = alts.join(' | ');
+    shows[id] = en;
+    const first = en.replace(/^to /, '').charAt(0);
+    return { id, text: `${s(r[col], lang)}  (${first}...)`, kind: 'gap' as const };
+  });
+  const t = lang === 'ru' ? `Вспомни по-английски${title ? `: ${title}` : ''}` : `Згадай англійською${title ? `: ${title}` : ''}`;
+  return { part: { type: 'tasks' as const, title: t, items }, keys, shows };
+}
 
 export function buildSheet(doc: PrintDoc, lang: Lang2): Built {
   const blocks = doc.blocks as Block[];
@@ -37,14 +58,37 @@ export function buildSheet(doc: PrintDoc, lang: Lang2): Built {
 
   const parts: SheetPart[] = [];
   const keys: Record<string, string> = {};
+  const shows: Record<string, string> = {};
   let ti = 0;
   let ci = 0;
+  let wi = 0;
+  let ki = 0;
   let lastH = '';
   for (const b of blocks) {
     if ('h' in b) lastH = s(b.h, lang);
+    if ('table' in b) {
+      const v = vocabPart(b, wi, lang, lastH);
+      if (v) { parts.push(v.part); Object.assign(keys, v.keys); Object.assign(shows, v.shows); wi++; }
+    }
     if ('check' in b) {
       parts.push({ type: 'check', title: lastH, items: b.check.map((x, k) => ({ id: `c${ci}-${k}`, text: s(x, lang) })) });
       ci++;
+    }
+    if ('cards' in b) {
+      // картки: неправильні дієслова перевіряємо, на питання для розмови відповідають письмово
+      const items: SheetItem[] = [];
+      b.cards.forEach((c, k) => {
+        const id = `k${ki}-${k}`;
+        const back = s(c.back, lang);
+        const verb = back.match(/^(.+?)\s+·/);
+        if (/^to /.test(c.front) && verb) { keys[id] = verb[1].trim(); shows[id] = verb[1].trim(); items.push({ id, text: `${c.front}: ___ / ___`, kind: 'gap' }); }
+        else if (c.front.trim().endsWith('?')) { const hint = back.split(/:\s*/).pop(); items.push({ id, text: hint && hint !== back ? `${c.front}  (${hint})` : c.front, kind: 'free' }); }
+      });
+      if (items.length) {
+        const gap = items[0].kind === 'gap';
+        parts.push({ type: 'tasks', title: gap ? (lang === 'ru' ? `Напиши две формы${lastH ? `: ${lastH}` : ''}` : `Напиши дві форми${lastH ? `: ${lastH}` : ''}`) : (lang === 'ru' ? `Ответь письменно${lastH ? `: ${lastH}` : ''}` : `Дай відповідь письмово${lastH ? `: ${lastH}` : ''}`), items });
+        ki++;
+      }
     }
     if (!('tasks' in b)) continue;
     const taskKeys = perTask ? (answerItems[ti] || '').replace(/^[^:]*:\s*/, '').split(/;\s*/).map((x) => x.replace(/^\s*\d+\)\s*/, '').trim()) : [];
@@ -62,10 +106,10 @@ export function buildSheet(doc: PrintDoc, lang: Lang2): Built {
     parts.push({ type: 'tasks', title: s(b.tasks.title, lang), items });
     ti++;
   }
-  return { parts, keys };
+  return { parts, keys, shows };
 }
 
-export const hasSheet = (doc: PrintDoc) => doc.blocks.some((b) => 'tasks' in b || 'check' in b);
+export const hasSheet = (doc: PrintDoc) => buildSheet(doc, 'uk').parts.length > 0;
 
 const norm = (x: string) => x.toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 

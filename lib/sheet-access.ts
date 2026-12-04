@@ -16,5 +16,5 @@ export async function sheetAccess(docId: string, token?: string | null): Promise
   return { full: false, userId };
 }
 
-// Без доступу відкриті перша вправа і перший чек-лист: людина бачить, як це працює
-export const isDemoItem = (item: string) => /^t0-\d+$/.test(item) || /^c0-\d+$/.test(item);
+// Без доступу відкрита перша частина тренажера: людина бачить, як це працює
+export const demoIds = (parts: { items: { id: string }[] }[]) => new Set((parts[0]?.items ?? []).map((i) => i.id));
