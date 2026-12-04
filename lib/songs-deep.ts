@@ -11,4 +11,5 @@ import { DEEP_F } from './songs-extra4';
 import { DEEP_G } from './songs-extra5';
 import { DEEP_H } from './songs-extra6';
 import { DEEP_GAGA } from './songs-gaga';
-export const SONG_DEEP: Record<string, SongDeep> = { ...DEEP_A, ...DEEP_B, ...DEEP_C, ...DEEP_D, ...DEEP_E, ...DEEP_F, ...DEEP_G, ...DEEP_H, ...DEEP_GAGA };
+import { DEEP_XMAS } from './songs-xmas';
+export const SONG_DEEP: Record<string, SongDeep> = { ...DEEP_A, ...DEEP_B, ...DEEP_C, ...DEEP_D, ...DEEP_E, ...DEEP_F, ...DEEP_G, ...DEEP_H, ...DEEP_GAGA, ...DEEP_XMAS };
