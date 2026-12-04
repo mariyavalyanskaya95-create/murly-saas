@@ -4,7 +4,7 @@ import { auth } from '@clerk/nextjs/server';
 import { db, dbReady } from '@/lib/db';
 import { getDoc } from '@/lib/printables';
 import { buildSheet, checkAnswer } from '@/lib/sheet';
-import { isDemoItem, sheetAccess } from '@/lib/sheet-access';
+import { demoIds, sheetAccess } from '@/lib/sheet-access';
 import { isOwnerTeacher } from '@/lib/ai-check';
 
 export const dynamic = 'force-dynamic';
@@ -39,14 +39,14 @@ export async function POST(req: Request) {
   const docObj = getDoc(String(b.doc || ''));
   const sid = String(b.sid || '');
   const item = String(b.item || '');
-  if (!docObj || !SID.test(sid) || !/^[tc]\d+-\d+$/.test(item)) return NextResponse.json({ error: 'bad_input' }, { status: 400 });
+  if (!docObj || !SID.test(sid) || !/^[tcwk]\d+-\d+$/.test(item)) return NextResponse.json({ error: 'bad_input' }, { status: 400 });
+  const { parts, keys, shows } = buildSheet(docObj, b.lang === 'ru' ? 'ru' : 'uk');
   const acc = await sheetAccess(docObj.id, b.t);
-  if (!acc.full && !isDemoItem(item)) return NextResponse.json({ error: 'locked' }, { status: 403 });
+  if (!acc.full && !demoIds(parts).has(item)) return NextResponse.json({ error: 'locked' }, { status: 403 });
 
   const answer = String(b.answer ?? '').slice(0, 600);
-  const { keys } = buildSheet(docObj, b.lang === 'ru' ? 'ru' : 'uk');
   const key = keys[item];
   const ok = item.startsWith('c') ? answer === '1' : key ? checkAnswer(answer, key) : null;
   await db.upsert('sheet_answers', [{ doc: docObj.id, sid, item, answer, ok, order_id: acc.orderId ?? null, user_id: acc.userId ?? null, updated_at: new Date().toISOString() }]);
-  return NextResponse.json({ ok, key: key && ok === false ? key : undefined });
+  return NextResponse.json({ ok, key: key && ok === false ? shows[item] || key : undefined });
 }
