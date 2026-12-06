@@ -1,6 +1,7 @@
 'use client';
 // Тест на рівень: діти (гра з картинками й голосом) або підлітки й дорослі (адаптивний, A1–C1)
 import Link from 'next/link';
+import { useAuth } from '@clerk/nextjs';
 import { useMemo, useState } from 'react';
 import { useT } from '../LangProvider';
 import { ADULT, KIDS, LEVELS, LEVEL_INFO, type Lvl, type Q } from '@/lib/level-test';
@@ -128,6 +129,7 @@ function KidsTest({ onBack }: { onBack: () => void }) {
 
 function Result({ lvl, right, total, onBack }: { lvl: Lvl; right: number; total: number; onBack: () => void }) {
   const t = useT();
+  const { isSignedIn } = useAuth();
   const info = LEVEL_INFO[lvl];
   return (
     <div className="lt-box lt-res">
@@ -135,9 +137,16 @@ function Result({ lvl, right, total, onBack }: { lvl: Lvl; right: number; total:
       <div className="lt-res__lvl">{lvl}</div>
       <p>{t(info)}</p>
       <p className="t-muted">{t({ uk: `Правильних відповідей: ${right} з ${total}. Це орієнтир, точний рівень покаже вчитель на першому уроці.`, ru: `Правильных ответов: ${right} из ${total}. Это ориентир, точный уровень покажет учитель на первом уроке.`, en: `Correct answers: ${right} of ${total}. This is a guide; a teacher will confirm your exact level in the first lesson.` })}</p>
+      {isSignedIn === false && (
+        <div className="lt-save">
+          <b>{t({ uk: `Займайся на рівні ${lvl} без обмежень`, ru: `Занимайся на уровне ${lvl} без ограничений`, en: `Practise at ${lvl} level without limits` })}</b>
+          <span className="t-muted">{t({ uk: 'Безкоштовна реєстрація: усі вправи, ігри, прогрес і монетки.', ru: 'Бесплатная регистрация: все упражнения, игры, прогресс и монетки.', en: 'Free sign-up: all exercises, games, progress and coins.' })}</span>
+          <Link href={`/sign-up?role=student&track=adult&redirect_url=${encodeURIComponent('/learn')}`} className="mu-btn mu-btn--lime">{t({ uk: 'Зареєструватися безкоштовно', ru: 'Зарегистрироваться бесплатно', en: 'Sign up for free' })}</Link>
+        </div>
+      )}
       <div className="mu-hero__cta" style={{ justifyContent: 'center' }}>
-        <Link href={info.next.href} className="mu-btn mu-btn--lime">{t(info.next)}</Link>
-        <Link href="/sign-up?role=student&track=adult" className="mu-textlink">{t({ uk: 'Створити кабінет', ru: 'Создать кабинет', en: 'Create an account' })}</Link>
+        <Link href={info.next.href} className={isSignedIn === false ? 'mu-btn' : 'mu-btn mu-btn--lime'}>{t(info.next)}</Link>
+        {isSignedIn !== false && <Link href="/student" className="mu-textlink">{t({ uk: 'До мого кабінету', ru: 'В мой кабинет', en: 'Go to my account' })}</Link>}
       </div>
       <button type="button" className="mu-textlink lt-back" onClick={onBack}>{t({ uk: 'Пройти ще раз', ru: 'Пройти ещё раз', en: 'Try again' })}</button>
     </div>
