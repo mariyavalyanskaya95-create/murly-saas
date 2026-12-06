@@ -127,4 +127,37 @@ export const BATCH_10: Plan[] = [
       t("**Що в уроці (90 хв):**\n1. Warm-up: чи чекаєш ти Різдва\n2. Vocabulary: святкові й «поні» слова\n3. Teen slang: no cap, it’s giving, spill the tea\n4. Grammar: Past Simple, швидке повторення\n5. Practice: вправи на минулий час\n6. Games: 20 складних неправильних дієслів, картки, Rush, Memory, боулінг\n7. Video: святкова серія My Little Pony «A Hearth’s Warming Tail»\n8. Reading: невдалий Таємний Санта\n9. Speaking: святкові історії\n10. Homework"),
     ],
   },
+  {
+    id: 'trial-kids-level', title: "Trial lesson: what is my level? (kids)", level: 'A1-A2', age: 'kids', topic: "Пробний урок: визначаємо рівень", color: 'lime', source: 'murly',
+    focus: ["Vocabulary", "Grammar", "Listening", "Reading", "Speaking"],
+    aims: "Знайомимося з дитиною і граємо, щоб було весело з першої хвилини\nПеревіряємо слова, to be, слухання й читання від A0 до A2\nГраємо в боулінг на рівень і описуємо картинки\nНаприкінці вчитель бачить рівень і план занять",
+    duration: 60,
+    blocks: [
+      h("Trial lesson: what is my level? (kids)"),
+      t("**Інтерактивний пробний урок на одній сторінці з пультом учителя** (відповіді, підказки й таблиця рівнів для вчителя): https://murly.com.ua/game-lessons/trial-kids-level.html\nІм'я дитини можна додати в посилання: ?name=Polina"),
+      t("**Що в уроці (60 хв):**\n1. This or that з фото\n2. Тварини й слова: картки і з'єднувалка\n3. am / is / are з картинками\n4. Listening: слухаємо і обираємо\n5. Граматична драбина\n6. Читання: історії A і B\n7. Боулінг на рівень\n8. Spin and talk і опис картинки\n9. Що хочеш на уроках\n10. Рівень (лише для вчителя)\nПісля уроку: «Підсумок пробного уроку» в кабінеті вчителя, одним посиланням для батьків"),
+    ],
+  },
+  {
+    id: 'trial-teens-level', title: "Trial lesson: what is my level? (teens)", level: 'A1-B2', age: 'teens', topic: "Пробний урок: визначаємо рівень", color: 'lilac', source: 'murly',
+    focus: ["Vocabulary", "Grammar", "Listening", "Reading", "Speaking"],
+    aims: "Знайомимося через теми, які цікаві підліткам\nПеревіряємо слова, граматику, слухання й читання від A1 до B2\nГраємо в боулінг на рівень і говоримо на різні теми\nНаприкінці вчитель бачить рівень і цілі учня",
+    duration: 60,
+    blocks: [
+      h("Trial lesson: what is my level? (teens)"),
+      t("**Інтерактивний пробний урок на одній сторінці з пультом учителя** (відповіді, підказки й таблиця рівнів для вчителя): https://murly.com.ua/game-lessons/trial-teens-level.html\nІм'я учня можна додати в посилання: ?name=Max"),
+      t("**Що в уроці (60 хв):**\n1. This or that і Ask me\n2. Слова: картки й три рівні з'єднувалок\n3. To be і Present Simple з фото\n4. Listening від A1 до B2\n5. Граматична драбина\n6. Читання: тексти A і B\n7. Боулінг на рівень\n8. Speaking: теми, Would you rather, опис фото\n9. Що хочеш на уроках (зокрема НМТ)\n10. Рівень (лише для вчителя)\nПісля уроку: «Підсумок пробного уроку» в кабінеті вчителя, одним посиланням"),
+    ],
+  },
+  {
+    id: 'trial-adults-level', title: "Trial lesson: what is my level? (adults)", level: 'A1-C1', age: 'adults', topic: "Пробний урок: визначаємо рівень", color: 'tomato', source: 'murly',
+    focus: ["Vocabulary", "Grammar", "Listening", "Reading", "Speaking"],
+    aims: "Знайомимося й з'ясовуємо, навіщо людині англійська\nПеревіряємо слова, граматику, слухання й читання від A1 до C1\nРольові ситуації: кафе, готель, співбесіда, скарга\nНаприкінці домовляємося про цілі й план занять",
+    duration: 60,
+    blocks: [
+      h("Trial lesson: what is my level? (adults)"),
+      t("**Інтерактивний пробний урок на одній сторінці з пультом учителя** (відповіді, підказки й таблиця рівнів для вчителя): https://murly.com.ua/game-lessons/trial-adults-level.html\nІм'я учня можна додати в посилання: ?name=Olena"),
+      t("**Що в уроці (60 хв):**\n1. Nice to meet you і Ask me\n2. Слова: картки, колокації, фразові дієслова\n3. Listening від A2 до C1\n4. Граматична драбина від A1 до C1\n5. Читання: тексти A і B\n6. Role-play: кафе, готель, співбесіда, скарга\n7. Speaking: теми й опис фото\n8. Боулінг на говоріння\n9. Цілі й план\n10. Рівень і розмова про план (лише для вчителя)\nПісля уроку: «Підсумок пробного уроку» в кабінеті вчителя, одним посиланням"),
+    ],
+  },
 ];
