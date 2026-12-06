@@ -13,6 +13,7 @@ import { tr } from '@/lib/i18n-server';
 import { localizeDrill } from '@/lib/content/drills';
 import { guideFor } from '@/lib/seo-guides';
 import SeoGuide from '@/components/SeoGuide';
+import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
 
 export const dynamicParams = false;
 
@@ -153,6 +154,7 @@ export default function DrillPage({ params }: { params: { slug: string } }) {
       )}
 
       {(() => { const g = guideFor(`trainer:${d0.slug}`, L.lang); return g ? <section className="mu-section" style={{ paddingTop: 0 }}><div className="mu-container" style={{ maxWidth: 820 }}><SeoGuide g={g} lang={L.lang} /></div></section> : null; })()}
+      <ShopPromo id={promoFor('trainer', d0.slug)} />
 
       <section className="mu-section" style={{ paddingTop: 0 }}>
         <div className="mu-container gr-pager">
