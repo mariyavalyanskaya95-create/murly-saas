@@ -5739,3 +5739,9 @@ span.rt-dot { cursor: default; }
 .sw-row { display: grid; gap: 8px; }
 .sw-row .mu-btn { justify-content: center; }
 .sw-later { display: inline-block; margin-top: 12px; background: none; border: 0; font: inherit; cursor: pointer; }
+.sw-toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 900; width: min(560px, calc(100% - 24px)); background: #fff; border: 2px solid var(--mu-ink); border-radius: 20px; box-shadow: var(--mu-shadow-stamp); padding: 14px 16px; }
+.sw-toast p { margin: 0 0 10px; }
+.sw-toast__row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.sw-toast .sw-later { margin: 0; }
+.lt-save { display: grid; gap: 6px; justify-items: center; margin: 14px auto; padding: 14px; max-width: 460px; border: 2px dashed var(--mu-ink); border-radius: 18px; text-align: center; }
+@media (max-width: 900px) { body:has(.t-side) .sw-toast { bottom: 84px; } }
