@@ -18,6 +18,9 @@ import { MEANING_A } from '@/lib/songs-meaning-a';
 import { MEANING_B } from '@/lib/songs-meaning-b';
 import { MEANING_C } from '@/lib/songs-meaning-c';
 import { MEANING_D } from '@/lib/songs-extra7';
+import { MEANING_E } from '@/lib/songs-extra8';
+import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
+import Faq from '@/components/Faq';
 
 export function generateStaticParams() { return SONGS.map((s) => ({ id: s.id })); }
 
@@ -27,7 +30,12 @@ function rawMetadata({ params }: { params: { id: string } }): Metadata {
   return {
     // так шукають: «льюис капальди someone you loved», «одри нуна golden»: імʼя кирилицею першим
     title: t({ uk: `${artistCyr(s.artist, 'uk')} «${s.title}»: переклад і зміст пісні | Murly`, ru: `${artistCyr(s.artist, 'ru')} «${s.title}»: перевод и смысл песни | Murly`, en: `${s.title} by ${s.artist}: meaning and phrases explained | Murly` }),
-    description: `${t({ uk: `Переклад пісні ${s.title} (${artistCyr(s.artist, 'uk')}) українською і її зміст.`, ru: `Перевод песни ${s.title} (${artistCyr(s.artist, 'ru')}) на русский и её смысл.`, en: `${s.title} by ${s.artist}: what the song means.` })} ${t(s.about)} ${t({ uk: 'Фрази з перекладом:', ru: 'Фразы с переводом:', en: 'Phrases explained:' })} ${s.phrases.slice(0, 5).map((p) => p.en).join(', ')}. ${t({ uk: 'Квіз і вправи безкоштовно.', ru: 'Квиз и упражнения бесплатно.', en: 'Free quiz and exercises.' })}`.slice(0, 300),
+    // коротко й по суті: Google показує ~155 символів, тож перше речення «про що пісня» і 3 фрази
+    description: (() => {
+      const first = (t(s.about).match(/^[^.!?]+[.!?]/) || [t(s.about)])[0].trim();
+      const ph = s.phrases.slice(0, 3).map((p) => p.en).join(', ');
+      return `${t({ uk: `Про що пісня «${s.title}»:`, ru: `О чём песня «${s.title}»:`, en: `What “${s.title}” is about:` })} ${first} ${t({ uk: 'Переклад фраз:', ru: 'Перевод фраз:', en: 'Phrases explained:' })} ${ph}.`;
+    })(),
     alternates: alt(`/songs/${s.id}`),
   };
 }
@@ -40,7 +48,7 @@ export default function SongPage({ params }: { params: { id: string } }) {
   const next = SONGS[(i + 1) % SONGS.length];
   const L = SONG_LESSONS[s.id];
   const D = SONG_DEEP[s.id];
-  const M = MEANING[s.id] ?? MEANING_XMAS[s.id] ?? MEANING_A[s.id] ?? MEANING_B[s.id] ?? MEANING_C[s.id] ?? MEANING_D[s.id];
+  const M = MEANING[s.id] ?? MEANING_XMAS[s.id] ?? MEANING_A[s.id] ?? MEANING_B[s.id] ?? MEANING_C[s.id] ?? MEANING_D[s.id] ?? MEANING_E[s.id];
   const url = `https://murly.com.ua/songs/${s.id}`;
   const ld = {
     '@context': 'https://schema.org',
@@ -137,9 +145,18 @@ export default function SongPage({ params }: { params: { id: string } }) {
             <p className="sg-about">{t(L.writing)}</p>
           </>)}
 
+          <h2>{t({ uk: 'Питання про пісню', ru: 'Вопросы о песне', en: 'Questions about the song' })}</h2>
+          <Faq items={[
+            { q: t({ uk: `Про що пісня ${s.title}?`, ru: `О чём песня ${s.title}?`, en: `What is ${s.title} about?` }), a: t(s.about) },
+            ...(M ? [{ q: t({ uk: `Який головний сенс пісні ${s.title}?`, ru: `Какой главный смысл песни ${s.title}?`, en: `What is the main message of ${s.title}?` }), a: M.story.map((x) => t(x)).join(' ') }] : []),
+            { q: t({ uk: `Які слова й фрази з пісні ${s.title} варто вивчити?`, ru: `Какие слова и фразы из песни ${s.title} стоит выучить?`, en: `Which words and phrases from ${s.title} are worth learning?` }), a: s.phrases.map((p) => `${p.en}: ${t(p.m)}`).join('; ') + '.' },
+            { q: t({ uk: 'Для якого рівня англійської підходить пісня?', ru: 'Для какого уровня английского подходит песня?', en: 'What English level is the song for?' }), a: t({ uk: `Рівень ${s.level}. ${s.age === 'teens' ? 'Радимо підліткам і дорослим.' : 'Підходить і дітям, і дорослим.'} Граматика пісні: ${t(s.grammar)}`, ru: `Уровень ${s.level}. ${s.age === 'teens' ? 'Советуем подросткам и взрослым.' : 'Подходит и детям, и взрослым.'} Грамматика песни: ${t(s.grammar)}`, en: `Level ${s.level}. ${s.age === 'teens' ? 'Best for teens and adults.' : 'Good for kids and adults.'} Grammar in the song: ${t(s.grammar)}` }) },
+          ]} />
+
           <p className="sg-next"><Link href={`/songs/${next.id}`} className="mu-btn mu-btn--lime">{t({ uk: 'Наступна пісня', ru: 'Следующая песня', en: 'Next song' })}: {next.title}</Link></p>
         </div>
       </section>
+      <ShopPromo id={promoFor('song')} />
       <SiteFooter />
     </>
   );
