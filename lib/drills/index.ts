@@ -74,9 +74,10 @@ import { DRILL as dWordOrder } from './word-order';
 
 import { FUN_A } from './fun-a';
 import { FUN_B } from './fun-b';
+import { FUN_C } from './fun-c';
 export type { Drill, DrillQ, DrillFun } from './types';
 // смішна сценка до кожної теми
-export const DRILL_FUN = { ...FUN_A, ...FUN_B };
+export const DRILL_FUN = { ...FUN_A, ...FUN_B, ...FUN_C };
 
 const LV: Record<string, number> = { A1: 0, A2: 1, B1: 2, B2: 3 };
 export const DRILLS: Drill[] = [
