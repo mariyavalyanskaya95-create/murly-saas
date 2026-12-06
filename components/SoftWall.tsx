@@ -17,8 +17,8 @@ const FREE = '.mu-nav, .mu-footer, .mu-cookie, .wp-box, .mu-decor, .mu-decor-btn
 const FIELD = 'input:not([type="search"]):not([type="hidden"]), textarea, select';
 
 function clickable(el: Element | null): Element | null {
-  for (let n = el; n && n !== document.body; n = n.parentElement) {
-    if (n.matches(FREE)) return null;
+  if (!el || el.closest(FREE)) return null;
+  for (let n: Element | null = el; n && n !== document.body; n = n.parentElement) {
     if (n.tagName === 'A') {
       const href = n.getAttribute('href') || '';
       // звичайні посилання між сторінками вільні, а запуск гри чи інтерактивного уроку ні
