@@ -4,7 +4,8 @@ import { NextResponse } from 'next/server';
 // Protected routes require sign in
 const isProtectedRoute = createRouteMatcher([
   '/dashboard(.*)',
-  '/teacher(.*)',
+  '/teacher',
+  '/teacher/(.*)',
   '/student(.*)',
   '/parent(.*)',
   '/account(.*)',
