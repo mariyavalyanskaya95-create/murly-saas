@@ -5726,3 +5726,16 @@ span.rt-dot { cursor: default; }
 .app-card__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .app-card__hide { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
 .pl-games { margin-top: 16px; }
+
+/* ===== Мʼяка стіна: реєстрація для вправ ===== */
+.sw-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(27, 33, 64, .45); backdrop-filter: blur(3px); }
+.sw-card { width: min(440px, 100%); background: #fff; border: 2px solid var(--mu-ink); border-radius: 26px; box-shadow: var(--mu-shadow-stamp); padding: 26px 24px 20px; text-align: center; }
+.sw-ic { width: 64px; height: 64px; border-radius: 16px; border: 2px solid var(--mu-ink); margin: 0 auto 10px; display: block; }
+.sw-card h2 { margin: 0 0 8px; font-size: 24px; }
+.sw-card p { margin: 0 0 14px; }
+.sw-list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; text-align: left; }
+.sw-list li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.sw-list .mu-ic { width: 22px; height: 22px; flex: none; }
+.sw-row { display: grid; gap: 8px; }
+.sw-row .mu-btn { justify-content: center; }
+.sw-later { display: inline-block; margin-top: 12px; background: none; border: 0; font: inherit; cursor: pointer; }
