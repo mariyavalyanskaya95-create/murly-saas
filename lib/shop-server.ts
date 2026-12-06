@@ -81,3 +81,22 @@ export async function markPaid(id: string, provider = 'manual', ref = '') {
   await db.patchWhere(`shop_orders?id=eq.${enc(id)}`, { status: 'paid', paid_at: o.paid_at || new Date().toISOString(), provider, provider_ref: ref || null });
   return sendOrderMail({ ...o, status: 'paid' });
 }
+
+// Лист «оплата відкрита» тим, хто записався до того, як з'явилися реквізити
+export async function sendPayMail(o: Order) {
+  if (!mailReady()) return { error: 'no_mail_key' } as const;
+  const p = getProduct(o.product);
+  if (!p) return { error: 'no_product' } as const;
+  const link = `${SITE}/get/${o.token}`;
+  const hi = L(o.lang, { uk: 'Оплату відкрито!', ru: 'Оплата открыта!', en: 'Payment is open!' });
+  const text = L(o.lang, { uk: 'Ти записувався(лась) на матеріали Murly. Тепер їх можна купити: відкрий посилання, там реквізити, сума і код для коментаря. Після оплати файли прийдуть на пошту.', ru: 'Ты записывался(лась) на материалы Murly. Теперь их можно купить: открой ссылку, там реквизиты, сумма и код для комментария. После оплаты файлы придут на почту.', en: 'You signed up for Murly materials. You can now buy them: open the link to see the payment details, amount and reference code. After payment the files arrive in your inbox.' });
+  const btn = L(o.lang, { uk: 'Перейти до оплати', ru: 'Перейти к оплате', en: 'Go to payment' });
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1B2140"><h2 style="color:#534AB7">Murly</h2><p><b>${hi}</b></p><p>${L(o.lang, p.name)}, ${o.amount} ₴</p><p>${text}</p><p><a href="${link}" style="display:inline-block;background:#534AB7;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${btn}</a></p></div>`;
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: process.env.SHOP_FROM || 'Murly <hello@murly.com.ua>', to: [o.email], subject: `Murly: ${L(o.lang, p.name)}`, html }),
+  });
+  if (!r.ok) return { error: `resend_${r.status}` } as const;
+  await db.patchWhere(`shop_orders?id=eq.${enc(o.id)}`, { status: 'pending', provider: 'transfer' });
+  return { ok: true } as const;
+}
