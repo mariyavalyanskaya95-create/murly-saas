@@ -5,13 +5,19 @@ import Link from 'next/link';
 import { PRODUCTS } from '@/lib/shop';
 import { DOCS } from '@/lib/printables';
 
-type O = { id: string; product: string; email: string; amount: number; status: string; created_at: string; token: string };
-const ST: Record<string, string> = { waitlist: 'чекає оплати (оплата ще не підключена)', pending: 'очікує оплату', paid: 'оплачено', sent: 'надіслано', cancelled: 'скасовано' };
+type O = { id: string; product: string; email: string; amount: number; status: string; created_at: string; token: string; code?: string };
+const ST: Record<string, string> = { waitlist: 'чекає оплати (оплата ще не підключена)', pending: 'очікує оплату', claimed: 'каже, що оплатив: перевір переказ', paid: 'оплачено', sent: 'надіслано', cancelled: 'скасовано' };
 
 export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
   const [list, setList] = useState<O[]>([]);
   const [msg, setMsg] = useState('');
-  const load = () => fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'list' }) }).then((r) => r.json()).then((j) => setList(j.orders || []));
+  const [pay, setPay] = useState('');
+  const [paySaved, setPaySaved] = useState('');
+  const load = () => fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'list' }) }).then((r) => r.json()).then((j) => { setList(j.orders || []); setPay(j.details || ''); setPaySaved(j.details || ''); });
+  const savePay = async () => {
+    const j = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'setPay', details: pay }) }).then((r) => r.json()).catch(() => null);
+    if (j?.ok) { setPaySaved(j.details); setMsg(j.details ? 'Реквізити збережено: покупці бачать їх після «Купити»' : 'Реквізити прибрано: покупці знову записуються в лист очікування'); }
+  };
   useEffect(() => { load(); }, []);
   const act = async (op: string, id: string) => {
     setMsg('...');
@@ -23,14 +29,20 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
     <div className="shop-admin">
       <h1>Магазин: замовлення</h1>
       {!mailOk && <p className="shop-err">Щоб листи надсилались, додай RESEND_API_KEY у Vercel.</p>}
+      <div className="t-card shop-paybox">
+        <h2>Оплата переказом (поки немає ФОП)</h2>
+        <p className="t-muted">Впиши, куди переказувати: номер картки або IBAN і на кого. Покупець побачить ці реквізити, суму й код для коментаря, а після «Я оплатив» тобі прийде повідомлення в Telegram. Перевір переказ і натисни «Оплачено, надіслати»: матеріали підуть на пошту.</p>
+        <textarea rows={3} value={pay} onChange={(e) => setPay(e.target.value)} placeholder="Напр.: картка monobank 0000 0000 0000 0000, отримувач Ім’я Прізвище" />
+        <button type="button" className="mu-btn mu-btn--lime t-btn-sm" disabled={pay === paySaved} onClick={savePay}>Зберегти реквізити</button>
+      </div>
       {msg && <p>{msg}</p>}
       <table className="pv-table">
-        <thead><tr><th>Дата</th><th>Пошта</th><th>Продукт</th><th>Сума</th><th>Статус</th><th /></tr></thead>
+        <thead><tr><th>Дата</th><th>Пошта</th><th>Продукт</th><th>Сума</th><th>Код</th><th>Статус</th><th /></tr></thead>
         <tbody>{list.map((o) => (
           <tr key={o.id}>
             <td>{new Date(o.created_at).toLocaleString('uk-UA')}</td><td>{o.email}</td>
-            <td>{PRODUCTS.find((p) => p.id === o.product)?.name.uk || o.product}</td><td>{o.amount} ₴</td><td>{ST[o.status] || o.status}</td>
-            <td>{['waitlist', 'pending'].includes(o.status) ? <button type="button" className="mu-btn t-btn-sm" onClick={() => { if (confirm(`Підтвердити оплату і надіслати матеріали на ${o.email}?`)) act('markPaid', o.id); }}>Оплачено, надіслати</button>
+            <td>{PRODUCTS.find((p) => p.id === o.product)?.name.uk || o.product}</td><td>{o.amount} ₴</td><td>{o.code}</td><td className={o.status === 'claimed' ? 'shop-claimed' : ''}>{ST[o.status] || o.status}</td>
+            <td>{['waitlist', 'pending', 'claimed'].includes(o.status) ? <button type="button" className="mu-btn t-btn-sm" onClick={() => { if (confirm(`Підтвердити оплату і надіслати матеріали на ${o.email}?`)) act('markPaid', o.id); }}>Оплачено, надіслати</button>
               : <button type="button" className="mu-btn t-btn-sm" onClick={() => act('resend', o.id)}>Надіслати ще раз</button>}</td>
           </tr>
         ))}</tbody>
