@@ -3,6 +3,7 @@
 // Їх вводить власниця сайту сама, у коді ключів немає.
 import { createHash, createHmac } from 'crypto';
 import { db, dbReady } from './db';
+import { pushStudent, pushUsers } from './push';
 
 const TOKEN = () => process.env.TELEGRAM_BOT_TOKEN || '';
 export const botUsername = () => (process.env.TELEGRAM_BOT_USERNAME || '').replace(/^@/, '');
@@ -73,9 +74,13 @@ export const LANG_ASK = 'Мова повідомлень / Language / Язык �
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export const L = (lang: string | null | undefined, o: { uk: string; ru: string; en: string }) => (lang === 'ru' ? o.ru : lang === 'en' ? o.en : o.uk);
 export const SITE = 'https://murly.com.ua';
+// посилання з кнопки Telegram → шлях на сайті для сповіщення на телефоні
+const toPath = (u?: string) => (u && u.startsWith(SITE) ? u.slice(SITE.length) || '/' : u && u.startsWith('/') ? u : undefined);
 
 // Сповістити учня (якщо він підключив Telegram). Помилки не ламають основну дію.
 export async function notifyStudent(studentId: string, msg: (lang: string) => string, button?: (lang: string) => { text: string; url: string }) {
+  // і на телефон, якщо учень увімкнув сповіщення в застосунку
+  await pushStudent(studentId, (l) => ({ body: msg(l), url: toPath(button?.(l).url) })).catch(() => 0);
   if (!tgReady() || !dbReady()) return;
   try {
     const r = await db.query(`students?id=eq.${encodeURIComponent(studentId)}&select=tg_chat_id,tg_lang`);
@@ -94,6 +99,7 @@ export async function notifyParent(studentId: string, msg: (lang: string) => str
   return false;
 }
 export async function notifyTeacher(teacherId: string, msg: (lang: string) => string, button?: (lang: string) => { text: string; url: string }) {
+  await pushUsers([teacherId], (l) => ({ body: msg(l), url: toPath(button?.(l).url) || '/teacher' })).catch(() => 0);
   if (!tgReady() || !dbReady()) return;
   try {
     const r = await db.query(`teacher_settings?teacher_id=eq.${encodeURIComponent(teacherId)}&select=tg_chat_id,tg_lang`);
