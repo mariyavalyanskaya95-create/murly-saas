@@ -33,6 +33,21 @@ import { DRILL as dMayMightPossibility } from './may-might-possibility';
 import { DRILL as dModalsDeduction } from './modals-deduction';
 import { DRILL as dPassiveMore } from './passive-more';
 import { DRILL as dPastPerfect } from './past-perfect';
+import { DRILL as dCanCant } from './can-cant';
+import { DRILL as dTimeDates } from './time-dates';
+import { DRILL as dCouldBeAbleTo } from './could-be-able-to';
+import { DRILL as dMakeDo } from './make-do';
+import { DRILL as dMakeLetAllow } from './make-let-allow';
+import { DRILL as dPurposeResult } from './purpose-result';
+import { DRILL as dAllEachBoth } from './all-each-both';
+import { DRILL as dNarrativeTenses } from './narrative-tenses';
+import { DRILL as dPastModals } from './past-modals';
+import { DRILL as dParticipleClauses } from './participle-clauses';
+import { DRILL as dCleftSentences } from './cleft-sentences';
+import { DRILL as dUnrealPast } from './unreal-past';
+import { DRILL as dReportingVerbs } from './reporting-verbs';
+import { DRILL as dFutureInThePast } from './future-in-the-past';
+import { DRILL as dInversion } from './inversion';
 import { DRILL as dPhrasalVerbs } from './phrasal-verbs';
 import { DRILL as dPluralsCountable } from './plurals-countable';
 import { DRILL as dPossessiveS } from './possessive-s';
@@ -69,7 +84,7 @@ export const DRILLS: Drill[] = [
   pastSimple, pastContinuous, presentPerfect, perfectVsPast, future, quantifiers, comparatives, modals,
   conditionals, passive,
 ].concat([
-  dHaveGot, dImperativesLets, dPrepositionsPlace, dPronounsPossessives, dThisThatTheseThose, dWasWere, dAdjectivesAdverbs, dLikeDoingWantTo, dPluralsCountable, dPossessiveS, dPrepositionsTime, dQuestionWords, dReflexivePronouns, dSoNeitherShortAnswers, dTooEnough, dCausativeHave, dDependentPrepositions, dFutureTimeClauses, dGerundInfinitive, dLinkingWords, dMayMightPossibility, dModalsDeduction, dPastPerfect, dPhrasalVerbs, dPresentForFuture, dPresentPerfectContinuous, dQuestionTags, dRelativeClauses, dReportedQuestions, dReportedSpeech, dShouldHadBetter, dUsedTo, dWishIfOnly, dWordOrder, dPassiveMore, dThirdConditional,
+  dHaveGot, dImperativesLets, dPrepositionsPlace, dPronounsPossessives, dThisThatTheseThose, dWasWere, dAdjectivesAdverbs, dLikeDoingWantTo, dPluralsCountable, dPossessiveS, dPrepositionsTime, dQuestionWords, dReflexivePronouns, dSoNeitherShortAnswers, dTooEnough, dCausativeHave, dDependentPrepositions, dFutureTimeClauses, dGerundInfinitive, dLinkingWords, dMayMightPossibility, dModalsDeduction, dPastPerfect, dPhrasalVerbs, dPresentForFuture, dPresentPerfectContinuous, dQuestionTags, dRelativeClauses, dReportedQuestions, dReportedSpeech, dShouldHadBetter, dUsedTo, dWishIfOnly, dWordOrder, dPassiveMore, dThirdConditional, dCanCant, dTimeDates, dCouldBeAbleTo, dMakeDo, dMakeLetAllow, dPurposeResult, dAllEachBoth, dNarrativeTenses, dPastModals, dParticipleClauses, dCleftSentences, dUnrealPast, dReportingVerbs, dFutureInThePast, dInversion,
 ]).sort((x, y) => LV[x.level] - LV[y.level]);
 
 export const getDrill = (slug: string) => DRILLS.find((d) => d.slug === slug);
