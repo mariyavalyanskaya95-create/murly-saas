@@ -146,6 +146,7 @@ export default function PlacementRun({ params }: { params: { id: string } }) {
               <div className="pl-save">
                 <button type="button" className="mu-btn mu-btn--lime" onClick={save} disabled={saved}>{saved ? t({ uk: 'Збережено', ru: 'Сохранено', en: 'Saved' }) : t({ uk: `Зберегти ${final} для ${st.name}`, ru: `Сохранить ${final} для ${st.name}`, en: `Save ${final} for ${st.name}` })}</button>
                 {saved && <button type="button" className="mu-btn" onClick={() => router.push(`/teacher/students/${st.id}?tab=route`)}>{t({ uk: 'До маршруту учня', ru: 'К маршруту ученика', en: 'Open the route' })}</button>}
+                <Link href={`/teacher/trial-result?student=${st.id}&level=${final}`} className="mu-btn mu-btn--lime">{t({ uk: 'Підсумок для батьків', ru: 'Итог для родителей', en: 'Results for parents' })}</Link>
               </div>
             )
           ) : (
@@ -156,6 +157,7 @@ export default function PlacementRun({ params }: { params: { id: string } }) {
               </select>
             </label>
           )}
+          {!st && <Link href={`/teacher/trial-result?level=${final}`} className="mu-btn mu-btn--lime" style={{ justifySelf: 'start' }}>{t({ uk: 'Підсумок для батьків', ru: 'Итог для родителей', en: 'Results for parents' })}</Link>}
           <p className="t-muted">{t({ uk: 'Збереження ставить рівень у картку учня і додає запис у «Що було на уроці». Маршрут учня відкриється з цього рівня.', ru: 'Сохранение ставит уровень в карточку ученика и добавляет запись в «Что было на уроке». Маршрут ученика откроется с этого уровня.', en: 'Saving sets the level on the student card and adds an entry to the lesson log. The route will open at this level.' })}</p>
         </div>
       )}
