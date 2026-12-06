@@ -38,7 +38,7 @@ export default function RouteTab({ id }: { id: string }) {
       <ReportForm id={id} topics={topics} level={level} onSaved={(r, text) => { setReports((l) => [r, ...l]); addNote(id, text, { at: `${r.day}T12:00:00.000Z` }); load(); }} />
       <div className="t-card">
         <div className="t-card__head"><h2><Icon id="d-rocket" />{t({ uk: 'Маршрут по темах', ru: 'Маршрут по темам', en: 'Topic route' })}</h2>
-          <span className="rq-item__act"><span className="t-muted">{level}: {pct(topics, marks, level)}%</span><Link href={`/teacher/placement?student=${id}`} className="mu-btn t-btn-sm">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Placement test' })}</Link></span></div>
+          <span className="rq-item__act"><span className="t-muted">{level}: {pct(topics, marks, level)}%</span><Link href={`/teacher/placement?student=${id}`} className="mu-btn t-btn-sm">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Placement test' })}</Link><Link href={`/teacher/trial-result?student=${id}`} className="mu-btn t-btn-sm">{t({ uk: 'Підсумок для батьків', ru: 'Итог для родителей', en: 'Results for parents' })}</Link></span></div>
         <RouteMap topics={topics} marks={marks} level={level} onMark={mark} />
       </div>
       {reports.length > 0 && <Reports list={reports} topics={topics} onRemove={(rid) => { setReports((l) => l.filter((x) => x.id !== rid)); fetch('/api/route', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'unreport', id: rid }) }).catch(() => null); }} />}
