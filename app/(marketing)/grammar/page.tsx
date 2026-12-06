@@ -40,7 +40,7 @@ export default function GrammarIndexPage() {
         <div className="mu-container">
           <Kit id="il-cat-read" className="kit-hero" />
           <h1>{t({ uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' })} <em>{t({ uk: 'без нудьги.', ru: 'без скуки.', en: 'without the boredom.' })}</em></h1>
-          <HeroTip>{t({ uk: '52 теми: коли вживати, формула, пастки, сценка і 100 завдань з поясненнями.', ru: '52 темы: когда использовать, формула, ловушки, сценка и 100 заданий с объяснениями.', en: '52 topics: when to use it, the formula, traps, a scene and 100 tasks with explanations.' })}</HeroTip>
+          <HeroTip>{t({ uk: '67 тем: коли вживати, формула, пастки, сценка і 100 завдань з поясненнями.', ru: '67 тем: когда использовать, формула, ловушки, сценка и 100 заданий с объяснениями.', en: '67 topics: when to use it, the formula, traps, a scene and 100 tasks with explanations.' })}</HeroTip>
           <SeoNote free={{ uk: 'Безкоштовно, без реєстрації', ru: 'Бесплатно, без регистрации', en: 'Free, no sign-up' }} sell={{ text: { uk: 'Потрібно все на папері?', ru: 'Нужно всё на бумаге?', en: 'Want it all on paper?' }, links: [{ href: '/shop/grammar-a1b1', label: { uk: 'Уся базова граматика A1-B1', ru: 'Вся базовая грамматика A1-B1', en: 'All basic grammar A1-B1' } }, { href: '/shop/tenses', label: { uk: 'Усі 12 часів на 2 сторінках', ru: 'Все 12 времён на 2 страницах', en: 'All 12 tenses on 2 pages' } }] }} />
         </div>
       </section>
