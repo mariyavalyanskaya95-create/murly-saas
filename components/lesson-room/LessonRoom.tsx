@@ -14,7 +14,7 @@ export default function LessonRoom(p: Props) {
   const [wide, setWide] = useState(38);
   const [hide, setHide] = useState(false);
   useEffect(() => { fetch(`/api/room?student=${p.studentId}`).then((r) => r.json()).then(setRoom).catch(() => setRoom({ error: 'x' })); }, [p.studentId]);
-  const src = room?.url ? `${room.url}?userName=${encodeURIComponent(p.me)}` : '';
+  const src = room?.url ? `${room.url}${room.url.includes('?') ? '&' : '?'}userName=${encodeURIComponent(p.me)}` : '';
   return (
     <div className={`lr ${hide ? 'is-novideo' : ''}`} style={{ ['--lr-w' as string]: `${wide}%` }}>
       <div className="lr-video">
