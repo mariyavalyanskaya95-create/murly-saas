@@ -265,6 +265,19 @@ body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-l
 .tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
 .tbl th{background:var(--paper)}
 @media(max-width:700px){.mt{grid-template-columns:1fr}}
+.pq{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:10px}
+.pq figure{margin:0;background:var(--paper);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pq img{width:100%;height:170px;object-fit:cover;display:block}
+.pq .ch{margin:0;border-radius:0;background:transparent;flex:1;font-size:18px}
+.pq .ch.ok{background:#DDEED7}.pq .ch.bad{background:#F6DAD3}
+.pq .ch .o{margin-left:0}
+.pq small{font-size:10px;color:var(--muted);padding:0 12px 6px}
+.ani{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ani button{font:inherit;border:0;padding:0;background:var(--paper);border-radius:16px;overflow:hidden;cursor:pointer;text-align:center}
+.ani img{width:100%;height:120px;object-fit:cover;display:block}
+.ani b{display:block;padding:8px;font-size:17px}
+.ani button.hide b{color:transparent;text-shadow:0 0 9px rgba(0,0,0,.45)}
+.ani button:hover{outline:3px solid var(--violet)}
 </style>
 <link rel="stylesheet" href="kit.css">
 </head>
@@ -272,20 +285,21 @@ body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-l
 <header class="hero" style="background:linear-gradient(rgba(16,17,22,.45),rgba(16,17,22,.7)),url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1400&q=70&auto=format&fit=crop')">
   <div class="kicker">first lesson · 9-11 years</div>
   <h1>Hello, <span id="heroName">friend</span>!</h1>
-  <p>Games · words · listening · a story · bowling · 45-55 min</p>
+  <p>Games · words · am, is, are · listening · a story · bowling · 50-60 min</p>
   <span class="cr">Photo: Unsplash</span>
 </header>
 <button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
 <div class="wrap">
   <section class="lk-overview">
     <h2>Today we will:</h2>
-    <ul><li>Play "This or that?" and get to know each other.</li><li>Find out how many English words you know.</li><li>Listen and choose.</li><li>Climb the grammar ladder: how high can you go?</li><li>Read a funny story.</li><li>Play bowling!</li><li>Talk, talk, talk.</li></ul>
+    <ul><li>Play "This or that?" and get to know each other.</li><li>Find out how many English words you know.</li><li>Play with am, is, are and lots of pictures.</li><li>Listen and choose.</li><li>Climb the grammar ladder: how high can you go?</li><li>Read a funny story.</li><li>Play bowling!</li><li>Talk, talk, talk.</li></ul>
     <div class="lk-stages" id="stages"></div>
     <p class="lk-tnote" data-ru="Как вести: это пробный урок-диагностика для ребёнка 9-11 лет. Цель: чтобы было весело и чтобы ты поняла уровень. Блоки идут от простого к сложному. Если ребёнок явно «плывёт», пропускай вперёд к игре и разговору, не мучай. В конце блок «Уровень» только для тебя: отметь, что получилось. Имя ребёнка можно передать в ссылке: ?name=Polina (тогда оно появится в заголовке и в боулинге).">Як вести: це пробний урок-діагностика для дитини 9-11 років. Мета: щоб було весело і щоб ти зрозуміла рівень. Блоки йдуть від простого до складного. Якщо дитина явно «пливе», переходь до гри й розмови, не муч. Наприкінці блок «Рівень» тільки для тебе: відміть, що вийшло. Ім’я дитини можна передати в посиланні: ?name=Polina (тоді воно з’явиться в заголовку й у боулінгу).</p>
   </section>
 
   <section id="s1" data-stage="warm-up" data-min="5">
     <h2><span class="lk-n">1</span>This or that? <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+    <div class="pics" style="margin-bottom:14px"><figure><img src="https://images.unsplash.com/photo-1606011334315-025e4baab810?w=600&q=70&auto=format&fit=crop" alt="A sleepy cat" loading="lazy"><figcaption>cats...<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=600&q=70&auto=format&fit=crop" alt="A happy dog" loading="lazy"><figcaption>...or dogs?<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1675195447371-c3add026d971?w=600&q=70&auto=format&fit=crop" alt="A pony in the snow" loading="lazy"><figcaption>winter...<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=70&auto=format&fit=crop" alt="Ice cream" loading="lazy"><figcaption>...or ice cream in summer?<small>Photo: Unsplash</small></figcaption></figure></div>
     <p class="lk-ins">Choose <b>one</b> and say why: <b>I like ... because it's ...</b> (fun, cute, cool, yummy, fast)</p>
     <div class="qs"><div>cats or dogs?</div><div>pizza or pancakes?</div><div>summer or winter?</div><div>drawing or dancing?</div><div>Minecraft or Roblox?</div><div>the sea or the mountains?</div><div>unicorns or dragons?</div><div>sweet or salty?</div></div>
     <h3 class="lk-sub">Ask me! Ask the teacher a question</h3>
@@ -295,6 +309,9 @@ body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-l
 
   <section id="s2" data-stage="vocabulary" data-min="7">
     <h2><span class="lk-n">2</span>How many words do you know? <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+    <h3 class="lk-sub" style="margin-top:0">Animals: say the name first, then click!</h3>
+    <div class="ani" id="ani"><button type="button" class="hide" data-say="a pony"><img src="https://images.unsplash.com/photo-1675195447371-c3add026d971?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a pony</b></button><button type="button" class="hide" data-say="a parrot"><img src="https://images.unsplash.com/photo-1604826010917-65cf53d6249b?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a parrot</b></button><button type="button" class="hide" data-say="a panda"><img src="https://images.unsplash.com/photo-1540126034813-121bf29033d2?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a panda</b></button><button type="button" class="hide" data-say="a penguin"><img src="https://images.unsplash.com/photo-1598439210625-5067c578f3f6?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a penguin</b></button><button type="button" class="hide" data-say="a giraffe"><img src="https://images.unsplash.com/photo-1577114995803-d8ce0e2b4aa9?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a giraffe</b></button><button type="button" class="hide" data-say="a rabbit"><img src="https://images.unsplash.com/photo-1591561582301-7ce6588cc286?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a rabbit</b></button><button type="button" class="hide" data-say="an elephant"><img src="https://images.unsplash.com/photo-1610957735048-538a729f16ab?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>an elephant</b></button><button type="button" class="hide" data-say="a lion"><img src="https://images.unsplash.com/photo-1575550959106-5a7defe28b56?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a lion</b></button><button type="button" class="hide" data-say="a monkey"><img src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a monkey</b></button><button type="button" class="hide" data-say="a cat"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a cat</b></button></div>
+    <p style="font-size:11px;color:var(--muted);margin:4px 0 0">Photos: Unsplash</p>
     <p class="lk-ins">Click an English word and then its translation (level 1) or its meaning. Can you match them all?</p>
     <h3 class="lk-sub">Level 1: easy</h3>
     <div class="mt" data-mt="m1" data-pairs="[[&quot;dog&quot;, &quot;собака&quot;], [&quot;apple&quot;, &quot;яблуко&quot;], [&quot;sun&quot;, &quot;сонце&quot;], [&quot;fish&quot;, &quot;риба&quot;], [&quot;book&quot;, &quot;книжка&quot;], [&quot;ball&quot;, &quot;м’яч&quot;]]" data-pairs-uk="[[&quot;dog&quot;, &quot;собака&quot;], [&quot;apple&quot;, &quot;яблуко&quot;], [&quot;sun&quot;, &quot;сонце&quot;], [&quot;fish&quot;, &quot;риба&quot;], [&quot;book&quot;, &quot;книжка&quot;], [&quot;ball&quot;, &quot;м’яч&quot;]]" data-pairs-ru="[[&quot;dog&quot;, &quot;собака&quot;], [&quot;apple&quot;, &quot;яблоко&quot;], [&quot;sun&quot;, &quot;солнце&quot;], [&quot;fish&quot;, &quot;рыба&quot;], [&quot;book&quot;, &quot;книга&quot;], [&quot;ball&quot;, &quot;мяч&quot;]]"></div>
@@ -308,8 +325,25 @@ body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-l
     <p class="lk-tnote" data-ru="Уровень 1 легко = A0-A1. Уровень 2 без подсказок = A1-A2. Уровень 3 хотя бы 4 из 6 = A2-B1. Если уровень 2 не идёт, уровень 3 пропусти.">Рівень 1 легко = A0-A1. Рівень 2 без підказок = A1-A2. Рівень 3 хоча б 4 з 6 = A2-B1. Якщо рівень 2 не йде, рівень 3 пропусти.</p>
   </section>
 
+  <section id="sB" data-stage="grammar" data-min="8">
+    <h2><span class="lk-n">3</span>Am, is, are <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+    <div class="gram">
+      <div class="gb g1"><h3>am</h3><span class="f">I am = I'm</span><p>I <b>am</b> ten.<br>I<b>'m not</b> sad.</p></div>
+      <div class="gb g2"><h3>is</h3><span class="f">he / she / it is</span><p>She <b>is</b> my friend.<br>It <b>isn't</b> big.</p></div>
+      <div class="gb g3"><h3>are</h3><span class="f">you / we / they are</span><p>We <b>are</b> happy.<br>They <b>aren't</b> cats.</p></div>
+    </div>
+    <p class="lk-ins" style="margin-top:16px">Look at the picture. Choose <b>am</b>, <b>is</b> or <b>are</b>. Then read the sentence out loud!</p>
+    <div class="pq"><figure><img src="https://images.unsplash.com/photo-1509666537727-9154b6962292?w=600&q=70&auto=format&fit=crop" alt="A party hat" loading="lazy"><div class="ch" data-a="am"><span class="s">I ___ so happy today!</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1675195447371-c3add026d971?w=600&q=70&auto=format&fit=crop" alt="A pony in the snow" loading="lazy"><div class="ch" data-a="is"><span class="s">The pony ___ in the snow.</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1598439210625-5067c578f3f6?w=600&q=70&auto=format&fit=crop" alt="A penguin" loading="lazy"><div class="ch" data-a="are"><span class="s">Penguins ___ black and white.</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1536010447069-d2c8af80c584?w=600&q=70&auto=format&fit=crop" alt="Girls taking a photo" loading="lazy"><div class="ch" data-a="are"><span class="s">They ___ best friends.</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1606011334315-025e4baab810?w=600&q=70&auto=format&fit=crop" alt="A sleepy cat" loading="lazy"><div class="ch" data-a="is"><span class="s">The cat ___ very sleepy.</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1607482369189-a53b6e71fa48?w=600&q=70&auto=format&fit=crop" alt="A birthday cake" loading="lazy"><div class="ch" data-a="is"><span class="s">It ___ my birthday!</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1577114995803-d8ce0e2b4aa9?w=600&q=70&auto=format&fit=crop" alt="A giraffe" loading="lazy"><div class="ch" data-a="are"><span class="s">Giraffes ___ very tall.</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=70&auto=format&fit=crop" alt="Ice cream" loading="lazy"><div class="ch" data-a="is"><span class="s">Ice cream ___ cold and yummy.</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div><small>Photo: Unsplash</small></figure></div>
+    <h3 class="lk-sub">Harder: not and questions</h3>
+    <div class="pq"><figure><img src="https://images.unsplash.com/photo-1575550959106-5a7defe28b56?w=600&q=70&auto=format&fit=crop" alt="A lion" loading="lazy"><div class="ch" data-a="isn't"><span class="s">The lion ___ small. It's big!</span><span class="o"><button type="button">isn't</button><button type="button">aren't</button><button type="button">am not</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?w=600&q=70&auto=format&fit=crop" alt="A monkey" loading="lazy"><div class="ch" data-a="Is"><span class="s">___ the monkey funny? Yes, it is!</span><span class="o"><button type="button">Am</button><button type="button">Is</button><button type="button">Are</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1604826010917-65cf53d6249b?w=600&q=70&auto=format&fit=crop" alt="A parrot" loading="lazy"><div class="ch" data-a="Are"><span class="s">___ parrots green? Yes, they are!</span><span class="o"><button type="button">Am</button><button type="button">Is</button><button type="button">Are</button></span></div><small>Photo: Unsplash</small></figure><figure><img src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=600&q=70&auto=format&fit=crop" alt="A happy dog" loading="lazy"><div class="ch" data-a="'m not"><span class="s">I ___ scared of dogs. I love them!</span><span class="o"><button type="button">'m not</button><button type="button">isn't</button><button type="button">aren't</button></span></div><small>Photo: Unsplash</small></figure></div>
+    <h3 class="lk-sub">Your turn! Say 3 sentences about you</h3>
+    <div class="qs"><div>I am ... (ten / happy / from ...)</div><div>My best friend is ... (funny / kind / ...)</div><div>My favourite animals are ... because they are ...</div></div>
+    <p class="lk-ans">am · is · are · are · is · is · are · is · harder: isn't · Is · Are · 'm not</p>
+    <p class="lk-tnote" data-ru="To be: самая важная база. Если 8 первых картинок без ошибок, to be она знает (A1). Если путает is / are во множественном (penguins, giraffes), отметь: с этого начнём. Блок «Harder» (not и вопросы) без ошибок = уверенный A1, можно двигаться к A2. Попроси прочитать каждое предложение вслух и спроси что-то про фото: What colour is the pony? Is the cat happy?">To be: найважливіша база. Якщо 8 перших картинок без помилок, to be вона знає (A1). Якщо плутає is / are у множині (penguins, giraffes), відміть: з цього почнемо. Блок «Harder» (not і питання) без помилок = упевнений A1, можна рухатися до A2. Попроси прочитати кожне речення вголос і спитай щось про фото: What colour is the pony? Is the cat happy?</p>
+  </section>
+
   <section id="s3" data-stage="listening" data-min="6">
-    <h2><span class="lk-n">3</span>Listen and choose <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
+    <h2><span class="lk-n">4</span>Listen and choose <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
     <p class="lk-ins">Click <b>Listen</b>. Then choose the right answer. You can listen two times.</p>
     <div class="ch" data-a="a red bus"><span class="n">1</span><button class="btn alt" type="button" data-play="l1">Listen</button><span class="s">What can you see?</span><span class="o"><button type="button">a red car</button><button type="button">a red bus</button><button type="button">a blue bus</button></span></div>
     <div class="ch" data-a="seven"><span class="n">2</span><button class="btn alt" type="button" data-play="l2">Listen</button><span class="s">How old is Max?</span><span class="o"><button type="button">eleven</button><button type="button">seven</button><button type="button">seventeen</button></span></div>
@@ -322,7 +356,7 @@ body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-l
   </section>
 
   <section id="s4" data-stage="grammar" data-min="8">
-    <h2><span class="lk-n">4</span>The grammar ladder <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+    <h2><span class="lk-n">5</span>The grammar ladder <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
     <p class="lk-ins">Climb up! Every step is a bit harder. How high can you go?</p>
     <div class="ch" data-a="am"><span class="n">1</span><span class="s">I ___ ten years old.</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div>
     <div class="ch" data-a="has"><span class="n">2</span><span class="s">My friend ___ got a hamster.</span><span class="o"><button type="button">have</button><button type="button">has</button><button type="button">is</button></span></div>
@@ -341,8 +375,9 @@ body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-l
   </section>
 
   <section id="s5" data-stage="reading" data-min="7">
-    <h2><span class="lk-n">5</span>Read a story <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+    <h2><span class="lk-n">6</span>Read a story <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
     <p class="lk-ins">Choose <b>Story A</b> (easier) or <b>Story B</b> (harder). Read and answer.</p>
+    <img class="photo" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900&q=70&auto=format&fit=crop" alt="An orange cat" loading="lazy" style="height:240px"><div class="cap">Photo: Unsplash</div>
     <div class="text"><h3>Story A: Biscuit the cat</h3>
       <p>This is Biscuit. Biscuit is a big orange cat. He is five. He lives with Emma and her family in a small house.</p>
       <p>Biscuit likes fish and milk. He doesn't like dogs! Every day he sleeps on Emma's bed. In the evening he plays with a red ball.</p>
@@ -366,7 +401,7 @@ body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-l
   </section>
 
   <section id="s6" data-stage="game" data-min="12">
-    <h2><span class="lk-n">6</span>Bowling! <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+    <h2><span class="lk-n">7</span>Bowling! <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
     <p class="lk-ins">Choose your ball, answer the question and roll! Stop the arrow on 3 for a strike. Open the gift box for a surprise.</p>
     <div style="position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:3px solid var(--ink)"><iframe id="bowlFrame" allow="fullscreen" src="bowling.html?set=kids-level&amp;names=Student,Teacher&amp;theme=winter" title="Murly Bowling" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
     <div class="ctr" style="margin-top:12px;text-align:center"><a class="btn alt" id="bowlFull" href="bowling.html?set=kids-level&amp;names=Student,Teacher&amp;theme=winter" target="_blank" rel="noopener">Open full screen</a></div>
@@ -374,9 +409,12 @@ body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-l
   </section>
 
   <section id="s7" data-stage="speaking" data-min="7">
-    <h2><span class="lk-n">7</span>Spin and talk <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+    <h2><span class="lk-n">8</span>Spin and talk <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
     <p class="lk-ins">Spin and talk for 30 seconds. Try to say 3 sentences!</p>
     <div class="spin"><div class="card" id="talkCard">Click "Spin"</div><br><button class="btn" type="button" data-spin='["My family","My best friend","My favourite animal","My room","My school","What I did yesterday","My perfect birthday party","If I had a superpower...","My favourite cartoon or game","What I want to be in the future"]' data-target="talkCard">Spin</button></div>
+    <h3 class="lk-sub">Describe the picture</h3>
+    <p class="lk-ins">Choose a photo. Say 3 sentences: <b>It is ... / They are ... / I think ...</b></p>
+    <div class="pics"><figure><img src="https://images.unsplash.com/photo-1536010447069-d2c8af80c584?w=600&q=70&auto=format&fit=crop" alt="Friends taking a photo" loading="lazy"><figcaption>Friends<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1563734956808-602dab25525f?w=600&q=70&auto=format&fit=crop" alt="Horses in the snow" loading="lazy"><figcaption>Horses<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1475503572774-15a45e5d60b9?w=600&q=70&auto=format&fit=crop" alt="A family on the beach" loading="lazy"><figcaption>On the beach<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1607482369189-a53b6e71fa48?w=600&q=70&auto=format&fit=crop" alt="A birthday cake" loading="lazy"><figcaption>A party<small>Photo: Unsplash</small></figcaption></figure></div>
     <h3 class="lk-sub">Would you rather...?</h3>
     <div class="qs"><div>Would you rather fly or be invisible?</div><div>Would you rather have a pet dragon or a pet dinosaur?</div><div>Would you rather eat only pizza or only ice cream for a week?</div><div>Would you rather live in a castle or in a treehouse?</div></div>
     <div class="phr"><b>Help</b><ul><li>I've got ... / My ... is ...</li><li>I like ... because ...</li><li>Yesterday I ... (went, played, watched)</li><li>I'd rather ... because ...</li></ul></div>
@@ -384,17 +422,17 @@ body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-l
   </section>
 
   <section id="s8" data-stage="goodbye" data-min="3">
-    <h2><span class="lk-n">8</span>What do you want to learn? <span class="tag">goodbye</span><span class="lk-mode">teacher + student</span></h2>
+    <h2><span class="lk-n">9</span>What do you want to learn? <span class="tag">goodbye</span><span class="lk-mode">teacher + student</span></h2>
     <p class="lk-ins">Choose 3 things you want to do in our lessons!</p>
     <div class="qs"><div>songs and karaoke</div><div>games like bowling</div><div>speaking about my life</div><div>cartoons and films</div><div>stories and books</div><div>grammar to be the best in class</div><div>a big English project</div><div>English for travel</div></div>
     <p class="lk-tnote" data-ru="Запиши выбор: это план следующих уроков и аргумент для родителей. Закончи похвалой и одним конкретным успехом: «You know so many animals!», «Your reading is great!».">Запиши вибір: це план наступних уроків і аргумент для батьків. Закінчи похвалою й одним конкретним успіхом: «You know so many animals!», «Your reading is great!».</p>
   </section>
 
   <section id="s9" data-stage="level" data-min="0">
-    <h2><span class="lk-n">9</span>Level (for the teacher) <span class="tag">teacher</span><span class="lk-mode">teacher</span></h2>
+    <h2><span class="lk-n">10</span>Level (for the teacher) <span class="tag">teacher</span><span class="lk-mode">teacher</span></h2>
     <p class="lk-ins">Teacher: switch on <b>Teacher version</b> to see the checklist.</p>
-    <div class="lk-tnote" data-ru="&lt;b&gt;Итог по блокам:&lt;/b&gt;&lt;br&gt;A0: слова уровня 1, ответы словом, лестница 1-2.&lt;br&gt;A1: уровень 2 слов, Story A, лестница до 4-6, простые предложения.&lt;br&gt;A2: уровень 3 частично, Story B в целом понятна, лестница до 8-10, Past Simple в речи.&lt;br&gt;B1: лестница до 11-12, Story B без ошибок, говорит свободно и задаёт вопросы.&lt;br&gt;&lt;b&gt;Для родителей:&lt;/b&gt; уровень, 2 сильные стороны, 2 вещи, над которыми работаем, и что будет на уроках (то, что ребёнок выбрал в блоке 8). Сохрани уровень в карточке ученика: кабинет → ученик → Маршрут и отчёты.">
-      <b>Підсумок по блоках:</b><br>A0: слова рівня 1, відповіді словом, драбина 1-2.<br>A1: рівень 2 слів, Story A, драбина до 4-6, прості речення.<br>A2: рівень 3 частково, Story B загалом зрозуміла, драбина до 8-10, Past Simple у мовленні.<br>B1: драбина до 11-12, Story B без помилок, говорить вільно й ставить питання.<br><b>Для батьків:</b> рівень, 2 сильні сторони, 2 речі, над якими працюємо, і що буде на уроках (те, що дитина обрала в блоці 8). Збережи рівень у картці учня: кабінет → учень → Маршрут і звіти.
+    <div class="lk-tnote" data-ru="&lt;b&gt;Итог по блокам:&lt;/b&gt;&lt;br&gt;A0: слова уровня 1, ответы словом, лестница 1-2.&lt;br&gt;A1: уровень 2 слов, Story A, лестница до 4-6, простые предложения.&lt;br&gt;A2: уровень 3 частично, Story B в целом понятна, лестница до 8-10, Past Simple в речи.&lt;br&gt;B1: лестница до 11-12, Story B без ошибок, говорит свободно и задаёт вопросы.&lt;br&gt;&lt;b&gt;Для родителей:&lt;/b&gt; уровень, 2 сильные стороны, 2 вещи, над которыми работаем, и что будет на уроках (то, что ребёнок выбрал в блоке 9). Сохрани уровень в карточке ученика: кабинет → ученик → Маршрут и отчёты.">
+      <b>Підсумок по блоках:</b><br>A0: слова рівня 1, відповіді словом, драбина 1-2.<br>A1: рівень 2 слів, Story A, драбина до 4-6, прості речення.<br>A2: рівень 3 частково, Story B загалом зрозуміла, драбина до 8-10, Past Simple у мовленні.<br>B1: драбина до 11-12, Story B без помилок, говорить вільно й ставить питання.<br><b>Для батьків:</b> рівень, 2 сильні сторони, 2 речі, над якими працюємо, і що буде на уроках (те, що дитина обрала в блоці 9). Збережи рівень у картці учня: кабінет → учень → Маршрут і звіти.
     </div>
   </section>
   <section class="end"><h2>You were amazing!</h2><p>See you next lesson.</p></section>
@@ -425,6 +463,7 @@ const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
 $('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
 // ім'я учня з посилання: ?name=Polina
 try { const n = (new URLSearchParams(location.search).get('name') || '').replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґЁё' -]/g, '').slice(0, 20); if (n) { $('heroName').textContent = n; const u = 'bowling.html?set=kids-level&names=' + encodeURIComponent(n) + ',Teacher&theme=winter'; $('bowlFrame').src = u; $('bowlFull').href = u; } } catch (e) { }
+document.querySelectorAll('#ani button').forEach((b) => b.onclick = () => { b.classList.remove('hide'); say(b.dataset.say); });
 $('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
 </script>
 <script src="kit.js" defer></script>
