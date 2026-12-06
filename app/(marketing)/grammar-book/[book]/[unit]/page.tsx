@@ -9,6 +9,7 @@ import { BOOK_UNITS, getUnit, type BookId } from '@/lib/grammar-book';
 import { getLang, tr } from '@/lib/i18n-server';
 import SeoGuide from '@/components/SeoGuide';
 import { guideFor } from '@/lib/seo-guides';
+import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
 import { alt } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -50,6 +51,7 @@ export default function BookUnitPage({ params }: { params: { book: string; unit:
           {(() => { const l = getLang(); const g = guideFor(`book:${u!.slug}`, l); return g ? <SeoGuide g={g} lang={l} /> : null; })()}
         </div>
       </section>
+      <div className="no-print"><ShopPromo id={promoFor('book', u!.slug)} /></div>
       <SiteFooter />
     </>
   );
