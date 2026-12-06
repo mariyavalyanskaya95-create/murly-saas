@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nice to meet you! A first lesson for adults (level check A1-C1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="A first lesson for adults that shows your English level from A1 to C1: goals, vocabulary, listening, a grammar ladder, reading, role-plays, speaking and bowling.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/trial-adults-level.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1536010447069-d2c8af80c584?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+.pq{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:10px}
+.pq figure{margin:0;background:var(--paper);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pq img{width:100%;height:170px;object-fit:cover;display:block}
+.pq .ch{margin:0;border-radius:0;background:transparent;flex:1;font-size:18px}
+.pq .ch.ok{background:#DDEED7}.pq .ch.bad{background:#F6DAD3}
+.pq .ch .o{margin-left:0}
+.pq small{font-size:10px;color:var(--muted);padding:0 12px 6px}
+.ani{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ani button{font:inherit;border:0;padding:0;background:var(--paper);border-radius:16px;overflow:hidden;cursor:pointer;text-align:center}
+.ani img{width:100%;height:120px;object-fit:cover;display:block}
+.ani b{display:block;padding:8px;font-size:17px}
+.ani button.hide b{color:transparent;text-shadow:0 0 9px rgba(0,0,0,.45)}
+.ani button:hover{outline:3px solid var(--violet)}
+</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero" style="background:linear-gradient(rgba(16,17,22,.45),rgba(16,17,22,.7)),url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1400&q=70&auto=format&fit=crop')">
+  <div class="kicker">first lesson · adults · A1-C1</div>
+  <h1>Nice to meet you, <span id="heroName">friend</span>!</h1>
+  <p>Goals · words · listening · grammar · reading · role-plays · speaking · bowling · 50-60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>Today we will:</h2>
+    <ul><li>Get to know each other and talk about why you need English.</li><li>Check your vocabulary: from everyday words to collocations and phrasal verbs.</li><li>Listen to real-life English: an airport, a phone call, a meeting, the news.</li><li>Climb the grammar ladder from A1 to C1.</li><li>Read a text at your level.</li><li>Role-play situations from real life: a café, a hotel, a job interview, a complaint.</li><li>Talk: topics, a photo and some big questions.</li><li>Play a round of bowling.</li><li>Agree on your goals and a plan.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+    <p class="lk-tnote" data-ru="Как вести: это пробный урок-диагностика для взрослого, 50-60 мин. Цель: чтобы человеку было комфортно говорить, а ты поняла уровень и цель. Блоки идут от A1 до C1: в каждом останавливайся там, где студент начинает ошибаться, и переходи дальше. Не превращай урок в экзамен: больше разговора, меньше исправлений, хвали конкретно. Блок 10 «Уровень» только для тебя: там шпаргалка по уровням и подсказки, как говорить о плане и цене. Имя студента можно передать в ссылке: ?name=Olena (тогда оно появится в заголовке и в боулинге).">Як вести: це пробний урок-діагностика для дорослого, 50-60 хв. Мета: щоб людині було комфортно говорити, а ти зрозуміла рівень і мету. Блоки йдуть від A1 до C1: у кожному зупиняйся там, де студент починає помилятися, і переходь далі. Не перетворюй урок на іспит: більше розмови, менше виправлень, хвали конкретно. Блок 10 «Рівень» тільки для тебе: там шпаргалка по рівнях і підказки, як говорити про план і ціну. Ім’я студента можна передати в посиланні: ?name=Olena (тоді воно з’явиться в заголовку й у боулінгу).</p>
+  </section>
+
+  <section id="s1" data-stage="warm-up" data-min="5">
+    <h2><span class="lk-n">1</span>Nice to meet you <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+    <div class="pics" style="margin-bottom:14px"><figure><img src="https://images.unsplash.com/photo-1628017975048-74768e00219e?w=600&q=70&auto=format&fit=crop" alt="An office" loading="lazy"><figcaption>at work...<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1554123168-b400f9c806ca?w=600&q=70&auto=format&fit=crop" alt="An airport" loading="lazy"><figcaption>...travelling...<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1614287350843-7b7c228df8cf?w=600&q=70&auto=format&fit=crop" alt="Working from home" loading="lazy"><figcaption>...working from home...<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1622352496174-9e1d969b1945?w=600&q=70&auto=format&fit=crop" alt="Friends laughing together" loading="lazy"><figcaption>...or with friends?<small>Photo: Unsplash</small></figcaption></figure></div>
+    <p class="lk-ins">Let's get to know each other. Answer in as much detail as you can: <b>I work as ... / I need English for ... / I'd like to ...</b></p>
+    <div class="qs"><div>What do you do? Do you enjoy it?</div><div>What does a normal working day look like for you?</div><div>Why do you need English right now?</div><div>Where will you use it: at work, when you travel, abroad, online?</div><div>How long have you been learning English? What has helped you most?</div><div>What's the hardest thing about English for you?</div><div>Imagine it's a year from now and your English is great. What can you do that you can't do today?</div></div>
+    <div class="phr"><b>Useful phrases</b><ul><li>I work as a ... / I'm in charge of ... / I work in (marketing, IT, sales)</li><li>I need English for ... / so that I can ...</li><li>I've been learning English for ... years, on and off.</li><li>To be honest, I struggle with ... / I feel confident when ...</li></ul></div>
+    <h3 class="lk-sub">Ask me! Ask the teacher a question</h3>
+    <div class="spin"><div class="card" id="askCard">Click "Spin"</div><br><button class="btn" type="button" data-spin="[&quot;Where are you from?&quot;, &quot;What do you do?&quot;, &quot;How long have you been a teacher?&quot;, &quot;What do you do in your free time?&quot;, &quot;Have you ever lived abroad?&quot;, &quot;What&#x27;s the best place you&#x27;ve ever been to?&quot;, &quot;What would you do if you didn&#x27;t teach English?&quot;, &quot;What are you reading or watching at the moment?&quot;, &quot;What&#x27;s the most useful English phrase you know?&quot;, &quot;Do you prefer working in the morning or in the evening?&quot;]" data-target="askCard">Spin</button></div>
+    <p class="lk-tnote" data-ru="Первые 5 минут самые важные: человек волнуется. Начни с себя, говори чуть медленнее, чем обычно. Слушай: короткие ответы словами (Manager. For work.) = A1-A2. Полные предложения с because и прошедшим временем = A2-B1. Развёрнутые ответы, Present Perfect (I’ve been working...), сам задаёт тебе встречные вопросы = B1-B2. Говорит свободно, с нюансами, шутит, использует сложные конструкции = B2-C1. Обязательно запиши: кем работает, зачем английский, где будет использовать, есть ли дедлайн (переезд, собеседование, экзамен, командировка). «Ask me!»: студент задаёт тебе вопросы, а ты проверяешь порядок слов (Where do you..., Have you ever...). Студент, который задаёт вопросы без ошибок, обычно не ниже B1.">Перші 5 хвилин найважливіші: людина нервує. Почни з себе, говори трохи повільніше, ніж зазвичай. Слухай: короткі відповіді словами (Manager. For work.) = A1-A2. Повні речення з because і минулим часом = A2-B1. Розгорнуті відповіді, Present Perfect (I’ve been working...), сам ставить тобі зустрічні питання = B1-B2. Говорить вільно, з нюансами, жартує, використовує складні конструкції = B2-C1. Обов’язково запиши: ким працює, навіщо англійська, де використовуватиме, чи є дедлайн (переїзд, співбесіда, іспит, відрядження). «Ask me!»: студент ставить тобі питання, а ти перевіряєш порядок слів (Where do you..., Have you ever...). Студент, який ставить питання без помилок, зазвичай не нижче B1.</p>
+  </section>
+
+  <section id="s2" data-stage="vocabulary" data-min="7">
+    <h2><span class="lk-n">2</span>Words you know <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+    <h3 class="lk-sub" style="margin-top:0">Where is this? Say it first, then click. Can you add 3 more words for each place?</h3>
+    <div class="ani" id="ani"><button type="button" class="hide" data-say="a coffee shop"><img src="https://images.unsplash.com/photo-1777372307632-e5a1db376415?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a coffee shop</b></button><button type="button" class="hide" data-say="an airport"><img src="https://images.unsplash.com/photo-1554123168-b400f9c806ca?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>an airport</b></button><button type="button" class="hide" data-say="an office"><img src="https://images.unsplash.com/photo-1628017975048-74768e00219e?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>an office</b></button><button type="button" class="hide" data-say="a hotel reception"><img src="https://images.unsplash.com/photo-1724230758718-406bab979e67?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a hotel reception</b></button><button type="button" class="hide" data-say="a hotel room"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a hotel room</b></button><button type="button" class="hide" data-say="a suitcase"><img src="https://images.unsplash.com/photo-1631080801009-5b4741cf3f12?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a suitcase</b></button><button type="button" class="hide" data-say="a busy street"><img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>a busy street</b></button><button type="button" class="hide" data-say="working from home"><img src="https://images.unsplash.com/photo-1614287350843-7b7c228df8cf?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>working from home</b></button><button type="button" class="hide" data-say="cooking at home"><img src="https://images.unsplash.com/photo-1556908153-1055164fe2df?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>cooking at home</b></button><button type="button" class="hide" data-say="public transport"><img src="https://images.unsplash.com/photo-1544082646-12fd181f4809?w=400&q=70&auto=format&fit=crop" alt="" loading="lazy"><b>public transport</b></button></div>
+    <p style="font-size:11px;color:var(--muted);margin:4px 0 0">Photos: Unsplash</p>
+    <p class="lk-ins">Click an English word and then its translation (level 1), its meaning (level 2) or the words that go with it (level 3). Can you match them all?</p>
+    <h3 class="lk-sub">Level 1: everyday words</h3>
+    <div class="mt" data-mt="m1" data-pairs="[[&quot;a colleague&quot;, &quot;колега&quot;], [&quot;a flight&quot;, &quot;рейс&quot;], [&quot;rent&quot;, &quot;оренда&quot;], [&quot;the bill&quot;, &quot;рахунок&quot;], [&quot;to book&quot;, &quot;бронювати&quot;], [&quot;a salary&quot;, &quot;зарплата&quot;]]" data-pairs-uk="[[&quot;a colleague&quot;, &quot;колега&quot;], [&quot;a flight&quot;, &quot;рейс&quot;], [&quot;rent&quot;, &quot;оренда&quot;], [&quot;the bill&quot;, &quot;рахунок&quot;], [&quot;to book&quot;, &quot;бронювати&quot;], [&quot;a salary&quot;, &quot;зарплата&quot;]]" data-pairs-ru="[[&quot;a colleague&quot;, &quot;коллега&quot;], [&quot;a flight&quot;, &quot;рейс&quot;], [&quot;rent&quot;, &quot;аренда&quot;], [&quot;the bill&quot;, &quot;счёт&quot;], [&quot;to book&quot;, &quot;бронировать&quot;], [&quot;a salary&quot;, &quot;зарплата&quot;]]"></div>
+    <p class="score" data-mtres="m1"></p>
+    <h3 class="lk-sub">Level 2: match the word and what it means</h3>
+    <div class="mt" data-mt="m2" data-pairs="[[&quot;a deadline&quot;, &quot;the time when work must be finished&quot;], [&quot;a delay&quot;, &quot;when a plane or train is late&quot;], [&quot;a landlord&quot;, &quot;the person you pay rent to&quot;], [&quot;a receipt&quot;, &quot;a piece of paper that shows what you paid&quot;], [&quot;a commute&quot;, &quot;your daily trip to work and back&quot;], [&quot;a refund&quot;, &quot;money you get back when you return something&quot;]]"></div>
+    <p class="score" data-mtres="m2"></p>
+    <h3 class="lk-sub">Level 3: collocations. Which words go together?</h3>
+    <div class="mt" data-mt="m3" data-pairs="[[&quot;meet&quot;, &quot;a deadline&quot;], [&quot;take&quot;, &quot;a day off&quot;], [&quot;make&quot;, &quot;a complaint&quot;], [&quot;run out of&quot;, &quot;petrol&quot;], [&quot;come up with&quot;, &quot;a solution&quot;], [&quot;get on well&quot;, &quot;with your colleagues&quot;]]"></div>
+    <p class="score" data-mtres="m3"></p>
+    <h3 class="lk-sub">Level 3+: phrasal verbs and their meanings</h3>
+    <div class="mt" data-mt="m4" data-pairs="[[&quot;to put off&quot;, &quot;to move to a later time&quot;], [&quot;to figure out&quot;, &quot;to understand or solve&quot;], [&quot;to set up&quot;, &quot;to start a business or a meeting&quot;], [&quot;to take up&quot;, &quot;to start a new hobby&quot;], [&quot;to look into&quot;, &quot;to investigate&quot;], [&quot;to cut down on&quot;, &quot;to do or use less of something&quot;]]"></div>
+    <p class="score" data-mtres="m4"></p>
+    <p class="lk-tnote" data-ru="Фото: студент сначала сам называет место и 2-3 слова, связанных с ним, потом кликает. Целевая лексика: coffee shop (order, to take away, the bill), airport (check in, boarding pass, delay), office (colleague, deadline, meeting), reception (reservation, check in, check out), suitcase (pack, luggage), busy street (rush hour, commute), working from home (remote, video call), public transport (commute, crowded). Соединялки: уровень 1 легко = A1-A2. Уровень 2 без подсказок = A2-B1. Коллокации хотя бы 4 из 6 = B1-B2. Фразовые глаголы все 6 быстро = B2-C1. Если уровень 2 идёт тяжело, уровень 3 пропусти. После уровня 3 попроси составить 2 предложения о своей работе с этими выражениями.">Фото: студент спершу сам називає місце й 2-3 слова, пов’язані з ним, потім клікає. Цільова лексика: coffee shop (order, to take away, the bill), airport (check in, boarding pass, delay), office (colleague, deadline, meeting), reception (reservation, check in, check out), suitcase (pack, luggage), busy street (rush hour, commute), working from home (remote, video call), public transport (commute, crowded). З’єднувалки: рівень 1 легко = A1-A2. Рівень 2 без підказок = A2-B1. Колокації хоча б 4 з 6 = B1-B2. Фразові дієслова всі 6 швидко = B2-C1. Якщо рівень 2 йде важко, рівень 3 пропусти. Після рівня 3 попроси скласти 2 речення про свою роботу з цими виразами.</p>
+  </section>
+
+  <section id="s3" data-stage="listening" data-min="6">
+    <h2><span class="lk-n">3</span>Listen and choose <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Click <b>Listen</b> and choose the right answer. You can listen twice. The phrases get harder as you go.</p>
+    <div class="ch" data-a="gate 12"><span class="n">1</span><button class="btn alt" type="button" data-play="l1">Listen</button><span class="s">At the airport. Where does the flight board?</span><span class="o"><button type="button">gate 2</button><button type="button">gate 12</button><button type="button">gate 20</button></span></div>
+    <div class="ch" data-a="a latte and cake to take away"><span class="n">2</span><button class="btn alt" type="button" data-play="l2">Listen</button><span class="s">In a café. What does the customer want?</span><span class="o"><button type="button">a latte and cake to eat in</button><button type="button">a latte and cake to take away</button><button type="button">a tea and cake to take away</button></span></div>
+    <div class="ch" data-a="Thursday at 3:30"><span class="n">3</span><button class="btn alt" type="button" data-play="l3">Listen</button><span class="s">A phone call. When is the new appointment?</span><span class="o"><button type="button">Tuesday at 3:30</button><button type="button">Thursday at 3:00</button><button type="button">Thursday at 3:30</button></span></div>
+    <div class="ch" data-a="the new website"><span class="n">4</span><button class="btn alt" type="button" data-play="l4">Listen</button><span class="s">A meeting. What will they talk about first?</span><span class="o"><button type="button">the new website</button><button type="button">next year's budget</button><button type="button">Mark's holiday</button></span></div>
+    <div class="ch" data-a="about an hour and a half"><span class="n">5</span><button class="btn alt" type="button" data-play="l5">Listen</button><span class="s">An announcement. How long is the delay?</span><span class="o"><button type="button">about half an hour</button><button type="button">about an hour and a half</button><button type="button">about nine hours</button></span></div>
+    <div class="ch" data-a="Productivity stayed the same and staff felt better."><span class="n">6</span><button class="btn alt" type="button" data-play="l6">Listen</button><span class="s">The news. What did most companies report?</span><span class="o"><button type="button">Productivity fell, but staff were happier.</button><button type="button">Productivity stayed the same and staff felt better.</button><button type="button">Staff were sceptical and productivity rose.</button></span></div>
+    <p class="lk-ans">1 gate 12 · 2 a latte and cake to take away · 3 Thursday at 3:30 · 4 the new website · 5 about an hour and a half · 6 Productivity stayed the same and staff felt better.</p>
+    <p class="lk-tnote" data-ru="1-2 = A2 (аэропорт, кафе), 3-4 = B1 (звонок, совещание: нужно уловить but before we get into that), 5 = B2 (объявление: ninety minutes = an hour and a half), 6 = C1 (новости: deemed a success, a marked improvement, no drop in productivity). Если ошибка, дай послушать второй раз и запиши, с какого раза понял. Тексты: 1) Good morning. Can I see your passport and boarding pass, please? Thank you. Your flight boards at gate twelve in about forty minutes. 2) Hi! Could I have a large latte with oat milk and a piece of carrot cake, please? Oh, and can I get that to take away? 3) Hello, this is Anna from Bright Smile Dental. I&#x27;m calling about your appointment on Tuesday. Unfortunately, the doctor is ill, so we need to move it to Thursday at half past three. Please call us back to confirm. 4) Right, shall we get started? The main thing on the agenda today is next year&#x27;s budget. But before we get into that, Mark is going to give us a quick update on the new website. 5) This is an announcement for passengers on flight BA two four seven to Lisbon. Due to severe weather conditions, this flight has been delayed by approximately ninety minutes. We apologise for any inconvenience. 6) Despite initial scepticism, the four-day working week trial has largely been deemed a success, with the majority of participating companies reporting no drop in productivity and a marked improvement in staff wellbeing.">1-2 = A2 (аеропорт, кафе), 3-4 = B1 (дзвінок, нарада: треба вловити but before we get into that), 5 = B2 (оголошення: ninety minutes = an hour and a half), 6 = C1 (новини: deemed a success, a marked improvement, no drop in productivity). Якщо помилка, дай послухати вдруге й запиши, з якого разу зрозумів. Тексти: 1) Good morning. Can I see your passport and boarding pass, please? Thank you. Your flight boards at gate twelve in about forty minutes. 2) Hi! Could I have a large latte with oat milk and a piece of carrot cake, please? Oh, and can I get that to take away? 3) Hello, this is Anna from Bright Smile Dental. I'm calling about your appointment on Tuesday. Unfortunately, the doctor is ill, so we need to move it to Thursday at half past three. Please call us back to confirm. 4) Right, shall we get started? The main thing on the agenda today is next year's budget. But before we get into that, Mark is going to give us a quick update on the new website. 5) This is an announcement for passengers on flight BA two four seven to Lisbon. Due to severe weather conditions, this flight has been delayed by approximately ninety minutes. We apologise for any inconvenience. 6) Despite initial scepticism, the four-day working week trial has largely been deemed a success, with the majority of participating companies reporting no drop in productivity and a marked improvement in staff wellbeing.</p>
+  </section>
+
+  <section id="s4" data-stage="grammar" data-min="8">
+    <h2><span class="lk-n">4</span>The grammar ladder <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">16 steps from A1 to C1. Every step is a bit harder. Don't guess: if you're not sure, just say so and we'll stop there.</p>
+    <div class="ch" data-a="works"><span class="n">1</span><span class="s">She ___ in a bank in the city centre.</span><span class="o"><button type="button">work</button><button type="button">works</button><button type="button">is work</button></span></div>
+    <div class="ch" data-a="Do"><span class="n">2</span><span class="s">___ you live near your office?</span><span class="o"><button type="button">Do</button><button type="button">Does</button><button type="button">Are</button></span></div>
+    <div class="ch" data-a="isn&#x27;t"><span class="n">3</span><span class="s">There ___ any milk in the fridge. Can you buy some?</span><span class="o"><button type="button">isn't</button><button type="button">aren't</button><button type="button">not</button></span></div>
+    <div class="ch" data-a="went"><span class="n">4</span><span class="s">I ___ to Spain on business last year.</span><span class="o"><button type="button">go</button><button type="button">went</button><button type="button">have been</button></span></div>
+    <div class="ch" data-a="is raining"><span class="n">5</span><span class="s">Look, it ___ again. Take an umbrella.</span><span class="o"><button type="button">rains</button><button type="button">rained</button><button type="button">is raining</button></span></div>
+    <div class="ch" data-a="cheaper"><span class="n">6</span><span class="s">This hotel is ___ than the one we stayed in last time.</span><span class="o"><button type="button">more cheap</button><button type="button">cheaper</button><button type="button">the cheapest</button></span></div>
+    <div class="ch" data-a="are going to"><span class="n">7</span><span class="s">We ___ move to Lviv next spring. We have already found a flat.</span><span class="o"><button type="button">are going to</button><button type="button">will to</button><button type="button">going to</button></span></div>
+    <div class="ch" data-a="have worked"><span class="n">8</span><span class="s">I ___ for this company since 2021.</span><span class="o"><button type="button">work</button><button type="button">am working</button><button type="button">have worked</button></span></div>
+    <div class="ch" data-a="finishes"><span class="n">9</span><span class="s">If the meeting ___ early, I'll call you.</span><span class="o"><button type="button">finishes</button><button type="button">will finish</button><button type="button">finished</button></span></div>
+    <div class="ch" data-a="had already left"><span class="n">10</span><span class="s">When I got to the station, the train ___.</span><span class="o"><button type="button">already left</button><button type="button">had already left</button><button type="button">has already left</button></span></div>
+    <div class="ch" data-a="must be finished"><span class="n">11</span><span class="s">The report ___ by Friday, so please don't be late with it.</span><span class="o"><button type="button">must finish</button><button type="button">must be finished</button><button type="button">must been finished</button></span></div>
+    <div class="ch" data-a="would"><span class="n">12</span><span class="s">My manager said she ___ call me the next day.</span><span class="o"><button type="button">will</button><button type="button">would</button><button type="button">is going to</button></span></div>
+    <div class="ch" data-a="had heard"><span class="n">13</span><span class="s">If I ___ the alarm, I wouldn't have missed my flight.</span><span class="o"><button type="button">heard</button><button type="button">would hear</button><button type="button">had heard</button></span></div>
+    <div class="ch" data-a="had"><span class="n">14</span><span class="s">I wish I ___ more time to travel. I'm always so busy.</span><span class="o"><button type="button">had</button><button type="button">have</button><button type="button">would have</button></span></div>
+    <div class="ch" data-a="didn&#x27;t"><span class="n">15</span><span class="s">I'd rather you ___ tell anyone about this yet.</span><span class="o"><button type="button">don't</button><button type="button">didn't</button><button type="button">won't</button></span></div>
+    <div class="ch" data-a="Hardly"><span class="n">16</span><span class="s">___ had I sat down when the phone rang again.</span><span class="o"><button type="button">Hardly</button><button type="button">Never</button><button type="button">Already</button></span></div>
+    <p class="lk-ans">1 works · 2 Do · 3 isn't · 4 went · 5 is raining · 6 cheaper · 7 are going to · 8 have worked · 9 finishes · 10 had already left · 11 must be finished · 12 would · 13 had heard · 14 had · 15 didn't · 16 Hardly</p>
+    <p class="lk-tnote" data-ru="Ступени: 1-3 = A1 (Present Simple, вопросы, there isn’t), 4-7 = A2 (Past Simple, Present Continuous, сравнения, going to), 8-11 = B1 (Present Perfect с since, первый условный, Past Perfect, пассив с модальным), 12-14 = B2 (косвенная речь, третий условный, wish + Past Simple), 15-16 = C1 (would rather + Past Simple, инверсия Hardly had I... when). Остановись после 3 ошибок подряд и скажи: «Great, now I know exactly where to start». Начиная с 8-й ступени, после правильного ответа спроси «Why?»: взрослый, который может объяснить правило, знает его уверенно, а если угадал, то нет. Запиши, до какой ступени дошёл без ошибок.">Сходинки: 1-3 = A1 (Present Simple, питання, there isn’t), 4-7 = A2 (Past Simple, Present Continuous, порівняння, going to), 8-11 = B1 (Present Perfect з since, перший умовний, Past Perfect, пасив з модальним), 12-14 = B2 (непряма мова, третій умовний, wish + Past Simple), 15-16 = C1 (would rather + Past Simple, інверсія Hardly had I... when). Зупинись після 3 помилок поспіль і скажи: «Great, now I know exactly where to start». Починаючи з 8-ї сходинки, після правильної відповіді спитай «Why?»: дорослий, який може пояснити правило, знає його впевнено, а якщо вгадав, то ні. Запиши, до якої сходинки дійшов без помилок.</p>
+  </section>
+
+  <section id="s5" data-stage="reading" data-min="7">
+    <h2><span class="lk-n">5</span>Read and answer <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Choose <b>Text A</b> (A2-B1) or <b>Text B</b> (B2-C1). Read it and answer the questions. If Text A is easy, try Text B too.</p>
+    <img class="photo" src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=900&q=70&auto=format&fit=crop" alt="A busy city street" loading="lazy" style="height:240px"><div class="cap">Photo: Unsplash</div>
+    <div class="text"><h3>Text A: A new life in Kraków</h3>
+      <p>Last March Olena moved from Odesa to Kraków for a new job. She works as a designer for a small IT company. At first, everything was difficult. She didn't know anyone, and finding a flat took almost a month because rents were so high.</p>
+      <p>Now she shares a small flat near the city centre with a colleague. She walks to the office every morning and usually stops at a café on the corner for a cappuccino. The barista already knows her order!</p>
+      <p>Olena's Polish is still basic, so at work she mostly speaks English. "My English has improved a lot," she says. "But I'd like to feel more confident in meetings."</p>
+    </div>
+    <div class="ch" data-a="for a new job"><span class="n">1</span><span class="s">Why did Olena move to Kraków?</span><span class="o"><button type="button">to study</button><button type="button">for a new job</button><button type="button">to be near her family</button></span></div>
+    <div class="ch" data-a="False"><span class="n">2</span><span class="s">Finding a flat was easy.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+    <div class="ch" data-a="on foot"><span class="n">3</span><span class="s">How does she get to work?</span><span class="o"><button type="button">by bus</button><button type="button">by car</button><button type="button">on foot</button></span></div>
+    <div class="ch" data-a="her confidence in meetings"><span class="n">4</span><span class="s">What does she want to improve?</span><span class="o"><button type="button">her confidence in meetings</button><button type="button">her Polish grammar</button><button type="button">her design skills</button></span></div>
+    <img class="photo" src="https://images.unsplash.com/photo-1628017975048-74768e00219e?w=900&q=70&auto=format&fit=crop" alt="An office" loading="lazy" style="height:240px;margin-top:22px"><div class="cap">Photo: Unsplash</div>
+    <div class="text"><h3>Text B: Back to the office, but not quite</h3>
+      <p>When the pandemic sent millions of office workers home, few predicted that remote work would outlast the emergency. Yet several years on, the fully remote model has given way not to a full return, but to an uneasy compromise: the hybrid week.</p>
+      <p>Employers argue that spontaneous conversations by the coffee machine spark ideas that no video call can replicate. Employees, for their part, are reluctant to give up the hours they once lost to commuting. Many say they would rather take a pay cut than go back to five days at a desk.</p>
+      <p>What is emerging, researchers suggest, is less a battle than a negotiation. Companies that explain why people should come in, rather than simply counting days, tend to see higher attendance and fewer resignations. Had managers listened earlier, some argue, much of the tension could have been avoided.</p>
+    </div>
+    <div class="ch" data-a="a hybrid model"><span class="n">5</span><span class="s">What has replaced fully remote work?</span><span class="o"><button type="button">a full return to the office</button><button type="button">a hybrid model</button><button type="button">a four-day week</button></span></div>
+    <div class="ch" data-a="for spontaneous conversations and ideas"><span class="n">6</span><span class="s">Why do employers want people in the office?</span><span class="o"><button type="button">to save money on software</button><button type="button">to check that people really work</button><button type="button">for spontaneous conversations and ideas</button></span></div>
+    <div class="ch" data-a="not willing to lose"><span class="n">7</span><span class="s">"Reluctant to give up" means...</span><span class="o"><button type="button">happy to stop</button><button type="button">not willing to lose</button><button type="button">afraid to ask for</button></span></div>
+    <div class="ch" data-a="explaining why people should come in"><span class="n">8</span><span class="s">What works better, according to researchers?</span><span class="o"><button type="button">counting office days</button><button type="button">explaining why people should come in</button><button type="button">paying people more</button></span></div>
+    <div class="ch" data-a="If managers had listened, there would have been less tension."><span class="n">9</span><span class="s">"Had managers listened earlier..." means:</span><span class="o"><button type="button">Managers listened, so there was no tension.</button><button type="button">If managers had listened, there would have been less tension.</button><button type="button">Managers will listen in the future.</button></span></div>
+    <p class="lk-ans">A: 1 for a new job · 2 False · 3 on foot · 4 her confidence in meetings · B: 5 a hybrid model · 6 for spontaneous conversations and ideas · 7 not willing to lose · 8 explaining why people should come in · 9 If managers had listened, there would have been less tension.</p>
+    <p class="lk-tnote" data-ru="Text A = A2-B1 (Past Simple, Present Simple, Present Perfect, would like). Text B = B2-C1 (абстрактная лексика, would rather, инверсия Had managers listened). Студент выбирает сам: если A прошёл легко, предложи B. Попроси прочитать вслух 2-3 предложения: слушай произношение, ударение и ритм, а не только слова. Вопрос 9 проверяет, понимает ли студент инверсию: это C1. После текста спроси: Would you move abroad for work? Office, home or hybrid: what works best for you and why?">Text A = A2-B1 (Past Simple, Present Simple, Present Perfect, would like). Text B = B2-C1 (абстрактна лексика, would rather, інверсія Had managers listened). Студент обирає сам: якщо A пройшов легко, запропонуй B. Попроси прочитати вголос 2-3 речення: слухай вимову, наголос і ритм, а не лише слова. Питання 9 перевіряє, чи розуміє студент інверсію: це C1. Після тексту спитай: Would you move abroad for work? Office, home or hybrid: what works best for you and why?</p>
+  </section>
+
+  <section id="s6" data-stage="role-play" data-min="8">
+    <h2><span class="lk-n">6</span>Role-play <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Choose a situation. You play the role on the card, the teacher plays the other person. Try to use the phrases!</p>
+    <div class="rp"><div class="role r1"><h3>At a café <span class="tag">A1-A2</span></h3><p style="margin:0"><b>You:</b> a customer. Order a drink and something to eat, ask about the milk and pay. <b>Teacher:</b> the barista.</p><ul><li>Can I have a ..., please?</li><li>Could I get that to take away?</li><li>Do you have oat milk?</li><li>How much is that?</li><li>Can I pay by card?</li></ul><p class="lk-tnote" data-ru="Ты бариста. Усложнение: «Sorry, we’re out of oat milk. Is soy OK?» или «Is that for here or to go?». Смотри, реагирует ли студент, а не молчит.">Ти бариста. Ускладнення: «Sorry, we’re out of oat milk. Is soy OK?» або «Is that for here or to go?». Дивись, чи студент реагує, а не мовчить.</p></div><div class="role r2"><h3>At a hotel <span class="tag">A2-B1</span></h3><p style="margin:0"><b>You:</b> a guest. Check in, ask about breakfast and Wi-Fi. Later, there is no hot water in your room. <b>Teacher:</b> the receptionist.</p><ul><li>I have a reservation under the name ...</li><li>What time is breakfast served?</li><li>Is it possible to get a quiet room?</li><li>There seems to be a problem with ...</li><li>Could someone take a look at it, please?</li></ul><p class="lk-tnote" data-ru="Ты администратор. Усложнение: «I’m afraid I can’t find your booking» или «The plumber can only come tomorrow». B1 = спокойно объясняет и просит варианты (Could you..., Is there any way...).">Ти адміністратор. Ускладнення: «I’m afraid I can’t find your booking» або «The plumber can only come tomorrow». B1 = спокійно пояснює й просить варіанти (Could you..., Is there any way...).</p></div><div class="role r1"><h3>A job interview <span class="tag">B1-B2</span></h3><p style="margin:0"><b>You:</b> a candidate for a job you would really like. <b>Teacher:</b> the interviewer. Answer in detail and ask one question at the end.</p><ul><li>I've been working as a ... for ... years.</li><li>I'm responsible for ...</li><li>One of my strengths is ...</li><li>A challenge I faced was ..., so I ...</li><li>I'd like to develop my skills in ...</li></ul><p class="lk-tnote" data-ru="Ты интервьюер. Вопросы: Tell me about yourself. Why do you want this job? What is your biggest weakness? Tell me about a problem you solved. Where do you see yourself in five years? Слушай времена: Present Perfect про опыт, Past Simple про конкретный случай. B2 = ответы по 4-5 предложений со структурой и примерами.">Ти інтерв’юер. Питання: Tell me about yourself. Why do you want this job? What is your biggest weakness? Tell me about a problem you solved. Where do you see yourself in five years? Слухай часи: Present Perfect про досвід, Past Simple про конкретний випадок. B2 = відповіді по 4-5 речень зі структурою й прикладами.</p></div><div class="role r2"><h3>Making a complaint <span class="tag">B2-C1</span></h3><p style="margin:0"><b>You:</b> your flight was cancelled and the airline only offers a voucher. You want a full refund. <b>Teacher:</b> a customer service agent.</p><ul><li>I'm afraid I'm not satisfied with ...</li><li>I was told that ...</li><li>I'd appreciate it if you could ...</li><li>Would it be possible to speak to someone who can ...?</li><li>Otherwise, I'll have no choice but to ...</li></ul><p class="lk-tnote" data-ru="Ты оператор. Вежливо сопротивляйся: «I’m afraid that’s company policy», «The best I can offer is a voucher». C1 = остаётся вежливым и твёрдым, использует косвенную речь (I was told that...), условные предложения, смягчение (I’m afraid, I’d appreciate it).">Ти оператор. Ввічливо опирайся: «I’m afraid that’s company policy», «The best I can offer is a voucher». C1 = залишається ввічливим і твердим, використовує непряму мову (I was told that...), умовні речення, пом’якшення (I’m afraid, I’d appreciate it).</p></div></div>
+    <p class="lk-tnote" data-ru="Выбери 2 ситуации под уровень и цель студента: кафе (A1-A2), отель (A2-B1), собеседование (B1-B2), жалоба (B2-C1). Сцена 2-3 минуты. Не перебивай: ошибки запиши и разбери после сцены, 2-3 самые важные. Сильный признак уровня: студент реагирует на неожиданность (в каждой карточке есть усложнение) и не переходит на родной язык. Если студент едет за границу или ищет работу, обязательно сыграйте соответствующую сцену.">Обери 2 ситуації під рівень і мету студента: кафе (A1-A2), готель (A2-B1), співбесіда (B1-B2), скарга (B2-C1). Сцена 2-3 хвилини. Не перебивай: помилки запиши й розбери після сцени, 2-3 найважливіші. Сильний знак рівня: студент реагує на несподіванку (у кожній картці є ускладнення) і не переходить на рідну мову. Якщо студент їде за кордон або шукає роботу, обов’язково зіграйте відповідну сцену.</p>
+  </section>
+
+  <section id="s7" data-stage="speaking" data-min="7">
+    <h2><span class="lk-n">7</span>Let's talk <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Spin and talk for about a minute. Try to give examples and explain why.</p>
+    <div class="spin"><div class="card" id="talkCard">Click "Spin"</div><br><button class="btn" type="button" data-spin="[&quot;Your job: what you love and what you&#x27;d change&quot;, &quot;The best trip you&#x27;ve ever had&quot;, &quot;A place in your city you love&quot;, &quot;Your perfect weekend&quot;, &quot;A skill you&#x27;d like to learn and why&quot;, &quot;Something you&#x27;ve changed in your life recently&quot;, &quot;If you could live anywhere in the world...&quot;, &quot;The last film or series you watched&quot;, &quot;A good decision you&#x27;ve made&quot;, &quot;Your morning routine&quot;, &quot;Something that really annoys you&quot;, &quot;Your plans for next year&quot;]" data-target="talkCard">Spin</button></div>
+    <h3 class="lk-sub">Describe the picture</h3>
+    <p class="lk-ins">Choose a photo and describe it for a minute: <b>Who? Where? What are they doing? What happened before? How do they feel?</b></p>
+    <div class="pics"><figure><img src="https://images.unsplash.com/photo-1628017975048-74768e00219e?w=600&q=70&auto=format&fit=crop" alt="An office" loading="lazy"><figcaption>An office<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1614287350843-7b7c228df8cf?w=600&q=70&auto=format&fit=crop" alt="A woman working from home with a child" loading="lazy"><figcaption>Working from home<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1554123168-b400f9c806ca?w=600&q=70&auto=format&fit=crop" alt="An airport" loading="lazy"><figcaption>At the airport<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1544082646-12fd181f4809?w=600&q=70&auto=format&fit=crop" alt="People on public transport" loading="lazy"><figcaption>On the way to work<small>Photo: Unsplash</small></figcaption></figure></div>
+    <div class="phr"><b>Useful phrases</b><ul><li>In the photo I can see ... / In the background there is ...</li><li>It looks like ... / They seem to be ...</li><li>She might be ... / They must have just ...</li><li>If I were him, I'd ...</li></ul></div>
+    <h3 class="lk-sub">Let's discuss</h3>
+    <div class="disc"><div><i>1</i>Is working from home better or worse for productivity? Why?</div><div><i>2</i>Would you take a lower salary to work from home?</div><div><i>3</i>Which parts of your job could AI do in five years? Is that a good thing?</div><div><i>4</i>Should we trust AI with important decisions, for example in medicine?</div><div><i>5</i>Is it better to travel alone or with friends?</div><div><i>6</i>Does tourism do more good or harm to a city?</div></div>
+    <div class="phr"><b>Useful phrases</b><ul><li>In my opinion ... / As far as I'm concerned ...</li><li>On the one hand ..., on the other hand ...</li><li>I see your point, but ... / I couldn't agree more.</li><li>It depends on ... / It's not that simple.</li></ul></div>
+    <p class="lk-tnote" data-ru="Говорение решает больше всего. A1-A2: короткие простые предложения, паузы, Present Simple, лексики не хватает. B1: рассказывает связно 30-60 секунд, есть прошедшее время, because, but, so, ошибки не мешают пониманию. B2: высказывает и аргументирует мнение, соглашается и возражает, использует условные предложения, говорит без долгих пауз. C1: гибко и с нюансами, идиомы, сложные конструкции, сам развивает тему. Describe the picture: для B2+ проси предположения (It looks like..., They might have just..., She must be...). Дискуссию веди как разговор, а не тест: высказывай и своё мнение. Не исправляй всё: запиши типичные ошибки для плана.">Говоріння вирішує найбільше. A1-A2: короткі прості речення, паузи, Present Simple, лексики не вистачає. B1: розповідає зв’язно 30-60 секунд, є минулий час, because, but, so, помилки не заважають розумінню. B2: висловлює й аргументує думку, погоджується й заперечує, використовує умовні речення, говорить без довгих пауз. C1: гнучко й з нюансами, ідіоми, складні конструкції, сам розвиває тему. Describe the picture: для B2+ проси припущення (It looks like..., They might have just..., She must be...). Дискусію веди як розмову, а не тест: висловлюй і свою думку. Не виправляй усе: запиши типові помилки для плану.</p>
+  </section>
+
+  <section id="s8" data-stage="game" data-min="7">
+    <h2><span class="lk-n">8</span>Bowling <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">A short break from tests. Choose your ball, answer the question and roll! Stop the arrow on 3 for a strike.</p>
+    <div style="position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:3px solid var(--ink)"><iframe id="bowlFrame" allow="fullscreen" src="bowling.html?set=speaking&amp;names=Student,Teacher&amp;theme=fall" title="Murly Bowling" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+    <div class="ctr" style="margin-top:12px;text-align:center"><a class="btn alt" id="bowlFull" href="bowling.html?set=speaking&amp;names=Student,Teacher&amp;theme=fall" target="_blank" rel="noopener">Open full screen</a></div>
+    <p class="lk-tnote" data-ru="Набор «Speaking (any level)»: вопросы на говорение, правильность решает учитель. Для взрослого усложняй: проси ответ минимум из 3 предложений и задавай follow-up вопросы (Why? What happened next? Would you do it again?). Ты тоже отвечаешь: это хороший момент показать живой английский и снять напряжение после тестовых блоков. 5-7 минут достаточно.">Набір «Speaking (any level)»: питання на говоріння, правильність вирішує вчитель. Для дорослого ускладнюй: проси відповідь щонайменше з 3 речень і став follow-up питання (Why? What happened next? Would you do it again?). Ти теж відповідаєш: це гарний момент показати живу англійську й зняти напругу після тестових блоків. 5-7 хвилин досить.</p>
+  </section>
+
+  <section id="s9" data-stage="goals" data-min="4">
+    <h2><span class="lk-n">9</span>Your goals and plan <span class="tag">goodbye</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">What matters most to you? Choose <b>2 or 3</b> and tell me why.</p>
+    <div class="qs"><div>English for work: meetings, emails, calls, presentations</div><div>Travel and everyday situations abroad</div><div>Moving to another country</div><div>An exam: IELTS, Cambridge, Aptis or another one</div><div>Free conversation: speak without fear</div><div>Grammar: finally get it right</div><div>Listening: understand films, series and podcasts</div><div>Vocabulary for my field</div></div>
+    <h3 class="lk-sub">Let's plan</h3>
+    <div class="qs"><div>How many lessons a week can you really have?</div><div>How much time do you have for homework?</div><div>Is there a deadline: an interview, a trip, an exam, a move?</div><div>What would make you feel that our lessons are working?</div></div>
+    <p class="lk-tnote" data-ru="Запиши 2-3 приоритета студента: это основа плана и аргумент в разговоре о формате. Уточни: сколько занятий в неделю реально, сколько времени на домашку, есть ли дедлайн. Последний вопрос очень важный: ответ (I want to speak in meetings without panic) ты потом используешь, чтобы показывать прогресс. Закончи конкретной похвалой: «Your listening is really good», «You have a great vocabulary for work».">Запиши 2-3 пріоритети студента: це основа плану й аргумент у розмові про формат. Уточни: скільки занять на тиждень реально, скільки часу на домашку, чи є дедлайн. Останнє питання дуже важливе: відповідь (I want to speak in meetings without panic) ти потім використаєш, щоб показувати прогрес. Закінчи конкретною похвалою: «Your listening is really good», «You have a great vocabulary for work».</p>
+  </section>
+
+  <section id="s10" data-stage="level" data-min="0">
+    <h2><span class="lk-n">10</span>Level (for the teacher) <span class="tag">teacher</span><span class="lk-mode">teacher</span></h2>
+    <p class="lk-ins">Teacher: switch on <b>Teacher version</b> to see the checklist.</p>
+    <div class="lk-tnote" data-ru="&lt;b&gt;Итог по блокам:&lt;/b&gt;&lt;br&gt;&lt;b&gt;A1:&lt;/b&gt; слова уровня 1, ответы короткими фразами, лестница 1-3, аудио 1-2 с повтором, роль «кафе» с подсказками.&lt;br&gt;&lt;b&gt;A2:&lt;/b&gt; уровень 2 слов частично, лестница до 5-7, аудио 1-3, Text A в целом понятен, простые предложения о работе и путешествиях в Past Simple.&lt;br&gt;&lt;b&gt;B1:&lt;/b&gt; уровень 2 полностью, коллокации частично, лестница до 8-11, аудио до 4, Text A без ошибок, роль «отель» или «собеседование» уверенно, говорит связно минуту.&lt;br&gt;&lt;b&gt;B2:&lt;/b&gt; коллокации и часть фразовых глаголов, лестница до 12-14, аудио 5, Text B 5-8, аргументирует мнение в дискуссии, «жалоба» с ошибками, но без пауз.&lt;br&gt;&lt;b&gt;C1:&lt;/b&gt; все соединялки быстро, лестница 15-16 с объяснением, аудио 6, Text B полностью включая 9, говорит гибко и с нюансами.&lt;br&gt;Если блоки показывают разное, ориентируйся на говорение и аудирование: грамматику можно подтянуть быстрее.&lt;br&gt;&lt;b&gt;Как говорить о плане и цене:&lt;/b&gt;&lt;br&gt;1) Начни с сильных сторон: 2 конкретные вещи, которые получились хорошо.&lt;br&gt;2) Назови уровень и что он значит для цели студента: «Сейчас у вас B1: в кафе и отеле вам легко, а на совещаниях не хватает скорости и слов для работы».&lt;br&gt;3) Назови 2 вещи, над которыми будем работать, и свяжи их с выбором из блока 9.&lt;br&gt;4) Предложи формат: частота (оптимально 2 занятия в неделю), длительность, домашка, и честный ориентир: заметный прогресс за 2-3 месяца регулярных занятий, переход на следующий уровень обычно занимает несколько месяцев.&lt;br&gt;5) Цену называй спокойно и один раз, по актуальному прайсу Murly, без оправданий. Если есть пакет, объясни, чем он выгоднее.&lt;br&gt;6) Договорись о конкретном следующем шаге: дата и время первого урока.&lt;br&gt;Сохрани уровень и цели в карточке ученика: кабинет → ученик → Маршрут и отчёты.">
+      <b>Підсумок по блоках:</b><br><b>A1:</b> слова рівня 1, відповіді короткими фразами, драбина 1-3, аудіо 1-2 з повтором, роль «кафе» з підказками.<br><b>A2:</b> рівень 2 слів частково, драбина до 5-7, аудіо 1-3, Text A загалом зрозумілий, прості речення про роботу й подорожі в Past Simple.<br><b>B1:</b> рівень 2 повністю, колокації частково, драбина до 8-11, аудіо до 4, Text A без помилок, роль «готель» або «співбесіда» впевнено, говорить зв’язно хвилину.<br><b>B2:</b> колокації й частина фразових дієслів, драбина до 12-14, аудіо 5, Text B 5-8, аргументує думку в дискусії, «скарга» з помилками, але без пауз.<br><b>C1:</b> усі з’єднувалки швидко, драбина 15-16 з поясненням, аудіо 6, Text B повністю включно з 9, говорить гнучко й з нюансами.<br>Якщо блоки показують різне, орієнтуйся на говоріння й слухання: граматику можна підтягнути швидше.<br><b>Як говорити про план і ціну:</b><br>1) Почни з сильних сторін: 2 конкретні речі, які вийшли добре.<br>2) Назви рівень і що він означає для мети студента: «Зараз ви B1: у кафе й готелі вам легко, а на нарадах бракує швидкості й слів для роботи».<br>3) Назви 2 речі, над якими працюватимемо, і зв’яжи їх з вибором з блоку 9.<br>4) Запропонуй формат: частота (оптимально 2 заняття на тиждень), тривалість, домашка, і чесний орієнтир: помітний прогрес за 2-3 місяці регулярних занять, перехід на наступний рівень зазвичай займає кілька місяців.<br>5) Ціну називай спокійно й один раз, за актуальним прайсом Murly, без виправдань. Якщо є пакет, поясни, чим він вигідніший.<br>6) Домовся про конкретний наступний крок: дата й час першого уроку.<br>Збережи рівень і цілі в картці учня: кабінет → учень → Маршрут і звіти.
+    </div>
+  </section>
+  <section class="end"><h2>Great start!</h2><p>Thank you for today. See you at your first lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>window.MURLY_LESSON={"id": "trial-adults-level", "title": "Nice to meet you! A first lesson for adults", "homework": [], "hw": {}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {"l1": "Good morning. Can I see your passport and boarding pass, please? Thank you. Your flight boards at gate twelve in about forty minutes.", "l2": "Hi! Could I have a large latte with oat milk and a piece of carrot cake, please? Oh, and can I get that to take away?", "l3": "Hello, this is Anna from Bright Smile Dental. I'm calling about your appointment on Tuesday. Unfortunately, the doctor is ill, so we need to move it to Thursday at half past three. Please call us back to confirm.", "l4": "Right, shall we get started? The main thing on the agenda today is next year's budget. But before we get into that, Mark is going to give us a quick update on the new website.", "l5": "This is an announcement for passengers on flight BA two four seven to Lisbon. Due to severe weather conditions, this flight has been delayed by approximately ninety minutes. We apologise for any inconvenience.", "l6": "Despite initial scepticism, the four-day working week trial has largely been deemed a success, with the majority of participating companies reporting no drop in productivity and a marked improvement in staff wellbeing."};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('.o button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+// ім'я учня з посилання: ?name=Polina
+try { const n = (new URLSearchParams(location.search).get('name') || '').replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґЁё' -]/g, '').slice(0, 20); if (n) { $('heroName').textContent = n; const u = 'bowling.html?set=speaking&names=' + encodeURIComponent(n) + ',Teacher&theme=fall'; $('bowlFrame').src = u; $('bowlFull').href = u; } } catch (e) { }
+document.querySelectorAll('#ani button').forEach((b) => b.onclick = () => { b.classList.remove('hide'); say(b.dataset.say); });
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
