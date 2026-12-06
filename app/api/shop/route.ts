@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { isOwnerTeacher } from '@/lib/ai-check';
-import { createOrder, getPayDetails, listOrders, markPaid, orderByToken, orderCode, payReady, sendOrderMail, setPayDetails, type Order } from '@/lib/shop-server';
+import { setMonoWebhook, monoReady } from '@/lib/mono';
+import { createOrder, getPayDetails, sendPayMail, listOrders, markPaid, orderByToken, orderCode, payReady, sendOrderMail, setPayDetails, type Order } from '@/lib/shop-server';
 import { getProduct } from '@/lib/shop';
 import { esc, notifyTeacher } from '@/lib/telegram';
 import { db } from '@/lib/db';
@@ -22,7 +23,7 @@ export async function POST(req: Request) {
     const o = await createOrder(String(b.product || ''), email, String(b.name || ''), ['uk', 'ru', 'en'].includes(String(b.lang)) ? String(b.lang) : 'uk', Boolean(details)).catch(() => null);
     if (!o) return NextResponse.json({ error: 'not_created' }, { status: 400 });
     // оплата переказом за реквізитами (поки немає ФОП)
-    if (details) return NextResponse.json({ ok: true, manual: true, details, amount: o.amount, code: orderCode(o.id), token: o.token });
+    if (details) return NextResponse.json({ ok: true, manual: true, details, amount: o.amount, code: orderCode(o.id), token: o.token, auto: monoReady() });
     // TODO: коли буде ФОП і провайдер (WayForPay / monobank) — тут повертаємо посилання на оплату
     return NextResponse.json({ ok: true, soon: !payReady() });
   }
@@ -46,7 +47,13 @@ export async function POST(req: Request) {
   // власниця: список замовлень, ручне підтвердження оплати, повторна відправка листа
   const { userId } = await auth();
   if (!userId || !(await isOwnerTeacher(userId))) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-  if (b.op === 'list') return NextResponse.json({ orders: (await listOrders()).map((o) => ({ ...o, code: orderCode(o.id) })), details: await getPayDetails() });
+  if (b.op === 'list') return NextResponse.json({ orders: (await listOrders()).map((o) => ({ ...o, code: orderCode(o.id) })), details: await getPayDetails(), mono: monoReady() });
+  if (b.op === 'payMail' && b.id) {
+    if (!(await getPayDetails())) return NextResponse.json({ error: 'no_details' }, { status: 400 });
+    const r = await db.query(`shop_orders?id=eq.${encodeURIComponent(b.id)}&select=*&limit=1`);
+    return r[0] ? NextResponse.json(await sendPayMail(r[0] as Order)) : NextResponse.json({ error: 'not_found' }, { status: 404 });
+  }
+  if (b.op === 'monoHook') return NextResponse.json(await setMonoWebhook(new URL(req.url).origin));
   if (b.op === 'setPay') return NextResponse.json({ ok: true, details: await setPayDetails(String((b as { details?: string }).details || '')) });
   if (b.op === 'markPaid' && b.id) return NextResponse.json(await markPaid(b.id));
   if (b.op === 'resend' && b.id) {
