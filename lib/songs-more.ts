@@ -21,4 +21,5 @@ import { MORE_E } from './songs-extra3';
 import { MORE_F } from './songs-extra4';
 import { MORE_G } from './songs-extra5';
 import { MORE_H } from './songs-extra6';
-export const SONG_LESSONS: Record<string, SongLesson> = { ...MORE_A, ...MORE_B, ...MORE_C, ...MORE_D, ...MORE_E, ...MORE_F, ...MORE_G, ...MORE_H };
+import { MORE_I } from './songs-extra7';
+export const SONG_LESSONS: Record<string, SongLesson> = { ...MORE_A, ...MORE_B, ...MORE_C, ...MORE_D, ...MORE_E, ...MORE_F, ...MORE_G, ...MORE_H, ...MORE_I };
