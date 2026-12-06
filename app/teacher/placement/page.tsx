@@ -39,6 +39,17 @@ export default function PlacementList() {
           </Link>
         ))}
       </div>
+      <div className="t-card pl-games">
+        <h2>{t({ uk: 'Ігрові пробні уроки (60 хв)', ru: 'Игровые пробные уроки (60 мин)', en: 'Game trial lessons (60 min)' })}</h2>
+        <p className="t-muted">{t({ uk: 'Цілий урок на одній сторінці: фото, ігри, боулінг і таблиця рівнів у пульті вчителя. Після уроку зроби підсумок для батьків одним посиланням.', ru: 'Целый урок на одной странице: фото, игры, боулинг и таблица уровней в пульте учителя. После урока сделай итог для родителей одной ссылкой.', en: 'A full lesson on one page: photos, games, bowling and a level table in the teacher panel. After the lesson, make a one-link summary for parents.' })}</p>
+        <div className="t-head__actions">
+          {([['trial-kids-level', { uk: 'Діти 6-11', ru: 'Дети 6-11', en: 'Kids 6-11' }], ['trial-teens-level', { uk: 'Підлітки 12-17', ru: 'Подростки 12-17', en: 'Teens 12-17' }], ['trial-adults-level', { uk: 'Дорослі', ru: 'Взрослые', en: 'Adults' }]] as const).map(([id, label]) => {
+            const nm = data.students.find((s) => s.id === sid)?.name.split(' ')[0];
+            return <a key={id} href={`/game-lessons/${id}.html${nm ? `?name=${encodeURIComponent(nm)}` : ''}`} target="_blank" rel="noopener" className="mu-btn">{t(label)}</a>;
+          })}
+          <Link href={`/teacher/trial-result${sid ? `?student=${encodeURIComponent(sid)}` : ''}`} className="mu-btn mu-btn--lime">{t({ uk: 'Підсумок для батьків', ru: 'Итог для родителей', en: 'Summary for parents' })}</Link>
+        </div>
+      </div>
     </div>
   );
 }
