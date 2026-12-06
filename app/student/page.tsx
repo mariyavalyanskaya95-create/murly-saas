@@ -8,6 +8,7 @@ import MockResults from '@/components/mock/MockResults';
 import { MOCKS } from '@/lib/mock';
 import ProfileCard from '@/components/ProfileCard';
 import SelfStart from '@/components/student/SelfStart';
+import MyRoute from '@/components/student/MyRoute';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,6 +35,7 @@ export default async function StudentPage() {
           </div>
         </div>
         {track === 'nmt' && <MockResults all={MOCKS.map((m) => m.id)} />}
+        <MyRoute />
         <ProfileCard />
       </div>
     );
@@ -41,6 +43,7 @@ export default async function StudentPage() {
 
   return (
     <StudentHome enrollments={enrollments} name={first} top={(enrollments.some((x) => x.nmt) || track === 'nmt') ? <MockResults all={MOCKS.map((m) => m.id)} /> : null}>
+      <MyRoute />
       <ProfileCard />
     </StudentHome>
   );
