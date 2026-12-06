@@ -10,6 +10,7 @@ import IslandCard from './IslandCard';
 import { GameFinishContext } from '../games/finish';
 import type { Enrollment } from '@/lib/student-data';
 import { useT } from '@/components/LangProvider';
+import AppInstall from '../AppInstall';
 import type { Lang } from '@/lib/i18n';
 import { speakEn } from '@/lib/speak';
 import VocabList from '../VocabList';
@@ -134,6 +135,8 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
         </div>
       </section>
 
+
+      <AppInstall who="student" />
 
       {e.tgLink && (
         <section className="t-card s-tg">
