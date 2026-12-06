@@ -58,7 +58,7 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
     <div className="t-page">
       <div className="t-head">
         <div><h1>{t({ uk: 'Бібліотека', ru: 'Библиотека', en: 'Library' })}</h1></div>
-        <div className="t-head__actions"><button className="mu-btn mu-btn--lime" onClick={create}>{t({ uk: '+ Новий урок', ru: '+ Новый урок', en: '+ New lesson' })}</button></div>
+        <div className="t-head__actions"><Link href="/teacher/placement" className="mu-btn">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Placement test' })}</Link><button className="mu-btn mu-btn--lime" onClick={create}>{t({ uk: '+ Новий урок', ru: '+ Новый урок', en: '+ New lesson' })}</button></div>
       </div>
 
       <div className="t-tabs" role="tablist">

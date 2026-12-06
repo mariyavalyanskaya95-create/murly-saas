@@ -32,12 +32,14 @@ import StudentDossier from './StudentDossier';
 import { speakEn } from '@/lib/speak';
 import { uploadFile } from '@/lib/upload';
 import type { T } from '@/lib/i18n';
+import RouteTab from './RouteTab';
 
-type Tab = 'overview' | 'lessons' | 'hw' | 'words' | 'notes' | 'pay' | 'profile';
+type Tab = 'overview' | 'lessons' | 'hw' | 'words' | 'notes' | 'route' | 'pay' | 'profile';
 const PRIV_TABS: Tab[] = ['pay', 'profile'];
 const TABS: { id: Tab; label: T; icon: string }[] = [
   { id: 'overview', label: { uk: 'Огляд', ru: 'Обзор', en: 'Overview' }, icon: 'd-smile' },
   { id: 'notes', label: { uk: 'Що було на уроці', ru: 'Что было на уроке', en: 'Lesson log' }, icon: 'e-pencil' },
+  { id: 'route', label: { uk: 'Маршрут і звіти', ru: 'Маршрут и отчёты', en: 'Route & reports' }, icon: 'd-rocket' },
   { id: 'lessons', label: { uk: 'Заняття', ru: 'Занятия', en: 'Lessons' }, icon: 'e-cal' },
   { id: 'hw', label: { uk: 'Домашка', ru: 'Домашка', en: 'Homework' }, icon: 'e-board' },
   { id: 'words', label: { uk: 'Словник', ru: 'Словарь', en: 'Vocabulary' }, icon: 'e-abc' },
@@ -141,6 +143,7 @@ export default function StudentCard({ id }: { id: string }) {
       )}
       {tab === 'lessons' && <LessonsTab id={s.id} />}
       {tab === 'notes' && <NotesTab id={s.id} />}
+      {tab === 'route' && <RouteTab id={s.id} />}
       {tab === 'hw' && <HomeworkTab id={s.id} />}
       {tab === 'words' && <WordsTab id={s.id} />}
       {tab === 'pay' && <PayTab id={s.id} />}

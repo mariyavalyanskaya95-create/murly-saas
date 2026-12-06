@@ -16,6 +16,7 @@ import { TEACHER_TOUR } from '@/lib/tours';
 const NAV: { href: string; icon: string; label: T; short?: T; priv?: boolean }[] = [
   { href: '/teacher', icon: 'e-cal', label: { uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' }, priv: true },
   { href: '/teacher/students', icon: 'd-kid', label: { uk: 'Учні', ru: 'Ученики', en: 'Students' } },
+  { href: '/teacher/requests', icon: 'd-send', label: { uk: 'Заявки', ru: 'Заявки', en: 'Requests' }, priv: true },
   { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Перевірити домашку', ru: 'Проверить домашку', en: 'Check homework' }, short: { uk: 'Перевірка', ru: 'Проверка', en: 'Review' } },
   { href: '/teacher/lessons', icon: 'e-book', label: { uk: 'Бібліотека', ru: 'Библиотека', en: 'Library' } },
   { href: '/teacher/schedule', icon: 'd-clock', label: { uk: 'Розклад', ru: 'Расписание', en: 'Schedule' }, priv: true },
@@ -59,7 +60,7 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className={`t-side__link ${active(n.href) ? 'is-on' : ''} ${n.priv ? 't-private' : ''}`}
                 aria-current={active(n.href) ? 'page' : undefined}>
-                <Icon id={n.icon} /><span className="t-side__full">{t(n.label)}</span><span className="t-side__short">{t(n.short ?? n.label)}</span>{n.href === '/teacher/review' && <ReviewBadge />}
+                <Icon id={n.icon} /><span className="t-side__full">{t(n.label)}</span><span className="t-side__short">{t(n.short ?? n.label)}</span>{n.href === '/teacher/review' && <ReviewBadge />}{n.href === '/teacher/requests' && <RequestBadge />}
               </Link>
             ))}
             <div className="t-side__sep" />
@@ -101,6 +102,16 @@ function EyeIcon({ off }: { off: boolean }) {
 }
 
 // Скільки зданих домашок чекає перевірки
+// Нові заявки на пробний урок (раз на відкриття кабінету)
+function RequestBadge() {
+  const path = usePathname();
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    fetch('/api/trial').then((r) => (r.ok ? r.json() : null)).then((j) => setN(Array.isArray(j?.requests) ? j.requests.filter((x: { status: string }) => x.status === 'new').length : 0)).catch(() => {});
+  }, [path === '/teacher/requests']); // eslint-disable-line react-hooks/exhaustive-deps
+  return n ? <span className="t-side__badge" aria-label={String(n)}>{n}</span> : null;
+}
+
 function ReviewBadge() {
   const { data, ready } = useTeacher();
   const n = ready ? data.homework.filter((h) => h.status === 'done').length : 0;
