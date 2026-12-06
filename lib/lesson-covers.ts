@@ -116,6 +116,7 @@ const COVERS: Record<string, string> = {
   'lib-kids-party-disaster': '1504196606672-aef5c9cefc92',
   'lib-teens-would-you-rather': '1758526213969-61068ad19a8c',
   'lib-teens-embarrassing-moments': '1524069290683-0457abfe42c3',
+  'lib-teens-pony-christmas': '1563734956808-602dab25525f',
   'lib-teens-life-hacks': '1752652015907-a9279a9ddbac',
   'lib-adults-pet-peeves': '1575653201009-1d9552cbc12e',
   'lib-adults-guilty-pleasures': '1765294661150-130e24807964',

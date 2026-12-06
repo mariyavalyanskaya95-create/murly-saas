@@ -41,6 +41,8 @@ export const db = {
     call(`${table}?id=eq.${enc(id)}&teacher_id=eq.${enc(teacherId)}`, { method: 'PATCH', body: JSON.stringify(patch), prefer: 'return=minimal' }),
   // виклик SQL-функції (POST /rest/v1/rpc/<name>)
   rpc: (name: string, args: Record<string, unknown>) => call(`rpc/${name}`, { method: 'POST', body: JSON.stringify(args) }),
+  // видалення за довільним фільтром, напр. "route_progress?owner=eq.X&topic=eq.Y"
+  deleteWhere: (path: string) => call(path, { method: 'DELETE', prefer: 'return=minimal' }),
   remove: (table: string, teacherId: string, id: string) =>
     call(`${table}?id=eq.${enc(id)}&teacher_id=eq.${enc(teacherId)}`, { method: 'DELETE', prefer: 'return=minimal' }),
 };
