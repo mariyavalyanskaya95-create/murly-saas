@@ -109,7 +109,7 @@ export default function SoftWall() {
   if (on && toast && !open) return (
     <div className="sw-toast" role="status">
       <p><b>{t({ uk: `Безкоштовно сьогодні: ${toast} з ${LIMIT}`, ru: `Бесплатно сегодня: ${toast} из ${LIMIT}`, en: `Free today: ${toast} of ${LIMIT}` })}</b>{' '}
-        {t({ uk: 'Зареєструйся, щоб займатися без обмежень, зберігати прогрес і збирати монетки.', ru: 'Зарегистрируйся, чтобы заниматься без ограничений, сохранять прогресс и копить монетки.', en: 'Sign up to learn without limits, save your progress and collect coins.' })}</p>
+        {t({ uk: 'Зареєструйся, і всі уроки будуть доступні без обмежень. Зараз усе безкоштовно.', ru: 'Зарегистрируйся, и все уроки будут доступны без ограничений. Сейчас всё бесплатно.', en: 'Sign up and get every lesson without limits. Everything is free right now.' })}</p>
       <div className="sw-toast__row">
         <a href={`/sign-up?${q}`} className="mu-btn mu-btn--lime t-btn-sm">{t({ uk: 'Зареєструватися', ru: 'Зарегистрироваться', en: 'Sign up' })}</a>
         <button type="button" className="mu-textlink sw-later" onClick={() => setToast(0)}>{t({ uk: 'Пізніше', ru: 'Позже', en: 'Later' })}</button>
@@ -123,12 +123,12 @@ export default function SoftWall() {
         <img src="/icons/icon-192.png" alt="" width={64} height={64} className="sw-ic" />
         <h2 id="sw-title">{locked ? t({ uk: 'Сподобалося?', ru: 'Понравилось?', en: 'Enjoying it?' }) : t({ uk: 'Зареєструйся безкоштовно', ru: 'Зарегистрируйся бесплатно', en: 'Sign up for free' })}</h2>
         <p>{locked
-          ? t({ uk: `Сьогодні ти вже відкрив ${LIMIT} безкоштовні матеріали. Читати й слухати можна й далі, а вправи відкриються після безкоштовної реєстрації.`, ru: `Сегодня ты уже открыл ${LIMIT} бесплатных материала. Читать и слушать можно и дальше, а упражнения откроются после бесплатной регистрации.`, en: `You have opened ${LIMIT} free materials today. You can keep reading and listening, and exercises open after a free sign-up.` })
+          ? t({ uk: `Сьогодні ти вже відкрив ${LIMIT} матеріали. Зареєструйся, і тобі будуть доступні всі уроки, вправи й ігри без обмежень. Зараз усе безкоштовно.`, ru: `Сегодня ты уже открыл ${LIMIT} материала. Зарегистрируйся, и тебе будут доступны все уроки, упражнения и игры без ограничений. Сейчас всё бесплатно.`, en: `You have opened ${LIMIT} materials today. Sign up and get all lessons, exercises and games without limits. Everything is free right now.` })
           : path.startsWith('/nmt/mock/')
-            ? t({ uk: 'Пробні НМТ з розбором відкриваються після реєстрації. Це безкоштовно й займає хвилину.', ru: 'Пробные НМТ с разбором открываются после регистрации. Это бесплатно и занимает минуту.', en: 'Mock NMT tests with explanations open after you sign up. It is free and takes a minute.' })
-            : t({ uk: 'Ігри Murly відкриваються після реєстрації. Це безкоштовно й займає хвилину.', ru: 'Игры Murly открываются после регистрации. Это бесплатно и занимает минуту.', en: 'Murly games open after you sign up. It is free and takes a minute.' })}</p>
+            ? t({ uk: 'Пробні НМТ з розбором відкриваються після реєстрації, разом з усіма уроками та іграми. Зараз усе безкоштовно.', ru: 'Пробные НМТ с разбором открываются после регистрации, вместе со всеми уроками и играми. Сейчас всё бесплатно.', en: 'Mock NMT tests with explanations open after you sign up, together with all lessons and games. Everything is free right now.' })
+            : t({ uk: 'Ігри Murly відкриваються після реєстрації, разом з усіма уроками. Зараз усе безкоштовно.', ru: 'Игры Murly открываются после регистрации, вместе со всеми уроками. Сейчас всё бесплатно.', en: 'Murly games open after you sign up, together with all lessons. Everything is free right now.' })}</p>
         <ul className="sw-list">
-          <li><Icon id="e-pencil" />{t({ uk: 'Перевірка відповідей і підказки', ru: 'Проверка ответов и подсказки', en: 'Answer checking and hints' })}</li>
+          <li><Icon id="e-book" />{t({ uk: 'Усі уроки й вправи з перевіркою', ru: 'Все уроки и упражнения с проверкой', en: 'All lessons and exercises with checking' })}</li>
           <li><Icon id="e-trophy" />{t({ uk: 'Ігри, тренажери й пробні НМТ', ru: 'Игры, тренажёры и пробные НМТ', en: 'Games, drills and mock NMT tests' })}</li>
           <li><Icon id="d-rocket" />{t({ uk: 'Прогрес і монетки зберігаються', ru: 'Прогресс и монетки сохраняются', en: 'Your progress and coins are saved' })}</li>
         </ul>

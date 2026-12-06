@@ -13,14 +13,17 @@ import { alt } from '@/lib/seo';
 import SeoGuide from './SeoGuide';
 import { guideFor } from '@/lib/seo-guides';
 
+const low = (x: string) => (/^[A-Z]{2}/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1));
+
 export function topicMetadata(slug: string): Metadata {
   const L = tr();
   const t = localizeGrammar(getTopic(slug)!, L.lang);
   return {
-    title: L({ uk: `${t.title}: правила, приклади і вправи | Murly`, ru: `${t.title}: правила, примеры и упражнения | Murly`, en: `${t.title}: rules, examples and exercises | Murly` }),
+    // назва рідною мовою в заголовку: так шукають («степени сравнения в английском»)
+    title: L({ uk: `${t.title}: ${low(t.uk)} в англійській, правило і вправи | Murly`, ru: `${t.title}: ${low(t.uk)} в английском, правило и упражнения | Murly`, en: `${t.title}: rules, examples and exercises | Murly` }),
     description: L({
       uk: `${t.uk} в англійській простими словами: формула, коли вживати, приклади з перекладом, типові помилки і квіз.`,
-      ru: `${t.title} в английском простыми словами: формула, когда употреблять, примеры с переводом, типичные ошибки и квиз.`,
+      ru: `${t.uk} (${t.title}) в английском простыми словами: формула, когда употреблять, примеры с переводом, типичные ошибки и квиз.`,
       en: `${t.title} in English made simple: the formula, when to use it, examples with translations, common mistakes and a quiz.`,
     }),
     alternates: alt(`/grammar/${t.slug}`),
