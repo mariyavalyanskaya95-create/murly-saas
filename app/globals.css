@@ -5745,3 +5745,13 @@ span.rt-dot { cursor: default; }
 .sw-toast .sw-later { margin: 0; }
 .lt-save { display: grid; gap: 6px; justify-items: center; margin: 14px auto; padding: 14px; max-width: 460px; border: 2px dashed var(--mu-ink); border-radius: 18px; text-align: center; }
 @media (max-width: 900px) { body:has(.t-side) .sw-toast { bottom: 84px; } }
+.shop-pay { display: grid; gap: 10px; padding: 16px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; }
+.shop-pay p { margin: 0; }
+.shop-pay__row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.shop-pay__row > span { min-width: 150px; color: var(--mu-ink-soft, #555); }
+.shop-pay__det { white-space: pre-wrap; overflow-wrap: anywhere; }
+.shop-pay .mu-textlink { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.shop-paybox { display: grid; gap: 8px; margin: 12px 0; }
+.shop-paybox textarea { font: inherit; padding: 10px 12px; border: 2px solid var(--mu-ink); border-radius: 14px; }
+.shop-paybox .mu-btn { justify-self: start; }
+.shop-claimed { font-weight: 800; color: var(--mu-tomato); }
