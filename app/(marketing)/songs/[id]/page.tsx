@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import { fitMeta } from '@/lib/seo-text';
 import Link from 'next/link';
+import { artistCyr } from '@/lib/artist-names';
 import { notFound } from 'next/navigation';
 import { alt } from '@/lib/seo';
 import SiteNav from '@/components/SiteNav';
@@ -23,8 +24,9 @@ function rawMetadata({ params }: { params: { id: string } }): Metadata {
   const s = songById(params.id); const t = tr();
   if (!s) return {};
   return {
-    title: t({ uk: `${s.title} (${s.artist}): переклад пісні, зміст і кліп | Murly`, ru: `${s.title} (${s.artist}): перевод песни, смысл и клип | Murly`, en: `${s.title} by ${s.artist}: meaning, phrases and translation | Murly` }),
-    description: `${t({ uk: `Переклад і розбір пісні ${s.title} (${s.artist}).`, ru: `Перевод и разбор песни ${s.title} (${s.artist}).`, en: `${s.title} by ${s.artist}: meaning explained.` })} ${t(s.about)} ${t({ uk: 'Фрази з перекладом:', ru: 'Фразы с переводом:', en: 'Phrases explained:' })} ${s.phrases.slice(0, 5).map((p) => p.en).join(', ')}. ${t({ uk: 'Квіз і вправи безкоштовно.', ru: 'Квиз и упражнения бесплатно.', en: 'Free quiz and exercises.' })}`.slice(0, 300),
+    // так шукають: «льюис капальди someone you loved», «одри нуна golden»: імʼя кирилицею першим
+    title: t({ uk: `${artistCyr(s.artist, 'uk')} «${s.title}»: переклад і зміст пісні | Murly`, ru: `${artistCyr(s.artist, 'ru')} «${s.title}»: перевод и смысл песни | Murly`, en: `${s.title} by ${s.artist}: meaning and phrases explained | Murly` }),
+    description: `${t({ uk: `Переклад пісні ${s.title} (${artistCyr(s.artist, 'uk')}) українською і її зміст.`, ru: `Перевод песни ${s.title} (${artistCyr(s.artist, 'ru')}) на русский и её смысл.`, en: `${s.title} by ${s.artist}: what the song means.` })} ${t(s.about)} ${t({ uk: 'Фрази з перекладом:', ru: 'Фразы с переводом:', en: 'Phrases explained:' })} ${s.phrases.slice(0, 5).map((p) => p.en).join(', ')}. ${t({ uk: 'Квіз і вправи безкоштовно.', ru: 'Квиз и упражнения бесплатно.', en: 'Free quiz and exercises.' })}`.slice(0, 300),
     alternates: alt(`/songs/${s.id}`),
   };
 }
