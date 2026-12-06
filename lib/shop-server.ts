@@ -7,14 +7,29 @@ import { getDoc } from './printables';
 const enc = encodeURIComponent;
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://murly.com.ua';
 export const payReady = () => Boolean(process.env.SHOP_PAY_PROVIDER);
+
+// Поки немає ФОП: оплата переказом за реквізитами, які власниця вписує в кабінеті (/teacher/shop)
+export async function getPayDetails() {
+  if (!dbReady()) return '';
+  const r = await db.query('app_secrets?key=eq.shop_pay_details&select=value').catch(() => []);
+  return String(r[0]?.value || '').trim();
+}
+export async function setPayDetails(text: string) {
+  const v = text.trim().slice(0, 600);
+  await db.deleteWhere('app_secrets?key=eq.shop_pay_details');
+  if (v) await db.insert('app_secrets', [{ key: 'shop_pay_details', value: v }]);
+  return v;
+}
+// короткий код замовлення для коментаря до переказу
+export const orderCode = (id: string) => id.replace(/-/g, '').slice(0, 6).toUpperCase();
 export const mailReady = () => Boolean(process.env.RESEND_API_KEY);
 
 export type Order = { id: string; product: string; email: string; name?: string; lang: string; amount: number; status: string; token: string; created_at: string; paid_at?: string; sent_at?: string };
 
-export async function createOrder(product: string, email: string, name: string, lang: string) {
+export async function createOrder(product: string, email: string, name: string, lang: string, manual = false) {
   const p = getProduct(product);
   if (!p || !dbReady()) return null;
-  const rows = await db.insertReturning('shop_orders', [{ product, email: email.trim().toLowerCase().slice(0, 200), name: name.slice(0, 80) || null, lang, amount: p.price, status: payReady() ? 'pending' : 'waitlist' }]);
+  const rows = await db.insertReturning('shop_orders', [{ product, email: email.trim().toLowerCase().slice(0, 200), name: name.slice(0, 80) || null, lang, amount: p.price, status: payReady() || manual ? 'pending' : 'waitlist', provider: manual ? 'transfer' : null }]);
   return (rows?.[0] as Order) ?? null;
 }
 
