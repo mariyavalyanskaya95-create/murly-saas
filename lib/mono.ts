@@ -20,4 +20,9 @@ export async function setMonoWebhook(origin: string) {
 }
 
 // код замовлення з коментаря: 6 символів [0-9A-F]
-export const codesIn = (s: string) => Array.from(new Set((s.toUpperCase().match(/\b[0-9A-F]{6}\b/g) || [])));
+// кириличні А, В, С, Е схожі на латинські: люди часто вводять код українською розкладкою
+const LAT: Record<string, string> = { 'А': 'A', 'В': 'B', 'С': 'C', 'Е': 'E', 'Д': 'D' };
+export const codesIn = (s: string) => {
+  const t = s.toUpperCase().replace(/[АВСЕД]/g, (ch) => LAT[ch] || ch);
+  return Array.from(new Set(t.match(/(?<![0-9A-Z])[0-9A-F]{6}(?![0-9A-Z])/g) || []));
+};
