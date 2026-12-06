@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Settings, useTeacher } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
 import ProfileCard from '@/components/ProfileCard';
+import AppInstall from '@/components/AppInstall';
 import { InviteCard } from '@/components/teacher/Growth';
 import type { T } from '@/lib/i18n';
 import TzSelect, { browserTz } from '@/components/TzSelect';
@@ -32,6 +33,7 @@ export default function SettingsPage() {
       <div className="t-head"><div><p className="t-eyebrow">{t({ uk: 'Налаштування', ru: 'Настройки', en: 'Settings' })}</p><h1>{t({ uk: 'Твій кабінет', ru: 'Твой кабинет', en: 'Your dashboard' })}</h1></div></div>
       <ProfileCard />
       <TelegramCard />
+      <AppInstall who="teacher" />
       <form className="t-card" onSubmit={(e) => { e.preventDefault(); if (validLink) { saveSettings({ ...f, link: f.link.trim(), name: f.name.trim(), payInfo: (f.payInfo ?? '').trim() }); setSaved(true); } }}>
         <h2>{t({ uk: 'Як до тебе звертатися', ru: 'Как к тебе обращаться', en: 'What should we call you' })}</h2>
         <div className="t-form">
