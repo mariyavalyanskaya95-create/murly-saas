@@ -116,4 +116,15 @@ export const BATCH_10: Plan[] = [
       t("**Що в уроці (60 хв):**\n1. Warm-up: Look and talk, agreeing or disagreeing\n2. Vocabulary: opinions and debate phrases\n3. Grammar: hedging and cleft sentences\n4. Reading: an opinion piece about breakfast\n5. Language focus: polite hot takes\n6. Speaking: Look and talk, unpopular opinions\n7. Game: Structured debate\n8. Extra practice: clefts and hedges\n9. Wrap-up: writing and homework"),
     ],
   },
+  {
+    id: 'lib-teens-pony-christmas', title: "A very pony Christmas", level: 'B1', age: 'teens', topic: "Різдво і зимові свята", color: 'tomato', source: 'murly',
+    focus: ['Grammar', 'Vocabulary', 'Speaking', 'Listening'],
+    aims: "Поговоримо про Різдво й Новий рік і про те, як ми їх чекаємо\nПовторимо Past Simple і 20 складних неправильних дієслів у грах\nВивчимо 16 слів про свята й 16 фраз підліткового сленгу\nПодивимося святкову серію My Little Pony і розкажемо власні святкові історії",
+    duration: 90,
+    blocks: [
+      h("A very pony Christmas"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-teens-pony-christmas.html"),
+      t("**Що в уроці (90 хв):**\n1. Warm-up: чи чекаєш ти Різдва\n2. Vocabulary: святкові й «поні» слова\n3. Teen slang: no cap, it’s giving, spill the tea\n4. Grammar: Past Simple, швидке повторення\n5. Practice: вправи на минулий час\n6. Games: 20 складних неправильних дієслів, картки, Rush, Memory, боулінг\n7. Video: святкова серія My Little Pony «A Hearth’s Warming Tail»\n8. Reading: невдалий Таємний Санта\n9. Speaking: святкові історії\n10. Homework"),
+    ],
+  },
 ];
