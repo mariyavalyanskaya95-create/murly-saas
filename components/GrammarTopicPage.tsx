@@ -12,6 +12,7 @@ import { drillForGrammar } from '@/lib/drills';
 import { alt } from '@/lib/seo';
 import SeoGuide from './SeoGuide';
 import { guideFor } from '@/lib/seo-guides';
+import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
 
 const low = (x: string) => (/^[A-Z]{2}/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1));
 
@@ -116,6 +117,7 @@ export default function GrammarTopicPage({ slug }: { slug: string }) {
       </section>
 
       {(() => { const g = guideFor(`grammar:${slug}`, L.lang); return g ? <section className="mu-section" style={{ paddingTop: 0 }}><div className="mu-container" style={{ maxWidth: 820 }}><SeoGuide g={g} lang={L.lang} /></div></section> : null; })()}
+      <ShopPromo id={promoFor('grammar', slug)} />
 
       <section className="mu-section" style={{ paddingTop: 0 }}>
         <div className="mu-container gr-pager">
