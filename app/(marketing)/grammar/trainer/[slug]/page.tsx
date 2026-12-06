@@ -11,6 +11,8 @@ import { DRILL_PLUS } from '@/lib/drills/plus';
 import { DRILL_FUN, DRILLS, getDrill } from '@/lib/drills';
 import { tr } from '@/lib/i18n-server';
 import { localizeDrill } from '@/lib/content/drills';
+import { guideFor } from '@/lib/seo-guides';
+import SeoGuide from '@/components/SeoGuide';
 
 export const dynamicParams = false;
 
@@ -38,7 +40,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const L = tr();
   const d = localizeDrill(getDrill(params.slug)!, L.lang);
   return {
-    title: pickTitle([
+    title: params.slug === 'prepositions-place' ? L({ uk: 'In, on, under, next to, behind: прийменники місця, вправи | Murly', ru: 'In, on, under, next to, behind: предлоги места, упражнения | Murly', en: 'In, on, under, next to, behind: prepositions of place | Murly' }) : pickTitle([
       L({ uk: `${d.title}: тренажер на 100 завдань | Murly`, ru: `${d.title}: тренажёр на 100 заданий | Murly`, en: `${d.title}: 100-task grammar trainer | Murly` }),
       L({ uk: `${d.title}: тренажер | Murly`, ru: `${d.title}: тренажёр | Murly`, en: `${d.title}: grammar trainer | Murly` }),
       L({ uk: `${d.title}: тренажер`, ru: `${d.title}: тренажёр`, en: `${d.title}: trainer` }),
@@ -149,6 +151,8 @@ export default function DrillPage({ params }: { params: { slug: string } }) {
           </div>
         </section>
       )}
+
+      {(() => { const g = guideFor(`trainer:${d0.slug}`, L.lang); return g ? <section className="mu-section" style={{ paddingTop: 0 }}><div className="mu-container" style={{ maxWidth: 820 }}><SeoGuide g={g} lang={L.lang} /></div></section> : null; })()}
 
       <section className="mu-section" style={{ paddingTop: 0 }}>
         <div className="mu-container gr-pager">
