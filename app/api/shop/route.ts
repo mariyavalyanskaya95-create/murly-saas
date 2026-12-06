@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { isOwnerTeacher } from '@/lib/ai-check';
-import { createOrder, listOrders, markPaid, payReady, sendOrderMail, type Order } from '@/lib/shop-server';
+import { createOrder, getPayDetails, listOrders, markPaid, orderByToken, orderCode, payReady, sendOrderMail, setPayDetails, type Order } from '@/lib/shop-server';
+import { getProduct } from '@/lib/shop';
+import { esc, notifyTeacher } from '@/lib/telegram';
 import { db } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -16,16 +18,36 @@ export async function POST(req: Request) {
   if (b.op === 'order') {
     const email = String(b.email || '').trim();
     if (!EMAIL.test(email)) return NextResponse.json({ error: 'bad_email' }, { status: 400 });
-    const o = await createOrder(String(b.product || ''), email, String(b.name || ''), ['uk', 'ru', 'en'].includes(String(b.lang)) ? String(b.lang) : 'uk').catch(() => null);
+    const details = payReady() ? '' : await getPayDetails();
+    const o = await createOrder(String(b.product || ''), email, String(b.name || ''), ['uk', 'ru', 'en'].includes(String(b.lang)) ? String(b.lang) : 'uk', Boolean(details)).catch(() => null);
     if (!o) return NextResponse.json({ error: 'not_created' }, { status: 400 });
+    // оплата переказом за реквізитами (поки немає ФОП)
+    if (details) return NextResponse.json({ ok: true, manual: true, details, amount: o.amount, code: orderCode(o.id), token: o.token });
     // TODO: коли буде ФОП і провайдер (WayForPay / monobank) — тут повертаємо посилання на оплату
     return NextResponse.json({ ok: true, soon: !payReady() });
+  }
+
+  // покупець: «Я оплатив» — повідомляємо власницю, вона перевіряє переказ і підтверджує
+  if (b.op === 'claim') {
+    const o = await orderByToken(String((b as { token?: string }).token || '')).catch(() => null);
+    if (!o) return NextResponse.json({ error: 'not_found' }, { status: 404 });
+    if (o.status === 'pending') {
+      await db.patchWhere(`shop_orders?id=eq.${encodeURIComponent(o.id)}`, { status: 'claimed' }).catch(() => null);
+      const owners = await db.query('teacher_settings?is_owner=eq.true&select=teacher_id').catch(() => []);
+      const p = getProduct(o.product);
+      for (const w of owners) {
+        await notifyTeacher(String(w.teacher_id), () => `Нове замовлення: <b>${esc(p?.name.uk || o.product)}</b>, ${o.amount} ₴\nКод у коментарі: <b>${orderCode(o.id)}</b>\nПошта: ${esc(o.email)}\n\nПеревір переказ і натисни «Оплачено, надіслати».`,
+          () => ({ text: 'Відкрити замовлення', url: 'https://murly.com.ua/teacher/shop' })).catch(() => null);
+      }
+    }
+    return NextResponse.json({ ok: true });
   }
 
   // власниця: список замовлень, ручне підтвердження оплати, повторна відправка листа
   const { userId } = await auth();
   if (!userId || !(await isOwnerTeacher(userId))) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-  if (b.op === 'list') return NextResponse.json({ orders: await listOrders() });
+  if (b.op === 'list') return NextResponse.json({ orders: (await listOrders()).map((o) => ({ ...o, code: orderCode(o.id) })), details: await getPayDetails() });
+  if (b.op === 'setPay') return NextResponse.json({ ok: true, details: await setPayDetails(String((b as { details?: string }).details || '')) });
   if (b.op === 'markPaid' && b.id) return NextResponse.json(await markPaid(b.id));
   if (b.op === 'resend' && b.id) {
     const r = await db.query(`shop_orders?id=eq.${encodeURIComponent(b.id)}&select=*&limit=1`);
