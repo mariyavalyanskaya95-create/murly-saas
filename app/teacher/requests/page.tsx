@@ -96,7 +96,7 @@ export default function RequestsPage() {
             <button type="button" className="mu-btn t-btn-sm" onClick={() => setStatus(r.id, 'declined')}>{t({ uk: 'Відхилити', ru: 'Отклонить', en: 'Decline' })}</button>
           </>}
           {r.status === 'accepted' && (st
-            ? <><Link href={`/teacher/placement?student=${st.id}`} className="mu-btn mu-btn--lime t-btn-sm">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Placement test' })}</Link><Link href={`/teacher/students/${st.id}`} className="mu-btn t-btn-sm">{t({ uk: 'Картка учня', ru: 'Карточка ученика', en: 'Student card' })}</Link></>
+            ? <><Link href={`/teacher/placement?student=${st.id}`} className="mu-btn mu-btn--lime t-btn-sm">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Placement test' })}</Link><Link href={`/teacher/trial-result?student=${st.id}`} className="mu-btn t-btn-sm">{t({ uk: 'Підсумок для батьків', ru: 'Итог для родителей', en: 'Results for parents' })}</Link><Link href={`/teacher/students/${st.id}`} className="mu-btn t-btn-sm">{t({ uk: 'Картка учня', ru: 'Карточка ученика', en: 'Student card' })}</Link></>
             : <span className="t-tag t-tag--done">{t({ uk: 'Прийнято', ru: 'Принято', en: 'Accepted' })}</span>)}
           {r.status === 'declined' && <button type="button" className="mu-btn t-btn-sm" onClick={() => setStatus(r.id, 'new')}>{t({ uk: 'Повернути', ru: 'Вернуть', en: 'Restore' })}</button>}
         </div>
