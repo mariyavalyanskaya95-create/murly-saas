@@ -13,6 +13,7 @@ import { SONGS_EXTRA4 } from './songs-extra4';
 import { SONGS_EXTRA5 } from './songs-extra5';
 import { SONGS_EXTRA6 } from './songs-extra6';
 import { SONGS_EXTRA7 } from './songs-extra7';
+import { SONGS_EXTRA8 } from './songs-extra8';
 import { SONGS_GAGA } from './songs-gaga';
 import { SONGS_XMAS } from './songs-xmas';
 const BASE: Song[] = [
@@ -148,5 +149,5 @@ const BASE: Song[] = [
   },
 ];
 
-export const SONGS: Song[] = [...SONGS_XMAS, ...BASE, ...SONGS_EXTRA2, ...SONGS_EXTRA3, ...SONGS_EXTRA4, ...SONGS_EXTRA6.filter((x) => x.id !== 'perfect-night'), ...SONGS_EXTRA5, ...SONGS_GAGA, ...SONGS_EXTRA, ...SONGS_EXTRA7];
+export const SONGS: Song[] = [...SONGS_XMAS, ...BASE, ...SONGS_EXTRA2, ...SONGS_EXTRA3, ...SONGS_EXTRA4, ...SONGS_EXTRA6.filter((x) => x.id !== 'perfect-night'), ...SONGS_EXTRA5, ...SONGS_GAGA, ...SONGS_EXTRA, ...SONGS_EXTRA7, ...SONGS_EXTRA8];
 export const songById = (id: string) => SONGS.find((s) => s.id === id);

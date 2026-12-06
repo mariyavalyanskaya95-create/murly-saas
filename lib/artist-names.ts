@@ -34,6 +34,8 @@ export const ARTIST_CYR: Record<string, { ru: string; uk: string }> = {
   'BTS': { ru: 'BTS', uk: 'BTS' },
   'Coldplay': { ru: 'Coldplay', uk: 'Coldplay' },
   'OneRepublic': { ru: 'OneRepublic', uk: 'OneRepublic' },
+  'Wiz Khalifa': { ru: 'Виз Халифа', uk: 'Віз Халіфа' },
+  'Maroon 5': { ru: 'Maroon 5', uk: 'Maroon 5' },
   'Glass Animals': { ru: 'Glass Animals', uk: 'Glass Animals' },
   'Selena Gomez': { ru: 'Селена Гомес', uk: 'Селена Гомес' },
   'Lewis Capaldi': { ru: 'Льюис Капальди', uk: 'Льюїс Капальді' },

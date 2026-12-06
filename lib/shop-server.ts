@@ -53,10 +53,23 @@ function mailHtml(o: Order) {
   const intro = L(o.lang, { uk: 'Ось твої матеріали. Відкрий посилання, обери файл і натисни «Друк або PDF».', ru: 'Вот твои материалы. Открой ссылку, выбери файл и нажми «Печать или PDF».', en: 'Here are your materials. Open the link, choose a file and press “Print or PDF”.' });
   const btn = L(o.lang, { uk: 'Відкрити матеріали', ru: 'Открыть материалы', en: 'Open the materials' });
   const keep = L(o.lang, { uk: 'Посилання діє завжди, збережи цей лист.', ru: 'Ссылка действует всегда, сохрани это письмо.', en: 'The link never expires, keep this email.' });
+  const q = o.lang === 'ru' ? '?lang=ru' : o.lang === 'en' ? '?lang=en' : '';
+  const more = L(o.lang, { uk: 'Ще безкоштовно на Murly:', ru: 'Ещё бесплатно на Murly:', en: 'More for free on Murly:' });
+  const free = ([
+    ['/level-test', { uk: 'Тест на рівень англійської', ru: 'Тест на уровень английского', en: 'English level test' }],
+    ['/grammar/trainer', { uk: 'Тренажери граматики зі 100 завдань', ru: 'Тренажёры грамматики на 100 заданий', en: '100-task grammar trainers' }],
+    ['/songs', { uk: 'Англійська через пісні', ru: 'Английский по песням', en: 'English through songs' }],
+  ] as const).map(([h, t]) => `<li><a href="${SITE}${h}${q}" style="color:#534AB7">${L(o.lang, t)}</a></li>`).join('');
+  const reg = L(o.lang, { uk: 'Зареєструйся, і тобі будуть доступні всі уроки, вправи й ігри без обмежень. Зараз усе безкоштовно.', ru: 'Зарегистрируйся, и тебе будут доступны все уроки, упражнения и игры без ограничений. Сейчас всё бесплатно.', en: 'Sign up to get all lessons, exercises and games with no limits. Everything is free right now.' });
+  const regBtn = L(o.lang, { uk: 'Зареєструватися', ru: 'Зарегистрироваться', en: 'Sign up' });
   return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1B2140">
 <h2 style="color:#534AB7">Murly</h2><p><b>${hi}</b></p><p>${L(o.lang, p.name)}</p><ul>${docs}</ul><p>${intro}</p>
 <p><a href="${link}" style="display:inline-block;background:#534AB7;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${btn}</a></p>
-<p style="font-size:13px;color:#5a607a">${keep}<br>${link}</p></div>`;
+<p style="font-size:13px;color:#5a607a">${keep}<br>${link}</p>
+<hr style="border:none;border-top:1px solid #e3e1f0;margin:22px 0">
+<p><b>${more}</b></p><ul>${free}</ul>
+<p>${reg}</p>
+<p><a href="${SITE}/sign-up?role=student&redirect_url=%2Flearn" style="color:#534AB7;font-weight:bold">${regBtn}</a></p></div>`;
 }
 
 export async function sendOrderMail(o: Order) {
