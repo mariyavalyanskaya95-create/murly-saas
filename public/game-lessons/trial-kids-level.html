@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello! A first lesson for kids 9-11 (level check) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="A fun first lesson for kids 9-11 that shows their English level: This or that, word matching, listening, a grammar ladder, two stories, bowling and speaking.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/trial-kids-level.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1536010447069-d2c8af80c584?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero" style="background:linear-gradient(rgba(16,17,22,.45),rgba(16,17,22,.7)),url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1400&q=70&auto=format&fit=crop')">
+  <div class="kicker">first lesson · 9-11 years</div>
+  <h1>Hello, <span id="heroName">friend</span>!</h1>
+  <p>Games · words · listening · a story · bowling · 45-55 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>Today we will:</h2>
+    <ul><li>Play "This or that?" and get to know each other.</li><li>Find out how many English words you know.</li><li>Listen and choose.</li><li>Climb the grammar ladder: how high can you go?</li><li>Read a funny story.</li><li>Play bowling!</li><li>Talk, talk, talk.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+    <p class="lk-tnote" data-ru="Как вести: это пробный урок-диагностика для ребёнка 9-11 лет. Цель: чтобы было весело и чтобы ты поняла уровень. Блоки идут от простого к сложному. Если ребёнок явно «плывёт», пропускай вперёд к игре и разговору, не мучай. В конце блок «Уровень» только для тебя: отметь, что получилось. Имя ребёнка можно передать в ссылке: ?name=Polina (тогда оно появится в заголовке и в боулинге).">Як вести: це пробний урок-діагностика для дитини 9-11 років. Мета: щоб було весело і щоб ти зрозуміла рівень. Блоки йдуть від простого до складного. Якщо дитина явно «пливе», переходь до гри й розмови, не муч. Наприкінці блок «Рівень» тільки для тебе: відміть, що вийшло. Ім’я дитини можна передати в посиланні: ?name=Polina (тоді воно з’явиться в заголовку й у боулінгу).</p>
+  </section>
+
+  <section id="s1" data-stage="warm-up" data-min="5">
+    <h2><span class="lk-n">1</span>This or that? <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Choose <b>one</b> and say why: <b>I like ... because it's ...</b> (fun, cute, cool, yummy, fast)</p>
+    <div class="qs"><div>cats or dogs?</div><div>pizza or pancakes?</div><div>summer or winter?</div><div>drawing or dancing?</div><div>Minecraft or Roblox?</div><div>the sea or the mountains?</div><div>unicorns or dragons?</div><div>sweet or salty?</div></div>
+    <h3 class="lk-sub">Ask me! Ask the teacher a question</h3>
+    <div class="spin"><div class="card" id="askCard">Click "Spin"</div><br><button class="btn" type="button" data-spin='["How old are you?","Have you got a pet?","What is your favourite colour?","Where do you live?","Can you swim?","What do you like doing at the weekend?","What did you eat for breakfast?","Have you ever been to London?"]' data-target="askCard">Spin</button></div>
+    <p class="lk-tnote" data-ru="Слушай: ответ одним словом (Cats!) = нормально для A0-A1. Ответ предложением с because = A1-A2. Если ребёнок сам задаёт тебе вопрос из «Ask me!» правильно (Have you got a pet?), это сильный знак A2. Вопросы с did / have you ever понимает и отвечает = A2-B1.">Слухай: відповідь одним словом (Cats!) = нормально для A0-A1. Відповідь реченням з because = A1-A2. Якщо дитина сама ставить тобі питання з «Ask me!» правильно (Have you got a pet?), це сильний знак A2. Питання з did / have you ever розуміє й відповідає = A2-B1.</p>
+  </section>
+
+  <section id="s2" data-stage="vocabulary" data-min="7">
+    <h2><span class="lk-n">2</span>How many words do you know? <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Click an English word and then its translation (level 1) or its meaning. Can you match them all?</p>
+    <h3 class="lk-sub">Level 1: easy</h3>
+    <div class="mt" data-mt="m1" data-pairs="[[&quot;dog&quot;, &quot;собака&quot;], [&quot;apple&quot;, &quot;яблуко&quot;], [&quot;sun&quot;, &quot;сонце&quot;], [&quot;fish&quot;, &quot;риба&quot;], [&quot;book&quot;, &quot;книжка&quot;], [&quot;ball&quot;, &quot;м’яч&quot;]]" data-pairs-uk="[[&quot;dog&quot;, &quot;собака&quot;], [&quot;apple&quot;, &quot;яблуко&quot;], [&quot;sun&quot;, &quot;сонце&quot;], [&quot;fish&quot;, &quot;риба&quot;], [&quot;book&quot;, &quot;книжка&quot;], [&quot;ball&quot;, &quot;м’яч&quot;]]" data-pairs-ru="[[&quot;dog&quot;, &quot;собака&quot;], [&quot;apple&quot;, &quot;яблоко&quot;], [&quot;sun&quot;, &quot;солнце&quot;], [&quot;fish&quot;, &quot;рыба&quot;], [&quot;book&quot;, &quot;книга&quot;], [&quot;ball&quot;, &quot;мяч&quot;]]"></div>
+    <p class="score" data-mtres="m1"></p>
+    <h3 class="lk-sub">Level 2: harder. Match the word and what it means</h3>
+    <div class="mt" data-mt="m2" data-pairs='[["kitchen","you cook here"],["Wednesday","the day after Tuesday"],["hungry","you want to eat"],["bridge","you walk over a river on it"],["nurse","she helps doctors"],["cloudy","the sky is grey"]]'></div>
+    <p class="score" data-mtres="m2"></p>
+    <h3 class="lk-sub">Level 3: tricky! Match the opposites</h3>
+    <div class="mt" data-mt="m3" data-pairs='[["noisy","quiet"],["early","late"],["empty","full"],["dangerous","safe"],["borrow","lend"],["remember","forget"]]'></div>
+    <p class="score" data-mtres="m3"></p>
+    <p class="lk-tnote" data-ru="Уровень 1 легко = A0-A1. Уровень 2 без подсказок = A1-A2. Уровень 3 хотя бы 4 из 6 = A2-B1. Если уровень 2 не идёт, уровень 3 пропусти.">Рівень 1 легко = A0-A1. Рівень 2 без підказок = A1-A2. Рівень 3 хоча б 4 з 6 = A2-B1. Якщо рівень 2 не йде, рівень 3 пропусти.</p>
+  </section>
+
+  <section id="s3" data-stage="listening" data-min="6">
+    <h2><span class="lk-n">3</span>Listen and choose <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Click <b>Listen</b>. Then choose the right answer. You can listen two times.</p>
+    <div class="ch" data-a="a red bus"><span class="n">1</span><button class="btn alt" type="button" data-play="l1">Listen</button><span class="s">What can you see?</span><span class="o"><button type="button">a red car</button><button type="button">a red bus</button><button type="button">a blue bus</button></span></div>
+    <div class="ch" data-a="seven"><span class="n">2</span><button class="btn alt" type="button" data-play="l2">Listen</button><span class="s">How old is Max?</span><span class="o"><button type="button">eleven</button><button type="button">seven</button><button type="button">seventeen</button></span></div>
+    <div class="ch" data-a="on the sofa"><span class="n">3</span><button class="btn alt" type="button" data-play="l3">Listen</button><span class="s">Where is the cat?</span><span class="o"><button type="button">under the sofa</button><button type="button">on the sofa</button><button type="button">behind the sofa</button></span></div>
+    <div class="ch" data-a="swim"><span class="n">4</span><button class="btn alt" type="button" data-play="l4">Listen</button><span class="s">What can't Lucy do?</span><span class="o"><button type="button">ride a bike</button><button type="button">swim</button><button type="button">skate</button></span></div>
+    <div class="ch" data-a="pancakes"><span class="n">5</span><button class="btn alt" type="button" data-play="l5">Listen</button><span class="s">What did they have for breakfast?</span><span class="o"><button type="button">eggs</button><button type="button">cereal</button><button type="button">pancakes</button></span></div>
+    <div class="ch" data-a="next Saturday"><span class="n">6</span><button class="btn alt" type="button" data-play="l6">Listen</button><span class="s">When is the party?</span><span class="o"><button type="button">this Saturday</button><button type="button">next Saturday</button><button type="button">on Sunday</button></span></div>
+    <p class="lk-ans">1 a red bus · 2 seven · 3 on the sofa · 4 swim · 5 pancakes · 6 next Saturday</p>
+    <p class="lk-tnote" data-ru="1-3 = A0-A1, 4-5 = A1-A2, 6 = A2. Тексты: 1) Look! It’s a big red bus. 2) This is my brother Max. He is seven. 3) Where’s the cat? Oh, she’s on the sofa again! 4) Lucy can ride a bike and she can skate, but she can’t swim. 5) On Sunday morning we made pancakes. They were delicious! 6) My birthday party isn’t this Saturday. It’s next Saturday. Can you come?">1-3 = A0-A1, 4-5 = A1-A2, 6 = A2. Тексти: 1) Look! It’s a big red bus. 2) This is my brother Max. He is seven. 3) Where’s the cat? Oh, she’s on the sofa again! 4) Lucy can ride a bike and she can skate, but she can’t swim. 5) On Sunday morning we made pancakes. They were delicious! 6) My birthday party isn’t this Saturday. It’s next Saturday. Can you come?</p>
+  </section>
+
+  <section id="s4" data-stage="grammar" data-min="8">
+    <h2><span class="lk-n">4</span>The grammar ladder <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Climb up! Every step is a bit harder. How high can you go?</p>
+    <div class="ch" data-a="am"><span class="n">1</span><span class="s">I ___ ten years old.</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div>
+    <div class="ch" data-a="has"><span class="n">2</span><span class="s">My friend ___ got a hamster.</span><span class="o"><button type="button">have</button><button type="button">has</button><button type="button">is</button></span></div>
+    <div class="ch" data-a="are"><span class="n">3</span><span class="s">There ___ two cats in my house.</span><span class="o"><button type="button">is</button><button type="button">am</button><button type="button">are</button></span></div>
+    <div class="ch" data-a="plays"><span class="n">4</span><span class="s">Tom ___ the piano every day.</span><span class="o"><button type="button">play</button><button type="button">plays</button><button type="button">playing</button></span></div>
+    <div class="ch" data-a="Do"><span class="n">5</span><span class="s">___ you like spaghetti?</span><span class="o"><button type="button">Do</button><button type="button">Does</button><button type="button">Are</button></span></div>
+    <div class="ch" data-a="is sleeping"><span class="n">6</span><span class="s">Shh! The baby ___ now.</span><span class="o"><button type="button">sleeps</button><button type="button">is sleeping</button><button type="button">sleep</button></span></div>
+    <div class="ch" data-a="went"><span class="n">7</span><span class="s">Last summer we ___ to the sea.</span><span class="o"><button type="button">go</button><button type="button">went</button><button type="button">goed</button></span></div>
+    <div class="ch" data-a="faster"><span class="n">8</span><span class="s">A cheetah is ___ than a horse.</span><span class="o"><button type="button">fast</button><button type="button">faster</button><button type="button">fastest</button></span></div>
+    <div class="ch" data-a="didn't watch"><span class="n">9</span><span class="s">I ___ TV yesterday. I was at the park.</span><span class="o"><button type="button">don't watch</button><button type="button">didn't watch</button><button type="button">not watched</button></span></div>
+    <div class="ch" data-a="am going to"><span class="n">10</span><span class="s">Tomorrow I ___ visit my grandma.</span><span class="o"><button type="button">am going to</button><button type="button">going to</button><button type="button">will to</button></span></div>
+    <div class="ch" data-a="have never seen"><span class="n">11</span><span class="s">I ___ a real panda.</span><span class="o"><button type="button">never saw yesterday</button><button type="button">have never seen</button><button type="button">has never see</button></span></div>
+    <div class="ch" data-a="was reading"><span class="n">12</span><span class="s">I ___ a book when the phone rang.</span><span class="o"><button type="button">read</button><button type="button">was reading</button><button type="button">am reading</button></span></div>
+    <p class="lk-ans">1 am · 2 has · 3 are · 4 plays · 5 Do · 6 is sleeping · 7 went · 8 faster · 9 didn't watch · 10 am going to · 11 have never seen · 12 was reading</p>
+    <p class="lk-tnote" data-ru="Ступени: 1-3 = A1 (to be, have got, there is/are), 4-6 = A1-A2 (Present Simple, вопросы, Present Continuous), 7-10 = A2 (Past Simple, сравнения, going to), 11-12 = B1 (Present Perfect, Past Continuous). Остановись после 3 ошибок подряд и скажи: «Wow, you climbed so high!». Запиши, до какой ступени дошла без ошибок.">Сходинки: 1-3 = A1 (to be, have got, there is/are), 4-6 = A1-A2 (Present Simple, питання, Present Continuous), 7-10 = A2 (Past Simple, порівняння, going to), 11-12 = B1 (Present Perfect, Past Continuous). Зупинись після 3 помилок поспіль і скажи: «Wow, you climbed so high!». Запиши, до якої сходинки дійшла без помилок.</p>
+  </section>
+
+  <section id="s5" data-stage="reading" data-min="7">
+    <h2><span class="lk-n">5</span>Read a story <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Choose <b>Story A</b> (easier) or <b>Story B</b> (harder). Read and answer.</p>
+    <div class="text"><h3>Story A: Biscuit the cat</h3>
+      <p>This is Biscuit. Biscuit is a big orange cat. He is five. He lives with Emma and her family in a small house.</p>
+      <p>Biscuit likes fish and milk. He doesn't like dogs! Every day he sleeps on Emma's bed. In the evening he plays with a red ball.</p>
+      <p>Yesterday Biscuit climbed a tree in the garden. He couldn't come down! Emma's dad got a ladder and helped him.</p>
+    </div>
+    <div class="ch" data-a="orange"><span class="n">1</span><span class="s">Biscuit is ...</span><span class="o"><button type="button">black</button><button type="button">orange</button><button type="button">white</button></span></div>
+    <div class="ch" data-a="False"><span class="n">2</span><span class="s">Biscuit likes dogs.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+    <div class="ch" data-a="on Emma's bed"><span class="n">3</span><span class="s">Where does he sleep?</span><span class="o"><button type="button">in the garden</button><button type="button">on Emma's bed</button><button type="button">in a box</button></span></div>
+    <div class="ch" data-a="Emma's dad"><span class="n">4</span><span class="s">Who helped Biscuit?</span><span class="o"><button type="button">Emma</button><button type="button">Emma's dad</button><button type="button">a dog</button></span></div>
+    <div class="text" style="margin-top:22px"><h3>Story B: The robot at school</h3>
+      <p>On Monday morning there was a surprise in class 5B. A small silver robot was sitting at the teacher's desk. "Good morning! I'm Robo, your new helper," it said.</p>
+      <p>At first everyone was a bit scared, but Robo was really funny. It told jokes, helped with maths and even danced at break time. The only problem was that Robo couldn't open doors, so it got stuck in the toilet twice!</p>
+      <p>On Friday Robo had to go back to the factory. The children were sad, so they made it a big card. "I've never had such a great week," Robo said. "I'll miss you!"</p>
+    </div>
+    <div class="ch" data-a="on Monday"><span class="n">5</span><span class="s">When did Robo come?</span><span class="o"><button type="button">on Monday</button><button type="button">on Friday</button><button type="button">at the weekend</button></span></div>
+    <div class="ch" data-a="True"><span class="n">6</span><span class="s">At first the children were scared.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+    <div class="ch" data-a="It couldn't open doors."><span class="n">7</span><span class="s">What was Robo's problem?</span><span class="o"><button type="button">It couldn't dance.</button><button type="button">It couldn't open doors.</button><button type="button">It didn't like maths.</button></span></div>
+    <div class="ch" data-a="They were sad."><span class="n">8</span><span class="s">How did the children feel on Friday?</span><span class="o"><button type="button">They were happy.</button><button type="button">They were sad.</button><button type="button">They were angry.</button></span></div>
+    <p class="lk-ans">A: 1 orange · 2 False · 3 on Emma's bed · 4 Emma's dad · B: 5 on Monday · 6 True · 7 It couldn't open doors. · 8 They were sad.</p>
+    <p class="lk-tnote" data-ru="Story A = A1 (Present Simple, немного Past Simple). Story B = A2-B1 (Past Simple, Past Continuous, Present Perfect). Попроси прочитать вслух 2-3 предложения: слушай чтение (сливает ли буквы, знает ли th, sh, -ed). После историй спроси: Do you like cats? Would you like a robot at school? Why?">Story A = A1 (Present Simple, трохи Past Simple). Story B = A2-B1 (Past Simple, Past Continuous, Present Perfect). Попроси прочитати вголос 2-3 речення: слухай читання (чи зливає букви, чи знає th, sh, -ed). Після історій спитай: Do you like cats? Would you like a robot at school? Why?</p>
+  </section>
+
+  <section id="s6" data-stage="game" data-min="12">
+    <h2><span class="lk-n">6</span>Bowling! <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Choose your ball, answer the question and roll! Stop the arrow on 3 for a strike. Open the gift box for a surprise.</p>
+    <div style="position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:3px solid var(--ink)"><iframe id="bowlFrame" allow="fullscreen" src="bowling.html?set=kids-level&amp;names=Student,Teacher&amp;theme=winter" title="Murly Bowling" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+    <div class="ctr" style="margin-top:12px;text-align:center"><a class="btn alt" id="bowlFull" href="bowling.html?set=kids-level&amp;names=Student,Teacher&amp;theme=winter" target="_blank" rel="noopener">Open full screen</a></div>
+    <p class="lk-tnote" data-ru="Набор «Kids: how much do you know?»: вопросы идут от A0 (цвета, животные) до B1 (Present Perfect, if). Ученик против учителя. Учитель отвечает тоже, иногда специально ошибается, чтобы ребёнок поправил. Вопросы «(the teacher decides)» на говорение: засчитывай, если ответила предложением.">Набір «Kids: how much do you know?»: питання від A0 (кольори, тварини) до B1 (Present Perfect, if). Учень проти вчителя. Учитель теж відповідає, іноді навмисно помиляється, щоб дитина виправила. Питання «(the teacher decides)» на говоріння: зараховуй, якщо відповіла реченням.</p>
+  </section>
+
+  <section id="s7" data-stage="speaking" data-min="7">
+    <h2><span class="lk-n">7</span>Spin and talk <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Spin and talk for 30 seconds. Try to say 3 sentences!</p>
+    <div class="spin"><div class="card" id="talkCard">Click "Spin"</div><br><button class="btn" type="button" data-spin='["My family","My best friend","My favourite animal","My room","My school","What I did yesterday","My perfect birthday party","If I had a superpower...","My favourite cartoon or game","What I want to be in the future"]' data-target="talkCard">Spin</button></div>
+    <h3 class="lk-sub">Would you rather...?</h3>
+    <div class="qs"><div>Would you rather fly or be invisible?</div><div>Would you rather have a pet dragon or a pet dinosaur?</div><div>Would you rather eat only pizza or only ice cream for a week?</div><div>Would you rather live in a castle or in a treehouse?</div></div>
+    <div class="phr"><b>Help</b><ul><li>I've got ... / My ... is ...</li><li>I like ... because ...</li><li>Yesterday I ... (went, played, watched)</li><li>I'd rather ... because ...</li></ul></div>
+    <p class="lk-tnote" data-ru="Говорение решает больше всего. A0-A1: отдельные слова, I like..., I have... A1-A2: 2-3 простых предложения, есть because. A2: рассказывает про вчера в Past Simple, задаёт встречные вопросы. B1: говорит свободно, сама развивает тему, использует would, if, have been. Не исправляй всё: запиши 2-3 типичные ошибки для родителей и плана.">Говоріння вирішує найбільше. A0-A1: окремі слова, I like..., I have... A1-A2: 2-3 простих речення, є because. A2: розповідає про вчора в Past Simple, ставить зустрічні питання. B1: говорить вільно, сама розвиває тему, використовує would, if, have been. Не виправляй усе: запиши 2-3 типові помилки для батьків і плану.</p>
+  </section>
+
+  <section id="s8" data-stage="goodbye" data-min="3">
+    <h2><span class="lk-n">8</span>What do you want to learn? <span class="tag">goodbye</span><span class="lk-mode">teacher + student</span></h2>
+    <p class="lk-ins">Choose 3 things you want to do in our lessons!</p>
+    <div class="qs"><div>songs and karaoke</div><div>games like bowling</div><div>speaking about my life</div><div>cartoons and films</div><div>stories and books</div><div>grammar to be the best in class</div><div>a big English project</div><div>English for travel</div></div>
+    <p class="lk-tnote" data-ru="Запиши выбор: это план следующих уроков и аргумент для родителей. Закончи похвалой и одним конкретным успехом: «You know so many animals!», «Your reading is great!».">Запиши вибір: це план наступних уроків і аргумент для батьків. Закінчи похвалою й одним конкретним успіхом: «You know so many animals!», «Your reading is great!».</p>
+  </section>
+
+  <section id="s9" data-stage="level" data-min="0">
+    <h2><span class="lk-n">9</span>Level (for the teacher) <span class="tag">teacher</span><span class="lk-mode">teacher</span></h2>
+    <p class="lk-ins">Teacher: switch on <b>Teacher version</b> to see the checklist.</p>
+    <div class="lk-tnote" data-ru="&lt;b&gt;Итог по блокам:&lt;/b&gt;&lt;br&gt;A0: слова уровня 1, ответы словом, лестница 1-2.&lt;br&gt;A1: уровень 2 слов, Story A, лестница до 4-6, простые предложения.&lt;br&gt;A2: уровень 3 частично, Story B в целом понятна, лестница до 8-10, Past Simple в речи.&lt;br&gt;B1: лестница до 11-12, Story B без ошибок, говорит свободно и задаёт вопросы.&lt;br&gt;&lt;b&gt;Для родителей:&lt;/b&gt; уровень, 2 сильные стороны, 2 вещи, над которыми работаем, и что будет на уроках (то, что ребёнок выбрал в блоке 8). Сохрани уровень в карточке ученика: кабинет → ученик → Маршрут и отчёты.">
+      <b>Підсумок по блоках:</b><br>A0: слова рівня 1, відповіді словом, драбина 1-2.<br>A1: рівень 2 слів, Story A, драбина до 4-6, прості речення.<br>A2: рівень 3 частково, Story B загалом зрозуміла, драбина до 8-10, Past Simple у мовленні.<br>B1: драбина до 11-12, Story B без помилок, говорить вільно й ставить питання.<br><b>Для батьків:</b> рівень, 2 сильні сторони, 2 речі, над якими працюємо, і що буде на уроках (те, що дитина обрала в блоці 8). Збережи рівень у картці учня: кабінет → учень → Маршрут і звіти.
+    </div>
+  </section>
+  <section class="end"><h2>You were amazing!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>window.MURLY_LESSON={"id": "trial-kids-level", "title": "Hello! A first lesson for kids", "homework": [], "hw": {}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {"l1": "Look! It's a big red bus.", "l2": "This is my brother Max. He is seven.", "l3": "Where's the cat? Oh, she's on the sofa again!", "l4": "Lucy can ride a bike and she can skate, but she can't swim.", "l5": "On Sunday morning we made pancakes. They were delicious!", "l6": "My birthday party isn't this Saturday. It's next Saturday. Can you come?"};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+// ім'я учня з посилання: ?name=Polina
+try { const n = (new URLSearchParams(location.search).get('name') || '').replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґЁё' -]/g, '').slice(0, 20); if (n) { $('heroName').textContent = n; const u = 'bowling.html?set=kids-level&names=' + encodeURIComponent(n) + ',Teacher&theme=winter'; $('bowlFrame').src = u; $('bowlFull').href = u; } } catch (e) { }
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
