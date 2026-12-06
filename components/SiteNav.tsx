@@ -28,10 +28,11 @@ const MENU: { title: T; items: { href: string; icon: string; label: T; text: T; 
       { href: '/level-test', icon: 'e-trophy', label: { uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Level test' }, text: { uk: 'A1-C1 за 10 хвилин, для дітей гра', ru: 'A1-C1 за 10 минут, для детей игра', en: 'A1-C1 in 10 minutes, a game for kids' } },
       { href: '/songs', icon: 'e-speak', label: { uk: 'Пісні', ru: 'Песни', en: 'Songs' }, text: { uk: 'Taylor Swift, Katy Perry, The Weeknd: вирази й квізи', ru: 'Taylor Swift, Katy Perry, The Weeknd: выражения и квизы', en: 'Taylor Swift, Katy Perry, The Weeknd: phrases and quizzes' } },
       { href: '/cartoons', icon: 'e-speak', label: { uk: 'Мультики', ru: 'Мультики', en: 'Cartoons' }, text: { uk: 'Peppa Pig, Bluey, Numberblocks: фрази й поради', ru: 'Peppa Pig, Bluey, Numberblocks: фразы и советы', en: 'Peppa Pig, Bluey, Numberblocks: phrases and tips' } },
+      { href: '/shorts', icon: 'e-mic', label: { uk: 'Короткі уроки', ru: 'Короткие уроки', en: 'Short lessons' }, text: { uk: 'Хвилинні відео від вчителів', ru: 'Минутные видео от учителей', en: 'One-minute videos from teachers' } },
       { href: '/stories', icon: 'e-head', label: { uk: 'Історії й серіали', ru: 'Истории и сериалы', en: 'Stories and series' }, text: { uk: 'Історії, аудіо, аудіосеріали', ru: 'Истории, аудио, аудиосериалы', en: 'Stories, audio, audio series' } },
       { href: '/lessons', icon: 'e-board', label: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' }, text: { uk: 'Готові уроки A1-C1, відкриваються одразу', ru: 'Готовые уроки A1-C1, открываются сразу', en: 'Ready-made A1-C1 lessons, open right away' } },
       { href: '/games', icon: 'e-trophy', label: { uk: 'Ігри', ru: 'Игры', en: 'Games' }, text: { uk: 'Murly Island, боулінг, квести й ігри зі словами', ru: 'Murly Island, боулинг, квесты и игры со словами', en: 'Murly Island, bowling, quests and word games' } },
-      { href: '/grammar', icon: 'e-abc', label: { uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' }, text: { uk: '52 теми і тренажери на 100 завдань', ru: '52 темы и тренажёры на 100 заданий', en: '52 topics and 100-task trainers' } },
+      { href: '/grammar', icon: 'e-abc', label: { uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' }, text: { uk: '67 тем і тренажери на 100 завдань', ru: '67 тем и тренажёры на 100 заданий', en: '67 topics and 100-task trainers' } },
       { href: '/grammar-book', icon: 'e-book', label: { uk: 'Книга граматики', ru: 'Книга грамматики', en: 'Grammar book' }, text: { uk: 'Правило і вправи з кумедними картинками', ru: 'Правило и упражнения со смешными картинками', en: 'Rules and practice with funny pictures' } },
       { href: '/irregular-verbs', icon: 'e-book', label: { uk: 'Неправильні дієслова', ru: 'Неправильные глаголы', en: 'Irregular verbs' }, text: { uk: 'Таблиця з озвучкою, картки й ігри', ru: 'Таблица с озвучкой, карточки и игры', en: 'Voiced table, cards and games' } },
     ],
@@ -46,6 +47,7 @@ const MENU: { title: T; items: { href: string; icon: string; label: T; text: T; 
   {
     title: { uk: 'З учителем', ru: 'С учителем', en: 'With a teacher' },
     items: [
+      { href: '/teachers', icon: 'd-team', label: { uk: 'Знайти вчителя', ru: 'Найти учителя', en: 'Find a teacher' }, text: { uk: 'Пробний урок онлайн, без комісій', ru: 'Пробный урок онлайн, без комиссий', en: 'Online trial lesson, no fees' } },
       { href: '/#code', icon: 'd-lock', label: { uk: 'Є код від учителя?', ru: 'Есть код от учителя?', en: 'Have a teacher code?' }, text: { uk: 'Приєднатися і бачити домашку', ru: 'Присоединиться и видеть домашку', en: 'Join and see your homework' } },
       { href: '/lessons', icon: 'e-board', label: { uk: 'Готові уроки', ru: 'Готовые уроки', en: 'Ready-made lessons' }, text: { uk: 'Версія учня і версія вчителя', ru: 'Версия ученика и версия учителя', en: 'Student’s and teacher’s versions' } },
       { href: '/game-lessons', icon: 'e-trophy', label: { uk: 'Уроки за іграми', ru: 'Уроки по играм', en: 'Game-based lessons' }, text: { uk: 'Minecraft, Roblox, мода, будівництво', ru: 'Minecraft, Roblox, мода, стройка', en: 'Minecraft, Roblox, fashion, building' } },

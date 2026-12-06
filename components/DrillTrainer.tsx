@@ -37,6 +37,11 @@ export default function DrillTrainer({ drill }: { drill: Drill }) {
   const score = res.filter((r) => r.ok).length;
   const done = list.length > 0 && i >= list.length;
   const item = list[i];
+  // раунд пройдено: позначка в маршруті учня (для гостей запит просто не пройде)
+  useEffect(() => {
+    if (!done || list.length < 5) return;
+    fetch('/api/route', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'drill', slug: drill.slug, score, total: list.length }) }).catch(() => null);
+  }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const answer = (val: string) => {
     if (given !== null || !item) return;
