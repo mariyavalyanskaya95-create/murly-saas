@@ -128,7 +128,7 @@ export const BATCH_10: Plan[] = [
     ],
   },
   {
-    id: 'trial-kids-level', title: "Trial lesson: what is my level? (kids)", level: 'A1-A2', age: 'kids', topic: "Пробний урок: визначаємо рівень", color: 'lime', source: 'murly',
+    id: 'lib-trial-kids-level', title: "Trial lesson: what is my level? (kids)", level: 'A1-A2', age: 'kids', topic: "Пробний урок: визначаємо рівень", color: 'lime', source: 'murly',
     focus: ["Vocabulary", "Grammar", "Listening", "Reading", "Speaking"],
     aims: "Знайомимося з дитиною і граємо, щоб було весело з першої хвилини\nПеревіряємо слова, to be, слухання й читання від A0 до A2\nГраємо в боулінг на рівень і описуємо картинки\nНаприкінці вчитель бачить рівень і план занять",
     duration: 60,
@@ -139,7 +139,7 @@ export const BATCH_10: Plan[] = [
     ],
   },
   {
-    id: 'trial-teens-level', title: "Trial lesson: what is my level? (teens)", level: 'A1-B2', age: 'teens', topic: "Пробний урок: визначаємо рівень", color: 'lilac', source: 'murly',
+    id: 'lib-trial-teens-level', title: "Trial lesson: what is my level? (teens)", level: 'A1-B2', age: 'teens', topic: "Пробний урок: визначаємо рівень", color: 'lilac', source: 'murly',
     focus: ["Vocabulary", "Grammar", "Listening", "Reading", "Speaking"],
     aims: "Знайомимося через теми, які цікаві підліткам\nПеревіряємо слова, граматику, слухання й читання від A1 до B2\nГраємо в боулінг на рівень і говоримо на різні теми\nНаприкінці вчитель бачить рівень і цілі учня",
     duration: 60,
@@ -150,7 +150,7 @@ export const BATCH_10: Plan[] = [
     ],
   },
   {
-    id: 'trial-adults-level', title: "Trial lesson: what is my level? (adults)", level: 'A1-C1', age: 'adults', topic: "Пробний урок: визначаємо рівень", color: 'tomato', source: 'murly',
+    id: 'lib-trial-adults-level', title: "Trial lesson: what is my level? (adults)", level: 'A1-C1', age: 'adults', topic: "Пробний урок: визначаємо рівень", color: 'tomato', source: 'murly',
     focus: ["Vocabulary", "Grammar", "Listening", "Reading", "Speaking"],
     aims: "Знайомимося й з'ясовуємо, навіщо людині англійська\nПеревіряємо слова, граматику, слухання й читання від A1 до C1\nРольові ситуації: кафе, готель, співбесіда, скарга\nНаприкінці домовляємося про цілі й план занять",
     duration: 60,
