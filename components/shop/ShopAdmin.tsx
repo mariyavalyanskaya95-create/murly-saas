@@ -13,7 +13,13 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
   const [msg, setMsg] = useState('');
   const [pay, setPay] = useState('');
   const [paySaved, setPaySaved] = useState('');
-  const load = () => fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'list' }) }).then((r) => r.json()).then((j) => { setList(j.orders || []); setPay(j.details || ''); setPaySaved(j.details || ''); });
+  const [mono, setMono] = useState(false);
+  const load = () => fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'list' }) }).then((r) => r.json()).then((j) => { setList(j.orders || []); setPay(j.details || ''); setPaySaved(j.details || ''); setMono(Boolean(j.mono)); });
+  const hook = async () => {
+    setMsg('...');
+    const j = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'monoHook' }) }).then((r) => r.json()).catch(() => null);
+    setMsg(j?.ok ? 'Автоприйом monobank увімкнено: оплати з кодом у коментарі тепер підтверджуються самі' : `Не вдалося: ${j?.error || 'помилка'} ${j?.text || ''}`);
+  };
   const savePay = async () => {
     const j = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'setPay', details: pay }) }).then((r) => r.json()).catch(() => null);
     if (j?.ok) { setPaySaved(j.details); setMsg(j.details ? 'Реквізити збережено: покупці бачать їх після «Купити»' : 'Реквізити прибрано: покупці знову записуються в лист очікування'); }
@@ -34,6 +40,10 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
         <p className="t-muted">Впиши, куди переказувати: номер картки або IBAN і на кого. Покупець побачить ці реквізити, суму й код для коментаря, а після «Я оплатив» тобі прийде повідомлення в Telegram. Перевір переказ і натисни «Оплачено, надіслати»: матеріали підуть на пошту.</p>
         <textarea rows={3} value={pay} onChange={(e) => setPay(e.target.value)} placeholder="Напр.: картка monobank 0000 0000 0000 0000, отримувач Ім’я Прізвище" />
         <button type="button" className="mu-btn mu-btn--lime t-btn-sm" disabled={pay === paySaved} onClick={savePay}>Зберегти реквізити</button>
+        <h3>Автоматично, без «Я оплатив»</h3>
+        {mono
+          ? <><p className="t-muted">Токен monobank додано. Натисни один раз, щоб банк повідомляв сайт про кожну оплату: тоді переказ з кодом у коментарі сам підтверджує замовлення й надсилає матеріали.</p><button type="button" className="mu-btn t-btn-sm" onClick={hook}>Увімкнути автоприйом monobank</button></>
+          : <p className="t-muted">Якщо картка monobank: зайди на api.monobank.ua, увійди через застосунок і скопіюй свій токен. Додай його у Vercel як MONO_TOKEN і зроби Redeploy. Тоді тут з’явиться кнопка, і оплати підтверджуватимуться самі.</p>}
       </div>
       {msg && <p>{msg}</p>}
       <table className="pv-table">
@@ -42,7 +52,7 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
           <tr key={o.id}>
             <td>{new Date(o.created_at).toLocaleString('uk-UA')}</td><td>{o.email}</td>
             <td>{PRODUCTS.find((p) => p.id === o.product)?.name.uk || o.product}</td><td>{o.amount} ₴</td><td>{o.code}</td><td className={o.status === 'claimed' ? 'shop-claimed' : ''}>{ST[o.status] || o.status}</td>
-            <td>{['waitlist', 'pending', 'claimed'].includes(o.status) ? <button type="button" className="mu-btn t-btn-sm" onClick={() => { if (confirm(`Підтвердити оплату і надіслати матеріали на ${o.email}?`)) act('markPaid', o.id); }}>Оплачено, надіслати</button>
+            <td>{o.status === 'waitlist' && paySaved && <button type="button" className="mu-btn t-btn-sm" onClick={() => act('payMail', o.id)}>Надіслати лист з оплатою</button>}{['waitlist', 'pending', 'claimed'].includes(o.status) ? <button type="button" className="mu-btn t-btn-sm" onClick={() => { if (confirm(`Підтвердити оплату і надіслати матеріали на ${o.email}?`)) act('markPaid', o.id); }}>Оплачено, надіслати</button>
               : <button type="button" className="mu-btn t-btn-sm" onClick={() => act('resend', o.id)}>Надіслати ще раз</button>}</td>
           </tr>
         ))}</tbody>
