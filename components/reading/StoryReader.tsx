@@ -5,6 +5,10 @@ import type { Story } from '@/lib/scary-stories';
 import { liveVoices, speakEn, stopSpeak } from '@/lib/speak';
 import TrackPlayer, { type TrackControl, type TrackLine } from '@/components/audio/TrackPlayer';
 import { useT } from '@/components/LangProvider';
+import DEF from '@/lib/content/en/glossary-def.json';
+
+// англійською пояснюємо слово простими словами, а не перекладом
+const def = (w: string) => (DEF as Record<string, string>)[w] ?? '';
 
 export default function StoryReader({ s }: { s: Story }) {
   const t = useT();
@@ -50,7 +54,7 @@ export default function StoryReader({ s }: { s: Story }) {
         {gloss && (
           <aside className="sr__gloss">
             <b>{t({ uk: 'Словничок', ru: 'Словарик', en: 'Glossary' })}</b>
-            <dl>{s.glossary.map((g) => <div key={g.en}><dt>{g.en}</dt><dd>{t.lang === 'ru' ? g.ru : g.uk}</dd></div>)}</dl>
+            <dl>{s.glossary.map((g) => <div key={g.en}><dt>{g.en}</dt><dd>{t.lang === 'ru' ? g.ru : t.lang === 'en' ? def(g.en) : g.uk}</dd></div>)}</dl>
           </aside>
         )}
       </div>

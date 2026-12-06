@@ -20,7 +20,7 @@ function Card({ w }: { w: Twister }) {
     <div className={`tw-card tw--${w.level}`}>
       <div className="tw-card__top"><span className="gr-level">{w.sound}</span><span className="le-tag">{t(LV[w.level])}</span></div>
       <p className="tw-card__text">{w.text}</p>
-      <p className="t-muted">{t.lang === 'ru' ? w.ru : w.uk}</p>
+      {t.lang !== 'en' && <p className="t-muted">{t.lang === 'ru' ? w.ru : w.uk}</p>}
       <div className="t-head__actions" style={{ flexWrap: 'wrap' }}>
         <button type="button" className="mu-btn mu-btn--lime t-btn-sm" onClick={() => speakEn(w.text, 1)}>{t({ uk: 'Слухати', ru: 'Слушать', en: 'Listen' })}</button>
         <button type="button" className="mu-btn t-btn-sm" onClick={() => speakEn(w.text, 0.6)}>{t({ uk: 'Повільно', ru: 'Медленно', en: 'Slowly' })}</button>
