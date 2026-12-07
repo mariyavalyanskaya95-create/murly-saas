@@ -5922,3 +5922,18 @@ span.rt-dot { cursor: default; }
 @media print { .pv-table--keep { break-inside: avoid; page-break-inside: avoid; } }
 .pv-table--keep { break-inside: avoid; page-break-inside: avoid; }
 .pv-keep { break-inside: avoid; page-break-inside: avoid; }
+/* Перевірка зручності, грудень 2026: телефони 360-430 px */
+@media (max-width:430px){
+  .mu-nav__inner{gap:6px;padding:6px 6px 6px 12px}
+  .mu-nav__cta{gap:5px}
+  .mu-nav__cta .mu-btn{padding:8px 11px;font-size:12px}
+  .mu-lang-sel{min-width:40px;height:38px;padding:0 8px;font-size:12px}
+  .mu-menu-btn{height:40px}
+}
+@media (max-width:400px){.mu-lang-sel.mu-nav__mob{display:none}}
+/* рядки фільтрів з прокруткою починаються з першого чипа, а не з середини */
+@media (max-width:640px){.le-filters .g-chips,.t-tabs{justify-content:flex-start}}
+/* відкрите меню: сніг і котик-підказка не лізуть поверх пунктів */
+body:has(.mu-nav.is-open) .mu-decor,body:has(.mu-nav.is-open) .mu-buddy{display:none}
+/* плашка cookies на телефоні: текст в один-два рядки, кнопки поруч */
+@media (max-width:480px){.mu-cookie{border-radius:22px;width:calc(100vw - 24px)}.mu-cookie span{white-space:normal;flex:1;line-height:1.25;font-size:13px}}
