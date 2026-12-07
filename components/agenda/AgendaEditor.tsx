@@ -84,7 +84,7 @@ export default function AgendaEditor({ lessonId, library }: { lessonId: string; 
     if (!v) return;
     const [k, id] = v.split(':');
     if (k === 'p') { const p = data.plans.find((x) => x.id === id); if (p) add({ kind: 'lesson', url: `/teacher/lessons/${p.id}`, title: p.title }); }
-    else { const p = library.find((x) => x.id === id); if (p) add({ kind: 'lesson', url: `/lessons/${p.id}`, title: p.title }); }
+    else { const p = library.find((x) => x.id === id); if (p) add({ kind: 'lesson', url: `/teacher/lessons/${p.id}`, title: p.title }); }
     setPick('');
   };
 
