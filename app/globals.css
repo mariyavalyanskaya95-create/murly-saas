@@ -5937,3 +5937,16 @@ span.rt-dot { cursor: default; }
 body:has(.mu-nav.is-open) .mu-decor,body:has(.mu-nav.is-open) .mu-buddy{display:none}
 /* плашка cookies на телефоні: текст в один-два рядки, кнопки поруч */
 @media (max-width:480px){.mu-cookie{border-radius:22px;width:calc(100vw - 24px)}.mu-cookie span{white-space:normal;flex:1;line-height:1.25;font-size:13px}}
+/* домашка учня на телефоні: довга назва на всю ширину, бали й статус окремим рядком під нею */
+@media (max-width:560px){.s-hw__head{flex-wrap:wrap;gap:6px}.s-hw__title{flex:1 1 100%;min-width:0;font-size:16px}.s-hw__right{margin-left:34px}}
+/* чат на телефоні: вікно не ширше за екран, поле вводу не ховається під значком рівня */
+.t-page{grid-template-columns:minmax(0,1fr)}
+.ch-box{grid-template-columns:minmax(0,1fr)}
+.ch-list,.ch-send{min-width:0}
+.ch-send textarea{min-width:0;flex:1}
+body:has(.ch-send) .xp-hud,body:has(.ch-send) .mu-buddy{display:none}
+@media (max-width:640px){.t-app:has(.xp-hud) .t-page{padding-bottom:72px}}
+/* «Ще: прогрес, монетки, налаштування» в кабінеті учня: картки не ширші за екран */
+.s-more,.s-more__body,.s-more__body>.t-card{grid-template-columns:minmax(0,1fr);min-width:0}
+.tz-select{max-width:100%;min-width:0;flex-wrap:wrap}
+.tz-select select{max-width:100%;min-width:0}
