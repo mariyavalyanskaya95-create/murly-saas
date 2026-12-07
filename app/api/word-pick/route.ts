@@ -35,10 +35,12 @@ export async function GET(req: Request) {
   // ?list=<id>: останні слова учня (для словника на уроці й живого оновлення в кабінеті учня)
   const list = url.searchParams.get('list');
   if (list) {
-    const st = (await db.query(`students?id=eq.${enc(list)}&select=teacher_id,user_id`).catch(() => []))[0];
+    const st = (await db.query(`students?id=eq.${enc(list)}&select=teacher_id,user_id,name`).catch(() => []))[0];
     if (!st || (st.teacher_id !== userId && st.user_id !== userId)) return NextResponse.json({ words: [] });
-    const w = await db.query(`words?student_id=eq.${enc(list)}&order=at.desc&limit=200&select=id,en,uk,example,at,srs_box,srs_due`).catch(() => []);
-    return NextResponse.json({ words: w.map((r) => ({ id: String(r.id), en: String(r.en), uk: String(r.uk), example: r.example ? String(r.example) : undefined, at: r.at ? String(r.at) : undefined, box: Number(r.srs_box) || 0, due: r.srs_due ? String(r.srs_due) : undefined })) });
+    // all=1: увесь словник (для друку й PDF)
+    const lim = url.searchParams.get('all') ? 3000 : 200;
+    const w = await db.query(`words?student_id=eq.${enc(list)}&order=at.desc&limit=${lim}&select=id,en,uk,example,at,srs_box,srs_due`).catch(() => []);
+    return NextResponse.json({ name: String(st.name ?? ''), words: w.map((r) => ({ id: String(r.id), en: String(r.en), uk: String(r.uk), example: r.example ? String(r.example) : undefined, at: r.at ? String(r.at) : undefined, box: Number(r.srs_box) || 0, due: r.srs_due ? String(r.srs_due) : undefined })) });
   }
   if (await isTeacher(userId)) {
     const rows = await db.query(`students?teacher_id=eq.${enc(userId)}&select=id,name,tr_lang&order=name.asc`).catch(() => []);
