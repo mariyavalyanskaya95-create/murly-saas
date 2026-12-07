@@ -140,6 +140,7 @@ export default function WeekGrid({ days, theme = 'lavender' }: { days: Date[]; t
             <h2><span className={`t-dot t-dot--${pickedGroup?.color ?? pickedSt?.color ?? 'lime'}`} />{pickedGroup ? pickedGroup.name : pickedSt?.name ?? '?'} · {new Date(picked.start).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' })}, {fmtTime(picked.start, t.lang)}</h2>
             <button type="button" className="t-icon-btn" onClick={() => setSel(null)} aria-label={t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' })}>✕</button>
           </div>
+          {!pickedGroup && <Link href={`/teacher/agenda/${picked.id}`} className="mu-btn mu-btn--lime t-btn-sm wg-plan">{t({ uk: 'План уроку: що буде сьогодні', ru: 'План урока: что будет сегодня', en: 'Lesson plan: what we do today' })}</Link>}
           {pickedItem && pickedGroup ? (
             <>
               <div className="t-head__actions" style={{ flexWrap: 'wrap' }}>

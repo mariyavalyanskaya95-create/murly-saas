@@ -5,6 +5,7 @@ import Icon from '../Icon';
 import { Lesson, fmtDate, fmtTime, lessonLink, useTeacher } from '@/lib/teacher-store';
 import { useT } from '../LangProvider';
 import SeriesTools from './SeriesTools';
+import { useAgendaMarks } from '../agenda/marks';
 
 export default function LessonRow({ l, showStudent = true, showDate = true }: { l: Lesson; showStudent?: boolean; showDate?: boolean }) {
   const t = useT();
@@ -12,6 +13,8 @@ export default function LessonRow({ l, showStudent = true, showDate = true }: { 
   const [dup, setDup] = useState<string | null>(null); // дата для копії заняття
   const [more, setMore] = useState(false); // рідкісні дії сховані під «Ще»
   const [dupMsg, setDupMsg] = useState('');
+  const marks = useAgendaMarks();
+  const planN = marks[l.id] || 0;
   const st = data.students.find((s) => s.id === l.studentId);
   const link = lessonLink(data, l);
   // Час у поясі учня, якщо він інший, ніж у тебе
@@ -52,6 +55,11 @@ export default function LessonRow({ l, showStudent = true, showDate = true }: { 
         {l.status === 'planned' && past && <span className="t-tag t-tag--warn">{t({ uk: 'Познач, чи був урок', ru: 'Отметь, был ли урок', en: 'Mark what happened' })}</span>}
       </div>
       <div className="t-lesson__actions">
+        {(l.status === 'planned' || planN > 0) && (
+          <Link href={`/teacher/agenda/${l.id}`} className={`mu-btn t-btn-sm ag-btn ${planN ? 'has-plan' : ''}`} title={t({ uk: 'Що буде на уроці: посилання, картинки, файли', ru: 'Что будет на уроке: ссылки, картинки, файлы', en: 'What the lesson includes: links, images, files' })}>
+            <Icon id="e-board" />{planN ? t({ uk: `План · ${planN}`, ru: `План · ${planN}`, en: `Plan · ${planN}` }) : t({ uk: '+ План', ru: '+ План', en: '+ Plan' })}
+          </Link>
+        )}
         {l.status === 'planned' && link && !past && (
           <a href={link} target="_blank" rel="noopener noreferrer" className="mu-btn mu-btn--lime t-btn-sm"><Icon id="d-phone" />{t({ uk: 'Дзвінок', ru: 'Звонок', en: 'Call' })}</a>
         )}
