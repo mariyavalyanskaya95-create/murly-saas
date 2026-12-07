@@ -740,7 +740,7 @@ function LoginBox({ id }: { id: string }) {
 
 const GAMES = [
   { id: 'quiz', label: { uk: 'Квіз', ru: 'Квиз', en: 'Quiz' } as T }, { id: 'match', label: { uk: 'Пари', ru: 'Пары', en: 'Pairs' } as T },
-  { id: 'anagram', label: { uk: 'Анаграма', ru: 'Анаграмма', en: 'Anagram' } as T }, { id: 'cards', label: { uk: 'Картки', ru: 'Карточки', en: 'Cards' } as T }, { id: 'hangman', label: { uk: 'Вгадай слово', ru: 'Угадай слово', en: 'Hangman' } as T }, { id: 'spell', label: { uk: 'Напиши слово', ru: 'Напиши слово', en: 'Spell it' } as T }, { id: 'listen', label: { uk: 'Слово на слух', ru: 'Слово на слух', en: 'Listen and pick' } as T }, { id: 'memory', label: { uk: 'Пари на час', ru: 'Пары на время', en: 'Memory race' } as T }, { id: 'crossword', label: { uk: 'Кросворд', ru: 'Кроссворд', en: 'Crossword' } as T },
+  { id: 'anagram', label: { uk: 'Анаграма', ru: 'Анаграмма', en: 'Anagram' } as T }, { id: 'cards', label: { uk: 'Картки', ru: 'Карточки', en: 'Cards' } as T }, { id: 'hangman', label: { uk: 'Вгадай слово', ru: 'Угадай слово', en: 'Hangman' } as T }, { id: 'spell', label: { uk: 'Напиши слово', ru: 'Напиши слово', en: 'Spell it' } as T }, { id: 'listen', label: { uk: 'Слово на слух', ru: 'Слово на слух', en: 'Listen and pick' } as T }, { id: 'memory', label: { uk: 'Пари на час', ru: 'Пары на время', en: 'Memory race' } as T }, { id: 'crossword', label: { uk: 'Кросворд', ru: 'Кроссворд', en: 'Crossword' } as T }, { id: 'any', label: { uk: 'Учень обирає сам', ru: 'Ученик выбирает сам', en: 'Student picks' } as T },
 ] as const;
 
 function defaultDue() {
@@ -784,7 +784,7 @@ export function HomeworkForm({ studentIds, groupId, onDone }: { studentIds: stri
   const [mock, setMock] = useState(MOCKS[0].id);
   const [quest, setQuest] = useState(QUEST_LIST[0].id);
   const [sections, setSections] = useState<Section[]>([]);
-  const [game, setGame] = useState<'quiz' | 'match' | 'anagram' | 'cards' | 'hangman' | 'spell' | 'listen' | 'memory' | 'crossword'>('quiz');
+  const [game, setGame] = useState<'quiz' | 'match' | 'anagram' | 'cards' | 'hangman' | 'spell' | 'listen' | 'memory' | 'crossword' | 'any'>('any');
   const [direction, setDirection] = useState<'en' | 'uk'>('en');
   const [title, setTitle] = useState('');
   const [instructions, setInstructions] = useState('');
@@ -810,7 +810,7 @@ export function HomeworkForm({ studentIds, groupId, onDone }: { studentIds: stri
     const k0 = kind === 'exercise' && !sections.length && (files.length || instructions.trim()) ? 'text' : kind;
     if (k0 === 'text' && !instructions.trim() && !files.length) return;
     if (k0 === 'exercise' && !sections.length) return;
-    const gameLabel = t(GAMES.find((g) => g.id === game)!.label);
+    const gameLabel = game === 'any' ? t({ uk: 'Гра на вибір', ru: 'Игра на выбор', en: 'Game of your choice' }) : t(GAMES.find((g) => g.id === game)!.label);
     const base = {
       kind: k0 === 'quest' ? 'game' as const : k0,
       title: title.trim() || (kind === 'quest' ? `${t({ uk: 'Знайди мене', ru: 'Найди меня', en: 'Find me' })} ${t(QUEST_LIST.find((q) => q.id === quest)!.title)}` : kind === 'mock' ? t({ uk: `Пробний НМТ №${mock}`, ru: `Пробный НМТ №${mock}`, en: `NMT mock test #${mock}` }) : kind === 'game' ? `${t({ uk: 'Слова', ru: 'Слова', en: 'Words' })}: ${gameLabel.toLowerCase()}` : k0 === 'exercise' ? t({ uk: 'Вправа', ru: 'Упражнение', en: 'Exercise' }) : t({ uk: 'Письмове завдання', ru: 'Письменное задание', en: 'Written task' })),
