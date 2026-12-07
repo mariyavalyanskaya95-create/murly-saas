@@ -32,6 +32,8 @@ export default function SiteFooter() {
               <li><Link href="/for-parents">{t({ uk: 'Батькам', ru: 'Родителям', en: 'Parents' })}</Link></li>
               <li><Link href="/baby-english">{t({ uk: 'Англійська з малюком', ru: 'Английский с малышом', en: 'English with little ones' })}</Link></li>
               <li><Link href="/pricing">{t({ uk: 'Тарифи', ru: 'Тарифы', en: 'Pricing' })}</Link></li>
+              <li><Link href="/shop">{t({ uk: 'Магазин', ru: 'Магазин', en: 'Shop' })}</Link></li>
+              <li><Link href="/thanks">{t({ uk: 'Подякувати Murly', ru: 'Сказать спасибо', en: 'Say thanks' })}</Link></li>
             </ul>
           </div>
           <div>

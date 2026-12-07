@@ -17,6 +17,7 @@ const TOP: { href: string; label: T }[] = [
   { href: '/for-parents', label: { uk: 'Батькам', ru: 'Родителям', en: 'Parents' } },
   { href: '/nmt/mock', label: { uk: 'НМТ', ru: 'НМТ', en: 'NMT exam' } },
   { href: '/games', label: { uk: 'Ігри', ru: 'Игры', en: 'Games' } },
+  { href: '/shop', label: { uk: 'Магазин', ru: 'Магазин', en: 'Shop' } },
 ];
 
 // Усе, що є на сайті: відкривається кнопкою «Меню»
