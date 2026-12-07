@@ -5766,3 +5766,24 @@ span.rt-dot { cursor: default; }
 @media (max-width: 620px) { .shop-promo { flex-wrap: wrap; } .shop-promo__buy { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; } }
 .is-embed .shop-promo { display: none; }
 @media print { .shop-promo { display: none; } }
+
+/* словник учня на уроці */
+.ld-btn { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--mu-ink); background: var(--mu-paper); font: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--mu-shadow-stamp); }
+.ld-btn svg { width: 20px; height: 20px; }
+.ld-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 80; width: min(380px, 100vw); background: var(--mu-paper); border-left: 2px solid var(--mu-ink); display: flex; flex-direction: column; gap: 12px; padding: 16px; overflow-y: auto; box-shadow: -8px 0 24px rgba(30, 32, 70, .12); }
+.ld-head { display: flex; align-items: center; justify-content: space-between; }
+.ld-head h2 { margin: 0; font-size: 20px; }
+.ld-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ld-row select { flex: 1; min-width: 140px; }
+.ld-form { display: flex; flex-direction: column; gap: 8px; }
+.ld-form input, .ld-row select { padding: 10px 12px; border: 2px solid var(--mu-ink); border-radius: 12px; font: inherit; background: #fff; }
+.ld-form .mu-btn small { opacity: .6; font-size: 11px; margin-left: 6px; }
+.ld-list h3 { font-size: 14px; margin: 8px 0 4px; }
+.ld-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ld-list li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(120, 110, 220, .06); }
+.ld-list li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.is-embed .ld-btn, .is-embed .ld-panel { display: none; }
+@media print { .ld-btn, .ld-panel { display: none; } }
+@media (max-width: 900px) { .ld-btn { bottom: calc(84px + env(safe-area-inset-bottom)); padding: 8px 12px; } }
+/* на іграх і в повноекранних сценах кнопка заважає */
+.il-hud ~ .ld-btn, body:has(.il-joy) .ld-btn, body:has(.act-stage__nav) .ld-btn { display: none; }
