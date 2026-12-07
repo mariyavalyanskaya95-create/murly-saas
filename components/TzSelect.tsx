@@ -7,7 +7,9 @@ import { useT } from '@/components/LangProvider';
 export default function TzSelect({ value, onChange, id }: { value?: string; onChange: (tz: string) => void; id?: string }) {
   const t = useT();
   const lang = t.lang === 'ru' || t.lang === 'en' ? t.lang : 'uk';
-  const cur = value || DEFAULT_TZ;
+  // браузери часто віддають стару назву Europe/Kiev: це той самий пояс, показуємо «Україна (Київ)»
+  const raw = value || DEFAULT_TZ;
+  const cur = raw === 'Europe/Kiev' ? 'Europe/Kyiv' : raw;
   const [now, setNow] = useState('');
   useEffect(() => {
     const f = () => { try { setNow(new Date().toLocaleTimeString(lang === 'en' ? 'en-GB' : lang === 'ru' ? 'ru-RU' : 'uk-UA', { hour: '2-digit', minute: '2-digit', timeZone: cur })); } catch { setNow(''); } };
