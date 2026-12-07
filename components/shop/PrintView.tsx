@@ -19,7 +19,8 @@ const NMT = ['nmt-checklist', 'words-100', 'verbs-30', 'grammar-a1b1', 'tenses',
 export default function PrintView({ doc, lang, base, qr }: { doc: PrintDoc; lang: 'uk' | 'ru'; base?: string; qr?: { svg: string; url: string } }) {
   const s = (x: L2 | string) => (typeof x === 'string' ? x : x[lang] || x.uk);
   const answers = doc.blocks.filter((b): b is Extract<Block, { answers: unknown }> => 'answers' in b);
-  const body = doc.blocks.filter((b) => !('answers' in b));
+  // без порожніх сторінок: два розриви поспіль і розрив у самому кінці прибираємо
+  const body = doc.blocks.filter((b) => !('answers' in b)).filter((b, i, a) => !('pagebreak' in b) || (i < a.length - 1 && !('pagebreak' in a[i + 1])));
   const render = (b: Block, i: number, head?: React.ReactNode): React.ReactNode => {
     const keep = (node: React.ReactNode, k: string | number = i) => (head ? <div key={k} className="pv-keep">{head}{node}</div> : node);
     if ('pagebreak' in b) return <div key={i} className="pv-break" />;
@@ -31,8 +32,13 @@ export default function PrintView({ doc, lang, base, qr }: { doc: PrintDoc; lang
     if ('lines' in b) return keep(<div key={i} className="pv-lines">{Array.from({ length: b.lines }, (_, k) => <div key={k} />)}</div>);
     if ('table' in b) {
       // довгі таблиці ділимо на частини по 20 рядків: частина не розривається між сторінками, тож не буде «хвостів» з 2 рядків
-      const N = 20; const rows = b.table.rows;
-      const parts = rows.length <= N + 4 ? [rows] : Array.from({ length: Math.ceil(rows.length / N) }, (_, k) => rows.slice(k * N, k * N + N));
+      // частини рахуємо за висотою рядків: довгі клітинки займають кілька рядків тексту
+      const rows = b.table.rows; const cols = Math.max(1, b.table.head.length);
+      const cost = rows.map((r) => Math.max(1, ...r.map((c) => Math.ceil(s(c).length / (88 / cols)))));
+      const total = cost.reduce((a, x) => a + x, 0); const CAP = 26;
+      const cnt = total <= CAP + 4 ? 1 : Math.ceil(total / CAP); const target = total / cnt;
+      const parts: typeof rows[] = [[]]; let acc = 0;
+      rows.forEach((r, k) => { if (acc + cost[k] > target + 0.5 && parts[parts.length - 1].length && parts.length < cnt) { parts.push([]); acc = 0; } parts[parts.length - 1].push(r); acc += cost[k]; });
       return (
         <div key={i} className="pv-tblwrap">
           {parts.map((part, pi) => {
@@ -85,7 +91,7 @@ export default function PrintView({ doc, lang, base, qr }: { doc: PrintDoc; lang
         })}
         {answers.length > 0 && <div className="pv-break" />}
         {answers.map((a, i) => (
-          <div key={`a${i}`} className="pv-answers"><h3>{s(a.answers.title)}</h3><ul className="pv-keys">{a.answers.items.map((x, k) => <li key={k}>{x}</li>)}</ul></div>
+          <div key={`a${i}`} className="pv-answers"><h3>{s(a.answers.title)}</h3><ul className="pv-keys">{a.answers.items.map((x, k) => <li key={k}>{s(x)}</li>)}</ul></div>
         ))}
         {(() => {
           const own = PRODUCTS.find((p) => !p.bundle && p.docs.includes(doc.id));
