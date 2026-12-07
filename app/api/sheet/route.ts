@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { db, dbReady } from '@/lib/db';
 import { getDoc } from '@/lib/printables';
-import { buildSheet, checkAnswer } from '@/lib/sheet';
+import { buildSheet, checkAnswer, checkChoice } from '@/lib/sheet';
 import { demoIds, sheetAccess } from '@/lib/sheet-access';
 import { isOwnerTeacher } from '@/lib/ai-check';
 
@@ -46,7 +46,8 @@ export async function POST(req: Request) {
 
   const answer = String(b.answer ?? '').slice(0, 600);
   const key = keys[item];
-  const ok = item.startsWith('c') ? answer === '1' : key ? checkAnswer(answer, key) : null;
+  const choice = parts.some((p) => p.type === 'tasks' && p.items.some((x) => x.id === item && x.kind === 'choice'));
+  const ok = item.startsWith('c') ? answer === '1' : key ? (choice ? checkChoice(answer, key) : checkAnswer(answer, key)) : null;
   await db.upsert('sheet_answers', [{ doc: docObj.id, sid, item, answer, ok, order_id: acc.orderId ?? null, user_id: acc.userId ?? null, updated_at: new Date().toISOString() }]);
   return NextResponse.json({ ok, key: key && ok === false ? shows[item] || key : undefined });
 }
