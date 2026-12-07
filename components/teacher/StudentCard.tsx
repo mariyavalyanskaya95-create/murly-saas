@@ -369,7 +369,7 @@ function WordsTab({ id }: { id: string }) {
         {words.length > 0 && words.length < 4 && <p className="t-muted">{t({ uk: `Додай ще ${4 - words.length}, і з цих слів можна буде грати.`, ru: `Добавь ещё ${4 - words.length}, и этими словами можно будет играть.`, en: `Add ${4 - words.length} more and you can play with these words.` })}</p>}
         {play && <div className="t-game"><GameHub sets={sets} /></div>}
         {words.length ? (
-          <VocabList words={words} onEdit={updateWord} onRemove={removeWord} onSpeak={(en) => speakEn(en, 0.9)} showTags />
+          <VocabList words={words} onEdit={updateWord} onRemove={removeWord} onSpeak={(en) => speakEn(en, 0.9)} showTags printHref={(day) => `/print/words/${id}?day=${day}`} />
         ) : <p className="t-empty">{t({ uk: 'Слова, які ти додаси, з’являться тут. Скоро учень бачитиме їх у своєму кабінеті і гратиме ними.', ru: 'Слова, которые ты добавишь, появятся здесь. Скоро ученик будет видеть их в своём кабинете и играть ими.', en: 'Words you add will show up here. Soon your student will see them in their account and play with them.' })}</p>}
       </div>
     </>

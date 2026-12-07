@@ -11,8 +11,11 @@ const CYR = /[а-яіїєґё]/i;
 // («=», « - », «—», «:», табуляція з таблиці, «|», «фраза (переклад)»). Третя англійська частина стає прикладом.
 export const splitWordLine = (raw: string): { en: string; uk: string; example?: string } => {
   const l = raw.replace(/^\s*(?:\d+\s*[.)]|[-•*–—·])\s*/, '').trim();
+  // «coat = покрити (соусом)»: спершу явний «=», дужки лишаються в перекладі
+  const eq = l.match(/^([^=]*[a-z][^=]*?)\s*=\s*(.*[а-яіїєґё].*)$/i);
+  if (eq && !CYR.test(eq[1])) return { en: eq[1].trim(), uk: eq[2].trim() };
   const paren = l.match(/^([^()]*[a-z][^()]*?)\s*\(([^()]*[а-яіїєґё][^()]*)\)\s*$/i);
-  if (paren) return { en: paren[1].trim(), uk: paren[2].trim() };
+  if (paren && !/=/.test(paren[1])) return { en: paren[1].trim(), uk: paren[2].trim() };
   const m = l.split(/\t+|\s*=\s*|\s+[-–—]\s+|\s*[–—]\s*|\s*\|\s*|\s*:\s+/).map((x) => x.trim()).filter(Boolean);
   if (m.length >= 2) {
     const en = m.filter((x) => !CYR.test(x));
