@@ -1,6 +1,6 @@
 'use client';
 // Замовлення міні-продуктів (бачить лише власниця): підтвердити оплату й надіслати матеріали
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { PRODUCTS } from '@/lib/shop';
 import { DOCS } from '@/lib/printables';
@@ -14,6 +14,7 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
   const [pay, setPay] = useState('');
   const [paySaved, setPaySaved] = useState('');
   const [mono, setMono] = useState(false);
+  const payRef = useRef<HTMLTextAreaElement>(null);
   const load = () => fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'list' }) }).then((r) => r.json()).then((j) => { setList(j.orders || []); setPay(j.details || ''); setPaySaved(j.details || ''); setMono(Boolean(j.mono)); });
   const hook = async () => {
     setMsg('...');
@@ -21,8 +22,12 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
     setMsg(j?.ok ? 'Автоприйом monobank увімкнено: оплати з кодом у коментарі тепер підтверджуються самі' : `Не вдалося: ${j?.error || 'помилка'} ${j?.text || ''}`);
   };
   const savePay = async () => {
-    const j = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'setPay', details: pay }) }).then((r) => r.json()).catch(() => null);
-    if (j?.ok) { setPaySaved(j.details); setMsg(j.details ? 'Реквізити збережено: покупці бачать їх після «Купити»' : 'Реквізити прибрано: покупці знову записуються в лист очікування'); }
+    // беремо те, що реально в полі (автозаповнення браузера не завжди повідомляє сторінку)
+    const v = payRef.current?.value ?? pay;
+    setMsg('Зберігаю…');
+    const j = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'setPay', details: v }) }).then((r) => r.json()).catch(() => null);
+    if (j?.ok) { setPay(j.details); setPaySaved(j.details); setMsg(j.details ? 'Реквізити збережено: покупці бачать їх після «Купити»' : 'Реквізити прибрано: покупці знову записуються в лист очікування'); }
+    else setMsg('Не вдалося зберегти. Перевір інтернет і спробуй ще раз.');
   };
   useEffect(() => { load(); }, []);
   const act = async (op: string, id: string) => {
@@ -36,10 +41,11 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
       <h1>Магазин: замовлення</h1>
       {!mailOk && <p className="shop-err">Щоб листи надсилались, додай RESEND_API_KEY у Vercel.</p>}
       <div className="t-card shop-paybox">
-        <h2>Оплата переказом (поки немає ФОП)</h2>
+        <h2>Куди надходять оплати</h2>
         <p className="t-muted">Впиши, куди переказувати: номер картки або IBAN і на кого. Покупець побачить ці реквізити, суму й код для коментаря, а після «Я оплатив» тобі прийде повідомлення в Telegram. Перевір переказ і натисни «Оплачено, надіслати»: матеріали підуть на пошту.</p>
-        <textarea rows={3} value={pay} onChange={(e) => setPay(e.target.value)} placeholder="Напр.: картка monobank 0000 0000 0000 0000, отримувач Ім’я Прізвище" />
-        <button type="button" className="mu-btn mu-btn--lime t-btn-sm" disabled={pay === paySaved} onClick={savePay}>Зберегти реквізити</button>
+        <textarea ref={payRef} rows={3} value={pay} autoComplete="off" onChange={(e) => setPay(e.target.value)} placeholder="Напр.: картка monobank 0000 0000 0000 0000, отримувач Ім’я Прізвище" />
+        <button type="button" className="mu-btn mu-btn--lime t-btn-sm" onClick={savePay}>Зберегти реквізити</button>
+        {paySaved && <p className="t-pos">Реквізити збережено. Покупці бачать їх після «Купити».</p>}
         <h3>Автоматично, без «Я оплатив»</h3>
         {mono
           ? <><p className="t-muted">Токен monobank додано. Натисни один раз, щоб банк повідомляв сайт про кожну оплату: тоді переказ з кодом у коментарі сам підтверджує замовлення й надсилає матеріали.</p><button type="button" className="mu-btn t-btn-sm" onClick={hook}>Увімкнути автоприйом monobank</button></>
