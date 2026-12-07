@@ -361,6 +361,7 @@ function WordsTab({ id }: { id: string }) {
       <div className="t-card">
         <div className="t-card__head">
           <h2>{t({ uk: 'Словник', ru: 'Словарь', en: 'Vocabulary' })} ({words.length})</h2>
+          {words.length > 0 && <a href={`/print/words/${id}`} className="mu-btn t-btn-sm"><Icon id="e-book" />{t({ uk: 'Друк / PDF', ru: 'Печать / PDF', en: 'Print / PDF' })}</a>}
           {words.length >= 4 && (
             <button className="mu-btn t-btn-sm" onClick={() => setPlay(!play)}><Icon id="e-trophy" />{play ? t({ uk: 'Сховати гру', ru: 'Скрыть игру', en: 'Hide game' }) : t({ uk: 'Грати цими словами', ru: 'Играть этими словами', en: 'Play with these words' })}</button>
           )}
