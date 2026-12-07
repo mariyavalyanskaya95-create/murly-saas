@@ -27,7 +27,7 @@ function parseItem(raw: string): { text: string; kind: SheetItem['kind']; option
 type Built = { parts: SheetPart[]; keys: Record<string, string>; shows: Record<string, string> };
 
 // Таблиці слів і виразів теж стають вправою: бачиш переклад, згадуєш англійською
-const VOCAB_HEAD = /^(english|phrasal verb|вираз|выражение)$/i;
+const VOCAB_HEAD = /^(english|phrasal verb|вираз|выражение|word|word \/ phrase)$/i;
 function vocabPart(b: Extract<Block, { table: unknown }>, idx: number, lang: Lang2, title: string) {
   const head = b.table.head.map((h) => s(h, 'ru'));
   if (!VOCAB_HEAD.test(head[0].trim())) return null;
