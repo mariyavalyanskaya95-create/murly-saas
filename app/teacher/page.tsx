@@ -69,7 +69,19 @@ export default function TeacherToday() {
 
       <section className="t-card">
         <h2><Icon id="e-cal" />{t({ uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' })}</h2>
-        {todays.length ? todays.map((l) => <LessonRow key={l.id} l={l} showDate={false} />) : <p className="t-empty">{t({ uk: 'Сьогодні занять немає.', ru: 'Сегодня занятий нет.', en: 'No lessons today.' })}</p>}
+        {todays.length ? todays.map((l) => <LessonRow key={l.id} l={l} showDate={false} />) : (() => {
+          // уроки вже пройшли: кажемо «на сьогодні все» і показуємо найближче заняття, а не «занять немає»
+          const doneToday = data.lessons.filter((l) => l.status === 'done' && sameDay(new Date(l.start), today)).length;
+          const next = planned.find((l) => new Date(l.start).getTime() > Date.now());
+          const who = next ? data.students.find((s) => s.id === next.studentId)?.name ?? '' : '';
+          const when = next ? new Date(next.start).toLocaleString(t.lang === 'en' ? 'en-GB' : t.lang === 'ru' ? 'ru-RU' : 'uk-UA', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+          return (
+            <p className="t-empty">
+              {doneToday ? t({ uk: `На сьогодні все: проведено ${doneToday} ${lessonsWord(doneToday)}.`, ru: `На сегодня всё: проведено ${doneToday} ${lessonsWord(doneToday)}.`, en: `All done for today: ${doneToday} ${lessonsWord(doneToday)}.` }) : t({ uk: 'Сьогодні занять немає.', ru: 'Сегодня занятий нет.', en: 'No lessons today.' })}
+              {next && <> {t({ uk: 'Наступне:', ru: 'Следующее:', en: 'Next:' })} <b>{when}{who ? `, ${who}` : ''}</b></>}
+            </p>
+          );
+        })()}
       </section>
 
       {overdue.filter((l) => !sameDay(new Date(l.start), today)).length > 0 && (
