@@ -11,8 +11,9 @@ import MurlyCat from '../MurlyCat';
 
 const shuffle = <T,>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const ADULT_N = 20;
+export type LvlPlan = { topics: { href: string; title: string; name: string }[]; songs: { href: string; title: string }[] };
 
-export default function LevelTest() {
+export default function LevelTest({ plans }: { plans?: Record<string, LvlPlan> }) {
   const t = useT();
   const [mode, setMode] = useState<'kids' | 'adult' | null>(null);
   if (!mode) return (
@@ -27,11 +28,11 @@ export default function LevelTest() {
       </button>
     </div>
   );
-  return mode === 'kids' ? <KidsTest onBack={() => setMode(null)} /> : <AdultTest onBack={() => setMode(null)} />;
+  return mode === 'kids' ? <KidsTest onBack={() => setMode(null)} /> : <AdultTest plans={plans} onBack={() => setMode(null)} />;
 }
 
 // Адаптивний тест: правильна відповідь піднімає рівень питання, помилка опускає
-function AdultTest({ onBack }: { onBack: () => void }) {
+function AdultTest({ onBack, plans }: { onBack: () => void; plans?: Record<string, LvlPlan> }) {
   const t = useT();
   const bank = useMemo(() => Object.fromEntries(LEVELS.map((l) => [l, shuffle(ADULT.filter((q) => q.l === l))])) as Record<Lvl, Q[]>, []);
   const [theta, setTheta] = useState(1.0); // 0 = A1 … 4 = C1, старт A2
@@ -48,7 +49,7 @@ function AdultTest({ onBack }: { onBack: () => void }) {
     let res: Lvl = 'A1';
     LEVELS.forEach((l) => { const r = log.filter((x) => x.l === l); if (r.length >= 2 && r.filter((x) => x.ok).length / r.length >= 0.6) res = l; });
     const right = log.filter((x) => x.ok).length;
-    return <Result lvl={res} right={right} total={ADULT_N} onBack={onBack} />;
+    return <Result lvl={res} right={right} total={ADULT_N} onBack={onBack} plan={plans?.[res]} />;
   }
   const answer = (i: number) => {
     if (pick !== null) return;
@@ -127,7 +128,7 @@ function KidsTest({ onBack }: { onBack: () => void }) {
   );
 }
 
-function Result({ lvl, right, total, onBack }: { lvl: Lvl; right: number; total: number; onBack: () => void }) {
+function Result({ lvl, right, total, onBack, plan }: { lvl: Lvl; right: number; total: number; onBack: () => void; plan?: LvlPlan }) {
   const t = useT();
   const { isSignedIn } = useAuth();
   const info = LEVEL_INFO[lvl];
@@ -137,6 +138,21 @@ function Result({ lvl, right, total, onBack }: { lvl: Lvl; right: number; total:
       <div className="lt-res__lvl">{lvl}</div>
       <p>{t(info)}</p>
       <p className="t-muted">{t({ uk: `Правильних відповідей: ${right} з ${total}. Це орієнтир, точний рівень покаже вчитель на першому уроці.`, ru: `Правильных ответов: ${right} из ${total}. Это ориентир, точный уровень покажет учитель на первом уроке.`, en: `Correct answers: ${right} of ${total}. This is a guide; a teacher will confirm your exact level in the first lesson.` })}</p>
+      {plan && plan.topics.length > 0 && (
+        <div className="lt-plan">
+          <h3>{t({ uk: `Твій план на рівні ${lvl}`, ru: `Твой план на уровне ${lvl}`, en: `Your ${lvl} plan` })}</h3>
+          <ol>
+            <li><b>{t({ uk: 'Граматика, по темі в день', ru: 'Грамматика, по теме в день', en: 'Grammar, one topic a day' })}</b>
+              <span>{plan.topics.map((x, i) => <span key={x.href}>{i ? ' · ' : ''}<Link href={x.href} className="mu-textlink">{x.name}</Link></span>)}</span></li>
+            {plan.songs.length > 0 && <li><b>{t({ uk: 'Пісня з розбором фраз', ru: 'Песня с разбором фраз', en: 'A song with its phrases explained' })}</b>
+              <span>{plan.songs.map((x, i) => <span key={x.href}>{i ? ' · ' : ''}<Link href={x.href} className="mu-textlink">{x.title}</Link></span>)}</span></li>}
+            <li><b>{t({ uk: 'Слова: 10 хвилин гри', ru: 'Слова: 10 минут игры', en: 'Words: a 10-minute game' })}</b>
+              <span><Link href="/games" className="mu-textlink">{t({ uk: 'Ігри зі словами', ru: 'Игры со словами', en: 'Word games' })}</Link> · <Link href="/irregular-verbs" className="mu-textlink">{t({ uk: 'Неправильні дієслова', ru: 'Неправильные глаголы', en: 'Irregular verbs' })}</Link></span></li>
+            <li><b>{t({ uk: 'Читання й діалоги', ru: 'Чтение и диалоги', en: 'Reading and dialogues' })}</b>
+              <span><Link href="/practice" className="mu-textlink">{t({ uk: `Тексти рівня ${lvl}`, ru: `Тексты уровня ${lvl}`, en: `${lvl} texts` })}</Link></span></li>
+          </ol>
+        </div>
+      )}
       {isSignedIn === false && (
         <div className="lt-save">
           <b>{t({ uk: `Займайся на рівні ${lvl} без обмежень`, ru: `Занимайся на уровне ${lvl} без ограничений`, en: `Practise at ${lvl} level without limits` })}</b>
