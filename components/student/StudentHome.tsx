@@ -26,7 +26,21 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
   const t = useT();
   const lang = t.lang;
   const [idx, setIdx] = useState(0);
-  const e = enrollments[idx];
+  const [live, setLive] = useState<Record<string, Enrollment['words']>>({});
+  const e0 = enrollments[idx];
+  const e = live[e0.studentId] ? { ...e0, words: live[e0.studentId] } : e0;
+  // слова, які вчитель додає на уроці, з’являються без перезавантаження
+  useEffect(() => {
+    const id = e0.studentId;
+    const tick = () => {
+      if (document.hidden) return;
+      fetch(`/api/word-pick?list=${encodeURIComponent(id)}`).then((r) => r.json()).then((d) => {
+        if (Array.isArray(d.words)) setLive((m) => ({ ...m, [id]: d.words }));
+      }).catch(() => {});
+    };
+    const timer = setInterval(tick, 15000);
+    return () => clearInterval(timer);
+  }, [e0.studentId]);
   const next = e.lessons[0];
   const soon = next && new Date(next.start).getTime() - Date.now() < 15 * 60000; // за 15 хв до початку
   const [play, setPlay] = useState(false);
