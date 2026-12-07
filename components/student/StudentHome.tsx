@@ -45,6 +45,7 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
   const next = e.lessons[0];
   const soon = next && new Date(next.start).getTime() - Date.now() < 15 * 60000; // за 15 хв до початку
   const [play, setPlay] = useState(false);
+  const [pool, setPool] = useState<typeof e.words | null>(null); // гра словами одного уроку
   // гра зі словами: 1 монетка за кожну правильну відповідь (до 10 за гру, до 40 на день)
   const earnWords = (score: number) => {
     gainXp(`wg:${Date.now()}`, Math.max(5, Math.min(30, Math.round(score) * 2)), 'game', 'game');
@@ -56,9 +57,9 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
   };
 
   const sets = useMemo(() => [
-    { id: 'en', title: t({ uk: 'Англ → Укр', ru: 'Англ → Перевод', en: 'English → Translation' }), prompt: t({ uk: 'Як це перекладається?', ru: 'Как это переводится?', en: 'What does it mean?' }), items: e.words.map((w) => ({ q: w.en, a: w.uk })) },
-    { id: 'uk', title: t({ uk: 'Укр → Англ', ru: 'Перевод → Англ', en: 'Translation → English' }), prompt: t({ uk: 'Як це англійською?', ru: 'Как это по-английски?', en: 'How do you say it in English?' }), items: e.words.map((w) => ({ q: w.uk, a: w.en })) },
-  ], [e.words, lang]);
+    { id: 'en', title: t({ uk: 'Англ → Укр', ru: 'Англ → Перевод', en: 'English → Translation' }), prompt: t({ uk: 'Як це перекладається?', ru: 'Как это переводится?', en: 'What does it mean?' }), items: (pool ?? e.words).map((w) => ({ q: w.en, a: w.uk })) },
+    { id: 'uk', title: t({ uk: 'Укр → Англ', ru: 'Перевод → Англ', en: 'Translation → English' }), prompt: t({ uk: 'Як це англійською?', ru: 'Как это по-английски?', en: 'How do you say it in English?' }), items: (pool ?? e.words).map((w) => ({ q: w.uk, a: w.en })) },
+  ], [e.words, pool, lang]);
 
   return (
     <div className="t-page">
@@ -114,12 +115,14 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
           <h2><Icon id="e-abc" />{t({ uk: 'Мій словник', ru: 'Мой словарь', en: 'My dictionary' })} ({e.words.length})</h2>
           {e.words.length > 0 && <a href={`/print/words/${e.studentId}`} className="mu-btn t-btn-sm"><Icon id="e-book" />{t({ uk: 'Друк / PDF', ru: 'Печать / PDF', en: 'Print / PDF' })}</a>}
           {e.words.length >= 4 && (
-            <button className="mu-btn mu-btn--lime t-btn-sm" onClick={() => setPlay(!play)}><Icon id="e-trophy" />{play ? t({ uk: 'Сховати гру', ru: 'Скрыть игру', en: 'Hide game' }) : t({ uk: 'Грати моїми словами', ru: 'Играть моими словами', en: 'Play with my words' })}</button>
+            <button className="mu-btn mu-btn--lime t-btn-sm" onClick={() => { setPool(null); setPlay(!play); }}><Icon id="e-trophy" />{play ? t({ uk: 'Сховати гру', ru: 'Скрыть игру', en: 'Hide game' }) : t({ uk: 'Грати моїми словами', ru: 'Играть моими словами', en: 'Play with my words' })}</button>
           )}
         </div>
         {play && <div className="t-game"><GameFinishContext.Provider value={earnWords}><GameHub sets={sets} /></GameFinishContext.Provider></div>}
         {e.words.length ? (
-          <VocabList words={e.words} onSpeak={(en) => speakEn(en, 0.9)} />
+          <VocabList words={e.words} onSpeak={(en) => speakEn(en, 0.9)}
+            printHref={(day) => `/print/words/${e.studentId}?day=${day}`}
+            onPlay={(ws) => { if (ws.length < 4) return; setPool(ws); setPlay(true); document.getElementById('words')?.scrollIntoView({ behavior: 'smooth' }); }} />
         ) : <p className="t-empty">{t({ uk: 'Тут з’являться слова, які додасть учитель.', ru: 'Здесь появятся слова, которые добавит учитель.', en: 'Words from your teacher will appear here.' })}</p>}
       </section>
       {e.materials.length > 0 && (
