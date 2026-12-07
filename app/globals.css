@@ -4184,8 +4184,9 @@ a.pr-mini__card{color:inherit;text-decoration:none}
   .pv{padding:0;background:#fff}
   .pv-page{position:absolute;left:0;top:0;width:100%;max-width:none;padding:0;box-shadow:none}
   .no-print{display:none!important}
-  .pv-break{border:0;margin:0;break-after:page}
+  .pv-break{border:0;margin:0;break-before:page}
   .pv-card,.pv-table tr,.pv-tasks li{break-inside:avoid}
+  .pv-card{min-height:58px}.pv-card b,.pv-card span{padding:5px 8px}
 }
 /* Веселіший вигляд друкованих чек-листів (стиль Krackerz: товсті обводки, тіні-плашки, лайм) */
 .pv-page{position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:6px;overflow:hidden}
