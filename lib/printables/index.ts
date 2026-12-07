@@ -10,6 +10,7 @@ import { FUN } from './fun';
 import { GRAMMAR } from '../grammar';
 import { localizeGrammar } from '../content/grammar';
 import type { L2 } from './types';
+import { BOOST, GRAMMAR_MORE } from './boost';
 
 // Граматика A1-B1 з наших тем: правило, приклади, помилки, вправи; ключі в кінці
 function grammarDoc(): PrintDoc {
@@ -28,8 +29,10 @@ function grammarDoc(): PrintDoc {
     blocks.push({ table: { head: [{ uk: 'Як правильно', ru: 'Как правильно' }, { uk: 'Лайфхак', ru: 'Лайфхак' }], rows: g.mistakes.map((m, k) => [m.right, two(m.note, r.mistakes[k]?.note ?? m.note)]) } });
     blocks.push({ tip: two(`Лайфхак: ${g.tip}`, `Лайфхак: ${r.tip}`) });
     const qs = g.quiz.slice(0, 8);
-    blocks.push({ tasks: { title: { uk: `${g.title}: вправа`, ru: `${g.title}: упражнение` }, items: qs.map((q) => `${q.q}  (${q.options.join(' / ')})`) } });
+    blocks.push({ tasks: { title: { uk: `${g.title}: вправа 1`, ru: `${g.title}: упражнение 1` }, items: qs.map((q) => `${q.q}  (${q.options.join(' / ')})`) } });
     keys.push(`${i + 1}. ${g.title}: ${qs.map((q, k) => `${k + 1}) ${q.a}`).join('; ')}`);
+    const more = GRAMMAR_MORE[g.title];
+    if (more) blocks.push({ tasks: { title: { uk: `${g.title}: вправа 2`, ru: `${g.title}: упражнение 2` }, items: more.map((m) => m[0]), keys: more.map((m) => m[1]) } });
   });
   blocks.push({ pagebreak: true }, { answers: { title: { uk: 'Ключі до вправ', ru: 'Ключи к упражнениям' }, items: keys } });
   return { id: 'grammar-a1b1', title: { uk: 'Уся граматика простими словами з лайфхаками', ru: 'Вся грамматика простыми словами с лайфхаками' }, subtitle: { uk: `${topics.length} тем A1-B1: правило людською мовою, приклади, лайфхаки і вправи з ключами`, ru: `${topics.length} тем A1-B1: правило человеческим языком, примеры, лайфхаки и упражнения с ключами` }, level: 'A1-B1', blocks };
@@ -75,7 +78,28 @@ function norm(d: PrintDoc): PrintDoc {
 }
 void UKR;
 
+// Розширення з boost.ts: нові блоки вставляємо перед вказаним заголовком (або в кінець),
+// ключі вправ з keys збираємо в окремий блок відповідей
+function boost(d: PrintDoc): PrintDoc {
+  const b = BOOST[d.id];
+  let blocks = [...d.blocks];
+  if (b) {
+    const at = b.before ? blocks.findIndex((x) => 'h' in x && typeof x.h !== 'string' && x.h.ru === b.before) : -1;
+    if (at >= 0) blocks.splice(at, 0, ...b.blocks); else blocks.push(...b.blocks);
+    if (b.head) blocks.splice(1, 0, ...b.head);
+  }
+  const keyed = blocks.filter((x): x is Extract<Block, { tasks: unknown }> => 'tasks' in x && !!x.tasks.keys?.length);
+  if (keyed.length) {
+    const t = (x: L2 | string, l: 'uk' | 'ru') => (typeof x === 'string' ? x : x[l]);
+    const line = (x: (typeof keyed)[number], l: 'uk' | 'ru') => `${t(x.tasks.title, l)}: ${(x.tasks.keys || []).map((k, i) => `${i + 1}) ${k}`).join('; ')}`;
+    blocks = blocks.filter((x) => !('pagebreak' in x) || blocks.indexOf(x) !== blocks.length - 1);
+    const more = blocks.some((x) => 'answers' in x);
+    blocks.push({ answers: { title: more ? { uk: 'Ключі до вправ, частина 2', ru: 'Ключи к упражнениям, часть 2' } : { uk: 'Ключі до вправ', ru: 'Ключи к упражнениям' }, items: keyed.map((x) => ({ uk: line(x, 'uk'), ru: line(x, 'ru') })), auto: true } });
+  }
+  return { ...d, blocks };
+}
+
 export const DOCS: Record<string, PrintDoc> = Object.fromEntries(
-  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, ...FUN, grammarDoc()].map((d) => [d.id, norm(d)]),
+  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, ...FUN, grammarDoc()].map((d) => [d.id, norm(boost(d))]),
 );
 export const getDoc = (id: string) => DOCS[id];

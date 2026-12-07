@@ -280,7 +280,7 @@ const cardBlocks: Block[] = [
   },
 ];
 for (let i = 0; i < V150.length; i += 30) {
-  if (i > 0) cardBlocks.push({ pagebreak: true });
+  cardBlocks.push({ pagebreak: true });
   cardBlocks.push({
     cards: V150.slice(i, i + 30).map(([base, past, pp, uk, ru]) => ({
       front: to(base),
