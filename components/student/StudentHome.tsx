@@ -112,6 +112,7 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
       <section className="t-card" id="words">
         <div className="t-card__head">
           <h2><Icon id="e-abc" />{t({ uk: 'Мій словник', ru: 'Мой словарь', en: 'My dictionary' })} ({e.words.length})</h2>
+          {e.words.length > 0 && <a href={`/print/words/${e.studentId}`} className="mu-btn t-btn-sm"><Icon id="e-book" />{t({ uk: 'Друк / PDF', ru: 'Печать / PDF', en: 'Print / PDF' })}</a>}
           {e.words.length >= 4 && (
             <button className="mu-btn mu-btn--lime t-btn-sm" onClick={() => setPlay(!play)}><Icon id="e-trophy" />{play ? t({ uk: 'Сховати гру', ru: 'Скрыть игру', en: 'Hide game' }) : t({ uk: 'Грати моїми словами', ru: 'Играть моими словами', en: 'Play with my words' })}</button>
           )}
