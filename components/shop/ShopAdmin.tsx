@@ -15,7 +15,8 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
   const [paySaved, setPaySaved] = useState('');
   const [mono, setMono] = useState(false);
   const payRef = useRef<HTMLTextAreaElement>(null);
-  const load = () => fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'list' }) }).then((r) => r.json()).then((j) => { setList(j.orders || []); setPay(j.details || ''); setPaySaved(j.details || ''); setMono(Boolean(j.mono)); });
+  const [jar, setJar] = useState('');
+  const load = () => fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'list' }) }).then((r) => r.json()).then((j) => { setList(j.orders || []); setPay(j.details || ''); setPaySaved(j.details || ''); setMono(Boolean(j.mono)); setJar(j.jar || ''); });
   const hook = async () => {
     setMsg('...');
     const j = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'monoHook' }) }).then((r) => r.json()).catch(() => null);
@@ -28,6 +29,10 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
     const j = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'setPay', details: v }) }).then((r) => r.json()).catch(() => null);
     if (j?.ok) { setPay(j.details); setPaySaved(j.details); setMsg(j.details ? 'Реквізити збережено: покупці бачать їх після «Купити»' : 'Реквізити прибрано: покупці знову записуються в лист очікування'); }
     else setMsg('Не вдалося зберегти. Перевір інтернет і спробуй ще раз.');
+  };
+  const saveJar = async () => {
+    const j = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'setJar', jar }) }).then((r) => r.json()).catch(() => null);
+    setMsg(j?.ok ? (j.jar ? 'Банку збережено: вона на сторінці murly.com.ua/thanks' : 'Банку прибрано') : 'Посилання має бути таке: https://send.monobank.ua/jar/…');
   };
   useEffect(() => { load(); }, []);
   const act = async (op: string, id: string) => {
@@ -46,6 +51,9 @@ export default function ShopAdmin({ mailOk }: { mailOk: boolean }) {
         <textarea ref={payRef} rows={3} value={pay} autoComplete="off" onChange={(e) => setPay(e.target.value)} placeholder="Напр.: картка monobank 0000 0000 0000 0000, отримувач Ім’я Прізвище" />
         <button type="button" className="mu-btn mu-btn--lime t-btn-sm" onClick={savePay}>Зберегти реквізити</button>
         {paySaved && <p className="t-pos">Реквізити збережено. Покупці бачать їх після «Купити».</p>}
+        <h3>Банка monobank для подяк (необов’язково)</h3>
+        <p className="t-muted">Для сторінки «Подякувати Murly» (murly.com.ua/thanks): люди кидають будь-яку суму. Створи в застосунку monobank «Банку», натисни «Поділитися» і встав посилання сюди.</p>
+        <div className="shop-jar"><input value={jar} onChange={(e) => setJar(e.target.value)} placeholder="https://send.monobank.ua/jar/..." /><button type="button" className="mu-btn t-btn-sm" onClick={saveJar}>Зберегти банку</button></div>
         <h3>Автоматично, без «Я оплатив»</h3>
         {mono
           ? <><p className="t-muted">Токен monobank додано. Натисни один раз, щоб банк повідомляв сайт про кожну оплату: тоді переказ з кодом у коментарі сам підтверджує замовлення й надсилає матеріали.</p><button type="button" className="mu-btn t-btn-sm" onClick={hook}>Увімкнути автоприйом monobank</button></>
