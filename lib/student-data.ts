@@ -7,6 +7,7 @@ import { lessonSections, type Block } from './lesson';
 import { L, SITE, esc, notifyTeacher, studentLink } from './telegram';
 
 import { uniqLessons } from './lesson-dedupe';
+import { localizeHw, localizeHwText } from './content/hw-localize';
 const enc = encodeURIComponent;
 type Row = Record<string, unknown>;
 
@@ -101,8 +102,8 @@ export async function getEnrollments(userId: string, lang = 'uk'): Promise<Enrol
       words: words.map((w) => ({ id: String(w.id), en: String(w.en), uk: String(w.uk), example: w.example ? String(w.example) : undefined, box: Number(w.srs_box) || 0, due: w.srs_due ? String(w.srs_due) : undefined, at: w.at ? String(w.at) : undefined })),
       homework: homework.map((h) => ({
         id: String(h.id), title: String(h.title), kind: h.kind === 'text' ? 'text' : h.kind === 'exercise' ? 'exercise' : h.kind === 'lesson' ? 'lesson' : h.kind === 'mock' ? 'mock' : 'game',
-        items: h.kind === 'exercise' ? normalizeSections(h.items as Section[] | null) : (h.items as Section[] | Block[] | null) ?? undefined, answers: (h.answers as Answers | null) ?? undefined, overrides: (h.overrides as Record<string, boolean> | null) ?? undefined,
-        instructions: h.instructions ? String(h.instructions) : undefined,
+        items: localizeHw(h.kind === 'exercise' ? normalizeSections(h.items as Section[] | null) : (h.items as Section[] | Block[] | null) ?? undefined, lang), answers: (h.answers as Answers | null) ?? undefined, overrides: (h.overrides as Record<string, boolean> | null) ?? undefined,
+        instructions: localizeHwText(h.instructions ? String(h.instructions) : undefined, lang),
         files: (h.files as StudentHomework['files'] | null) ?? undefined, studentFiles: (h.student_files as StudentHomework['files'] | null) ?? undefined, wordList: (h.word_list as StudentHomework['wordList'] | null) ?? undefined,
         game: (h.game as StudentHomework['game']) ?? undefined, direction: (h.direction as StudentHomework['direction']) ?? undefined,
         due: h.due ? String(h.due) : undefined, status: h.status as StudentHomework['status'],
