@@ -49,8 +49,9 @@ function vocabPart(b: Extract<Block, { table: unknown }>, idx: number, lang: Lan
 
 export function buildSheet(doc: PrintDoc, lang: Lang2): Built {
   const blocks = doc.blocks as Block[];
-  const taskBlocks = blocks.filter((b): b is Extract<Block, { tasks: unknown }> => 'tasks' in b);
-  const answerItems = blocks.flatMap((b) => ('answers' in b ? b.answers.items : []));
+  // вправи з власними keys і автоматичні ключі до них у загальну схему не входять
+  const taskBlocks = blocks.filter((b): b is Extract<Block, { tasks: unknown }> => 'tasks' in b && !b.tasks.keys);
+  const answerItems = blocks.flatMap((b) => ('answers' in b && !b.answers.auto ? b.answers.items.map((x) => s(x, 'uk')) : []));
   // ключі за номером («12 look up», «3. went / gone») або по одному рядку на вправу («1. Тема: 1) x; 2) y»)
   const perTask = answerItems.length === taskBlocks.length && answerItems.every((a) => /\d\)\s/.test(a));
   const byNum: Record<string, string> = {};
@@ -60,6 +61,7 @@ export function buildSheet(doc: PrintDoc, lang: Lang2): Built {
   const keys: Record<string, string> = {};
   const shows: Record<string, string> = {};
   let ti = 0;
+  let pi = 0;
   let ci = 0;
   let wi = 0;
   let ki = 0;
@@ -91,13 +93,14 @@ export function buildSheet(doc: PrintDoc, lang: Lang2): Built {
       }
     }
     if (!('tasks' in b)) continue;
-    const taskKeys = perTask ? (answerItems[ti] || '').replace(/^[^:]*:\s*/, '').split(/;\s*/).map((x) => x.replace(/^\s*\d+\)\s*/, '').trim()) : [];
+    const own = b.tasks.keys;
+    const taskKeys = own ? [] : perTask ? (answerItems[pi] || '').replace(/^.*?:\s*(?=1\))/, '').split(/;\s*/).map((x) => x.replace(/^\s*\d+\)\s*/, '').trim()) : [];
     const items: SheetItem[] = b.tasks.items.map((raw, k) => {
       const id = `t${ti}-${k}`;
       const p = parseItem(raw);
       if (p.kind !== 'free') {
         const num = raw.match(NUM)?.[1];
-        const key = perTask ? taskKeys[k] : num ? byNum[num] : undefined;
+        const key = own ? own[k] : perTask ? taskKeys[k] : num ? byNum[num] : undefined;
         if (key) keys[id] = key;
         else if (p.kind === 'gap') return { id, text: p.text, kind: 'free' as const };
       }
@@ -105,6 +108,7 @@ export function buildSheet(doc: PrintDoc, lang: Lang2): Built {
     });
     parts.push({ type: 'tasks', title: s(b.tasks.title, lang), items });
     ti++;
+    if (!own) pi++;
   }
   return { parts, keys, shows };
 }
@@ -118,7 +122,7 @@ export function checkAnswer(answer: string, key: string): boolean {
   const a = norm(answer);
   if (!a) return false;
   const letter = key.trim().match(/^([a-c])$/i);
-  if (letter) return a.startsWith(letter[1].toLowerCase());
+  if (letter) { const l = letter[1].toLowerCase(); return a === l || a.startsWith(`${l} `); }
   const variants = key.split(/\s+or\s+|\s*\|\s*/);
   return variants.some((v) => {
     const parts = v.split('/').map(norm).filter(Boolean);
@@ -127,4 +131,11 @@ export function checkAnswer(answer: string, key: string): boolean {
     if (parts.length === 3 && v.includes('were')) return (words.has('was') || words.has('were')) && words.has(parts[2]);
     return parts.every((p) => (p.includes(' ') ? ` ${a} `.includes(` ${p} `) : words.has(p)));
   });
+}
+
+// Вибір з варіантів: обрана відповідь має точно збігтися з ключем (went не зарахує has gone)
+export function checkChoice(answer: string, key: string): boolean {
+  if (/^\s*[a-c]\s*$/i.test(key)) return checkAnswer(answer, key);
+  const a = norm(answer);
+  return key.split(/\s+or\s+|\s*\|\s*/).some((v) => norm(v) === a);
 }
