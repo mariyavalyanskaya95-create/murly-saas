@@ -1,28 +1,53 @@
 // Рендер документа для друку (A4). Кнопка друку збереже його як PDF у будь-якому браузері.
+import type React from 'react';
 import type { Block, L2, PrintDoc } from '@/lib/printables/types';
 import PrintButton from './PrintButton';
+import { PRODUCTS } from '@/lib/shop';
+
+// «Що далі» в кінці кожного матеріалу: 3 схожі матеріали з магазину
+const RELATED: Record<string, string[]> = {
+  'nmt-checklist': ['words-100', 'nmt-phrases', 'grammar-a1b1'], 'words-100': ['nmt-phrases', 'verbs-30', 'nmt-checklist'],
+  'verbs-30': ['tenses', 'grammar-easy', 'words-100'], 'grammar-a1b1': ['tenses', 'phrasal-60', 'writing'],
+  tenses: ['grammar-a1b1', 'verbs-30', 'grammar-easy'], 'phrasal-60': ['idioms-50', 'slang', 'nmt-phrases'],
+  writing: ['nmt-phrases', 'grammar-a1b1', 'idioms-50'], 'kids-pack': ['grammar-easy', 'verbs-30', 'idioms-50'],
+  'idioms-50': ['slang', 'phrasal-60', 'writing'], slang: ['idioms-50', 'phrasal-60', 'nmt-phrases'],
+  'nmt-phrases': ['words-100', 'nmt-checklist', 'writing'], 'grammar-easy': ['tenses', 'grammar-a1b1', 'verbs-30'],
+  'speaking-club': ['first-lesson', 'kids-pack', 'idioms-50'], 'first-lesson': ['speaking-club', 'kids-pack', 'grammar-easy'],
+};
+const NMT = ['nmt-checklist', 'words-100', 'verbs-30', 'grammar-a1b1', 'tenses', 'phrasal-60', 'writing', 'nmt-phrases'];
 
 export default function PrintView({ doc, lang, base, qr }: { doc: PrintDoc; lang: 'uk' | 'ru'; base?: string; qr?: { svg: string; url: string } }) {
   const s = (x: L2 | string) => (typeof x === 'string' ? x : x[lang] || x.uk);
   const answers = doc.blocks.filter((b): b is Extract<Block, { answers: unknown }> => 'answers' in b);
   const body = doc.blocks.filter((b) => !('answers' in b));
-  const render = (b: Block, i: number) => {
+  const render = (b: Block, i: number, head?: React.ReactNode): React.ReactNode => {
+    const keep = (node: React.ReactNode, k: string | number = i) => (head ? <div key={k} className="pv-keep">{head}{node}</div> : node);
     if ('pagebreak' in b) return <div key={i} className="pv-break" />;
     if ('h' in b) return <h2 key={i}>{s(b.h)}</h2>;
-    if ('p' in b) return <p key={i}>{s(b.p)}</p>;
-    if ('tip' in b) return <div key={i} className="pv-tip">{s(b.tip)}</div>;
-    if ('list' in b) return <ul key={i}>{b.list.map((x, k) => <li key={k}>{s(x)}</li>)}</ul>;
-    if ('check' in b) return <ul key={i} className="pv-check">{b.check.map((x, k) => <li key={k}><span className="pv-box" />{s(x)}</li>)}</ul>;
-    if ('lines' in b) return <div key={i} className="pv-lines">{Array.from({ length: b.lines }, (_, k) => <div key={k} />)}</div>;
-    if ('table' in b) return (
-      <table key={i} className="pv-table"><thead><tr>{b.table.head.map((h, k) => <th key={k}>{s(h)}</th>)}</tr></thead>
-        <tbody>{b.table.rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}>{s(c)}</td>)}</tr>)}</tbody></table>
-    );
-    if ('cards' in b) return (
+    if ('p' in b) return keep(<p key={i}>{s(b.p)}</p>);
+    if ('tip' in b) return keep(<div key={i} className="pv-tip">{s(b.tip)}</div>);
+    if ('list' in b) return keep(<ul key={i}>{b.list.map((x, k) => <li key={k}>{s(x)}</li>)}</ul>);
+    if ('check' in b) return keep(<ul key={i} className={`pv-check${b.check.length > 12 ? ' pv-check--cols' : ''}`}>{b.check.map((x, k) => <li key={k}><span className="pv-box" />{s(x)}</li>)}</ul>);
+    if ('lines' in b) return keep(<div key={i} className="pv-lines">{Array.from({ length: b.lines }, (_, k) => <div key={k} />)}</div>);
+    if ('table' in b) {
+      // довгі таблиці ділимо на частини по 20 рядків: частина не розривається між сторінками, тож не буде «хвостів» з 2 рядків
+      const N = 20; const rows = b.table.rows;
+      const parts = rows.length <= N + 4 ? [rows] : Array.from({ length: Math.ceil(rows.length / N) }, (_, k) => rows.slice(k * N, k * N + N));
+      return (
+        <div key={i} className="pv-tblwrap">
+          {parts.map((part, pi) => {
+            const t = <table key={pi} className="pv-table pv-table--keep"><thead><tr>{b.table.head.map((h, k) => <th key={k}>{s(h)}</th>)}</tr></thead>
+              <tbody>{part.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}>{s(c)}</td>)}</tr>)}</tbody></table>;
+            return pi === 0 && head ? <div key={pi} className="pv-keep">{head}{t}</div> : t;
+          })}
+        </div>
+      );
+    }
+    if ('cards' in b) return keep(
       <div key={i} className="pv-cards">{b.cards.map((c, k) => <div key={k} className="pv-card"><b>{c.front}</b><span>{s(c.back)}</span></div>)}</div>
     );
-    if ('tasks' in b) return (
-      <div key={i} className="pv-tasks"><h3>{s(b.tasks.title)}</h3><ol>{b.tasks.items.map((x, k) => <li key={k}>{x}</li>)}</ol></div>
+    if ('tasks' in b) return keep(
+      <div key={i} className="pv-tasks"><h3>{s(b.tasks.title)}</h3><ol>{b.tasks.items.map((x, k) => <li key={k}>{x.replace(/^\s*\d+[.)]\s+/, '')}</li>)}</ol></div>
     );
     return null;
   };
@@ -51,11 +76,39 @@ export default function PrintView({ doc, lang, base, qr }: { doc: PrintDoc; lang
             </span>
           </a>
         )}
-        {body.map(render)}
+        {body.map((b, i) => {
+          // заголовок ніколи не лишається сам унизу сторінки: друкуємо його разом з наступним блоком
+          if ('h' in b && body[i + 1] && !('h' in body[i + 1]) && !('pagebreak' in body[i + 1])) return null;
+          const prev = body[i - 1];
+          if (prev && 'h' in prev && !('h' in b) && !('pagebreak' in b)) return render(b, i, <h2>{s(prev.h)}</h2>);
+          return render(b, i);
+        })}
         {answers.length > 0 && <div className="pv-break" />}
         {answers.map((a, i) => (
-          <div key={`a${i}`} className="pv-answers"><h3>{s(a.answers.title)}</h3><ol>{a.answers.items.map((x, k) => <li key={k}>{x}</li>)}</ol></div>
+          <div key={`a${i}`} className="pv-answers"><h3>{s(a.answers.title)}</h3><ul className="pv-keys">{a.answers.items.map((x, k) => <li key={k}>{x}</li>)}</ul></div>
         ))}
+        {(() => {
+          const own = PRODUCTS.find((p) => !p.bundle && p.docs.includes(doc.id));
+          const rel = (own && RELATED[own.id] || []).map((id) => PRODUCTS.find((p) => p.id === id)).filter((p): p is (typeof PRODUCTS)[number] => !!p);
+          if (!rel.length) return null;
+          const all = own && NMT.includes(own.id) ? PRODUCTS.find((p) => p.id === 'nmt-all') : undefined;
+          return (
+            <section className="pv-next">
+              <h3>{lang === 'ru' ? 'Что дальше' : 'Що далі'}</h3>
+              <div className="pv-next__list">
+                {rel.map((p) => (
+                  <div key={p.id} className="pv-next__item">
+                    <b>{p.name[lang]}</b>
+                    <span>{p.text[lang]}</span>
+                    <small>{p.price} ₴ · murly.com.ua/shop/{p.id}</small>
+                  </div>
+                ))}
+              </div>
+              {all && <p className="pv-next__all">{lang === 'ru' ? `Всё для НМТ одним пакетом: ${all.price} ₴ вместо ${all.old} ₴ · murly.com.ua/shop/nmt-all` : `Усе для НМТ одним пакетом: ${all.price} ₴ замість ${all.old} ₴ · murly.com.ua/shop/nmt-all`}</p>}
+              <p className="pv-next__free">{lang === 'ru' ? 'Бесплатно на murly.com.ua: тест на уровень, тренажёры грамматики, песни с разбором и пробные НМТ.' : 'Безкоштовно на murly.com.ua: тест на рівень, тренажери граматики, пісні з розбором і пробні НМТ.'}</p>
+            </section>
+          );
+        })()}
         <footer className="pv-foot">murly.com.ua</footer>
       </article>
     </div>
