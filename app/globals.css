@@ -5899,3 +5899,5 @@ span.rt-dot { cursor: default; }
 }
 .wd-print { display: inline-flex; gap: 6px; align-items: center; }
 .pw-back { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; text-align: left; }
+@media print { .pw, .pw * { visibility: visible !important; } .pw { position: absolute; left: 0; top: 0; width: 100%; } }
+.vl-day__acts { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; } ol.vl-list { padding-left: 0; list-style: none; }
