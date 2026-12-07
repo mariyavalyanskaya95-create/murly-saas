@@ -1,4 +1,5 @@
 'use client';
+import StudentAgenda from '../agenda/StudentAgenda';
 import { useEffect, useMemo, useState } from 'react';
 import TzSelect, { browserTz } from '../TzSelect';
 import Icon from '../Icon';
@@ -98,6 +99,8 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
           </div>
         )}
       </section>
+
+      <StudentAgenda />
 
       {/* «Сьогодні»: спершу те, що треба зробити: домашка, слова на повторення, гра */}
       <HomeworkList key={e.studentId} homework={e.homework} words={e.words} passOk={e.passOk} />
