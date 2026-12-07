@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server';
 import { db, dbReady } from '@/lib/db';
 import { getLang } from '@/lib/i18n-server';
 import { isTopic, mergeMarks, routeLevel, routeTopics } from '@/lib/route';
+import { L, SITE, esc, notifyParent, notifyStudent } from '@/lib/telegram';
 
 export const dynamic = 'force-dynamic';
 const enc = encodeURIComponent;
@@ -44,7 +45,7 @@ export async function GET(req: Request) {
   const ids = studs.map((s) => String(s.id));
   const [marks, reports] = await Promise.all([
     marksFor(owners),
-    ids.length ? db.query(`lesson_reports?student_id=in.(${ids.map(enc).join(',')})&order=day.desc,created_at.desc&limit=10&select=day,topics,words,mood,hw,text`).catch(() => []) : Promise.resolve([]),
+    ids.length ? db.query(`lesson_reports?student_id=in.(${ids.map(enc).join(',')})&order=day.desc,created_at.desc&limit=10&select=day,topics,words,word_list,mood,hw,text`).catch(() => []) : Promise.resolve([]),
   ]);
   return NextResponse.json({ topics: routeTopics(lang), level: routeLevel(String(studs[0]?.level || '')), marks, reports });
 }
@@ -92,10 +93,27 @@ export async function POST(req: Request) {
     const day = /^\d{4}-\d{2}-\d{2}$/.test(String(b.day)) ? String(b.day) : now.slice(0, 10);
     const num = (v: unknown, max: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : null; };
     const hw = ['done', 'partly', 'no', 'none'].includes(String(b.hw)) ? String(b.hw) : null;
-    const row = { teacher_id: userId, student_id: String(s.id), day, topics, words: num(b.words, 500), mood: b.mood ? num(b.mood, 5) : null, hw, text: String(b.text ?? '').trim().slice(0, 2000) || null };
-    await db.insert('lesson_reports', [row]);
+    // слова з уроку: короткий список en → переклад
+    const wl = (Array.isArray(b.wordList) ? b.wordList : []).slice(0, 60).map((w) => ({ en: String((w as Row)?.en ?? '').slice(0, 120), uk: String((w as Row)?.uk ?? '').slice(0, 120) })).filter((w) => w.en);
+    const text = String(b.text ?? '').trim().slice(0, 2000) || null;
+    const row = { teacher_id: userId, student_id: String(s.id), day, topics, words: num(b.words, 500) ?? (wl.length || null), word_list: wl.length ? wl : null, mood: b.mood ? num(b.mood, 5) : null, hw, text, sent: !!b.notify };
+    await db.insert('lesson_reports', [row]).catch(async () => { const { word_list: _a, sent: _b, ...old } = row; await db.insert('lesson_reports', [old]); });
     if (topics.length) await db.upsert('route_progress', topics.map((topic) => ({ owner: ownerOf(s), topic, status: 'done', by: 'lesson', at: now, score: null, total: null })));
-    return NextResponse.json({ ok: true });
+    // повідомлення: учню, якщо вчитель залишив галочку; батькам тільки за окремою галочкою
+    const names = routeTopics('uk');
+    const msg = (l: string) => {
+      const tn = topics.map((x) => routeTopics(l === 'ru' ? 'ru' : l === 'en' ? 'en' : 'uk').find((r) => r.slug === x)?.title ?? names.find((r) => r.slug === x)?.title ?? x);
+      return [
+        `<b>${L(l, { uk: 'Підсумок уроку', ru: 'Итог урока', en: 'Lesson summary' })}</b>`,
+        tn.length ? `${L(l, { uk: 'Теми', ru: 'Темы', en: 'Topics' })}: ${esc(tn.join(', '))}` : '',
+        wl.length ? `${L(l, { uk: 'Нові слова', ru: 'Новые слова', en: 'New words' })}: ${esc(wl.slice(0, 12).map((w) => w.en).join(', '))}${wl.length > 12 ? '…' : ''}` : '',
+        text ? esc(text) : '',
+      ].filter(Boolean).join('\n');
+    };
+    let parent = false;
+    if (b.notify) await notifyStudent(String(s.id), msg, (l) => ({ text: L(l, { uk: 'Відкрити кабінет', ru: 'Открыть кабинет', en: 'Open my space' }), url: `${SITE}/student` })).catch(() => null);
+    if (b.parent) parent = !!(await notifyParent(String(s.id), msg).catch(() => false));
+    return NextResponse.json({ ok: true, parent });
   }
   if (b.op === 'unreport') {
     const id = String(b.id || '');
