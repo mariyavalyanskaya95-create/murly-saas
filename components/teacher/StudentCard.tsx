@@ -1162,8 +1162,10 @@ function AccessCard({ id, fresh }: { id: string; fresh?: boolean }) {
   // блок можна згорнути хрестиком; пам'ятаємо для кожного учня окремо
   const shutKey = `murly:access-shut:${id}`;
   const [shut, setShut] = useState(false);
-  useEffect(() => { try { setShut(localStorage.getItem(shutKey) === '1'); } catch { /* */ } }, [shutKey]);
-  const toggleShut = (v: boolean) => { setShut(v); try { if (v) localStorage.setItem(shutKey, '1'); else localStorage.removeItem(shutKey); } catch { /* */ } };
+  // учень уже має вхід: за замовчуванням блок згорнутий, щоб на телефоні одразу було видно «Що було на уроці»
+  const joinedAlready = !!(s.joined || (s.loginPhone && s.loginPin));
+  useEffect(() => { try { const v = localStorage.getItem(shutKey); setShut(v === '1' || (v === null && joinedAlready)); } catch { /* */ } }, [shutKey, joinedAlready]);
+  const toggleShut = (v: boolean) => { setShut(v); try { localStorage.setItem(shutKey, v ? '1' : '0'); } catch { /* */ } };
   if (mode !== 'cloud') return null;
   const url = typeof window !== 'undefined' ? `${window.location.origin}/login` : 'https://murly.com.ua/login';
   const copy = async (key: string, text: string) => { try { await navigator.clipboard.writeText(text); } catch { window.prompt('', text); } setCopied(key); window.setTimeout(() => setCopied(''), 2500); };

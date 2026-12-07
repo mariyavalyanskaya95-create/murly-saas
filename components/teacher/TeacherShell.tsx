@@ -13,14 +13,15 @@ import { FeedbackButton, TrialPill } from './Growth';
 import Tour from '../Tour';
 import { TEACHER_TOUR } from '@/lib/tours';
 
+// порядок = що найчастіше потрібно: на телефоні перші пункти видно в нижній панелі без прокрутки
 const NAV: { href: string; icon: string; label: T; short?: T; priv?: boolean }[] = [
   { href: '/teacher', icon: 'e-cal', label: { uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' }, priv: true },
-  { href: '/teacher/students', icon: 'd-kid', label: { uk: 'Учні', ru: 'Ученики', en: 'Students' } },
-  { href: '/teacher/chats', icon: 'd-chat', label: { uk: 'Чати', ru: 'Чаты', en: 'Chats' } },
-  { href: '/teacher/requests', icon: 'd-send', label: { uk: 'Заявки', ru: 'Заявки', en: 'Requests' }, priv: true },
-  { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Перевірити домашку', ru: 'Проверить домашку', en: 'Check homework' }, short: { uk: 'Перевірка', ru: 'Проверка', en: 'Review' } },
-  { href: '/teacher/lessons', icon: 'e-book', label: { uk: 'Бібліотека', ru: 'Библиотека', en: 'Library' } },
   { href: '/teacher/schedule', icon: 'd-clock', label: { uk: 'Розклад', ru: 'Расписание', en: 'Schedule' }, priv: true },
+  { href: '/teacher/students', icon: 'd-kid', label: { uk: 'Учні', ru: 'Ученики', en: 'Students' } },
+  { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Перевірити домашку', ru: 'Проверить домашку', en: 'Check homework' }, short: { uk: 'Перевірка', ru: 'Проверка', en: 'Review' } },
+  { href: '/teacher/chats', icon: 'd-chat', label: { uk: 'Чати', ru: 'Чаты', en: 'Chats' } },
+  { href: '/teacher/lessons', icon: 'e-book', label: { uk: 'Бібліотека', ru: 'Библиотека', en: 'Library' } },
+  { href: '/teacher/requests', icon: 'd-send', label: { uk: 'Заявки', ru: 'Заявки', en: 'Requests' }, priv: true },
   { href: '/teacher/payments', icon: 'd-money', label: { uk: 'Оплати', ru: 'Оплаты', en: 'Payments' }, priv: true },
   { href: '/teacher/settings', icon: 'd-log', label: { uk: 'Налаштування', ru: 'Настройки', en: 'Settings' }, short: { uk: 'Ще', ru: 'Ещё', en: 'More' }, priv: true },
 ];
