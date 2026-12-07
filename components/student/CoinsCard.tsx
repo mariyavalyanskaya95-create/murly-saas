@@ -19,7 +19,7 @@ export default function CoinsCard() {
       <div>
         <small>{t({ uk: 'Мої монетки', ru: 'Мои монетки', en: 'My coins' })}</small>
         <b>{bal ?? '…'}</b>
-        <p className="t-muted">{t({ uk: 'Заробляй за навчання, витрачай у Murly Town.', ru: 'Зарабатывай за учёбу, трать в Murly Town.', en: 'Earn by learning, spend in Murly Town.' })}</p>
+        <p className="t-muted">{t({ uk: 'Заробляй за навчання, витрачай на острові Murly і в Murly Town.', ru: 'Зарабатывай за учёбу, трать на острове Murly и в Murly Town.', en: 'Earn by learning, spend on Murly Island and in Murly Town.' })}</p>
       </div>
       <Link href="/play/island" className="mu-btn mu-btn--lime">{t({ uk: 'Витратити на острові Murly', ru: 'Потратить на острове Murly', en: 'Spend on Murly Island' })}</Link>
       <Link href="/play/town" className="mu-btn">{t({ uk: 'Грати в Murly Town', ru: 'Играть в Murly Town', en: 'Play Murly Town' })}</Link>
