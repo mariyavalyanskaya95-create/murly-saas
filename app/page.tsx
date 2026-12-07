@@ -107,8 +107,10 @@ export default function HomePage() {
           ) : (
             <h1 className="mu-hero__title">Англійська,<br />яку <em>хочеться</em><br />вчити.</h1>
           )}
+          <p className="mu-hero__lead">{t({ uk: 'Уроки, граматика, ігри зі словами й кабінети для вчителя та учня. Навчатися можна безкоштовно.', ru: 'Уроки, грамматика, игры со словами и кабинеты для учителя и ученика. Учиться можно бесплатно.', en: 'Lessons, grammar, word games and spaces for teachers and students. Learning is free.' })}</p>
           <div className="mu-hero__cta" style={{ justifyContent: 'center' }}>
             <Link href="/#who" className="mu-btn mu-btn--lime mu-btn--lg">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
+            <Link href="/level-test" className="mu-textlink">{t({ uk: 'Дізнатися свій рівень за 10 хвилин', ru: 'Узнать свой уровень за 10 минут', en: 'Find your level in 10 minutes' })}</Link>
           </div>
         </div>
       </section>
