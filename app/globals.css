@@ -5787,3 +5787,4 @@ span.rt-dot { cursor: default; }
 @media (max-width: 900px) { .ld-btn { bottom: calc(84px + env(safe-area-inset-bottom)); padding: 8px 12px; } }
 /* на іграх і в повноекранних сценах кнопка заважає */
 .il-hud ~ .ld-btn, body:has(.il-joy) .ld-btn, body:has(.act-stage__nav) .ld-btn { display: none; }
+.shop-head .t-back { display: block; margin: 0 auto 4px; width: fit-content; }
