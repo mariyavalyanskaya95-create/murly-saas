@@ -5901,3 +5901,23 @@ span.rt-dot { cursor: default; }
 .pw-back { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; text-align: left; }
 @media print { .pw, .pw * { visibility: visible !important; } .pw { position: absolute; left: 0; top: 0; width: 100%; } }
 .vl-day__acts { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; } ol.vl-list { padding-left: 0; list-style: none; }
+/* матеріали для друку: блоки не рвуться між сторінками, «Що далі» */
+.pv-keys { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 14px; }
+.pv-next { margin-top: 22px; padding: 14px 16px; border: 2px solid #1B2140; border-radius: 14px; background: #f7f8fd; break-inside: avoid; }
+.pv-next h3 { margin: 0 0 8px; }
+.pv-next__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pv-next__item { display: grid; gap: 3px; padding: 10px; border-radius: 10px; background: #fff; border: 1px solid #dfe2ee; font-size: 12px; }
+.pv-next__item b { font-size: 13px; }
+.pv-next__item small { color: #4a3fb5; font-weight: 700; }
+.pv-next__all { margin: 10px 0 0; font-weight: 800; font-size: 13px; }
+.pv-next__free { margin: 6px 0 0; font-size: 12px; color: #555; }
+@media print {
+  .pv-tasks, .pv-answers, .pv-tip, .pv-next, .pv-qr, .pv-cards .pv-card, .pv-check li { break-inside: avoid; page-break-inside: avoid; }
+  .pv h2, .pv h3 { break-after: avoid; page-break-after: avoid; }
+  .pv-table thead { display: table-header-group; }
+  .pv-table tr, .pv-table td { break-inside: avoid; page-break-inside: avoid; }
+}
+.pv-check--cols { columns: 2; column-gap: 24px; } .pv-check--cols li { break-inside: avoid; }
+@media print { .pv-table--keep { break-inside: avoid; page-break-inside: avoid; } }
+.pv-table--keep { break-inside: avoid; page-break-inside: avoid; }
+.pv-keep { break-inside: avoid; page-break-inside: avoid; }
