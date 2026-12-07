@@ -67,6 +67,14 @@ export default function HomeworkList({ homework, words, passOk = false }: { home
   );
 }
 
+const HW_GAMES = [
+  { id: 'quiz', label: { uk: 'Квіз', ru: 'Квиз', en: 'Quiz' } }, { id: 'match', label: { uk: 'Пари', ru: 'Пары', en: 'Pairs' } },
+  { id: 'cards', label: { uk: 'Картки', ru: 'Карточки', en: 'Cards' } }, { id: 'memory', label: { uk: 'Пари на час', ru: 'Пары на время', en: 'Memory race' } },
+  { id: 'hangman', label: { uk: 'Вгадай слово', ru: 'Угадай слово', en: 'Hangman' } }, { id: 'anagram', label: { uk: 'Анаграма', ru: 'Анаграмма', en: 'Anagram' } },
+  { id: 'spell', label: { uk: 'Напиши слово', ru: 'Напиши слово', en: 'Spell it' } }, { id: 'listen', label: { uk: 'Слово на слух', ru: 'Слово на слух', en: 'Listen and pick' } },
+  { id: 'crossword', label: { uk: 'Кросворд', ru: 'Кроссворд', en: 'Crossword' } },
+];
+
 function HomeworkRow({ h, words, open, onToggle, onPatch, passOk = false }: {
   h: StudentHomework; words: StudentWord[]; open: boolean; onToggle: () => void; onPatch: (p: Partial<StudentHomework>) => void; passOk?: boolean;
 }) {
@@ -75,8 +83,12 @@ function HomeworkRow({ h, words, open, onToggle, onPatch, passOk = false }: {
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState(false);
   const overdue = h.status === 'assigned' && h.due && new Date(h.due) < new Date();
+  // «Учень обирає сам»: гру вибирає учень, вибір пам'ятаємо на цьому пристрої
+  const choose = h.game === 'any';
+  const [gm, setGm] = useState<string>(() => { if (!choose) return h.game || 'quiz'; try { return localStorage.getItem(`murly-hwgame-${h.id}`) || ''; } catch { return ''; } });
+  const pickGame = (g: string) => { setGm(g); try { localStorage.setItem(`murly-hwgame-${h.id}`, g); } catch { /* */ } };
 
-  const items = useMemo(() => (h.wordList?.length ? h.wordList : words).map((w) => (h.direction === 'uk' || h.game === 'crossword' ? { q: w.uk, a: w.en } : { q: w.en, a: w.uk })), [words, h.direction, h.game]);
+  const items = useMemo(() => (h.wordList?.length ? h.wordList : words).map((w) => (h.direction === 'uk' || gm === 'crossword' ? { q: w.uk, a: w.en } : { q: w.en, a: w.uk })), [words, h.direction, gm]);
   const onFinish = async (score: number, total: number) => {
     onPatch({ score, total, status: h.status === 'checked' ? 'checked' : 'done' });
     gainXp(`hw:${h.id}:game`, Math.max(10, Math.min(50, Math.round(total ? (score / total) * 50 : 20))), 'homework', 'homework');
@@ -115,9 +127,11 @@ function HomeworkRow({ h, words, open, onToggle, onPatch, passOk = false }: {
           {h.kind === 'game' && !isQuest(h.game) && (
             items.length >= 4
               ? <GameFinishContext.Provider value={onFinish}>
-                  <div className="g-stage">
-                    {h.game === 'match' ? <MatchGame items={items} /> : h.game === 'anagram' ? <AnagramGame items={items} /> : h.game === 'cards' ? <CardsGame items={items} /> : h.game === 'hangman' ? <HangmanGame items={items} /> : h.game === 'spell' ? <SpellGame items={items} /> : h.game === 'memory' ? <MemoryGame items={items} /> : h.game === 'listen' ? <ListenGame items={items} /> : h.game === 'crossword' ? <CrosswordGame items={items} /> : <QuizGame items={items} />}
-                  </div>
+                  {choose && <div className="s-hw__pick"><p><b>{t({ uk: 'Обери гру', ru: 'Выбери игру', en: 'Pick a game' })}</b> <span className="t-muted">{t({ uk: 'слова ті самі, гра будь-яка', ru: 'слова те же, игра любая', en: 'same words, any game' })}</span></p>
+                    <div className="rq-chips">{HW_GAMES.map((g) => <button key={g.id} type="button" aria-pressed={gm === g.id} className={`g-chip ${gm === g.id ? 'is-on' : ''}`} onClick={() => pickGame(g.id)}>{t(g.label)}</button>)}</div></div>}
+                  {gm && <div className="g-stage" key={gm}>
+                    {gm === 'match' ? <MatchGame items={items} /> : gm === 'anagram' ? <AnagramGame items={items} /> : gm === 'cards' ? <CardsGame items={items} /> : gm === 'hangman' ? <HangmanGame items={items} /> : gm === 'spell' ? <SpellGame items={items} /> : gm === 'memory' ? <MemoryGame items={items} /> : gm === 'listen' ? <ListenGame items={items} /> : gm === 'crossword' ? <CrosswordGame items={items} /> : <QuizGame items={items} />}
+                  </div>}
                 </GameFinishContext.Provider>
               : <p className="t-muted">{t({ uk: 'У словнику поки замало слів для гри.', ru: 'В словаре пока мало слов для игры.', en: 'There are not enough words in your dictionary for a game yet.' })}</p>
           )}
