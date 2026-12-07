@@ -47,13 +47,15 @@ function Buddy({ kind, t }: { kind: Kind | null; t: (x: L3) => string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     let last = 0; try { last = Number(localStorage.getItem(BUDDY_KEY) || 0); } catch { /* */ }
-    // не частіше ніж раз на 4 хвилини, перший раз через 6 секунд на сторінці
-    const wait = Math.max(6000, last + 4 * 60000 - Date.now());
+    // не заважаємо: у кабінетах раз на 20 хвилин, на сайті раз на 10, перший раз не раніше ніж через 20 секунд
+    const cab = /^\/(teacher|student)/.test(window.location.pathname);
+    const gap = (cab ? 20 : 10) * 60000;
+    const wait = Math.max(20000, last + gap - Date.now());
     const pick = () => (kind && Math.random() < 0.3 ? SEASON_PHRASE[kind] : PHRASES[Math.floor(Math.random() * PHRASES.length)]);
     let hide = 0;
     const pop = () => { setSay(pick()); setShow(true); try { localStorage.setItem(BUDDY_KEY, String(Date.now())); } catch { /* */ } hide = window.setTimeout(() => setShow(false), 7000); };
     const first = window.setTimeout(pop, wait);
-    const every = window.setInterval(() => { if (!document.hidden) pop(); }, 4 * 60000 + 1000);
+    const every = window.setInterval(() => { if (!document.hidden) pop(); }, gap + 1000);
     return () => { clearTimeout(first); clearTimeout(hide); clearInterval(every); };
   }, [kind]);
   if (!say) return null;
