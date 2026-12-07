@@ -47,7 +47,7 @@ export async function GET(req: Request) {
   // Переклад: 1) наш словник, 2) ІІ (якщо в Vercel є ключ), 3) MyMemory лише як запасний варіант
   const [ai, mm, tat] = await Promise.all([
     aiTranslate(w, to),
-    fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(w)}&langpair=en|${to}`, { next: { revalidate: 86400 } })
+    fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(w.replace(/^to\s+/i, ''))}&langpair=en|${to}`, { next: { revalidate: 86400 } })
       .then((r) => r.json()).catch(() => null),
     fetch(`https://api.tatoeba.org/unstable/sentences?lang=eng&q=${encodeURIComponent(w)}&trans:lang=${to === 'ru' ? 'rus' : 'ukr'}&sort=relevance&limit=8`, { next: { revalidate: 86400 } })
       .then((r) => r.json()).catch(() => null),
@@ -57,9 +57,16 @@ export async function GET(req: Request) {
   const mmList: string[] = ai?.length ? [...ai] : [];
   if (!ai?.length) {
   if (mm?.responseData?.translatedText) mmList.push(mm.responseData.translatedText);
-  for (const m of (mm?.matches ?? []) as { translation?: string; match?: number; segment?: string }[]) {
-    if (m.translation && (m.match ?? 0) >= 0.6 && (m.segment ?? '').length <= w.length + 12) mmList.push(m.translation);
-  }
+  // Пам'ять перекладів MyMemory наповнюють люди, там трапляється сміття («розкільцювати відеоролик»).
+  // Беремо лише точні збіги тієї самої фрази, з нормальною якістю, частіше вживані першими.
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z' ]/g, '').replace(/\s+/g, ' ').trim();
+  const nW = w.trim().split(/\s+/).length;
+  type MM = { translation?: string; match?: number; segment?: string; quality?: string | number; 'usage-count'?: number };
+  const good = ((mm?.matches ?? []) as MM[])
+    .filter((m) => m.translation && (m.match ?? 0) >= 0.95 && norm(m.segment ?? '') === norm(w.replace(/^to\s+/i, '')) && Number(m.quality ?? 0) >= 60)
+    .filter((m) => String(m.translation).trim().split(/\s+/).length <= Math.max(3, nW * 2 + 1))
+    .sort((a, b) => (b['usage-count'] ?? 0) - (a['usage-count'] ?? 0));
+  for (const m of good) mmList.push(String(m.translation));
   }
   const translations = uniq([...fromLocal, ...mmList.map(clean)].map((x) => (lower && x ? x[0].toLowerCase() + x.slice(1) : x)))
     .filter((x) => x.length <= 60 && !/[a-z]{4,}/i.test(x)).slice(0, 6);
