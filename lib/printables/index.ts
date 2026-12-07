@@ -20,19 +20,19 @@ function grammarDoc(): PrintDoc {
   const two = (a: string, b: string): L2 | string => (a === b ? a : { uk: a, ru: b });
   topics.forEach((g, i) => {
     const r = localizeGrammar(g, 'ru');
-    if (i) blocks.push({ pagebreak: true });
     blocks.push({ h: two(`${i + 1}. ${g.title} (${g.level}) · ${g.uk}`, `${i + 1}. ${g.title} (${g.level}) · ${r.uk}`) }, { p: two(g.lead, r.lead) });
     blocks.push({ table: { head: ['', 'Formula', 'Example'], rows: g.formula.map((f, k) => [two(f.sign, r.formula[k]?.sign ?? f.sign), two(f.text, r.formula[k]?.text ?? f.text), f.example]) } });
     blocks.push({ table: { head: ['Use', 'Example', { uk: 'Переклад', ru: 'Перевод' }], rows: g.uses.map((u, k) => [two(u.title, r.uses[k]?.title ?? u.title), u.example, two(u.uk, r.uses[k]?.uk ?? u.uk)]) } });
     if (g.markers?.length) blocks.push({ p: `Markers: ${g.markers.join(', ')}` });
-    blocks.push({ table: { head: ['Wrong', 'Right', ''], rows: g.mistakes.map((m, k) => [m.wrong, m.right, two(m.note, r.mistakes[k]?.note ?? m.note)]) } });
-    blocks.push({ tip: two(g.tip, r.tip) });
+    // показуємо тільки правильну форму і лайфхак, помилкову не друкуємо: вона запам’ятовується
+    blocks.push({ table: { head: [{ uk: 'Як правильно', ru: 'Как правильно' }, { uk: 'Лайфхак', ru: 'Лайфхак' }], rows: g.mistakes.map((m, k) => [m.right, two(m.note, r.mistakes[k]?.note ?? m.note)]) } });
+    blocks.push({ tip: two(`Лайфхак: ${g.tip}`, `Лайфхак: ${r.tip}`) });
     const qs = g.quiz.slice(0, 8);
-    blocks.push({ tasks: { title: `${g.title}: exercise`, items: qs.map((q) => `${q.q}  (${q.options.join(' / ')})`) } });
+    blocks.push({ tasks: { title: { uk: `${g.title}: вправа`, ru: `${g.title}: упражнение` }, items: qs.map((q) => `${q.q}  (${q.options.join(' / ')})`) } });
     keys.push(`${i + 1}. ${g.title}: ${qs.map((q, k) => `${k + 1}) ${q.a}`).join('; ')}`);
   });
   blocks.push({ pagebreak: true }, { answers: { title: { uk: 'Ключі до вправ', ru: 'Ключи к упражнениям' }, items: keys } });
-  return { id: 'grammar-a1b1', title: { uk: 'Уся базова граматика A1-B1', ru: 'Вся базовая грамматика A1-B1' }, subtitle: { uk: `${topics.length} тем: правила, приклади, типові помилки і вправи з ключами`, ru: `${topics.length} тем: правила, примеры, типичные ошибки и упражнения с ключами` }, level: 'A1-B1', blocks };
+  return { id: 'grammar-a1b1', title: { uk: 'Уся граматика простими словами з лайфхаками', ru: 'Вся грамматика простыми словами с лайфхаками' }, subtitle: { uk: `${topics.length} тем A1-B1: правило людською мовою, приклади, лайфхаки і вправи з ключами`, ru: `${topics.length} тем A1-B1: правило человеческим языком, примеры, лайфхаки и упражнения с ключами` }, level: 'A1-B1', blocks };
 }
 
 // Кожна мова отримує свій переклад: «X (ру: Y)», «Title (Укр / Рус)» і таблиці з колонками «Українською» + «По-російськи» стають двомовними клітинками
