@@ -5,6 +5,24 @@ import SiteFooter from '@/components/SiteFooter';
 import LevelTest from '@/components/level/LevelTest';
 import { tr } from '@/lib/i18n-server';
 import SeoNote from '@/components/SeoNote';
+import { getLang } from '@/lib/i18n-server';
+import { routeTopics } from '@/lib/route';
+import { SONGS } from '@/lib/songs';
+import type { LvlPlan } from '@/components/level/LevelTest';
+
+// план після тесту: 4 теми граматики рівня, 2 пісні, слова й тексти
+function plans(): Record<string, LvlPlan> {
+  const all = routeTopics(getLang());
+  const out: Record<string, LvlPlan> = {};
+  for (const L of ['A1', 'A2', 'B1', 'B2', 'C1']) {
+    const lv = L === 'C1' ? 'B2' : L;
+    const tp = all.filter((x) => x.level === lv);
+    const pick = L === 'C1' ? tp.slice(-4) : tp.slice(0, 4);
+    const songs = SONGS.filter((x) => x.level.startsWith(L === 'C1' ? 'B2' : L)).slice(0, 2);
+    out[L] = { topics: pick.map((x) => ({ href: `/grammar/trainer/${x.slug}`, title: x.title, name: x.name })), songs: songs.map((x) => ({ href: `/songs/${x.id}`, title: `${x.artist}, ${x.title}` })) };
+  }
+  return out;
+}
 
 export function generateMetadata(): Metadata {
   const t = tr();
@@ -31,7 +49,7 @@ export default function LevelTestPage() {
         </div>
       </section>
       <section className="mu-section" style={{ paddingTop: 0 }}>
-        <div className="mu-container"><LevelTest /></div>
+        <div className="mu-container"><LevelTest plans={plans()} /></div>
       </section>
       <SiteFooter />
     </>
