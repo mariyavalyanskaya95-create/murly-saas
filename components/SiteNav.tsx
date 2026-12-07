@@ -17,7 +17,6 @@ const TOP: { href: string; label: T }[] = [
   { href: '/for-parents', label: { uk: 'Батькам', ru: 'Родителям', en: 'Parents' } },
   { href: '/nmt/mock', label: { uk: 'НМТ', ru: 'НМТ', en: 'NMT exam' } },
   { href: '/games', label: { uk: 'Ігри', ru: 'Игры', en: 'Games' } },
-  { href: '/shop', label: { uk: 'Магазин', ru: 'Магазин', en: 'Shop' } },
 ];
 
 // Усе, що є на сайті: відкривається кнопкою «Меню»
@@ -59,6 +58,8 @@ const MENU: { title: T; items: { href: string; icon: string; label: T; text: T; 
     title: { uk: 'Murly', ru: 'Murly', en: 'Murly' },
     items: [
       { href: '/baby-english', icon: 'c-cat-sit', label: { uk: 'Англійська з малюком', ru: 'Английский с малышом', en: 'English with little ones' }, text: { uk: 'Поради, казки, ігри для друку 0-7', ru: 'Советы, сказки, игры для печати 0-7', en: 'Tips, stories, printable games 0-7' } },
+      { href: '/shop', icon: 'd-cup', label: { uk: 'Магазин', ru: 'Магазин', en: 'Shop' }, text: { uk: 'Матеріали для друку від 85 ₴', ru: 'Материалы для печати от 85 ₴', en: 'Printables from 85 ₴' } },
+      { href: '/thanks', icon: 'd-heart', label: { uk: 'Подякувати Murly', ru: 'Сказать спасибо', en: 'Say thanks' }, text: { uk: 'Будь-яка сума, як на каву', ru: 'Любая сумма, как на кофе', en: 'Any amount, like a coffee' } },
       { href: '/pricing', icon: 'd-money', label: { uk: 'Тарифи', ru: 'Тарифы', en: 'Pricing' }, text: { uk: 'Від 0 ₴, міні-продукти', ru: 'От 0 ₴, мини-продукты', en: 'From 0 ₴, mini products' } },
       { href: '/blog', icon: 'e-book', label: { uk: 'Блог', ru: 'Блог', en: 'Blog' }, text: { uk: 'Статті для вчителів, учнів і батьків', ru: 'Статьи для учителей, учеников и родителей', en: 'Articles for teachers, students and parents' } },
       { href: '/about', icon: 'c-cat', label: { uk: 'Про нас', ru: 'О нас', en: 'About us' }, text: { uk: 'Чотири правила Murly', ru: 'Четыре правила Murly', en: 'Murly’s four rules' } },
