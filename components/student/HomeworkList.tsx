@@ -57,7 +57,7 @@ export default function HomeworkList({ homework, words, passOk = false }: { home
 
   return (
     <section className="t-card s-hw" id="homework">
-      <h2><Icon id="e-board" />{t({ uk: 'Домашка', ru: 'Домашка', en: 'Homework' })}{todo.length ? ` (${todo.length})` : ''}</h2>
+      <h2><Icon id="e-board" />{t({ uk: 'Домашка', ru: 'Домашка', en: 'Homework' })}{todo.length ? <span className="s-hw__todo">{t({ uk: `${todo.length} здати`, ru: `${todo.length} сдать`, en: `${todo.length} to do` })}</span> : null}</h2>
       {!todo.length && <p className="t-muted">{t({ uk: 'Усе здано. Молодець!', ru: 'Всё сдано. Молодец!', en: 'All done. Well done!' })}</p>}
       {[...todo, ...done].map((h) => (
         <HomeworkRow key={h.id} h={h} words={words} open={openId === h.id} passOk={passOk}
