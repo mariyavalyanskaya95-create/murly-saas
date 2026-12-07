@@ -47,13 +47,20 @@ export async function POST(req: Request) {
   // власниця: список замовлень, ручне підтвердження оплати, повторна відправка листа
   const { userId } = await auth();
   if (!userId || !(await isOwnerTeacher(userId))) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-  if (b.op === 'list') return NextResponse.json({ orders: (await listOrders()).map((o) => ({ ...o, code: orderCode(o.id) })), details: await getPayDetails(), mono: monoReady() });
+  if (b.op === 'list') return NextResponse.json({ orders: (await listOrders()).map((o) => ({ ...o, code: orderCode(o.id) })), details: await getPayDetails(), mono: monoReady(), jar: String((await db.query('app_secrets?key=eq.shop_jar&select=value').catch(() => []))[0]?.value || '') });
   if (b.op === 'payMail' && b.id) {
     if (!(await getPayDetails())) return NextResponse.json({ error: 'no_details' }, { status: 400 });
     const r = await db.query(`shop_orders?id=eq.${encodeURIComponent(b.id)}&select=*&limit=1`);
     return r[0] ? NextResponse.json(await sendPayMail(r[0] as Order)) : NextResponse.json({ error: 'not_found' }, { status: 404 });
   }
   if (b.op === 'monoHook') return NextResponse.json(await setMonoWebhook(new URL(req.url).origin));
+  if (b.op === 'setJar') {
+    const v = String((b as { jar?: string }).jar || '').trim();
+    if (v && !/^https:\/\/send\.monobank\.ua\/jar\/[\w-]{4,40}$/.test(v)) return NextResponse.json({ error: 'bad_jar' }, { status: 400 });
+    await db.deleteWhere('app_secrets?key=eq.shop_jar');
+    if (v) await db.insert('app_secrets', [{ key: 'shop_jar', value: v }]);
+    return NextResponse.json({ ok: true, jar: v });
+  }
   if (b.op === 'setPay') return NextResponse.json({ ok: true, details: await setPayDetails(String((b as { details?: string }).details || '')) });
   if (b.op === 'markPaid' && b.id) return NextResponse.json(await markPaid(b.id));
   if (b.op === 'resend' && b.id) {
