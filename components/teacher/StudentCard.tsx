@@ -49,6 +49,13 @@ const TABS: { id: Tab; label: T; icon: string }[] = [
   { id: 'profile', label: { uk: 'Профіль', ru: 'Профиль', en: 'Profile' }, icon: 'd-smile' },
 ];
 
+// Вкладки складені в три групи, щоб око бачило 3 кнопки, а не 9
+const GROUPS: { id: string; label: T; icon: string; tabs: Tab[] }[] = [
+  { id: 'study', label: { uk: 'Урок', ru: 'Урок', en: 'Lessons' }, icon: 'e-cal', tabs: ['overview', 'notes', 'lessons', 'route'] },
+  { id: 'practice', label: { uk: 'Практика', ru: 'Практика', en: 'Practice' }, icon: 'e-board', tabs: ['hw', 'words'] },
+  { id: 'contact', label: { uk: 'Зв’язок', ru: 'Связь', en: 'Contact' }, icon: 'd-chat', tabs: ['chat', 'pay', 'profile'] },
+];
+
 export default function StudentCard({ id }: { id: string }) {
   const tt = useT();
   const t = useTeacher();
@@ -103,13 +110,27 @@ export default function StudentCard({ id }: { id: string }) {
         <AccessCard id={s.id} fresh={fresh} />
       )}
 
-      <div className="t-tabs" role="tablist">
-        {TABS.map((x) => (
-          <button key={x.id} role="tab" aria-selected={tab === x.id} className={`t-tab ${tab === x.id ? 'is-on' : ''} ${PRIV_TABS.includes(x.id) ? 't-private' : ''}`} onClick={() => setTab(x.id)}>
-            <Icon id={x.icon} />{tt(x.label)}
-          </button>
-        ))}
-      </div>
+      {(() => {
+        const g = GROUPS.find((x) => x.tabs.includes(tab)) ?? GROUPS[0];
+        return (
+          <div className="t-groups">
+            <div className="t-seg" role="tablist" aria-label={tt({ uk: 'Розділи учня', ru: 'Разделы ученика', en: 'Student sections' })}>
+              {GROUPS.map((x) => (
+                <button key={x.id} role="tab" aria-selected={g.id === x.id} className={`t-seg__btn ${g.id === x.id ? 'is-on' : ''}`} onClick={() => setTab(x.tabs[0])}>
+                  <Icon id={x.icon} />{tt(x.label)}
+                </button>
+              ))}
+            </div>
+            <div className="t-tabs t-tabs--sub" role="tablist">
+              {TABS.filter((x) => g.tabs.includes(x.id)).map((x) => (
+                <button key={x.id} role="tab" aria-selected={tab === x.id} className={`t-tab ${tab === x.id ? 'is-on' : ''} ${PRIV_TABS.includes(x.id) ? 't-private' : ''}`} onClick={() => setTab(x.id)}>
+                  {tt(x.label)}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
 
       {tab === 'overview' && (
         <div className="t-overview">

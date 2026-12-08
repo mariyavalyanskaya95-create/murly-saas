@@ -75,7 +75,7 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
             <button type="button" className={`t-side__link t-side__more ${inMore ? 'is-on' : ''}`} aria-expanded={more || inMore} onClick={() => setMore(!more)}>
               <Icon id="d-spark" /><span>{t({ uk: 'Ще', ru: 'Ещё', en: 'More' })}</span>{!more && <><RequestBadge /><ChatBadge /></>}
             </button>
-            <div className={`t-more ${more ? 'is-open' : ''} ${inMore ? 'is-in' : ''}`}>
+            <div className={`t-navmore ${more ? 'is-open' : ''} ${inMore ? 'is-in' : ''}`}>
               {MORE.map((n) => (
                 <Link key={n.href} href={n.href} className={`t-side__link ${active(n.href) ? 'is-on' : ''} ${n.priv ? 't-private' : ''}`}
                   aria-current={active(n.href) ? 'page' : undefined}>
