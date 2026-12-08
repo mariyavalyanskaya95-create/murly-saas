@@ -11,15 +11,15 @@ import { BOOKS } from '@/lib/books';
 export function generateMetadata(): Metadata {
   const t = tr();
   return {
-    title: t({ uk: 'Казки англійською для дітей: читати з перекладом і озвучкою | Murly', ru: 'Сказки на английском для детей: читать с переводом и озвучкой | Murly', en: 'Fairy tales in English for kids: read with translation and audio | Murly' }),
-    description: t({ uk: 'Казки англійською для дітей і дорослих A1-B2: Три поросятка, Червона Шапочка, Попелюшка, Гидке каченя, Златовласка, байки Езопа. Є версії B1-B2. Натисни на слово, щоб побачити переклад і послухати. Питання після казки. Безкоштовно.', ru: 'Сказки на английском для детей и взрослых A1-B2: Три поросёнка, Красная Шапочка, Золушка, Гадкий утёнок, Златовласка, басни Эзопа. Есть версии B1-B2. Нажми на слово, чтобы увидеть перевод и послушать. Вопросы после сказки. Бесплатно.', en: 'Simple English fairy tales for kids (A1-A2): The Three Little Pigs, Little Red Riding Hood, Cinderella. Tap any word for a translation and audio. Free.' }),
+    title: t({ uk: 'Казки й історії англійською для дітей: читати з перекладом | Murly', ru: 'Сказки и истории на английском для детей: читать с переводом | Murly', en: 'English stories and fairy tales for kids: read with translation | Murly' }),
+    description: t({ uk: 'Смішні історії про кота Біскіта і казки англійською A1-B2: Три поросятка, Червона Шапочка, Попелюшка, Гидке каченя, Златовласка, байки Езопа. Є версії B1-B2. Натисни на слово, щоб побачити переклад і послухати. Питання після казки. Безкоштовно.', ru: 'Смешные истории про кота Бискита и сказки на английском A1-B2: Три поросёнка, Красная Шапочка, Золушка, Гадкий утёнок, Златовласка, басни Эзопа. Есть версии B1-B2. Нажми на слово, чтобы увидеть перевод и послушать. Вопросы после сказки. Бесплатно.', en: 'Funny stories about Biscuit the cat and simple fairy tales (A1-B2): The Three Little Pigs, Little Red Riding Hood, Cinderella. Tap any word for a translation and audio. Free.' }),
     alternates: alt('/books'),
   };
 }
 
 export default function BooksPage() {
   const t = tr();
-  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: t({ uk: 'Казки англійською', ru: 'Сказки на английском', en: 'Fairy tales in English' }), itemListElement: BOOKS.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://murly.com.ua/books/${b.id}`, name: b.title })) };
+  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: t({ uk: 'Казки й історії англійською', ru: 'Сказки и истории на английском', en: 'Stories and fairy tales in English' }), itemListElement: BOOKS.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://murly.com.ua/books/${b.id}`, name: b.title })) };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
