@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let’s make crêpes! (B1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Урок англійської B1 про готування: рецепт французьких млинців, лексика кухні й дієслова для готування, наказовий спосіб, переклад рецепта, гра.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-teens-crepes.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1771250248306-3da13dac0a50?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+.voc div img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#eef0fa}
+
+.scene{margin:6px 0 14px}
+.scene svg{display:block;width:100%;height:auto;border-radius:16px;border:3px solid var(--ink);background:#fff}
+.lis+details{margin:6px 0 10px}
+</style>
+<link rel="stylesheet" href="/game-lessons/kit.css">
+</head>
+<style>
+.bz-brand{font-weight:900;font-size:20px;letter-spacing:.5px;margin:6px 0 2px;color:var(--violet)}
+.bz-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bz-team{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:800}
+.bz-team input{font:inherit;font-weight:800;border:0;width:110px;background:transparent}
+.bz-team b{font-size:24px;min-width:40px;text-align:right}
+.bz-team.on{background:#DDEED7;box-shadow:0 0 0 3px #3d8b37}
+.bz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bz-grid button{font:inherit;font-size:22px;font-weight:900;aspect-ratio:1.3;border:2px solid var(--ink);border-radius:14px;background:var(--violet);color:#fff;cursor:pointer}
+.bz-grid button.used{background:#E7E3DA;color:#9a9a9a;cursor:default}
+.bz-ov{position:fixed;inset:0;background:rgba(10,10,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.bz-ov.on{display:flex}
+.bz-card{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:26px;text-align:center;border:3px solid var(--ink)}
+.bz-card .bz-q{font-size:24px;font-weight:700;margin:6px 0 14px}
+.bz-card .bz-a{font-size:20px;color:#2d6a2a;font-weight:700;min-height:28px;margin-bottom:14px}
+.bz-card .bz-pts{font-size:14px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.bz-card .bz-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.bz-grid{grid-template-columns:repeat(4,1fr)}}
+.xl-tip{background:#EEF6EC;border:2px solid #9CC79A;border-radius:14px;padding:12px 16px;margin:12px 0}
+.xl-tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.xl-tbl th,.xl-tbl td{border:2px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+.xl-tbl th{background:#EEF0FA}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B1 · teens · Кухня і рецепти</div>
+  <h1>Let’s make crêpes!</h1>
+  <p>B1 · 11 parts · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Вивчимо слова для кухні: a whisk, a ladle, a spatula, batter, a non-stick pan</li><li>Вивчимо дієслова для готування: to sift, to whisk, to pour, to flip, to roll up</li><li>Прочитаємо рецепт млинців і перекладемо його разом</li><li>Навчимося пояснювати рецепт: наказовий спосіб і слова first, until, once, as soon as</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+    <section id="s1" data-stage="warm-up" data-min="5">
+    <h2><span class="lk-n">1</span>Warm-up <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Can you cook? What is your best dish?</div><div>Who cooks in your family?</div><div>Sweet or savoury breakfast?</div><div>Have you ever burnt something in the kitchen?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; I can make pasta and scrambled eggs. My mum cooks most of the time, but my dad makes amazing pancakes on Sundays. I prefer a sweet breakfast. Once I burnt toast so badly that the smoke alarm went off!"><b>Зразок відповідей:</b> I can make pasta and scrambled eggs. My mum cooks most of the time, but my dad makes amazing pancakes on Sundays. I prefer a sweet breakfast. Once I burnt toast so badly that the smoke alarm went off!</p>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1765966898894-c87f8d8a3cf6?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>What is this person doing?</div><div>What tools can you see?</div><div>What do you think the crêpes will taste like?</div><div>What would you put on them?</div></div></div>
+<p class="lk-tnote mk-hint" data-ru="Ученик описывает фото сам 1 минуту. Не подсказывай новые слова сразу: запиши, каких слов ему не хватало, они будут в вокабуляре.">Учень описує фото сам 1 хвилину. Не підказуй нові слова одразу: запиши, яких слів йому бракувало, вони будуть у вокабулярі.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt; A chef is cooking crêpes on a big hot griddle. He is spreading the batter with a wooden tool. The crêpes look thin and golden. I would put chocolate and banana on them."><b>Зразок опису:</b> A chef is cooking crêpes on a big hot griddle. He is spreading the batter with a wooden tool. The crêpes look thin and golden. I would put chocolate and banana on them.</p>
+<p class="lk-tnote" data-ru="Лёгкий старт про еду. Crêpes произносим [kreɪps], это тонкие французские блинчики. Pancakes обычно толще и меньше.">Легкий старт про їжу. Crêpes вимовляємо [kreɪps], це тонкі французькі млинці. Pancakes зазвичай товщі й менші.</p>
+  </section>
+  <section id="s2" data-stage="vocabulary" data-min="9">
+    <h2><span class="lk-n">2</span>Vocabulary: in the kitchen <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="flour. You need 250 grams of flour."><img src="https://images.unsplash.com/photo-1576186726580-a816e8b12896?w=900&q=70&auto=format&fit=crop" alt="flour" loading="lazy"><b>flour</b><span><span data-tr-uk="борошно" data-tr-ru="мука">борошно</span></span><em>You need 250 grams of flour.</em></div>
+<div data-say="a mixing bowl. Put everything into a large mixing bowl."><img src="https://images.unsplash.com/photo-1760445528974-e6dedad99336?w=900&q=70&auto=format&fit=crop" alt="a mixing bowl" loading="lazy"><b>a mixing bowl</b><span><span data-tr-uk="миска для змішування" data-tr-ru="миска для смешивания">миска для змішування</span></span><em>Put everything into a large mixing bowl.</em></div>
+<div data-say="a whisk. Beat the eggs with a whisk."><img src="https://images.unsplash.com/photo-1679602592096-380108bcdbfc?w=900&q=70&auto=format&fit=crop" alt="a whisk" loading="lazy"><b>a whisk</b><span><span data-tr-uk="вінчик" data-tr-ru="венчик">вінчик</span></span><em>Beat the eggs with a whisk.</em></div>
+<div data-say="a sieve. Pour the batter through a sieve."><img src="https://images.unsplash.com/photo-1760445530440-9f3a9d7ff990?w=900&q=70&auto=format&fit=crop" alt="a sieve" loading="lazy"><b>a sieve</b><span><span data-tr-uk="сито" data-tr-ru="сито">сито</span></span><em>Pour the batter through a sieve.</em></div>
+<div data-say="batter. The batter should be thin and smooth."><img src="https://images.unsplash.com/photo-1785074697868-b83e52749053?w=900&q=70&auto=format&fit=crop" alt="batter" loading="lazy"><b>batter</b><span><span data-tr-uk="рідке тісто" data-tr-ru="жидкое тесто">рідке тісто</span></span><em>The batter should be thin and smooth.</em></div>
+<div data-say="lumps. Whisk well so there are no lumps."><b>lumps</b><span><span data-tr-uk="грудочки" data-tr-ru="комочки">грудочки</span></span><em>Whisk well so there are no lumps.</em></div>
+<div data-say="a non-stick pan. A non-stick pan is best for crêpes."><img src="https://images.unsplash.com/photo-1586114027902-5b2fd9240ab2?w=900&q=70&auto=format&fit=crop" alt="a non-stick pan" loading="lazy"><b>a non-stick pan</b><span><span data-tr-uk="сковорідка з антипригарним покриттям" data-tr-ru="антипригарная сковорода">сковорідка з антипригарним покриттям</span></span><em>A non-stick pan is best for crêpes.</em></div>
+<div data-say="a ladle. Pour one ladle of batter into the pan."><img src="https://images.unsplash.com/photo-1773946734714-3a15e8b39b7c?w=900&q=70&auto=format&fit=crop" alt="a ladle" loading="lazy"><b>a ladle</b><span><span data-tr-uk="черпак, ополоник" data-tr-ru="половник">черпак, ополоник</span></span><em>Pour one ladle of batter into the pan.</em></div>
+<div data-say="a spatula. Turn the crêpe over with a spatula."><img src="https://images.unsplash.com/photo-1501924497965-792fefaea3dc?w=900&q=70&auto=format&fit=crop" alt="a spatula" loading="lazy"><b>a spatula</b><span><span data-tr-uk="лопатка" data-tr-ru="лопатка">лопатка</span></span><em>Turn the crêpe over with a spatula.</em></div>
+<div data-say="melted butter. Add two spoons of melted butter."><b>melted butter</b><span><span data-tr-uk="розтоплене вершкове масло" data-tr-ru="растопленное сливочное масло">розтоплене вершкове масло</span></span><em>Add two spoons of melted butter.</em></div>
+<div data-say="whipped cream. I love crêpes with berries and whipped cream."><img src="https://images.unsplash.com/photo-1565087170449-fa23854a6100?w=900&q=70&auto=format&fit=crop" alt="whipped cream" loading="lazy"><b>whipped cream</b><span><span data-tr-uk="збиті вершки" data-tr-ru="взбитые сливки">збиті вершки</span></span><em>I love crêpes with berries and whipped cream.</em></div>
+<div data-say="a tea towel. Cover the crêpes with a tea towel."><b>a tea towel</b><span><span data-tr-uk="кухонний рушник" data-tr-ru="кухонное полотенце">кухонний рушник</span></span><em>Cover the crêpes with a tea towel.</em></div></div>
+<h3 class="lk-sub">Match the word and the translation.</h3>
+<div class="mt" data-mt="m22" data-pairs="[[&quot;flour&quot;, &quot;борошно&quot;], [&quot;a mixing bowl&quot;, &quot;миска для змішування&quot;], [&quot;a whisk&quot;, &quot;вінчик&quot;], [&quot;a sieve&quot;, &quot;сито&quot;], [&quot;batter&quot;, &quot;рідке тісто&quot;], [&quot;lumps&quot;, &quot;грудочки&quot;], [&quot;a non-stick pan&quot;, &quot;сковорідка з антипригарним покриттям&quot;], [&quot;a ladle&quot;, &quot;черпак, ополоник&quot;]]" data-pairs-uk="[[&quot;flour&quot;, &quot;борошно&quot;], [&quot;a mixing bowl&quot;, &quot;миска для змішування&quot;], [&quot;a whisk&quot;, &quot;вінчик&quot;], [&quot;a sieve&quot;, &quot;сито&quot;], [&quot;batter&quot;, &quot;рідке тісто&quot;], [&quot;lumps&quot;, &quot;грудочки&quot;], [&quot;a non-stick pan&quot;, &quot;сковорідка з антипригарним покриттям&quot;], [&quot;a ladle&quot;, &quot;черпак, ополоник&quot;]]" data-pairs-ru="[[&quot;flour&quot;, &quot;мука&quot;], [&quot;a mixing bowl&quot;, &quot;миска для смешивания&quot;], [&quot;a whisk&quot;, &quot;венчик&quot;], [&quot;a sieve&quot;, &quot;сито&quot;], [&quot;batter&quot;, &quot;жидкое тесто&quot;], [&quot;lumps&quot;, &quot;комочки&quot;], [&quot;a non-stick pan&quot;, &quot;антипригарная сковорода&quot;], [&quot;a ladle&quot;, &quot;половник&quot;]]"></div><div class="score" data-mtres="m22"></div>
+<h3 class="lk-sub">Choose the right word.</h3>
+<div class="ch" data-a="mixing bowl"><span class="n">1</span><span class="s">Mix the flour and milk in a large ___.</span><span class="o"><button type="button">mixing bowl</button><button type="button">tea towel</button><button type="button">ladle</button></span></div>
+<div class="ch" data-a="ladle"><span class="n">2</span><span class="s">Use a ___ to pour the batter into the pan.</span><span class="o"><button type="button">whisk</button><button type="button">sieve</button><button type="button">ladle</button></span></div>
+<div class="ch" data-a="spatula"><span class="n">3</span><span class="s">Turn the crêpe over with a ___.</span><span class="o"><button type="button">spatula</button><button type="button">sieve</button><button type="button">bowl</button></span></div>
+<div class="ch" data-a="lumps"><span class="n">4</span><span class="s">If there are ___ in the batter, strain it.</span><span class="o"><button type="button">pans</button><button type="button">lumps</button><button type="button">spatulas</button></span></div>
+<div class="ch" data-a="non-stick pan"><span class="n">5</span><span class="s">Crêpes don’t stick in a ___.</span><span class="o"><button type="button">non-stick pan</button><button type="button">sieve</button><button type="button">mixing bowl</button></span></div>
+<div class="ch" data-a="tea towel"><span class="n">6</span><span class="s">Keep the crêpes warm under a clean ___.</span><span class="o"><button type="button">ladle</button><button type="button">tea towel</button><button type="button">whisk</button></span></div>
+<p class="lk-tnote" data-ru="Нажимай на карточки: ученик слышит произношение. Обрати внимание: flour [ˈflaʊə] звучит так же, как flower (цветок). Batter это жидкое тесто (для блинов), а dough [dəʊ] густое (для хлеба, пиццы). Lumps всегда во множественном числе.">Натискай на картки: учень чує вимову. Зверни увагу: flour [ˈflaʊə] звучить так само, як flower (квітка). Batter це рідке тісто (для млинців), а dough [dəʊ] густе (для хліба, піци). Lumps завжди у множині.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; mixing bowl · ladle · spatula · lumps · non-stick pan · tea towel"><b>Відповіді:</b> mixing bowl · ladle · spatula · lumps · non-stick pan · tea towel</p>
+  </section>
+  <section id="s3" data-stage="vocabulary" data-min="9">
+    <h2><span class="lk-n">3</span>Cooking verbs <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="to sift. Sift the flour into a bowl."><img src="https://images.unsplash.com/photo-1776065768078-a707f95d8c45?w=900&q=70&auto=format&fit=crop" alt="to sift" loading="lazy"><b>to sift</b><span><span data-tr-uk="просіювати" data-tr-ru="просеивать">просіювати</span></span><em>Sift the flour into a bowl.</em></div>
+<div data-say="to crack (an egg). Crack two eggs into the flour."><img src="https://images.unsplash.com/photo-1568405284653-65eca506b080?w=900&q=70&auto=format&fit=crop" alt="to crack (an egg)" loading="lazy"><b>to crack (an egg)</b><span><span data-tr-uk="розбити (яйце)" data-tr-ru="разбить (яйцо)">розбити (яйце)</span></span><em>Crack two eggs into the flour.</em></div>
+<div data-say="to whisk. Whisk until the batter is smooth."><img src="https://images.unsplash.com/photo-1601490343010-278df88ce412?w=900&q=70&auto=format&fit=crop" alt="to whisk" loading="lazy"><b>to whisk</b><span><span data-tr-uk="збивати вінчиком" data-tr-ru="взбивать венчиком">збивати вінчиком</span></span><em>Whisk until the batter is smooth.</em></div>
+<div data-say="to pour. Pour in the milk slowly."><b>to pour</b><span><span data-tr-uk="наливати, вливати" data-tr-ru="наливать, вливать">наливати, вливати</span></span><em>Pour in the milk slowly.</em></div>
+<div data-say="to stir. Stir in the melted butter."><b>to stir</b><span><span data-tr-uk="помішувати" data-tr-ru="помешивать">помішувати</span></span><em>Stir in the melted butter.</em></div>
+<div data-say="to strain. Strain the batter through a sieve."><b>to strain</b><span><span data-tr-uk="проціджувати" data-tr-ru="процеживать">проціджувати</span></span><em>Strain the batter through a sieve.</em></div>
+<div data-say="to tilt. Tilt the pan so the batter spreads."><b>to tilt</b><span><span data-tr-uk="нахиляти" data-tr-ru="наклонять">нахиляти</span></span><em>Tilt the pan so the batter spreads.</em></div>
+<div data-say="to flip. Flip the crêpe after a minute."><img src="https://images.unsplash.com/photo-1742859052150-78c341206fc1?w=900&q=70&auto=format&fit=crop" alt="to flip" loading="lazy"><b>to flip</b><span><span data-tr-uk="перевертати" data-tr-ru="переворачивать">перевертати</span></span><em>Flip the crêpe after a minute.</em></div>
+<div data-say="to fold. Fold the crêpe into quarters."><b>to fold</b><span><span data-tr-uk="складати" data-tr-ru="складывать">складати</span></span><em>Fold the crêpe into quarters.</em></div>
+<div data-say="to roll up. Roll up the crêpe with ham and cheese inside."><img src="https://images.unsplash.com/photo-1771268494481-cc301a1b7505?w=900&q=70&auto=format&fit=crop" alt="to roll up" loading="lazy"><b>to roll up</b><span><span data-tr-uk="згортати трубочкою" data-tr-ru="сворачивать трубочкой">згортати трубочкою</span></span><em>Roll up the crêpe with ham and cheese inside.</em></div>
+<div data-say="to stack. Stack the crêpes on a warm plate."><img src="https://images.unsplash.com/photo-1554230095-49b8c83f10e3?w=900&q=70&auto=format&fit=crop" alt="to stack" loading="lazy"><b>to stack</b><span><span data-tr-uk="складати стосом" data-tr-ru="складывать стопкой">складати стосом</span></span><em>Stack the crêpes on a warm plate.</em></div>
+<div data-say="to soak up. The flour soaks up the milk."><b>to soak up</b><span><span data-tr-uk="вбирати" data-tr-ru="впитывать">вбирати</span></span><em>The flour soaks up the milk.</em></div></div>
+<h3 class="lk-sub">Choose the right verb.</h3>
+<div class="ch" data-a="Sift"><span class="n">1</span><span class="s">___ the flour, so there are no lumps.</span><span class="o"><button type="button">Sift</button><button type="button">Flip</button><button type="button">Stack</button></span></div>
+<div class="ch" data-a="Crack"><span class="n">2</span><span class="s">___ two eggs into the middle of the flour.</span><span class="o"><button type="button">Crack</button><button type="button">Roll up</button><button type="button">Tilt</button></span></div>
+<div class="ch" data-a="Tilt"><span class="n">3</span><span class="s">___ the pan so the batter covers the bottom.</span><span class="o"><button type="button">Tilt</button><button type="button">Soak up</button><button type="button">Sift</button></span></div>
+<div class="ch" data-a="flip"><span class="n">4</span><span class="s">After a minute, ___ the crêpe and cook the other side.</span><span class="o"><button type="button">crack</button><button type="button">strain</button><button type="button">flip</button></span></div>
+<div class="ch" data-a="roll up"><span class="n">5</span><span class="s">Put some cheese inside and ___ the crêpe.</span><span class="o"><button type="button">pour</button><button type="button">roll up</button><button type="button">whisk</button></span></div>
+<div class="ch" data-a="strain"><span class="n">6</span><span class="s">If the batter is lumpy, ___ it through a sieve.</span><span class="o"><button type="button">tilt</button><button type="button">stack</button><button type="button">strain</button></span></div>
+<h3 class="lk-sub">Write the verb in English.</h3>
+<div class="ty" data-a="Crack"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Розбий яйця. → ___ the eggs.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Stir"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Помішай. → ___ it.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Flip"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Переверни млинець. → ___ the crêpe.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="up"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Згорни трубочкою. → Roll it ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Stack"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>Склади стосом. → ___ them.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Покажи глаголы жестами: ученик называет глагол, ты показываешь действие, и наоборот. Whisk бывает и существительным (a whisk венчик), и глаголом (to whisk взбивать). Soak up используем и в жизни: soak up the sun, soak up new words.">Покажи дієслова жестами: учень називає дієслово, ти показуєш дію, і навпаки. Whisk буває і іменником (a whisk вінчик), і дієсловом (to whisk збивати). Soak up вживаємо і в житті: soak up the sun, soak up new words.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; Sift · Crack · Tilt · flip · roll up · strain; Crack · Stir · Flip · up · Stack"><b>Відповіді:</b> Sift · Crack · Tilt · flip · roll up · strain; Crack · Stir · Flip · up · Stack</p>
+  </section>
+  <section id="s4" data-stage="reading" data-min="11">
+    <h2><span class="lk-n">4</span>Reading: How to make crêpes <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<div class="text"><p><b>How to make crêpes</b></p><p>Making crêpes is easier than it looks. The secret is a smooth batter, a hot pan and a little patience. And don’t panic about flipping them: crêpes are tougher than they seem.</p><p><b>Making the batter.</b> Sift the flour into a large mixing bowl and stir in the sugar and a pinch of salt. Make a well in the middle and crack in the eggs. Whisk slowly, drawing in a little flour at a time, until you get a thick, smooth paste. Pour in about a third of the milk and whisk until the paste loosens. Add the rest of the milk gradually, whisking all the time, so that no lumps form.</p><p>Stir in the melted butter. The batter should be as thin as single cream. If it looks lumpy, strain it through a sieve. Cover the bowl and let the batter rest for at least 30 minutes. This lets the flour soak up the liquid and makes the crêpes softer.</p><p><b>Cooking the crêpes.</b> Heat a non-stick pan over a medium heat. Brush it lightly with butter and wipe off the excess with a paper towel. Pour a small ladle of batter into the centre of the pan, then immediately tilt and swirl the pan so the batter spreads into a thin, even layer.</p><p>Cook for about a minute, until the edges start to curl and turn golden. Loosen the edges with a spatula and flip the crêpe over. Cook the other side for 20 to 30 seconds. Slide the crêpe onto a plate and repeat. Stack the cooked crêpes and cover them with a clean tea towel to keep them warm. Don’t worry if the first one goes wrong: the first crêpe is almost always a test.</p><p><b>Serving.</b> Top them with lemon juice and sugar, Nutella and banana, or berries and whipped cream. For a savoury version, try ham and cheese. Fold them into quarters or roll them up.</p></div>
+<h3 class="lk-sub">Read and choose.</h3>
+<div class="ch" data-a="So there are no lumps."><span class="n">1</span><span class="s">Why should you sift the flour?</span><span class="o"><button type="button">To make it sweet.</button><button type="button">So there are no lumps.</button><button type="button">To keep it warm.</button></span></div>
+<div class="ch" data-a="as thin as single cream"><span class="n">2</span><span class="s">How thick should the batter be?</span><span class="o"><button type="button">as thick as butter</button><button type="button">as thick as bread dough</button><button type="button">as thin as single cream</button></span></div>
+<div class="ch" data-a="The flour soaks up the liquid."><span class="n">3</span><span class="s">Why does the batter need to rest?</span><span class="o"><button type="button">The flour soaks up the liquid.</button><button type="button">The pan gets hot.</button><button type="button">The butter melts.</button></span></div>
+<div class="ch" data-a="tilt and swirl the pan"><span class="n">4</span><span class="s">What do you do right after you pour in the batter?</span><span class="o"><button type="button">tilt and swirl the pan</button><button type="button">flip the crêpe</button><button type="button">add the sugar</button></span></div>
+<div class="ch" data-a="when the edges curl and turn golden"><span class="n">5</span><span class="s">When is it time to flip the crêpe?</span><span class="o"><button type="button">after five minutes</button><button type="button">when the batter is still liquid</button><button type="button">when the edges curl and turn golden</button></span></div>
+<div class="ch" data-a="ham and cheese"><span class="n">6</span><span class="s">What is a savoury filling from the text?</span><span class="o"><button type="button">berries and cream</button><button type="button">Nutella and banana</button><button type="button">ham and cheese</button></span></div>
+<h3 class="lk-sub">Translate together</h3>
+<p class="lk-ins">Read the recipe aloud and translate it into Ukrainian or Russian, one sentence at a time. Who can make it sound like a real cookbook?</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Перевод 2-го абзаца:&lt;/b&gt; Просійте борошно у велику миску, додайте цукор і дрібку солі та перемішайте. Зробіть у центрі заглибину й розбийте туди яйця. Повільно збивайте вінчиком, потроху підмішуючи борошно, поки не вийде густа однорідна маса. Влийте приблизно третину молока й збивайте, поки маса не стане рідшою. Решту молока додавайте поступово, весь час збиваючи, щоб не утворилося грудочок."><b>Переклад 2-го абзацу:</b> Просійте борошно у велику миску, додайте цукор і дрібку солі та перемішайте. Зробіть у центрі заглибину й розбийте туди яйця. Повільно збивайте вінчиком, потроху підмішуючи борошно, поки не вийде густа однорідна маса. Влийте приблизно третину молока й збивайте, поки маса не стане рідшою. Решту молока додавайте поступово, весь час збиваючи, щоб не утворилося грудочок.</p>
+<p class="lk-tnote" data-ru="Сначала ученик читает вслух, потом переводите вместе по предложению. Хвали за естественный перевод, а не дословный: make a well это «сделать углубление», а не «сделать колодец». The first crêpe is a test = «первый блин комом».">Спершу учень читає вголос, потім перекладаєте разом по реченню. Хвали за природний переклад, а не дослівний: make a well це «зробити заглибину», а не «зробити колодязь». The first crêpe is a test = «перший млинець нанівець» (рос. «первый блин комом»).</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; So there are no lumps. · as thin as single cream · The flour soaks up the liquid. · tilt and swirl the pan · when the edges curl and turn golden · ham and cheese"><b>Відповіді:</b> So there are no lumps. · as thin as single cream · The flour soaks up the liquid. · tilt and swirl the pan · when the edges curl and turn golden · ham and cheese</p>
+  </section>
+  <section id="s5" data-stage="grammar" data-min="8">
+    <h2><span class="lk-n">5</span>Grammar: giving instructions <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Imperative</h3><span class="f">Verb + ...</span><p><b>Sift</b> the flour.<br><b>Don’t</b> open the oven.</p></div><div class="gb g2"><h3>Order</h3><span class="f">First · Then · After that · Finally</span><p><b>First</b>, crack the eggs.<br><b>Finally</b>, add the butter.</p></div><div class="gb g3"><h3>until</h3><span class="f">do it ... until something happens</span><p>Whisk <b>until</b> the batter is smooth.</p></div><div class="gb g4"><h3>once / as soon as</h3><span class="f">when something happens, do it</span><p><b>Once</b> the edges are golden, flip it.<br><b>As soon as</b> it’s ready, serve it.</p></div></div>
+<div class="xl-tip"><b>Lifehack:</b> after <b>until</b>, <b>once</b> and <b>as soon as</b> we use the present, even about the future: <b>until it is</b> smooth, <b>once it turns</b> golden.</div>
+<h3 class="lk-sub">Choose the right word.</h3>
+<div class="ch" data-a="until"><span class="n">1</span><span class="s">Whisk the batter ___ it is smooth.</span><span class="o"><button type="button">finally</button><button type="button">until</button><button type="button">first</button></span></div>
+<div class="ch" data-a="Once"><span class="n">2</span><span class="s">___ the edges turn golden, flip the crêpe.</span><span class="o"><button type="button">Until</button><button type="button">Then</button><button type="button">Once</button></span></div>
+<div class="ch" data-a="First"><span class="n">3</span><span class="s">___, sift the flour. Then add the eggs.</span><span class="o"><button type="button">Finally</button><button type="button">Until</button><button type="button">First</button></span></div>
+<div class="ch" data-a="turns"><span class="n">4</span><span class="s">Cook the crêpe until it ___ golden.</span><span class="o"><button type="button">will turn</button><button type="button">turns</button></span></div>
+<div class="ch" data-a="Don’t"><span class="n">5</span><span class="s">___ touch the hot pan with your fingers!</span><span class="o"><button type="button">Not</button><button type="button">Don’t</button><button type="button">No</button></span></div>
+<div class="ch" data-a="are"><span class="n">6</span><span class="s">Serve the crêpes as soon as they ___ ready.</span><span class="o"><button type="button">are</button><button type="button">will be</button></span></div>
+<h3 class="lk-sub">Complete the instructions.</h3>
+<div class="ty" data-a="Pour"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>___ the milk slowly. (наливай)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="for"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Let the batter rest ___ 30 minutes. (протягом)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="until"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Cook it ___ it is golden. (поки не)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Finally"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>___, top the crêpes with berries. (нарешті)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Don’t|Don&#x27;t"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>___ forget the pinch of salt! (не)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Рецепты, инструкции и советы всегда в повелительном наклонении: глагол в начале, без you. Главное в уроке: после until / once / as soon as настоящее время, даже когда речь о будущем. Попроси ученика объяснить, как сделать бутерброд, используя First, Then, until.">Рецепти, інструкції й поради завжди в наказовому способі: дієслово на початку, без you. Головне в уроці: після until / once / as soon as теперішній час, навіть коли мова про майбутнє. Попроси учня пояснити, як зробити бутерброд, використовуючи First, Then, until.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; until · Once · First · turns · Don’t · are; Pour · for · until · Finally · Don’t"><b>Відповіді:</b> until · Once · First · turns · Don’t · are; Pour · for · until · Finally · Don’t</p>
+  </section>
+  <section id="s6" data-stage="listening" data-min="6">
+    <h2><span class="lk-n">6</span>Listening: Grandma’s secret tips <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Grandma Rose’s secret tips</h3>
+<div class="lis"><button class="btn" type="button" data-play="t1">Play</button><button class="btn alt" type="button" data-play="t1" data-slow="1">Play slowly</button><button class="btn alt" type="button" data-stop="1">Stop</button></div>
+<details><summary><b>Show the text</b></summary><div class="text" style="margin-top:8px"><p>Hello, my dears! It’s Grandma Rose. You want perfect crêpes? Then listen carefully. Tip number one: use milk and a little water. The crêpes will be lighter. Tip number two: never skip the rest. Thirty minutes, not three! Tip number three: the first crêpe is for the cook. It is usually ugly, so you eat it yourself, and nobody knows. Tip number four: a little vanilla in the batter makes the whole kitchen smell wonderful. And the last tip: don’t flip too early. Wait until the edges are golden. Be patient, my dears. Good crêpes are like good friends: they take time!</p></div></details>
+<h3 class="lk-sub">Listen and choose.</h3>
+<div class="ch" data-a="a little water"><span class="n">1</span><span class="s">What does Grandma add to the milk?</span><span class="o"><button type="button">a little water</button><button type="button">more eggs</button><button type="button">orange juice</button></span></div>
+<div class="ch" data-a="thirty minutes"><span class="n">2</span><span class="s">How long should the batter rest?</span><span class="o"><button type="button">one hour</button><button type="button">three minutes</button><button type="button">thirty minutes</button></span></div>
+<div class="ch" data-a="the cook"><span class="n">3</span><span class="s">Who eats the first crêpe?</span><span class="o"><button type="button">the cook</button><button type="button">the dog</button><button type="button">the guests</button></span></div>
+<div class="ch" data-a="vanilla"><span class="n">4</span><span class="s">What makes the kitchen smell wonderful?</span><span class="o"><button type="button">chocolate</button><button type="button">lemon</button><button type="button">vanilla</button></span></div>
+<div class="ch" data-a="good friends"><span class="n">5</span><span class="s">Good crêpes are like ___.</span><span class="o"><button type="button">good books</button><button type="button">good teachers</button><button type="button">good friends</button></span></div>
+<p class="lk-tnote" data-ru="Сначала послушайте без текста, потом с вопросами. Если трудно, Play slowly. После прослушивания спроси: Which tip is the funniest? Does your grandma have a secret cooking tip?">Спершу послухайте без тексту, потім з питаннями. Якщо важко, Play slowly. Після прослуховування спитай: Which tip is the funniest? Does your grandma have a secret cooking tip?</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; a little water · thirty minutes · the cook · vanilla · good friends"><b>Відповіді:</b> a little water · thirty minutes · the cook · vanilla · good friends</p>
+  </section>
+  <section id="s7" data-stage="speaking" data-min="5">
+    <h2><span class="lk-n">7</span>Speaking: sweet or savoury? <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1565087170449-fa23854a6100?w=900&q=70&auto=format&fit=crop" alt="A · sweet" loading="lazy"><figcaption>A · sweet<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1771268494481-cc301a1b7505?w=900&q=70&auto=format&fit=crop" alt="B · savoury" loading="lazy"><figcaption>B · savoury<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1777891258086-52a41e4477f6?w=900&q=70&auto=format&fit=crop" alt="C · with sauces" loading="lazy"><figcaption>C · with sauces<small>Photo: Unsplash</small></figcaption></figure></div>
+<div class="qs"><div>Which plate would you choose? Why?</div><div>Invent your own crêpe filling. Give it a funny name.</div><div>Explain to a friend how to make your favourite breakfast. Use First, Then, until.</div><div>What is the weirdest food combination you like?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец:&lt;/b&gt; I’d choose plate A, because I have a sweet tooth. My crêpe is called “The Monkey”: banana, peanut butter and honey. Roll it up and eat it while it’s warm!"><b>Зразок:</b> I’d choose plate A, because I have a sweet tooth. My crêpe is called “The Monkey”: banana, peanut butter and honey. Roll it up and eat it while it’s warm!</p>
+<p class="lk-tnote mk-hint" data-ru="Пусть ученик придумает рецепт и объяснит его тебе как шеф-повар. Ты «готовишь» по его инструкции и переспрашиваешь: And then? Until when?">Хай учень вигадає рецепт і пояснить його тобі як шеф-кухар. Ти «готуєш» за його інструкцією і перепитуєш: And then? Until when?</p>
+  </section>
+  <section id="s8" data-stage="game" data-min="5">
+    <h2><span class="lk-n">8</span>Game: Biscuit’s Snack Attack <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<div class="bz" data-bz="[[&quot;What do you call thin French pancakes?&quot;, &quot;crêpes&quot;], [&quot;Name a tool to turn a crêpe over.&quot;, &quot;a spatula&quot;], [&quot;Name a tool to pour batter.&quot;, &quot;a ladle&quot;], [&quot;What do you do to flour so there are no lumps?&quot;, &quot;sift it&quot;], [&quot;Finish: Whisk ___ the batter is smooth.&quot;, &quot;until&quot;], [&quot;What is “борошно” in English?&quot;, &quot;flour&quot;], [&quot;Sweet or savoury: ham and cheese?&quot;, &quot;savoury&quot;], [&quot;Say it in English: «перший млинець нанівець».&quot;, &quot;The first crêpe is a test.&quot;], [&quot;What do you do with a crêpe and a filling? (2 words)&quot;, &quot;roll it up / fold it&quot;], [&quot;Finish: Once the edges ___ golden, flip it.&quot;, &quot;turn&quot;], [&quot;What is “вінчик” in English?&quot;, &quot;a whisk&quot;], [&quot;Give an instruction with “Don’t”.&quot;, &quot;Don’t flip it too early.&quot;]]" data-t1="Student" data-t2="Teacher"></div>
+<p class="lk-tnote" data-ru="Игра командами: ученик против учителя. Котик Бискит может украсть баллы, всё честно. Если времени мало, играйте до 3 вопросов.">Гра командами: учень проти вчителя. Котик Біскіт може вкрасти бали, усе чесно. Якщо часу мало, грайте до 3 питань.</p>
+  </section>
+  <section id="s9" data-stage="wrap-up" data-min="2">
+    <h2><span class="lk-n">9</span>Wrap-up <span class="tag">wrap-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Tell the crêpe recipe in 5 steps, without looking.</div><div>Which 3 new words will you use this week?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец:&lt;/b&gt; First, sift the flour and crack in the eggs. Then whisk in the milk until the batter is smooth. Let it rest for 30 minutes. Pour a ladle of batter into a hot pan and tilt it. Once the edges are golden, flip the crêpe."><b>Зразок:</b> First, sift the flour and crack in the eggs. Then whisk in the milk until the batter is smooth. Let it rest for 30 minutes. Pour a ladle of batter into a hot pan and tilt it. Once the edges are golden, flip the crêpe.</p>
+  </section>
+  <section id="s10" data-stage="practice" data-min="8">
+    <h2><span class="lk-n">10</span>Translation practice · якщо лишився час або на наступний урок <span class="tag">practice</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Translate into English. Use the words from the lesson.</p>
+<div class="qs"><div>1. Просій борошно в миску.</div><div>2. Розбий два яйця і збий їх вінчиком.</div><div>3. Додавай молоко поступово, щоб не було грудочок.</div><div>4. Дай тісту постояти пів години.</div><div>5. Розігрій сковорідку на середньому вогні.</div><div>6. Налий черпак тіста й нахили сковорідку.</div><div>7. Переверни млинець, коли краї стануть золотистими.</div><div>8. Не перевертай його занадто рано!</div><div>9. Склади млинці стосом і накрий рушником.</div><div>10. Згорни млинець трубочкою з ветчиною і сиром.</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; 1. Sift the flour into a bowl. 2. Crack two eggs and whisk them. 3. Add the milk gradually so there are no lumps. 4. Let the batter rest for half an hour. 5. Heat the pan over a medium heat. 6. Pour in a ladle of batter and tilt the pan. 7. Flip the crêpe once the edges turn golden. 8. Don’t flip it too early! 9. Stack the crêpes and cover them with a tea towel. 10. Roll up the crêpe with ham and cheese."><b>Відповіді:</b> 1. Sift the flour into a bowl. 2. Crack two eggs and whisk them. 3. Add the milk gradually so there are no lumps. 4. Let the batter rest for half an hour. 5. Heat the pan over a medium heat. 6. Pour in a ladle of batter and tilt the pan. 7. Flip the crêpe once the edges turn golden. 8. Don’t flip it too early! 9. Stack the crêpes and cover them with a tea towel. 10. Roll up the crêpe with ham and cheese.</p>
+<p class="lk-tnote" data-ru="Предложения можно давать по-русски. Принимай любой правильный вариант (when / once, half an hour / 30 minutes).">Речення можна давати й російською. Приймай будь-який правильний варіант (when / once, half an hour / 30 minutes).</p>
+  </section>
+  <section id="s11" data-stage="homework" data-min="8">
+    <h2><span class="lk-n">11</span>Homework plus <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote mk-hint" data-ru="Домашка с автопроверкой, текст проверь вручную.">Домашка з автоперевіркою, текст перевір вручну.</p>
+<h3 class="lk-sub">Choose the right answer.</h3>
+<div class="ch" data-a="Sift"><span class="n">1</span><span class="s">___ the flour into a bowl.</span><span class="o"><button type="button">Sift</button><button type="button">Flip</button></span></div>
+<div class="ch" data-a="until"><span class="n">2</span><span class="s">Whisk ___ the batter is smooth.</span><span class="o"><button type="button">finally</button><button type="button">until</button></span></div>
+<div class="ch" data-a="spatula"><span class="n">3</span><span class="s">Turn the crêpe over with a ___.</span><span class="o"><button type="button">spatula</button><button type="button">sieve</button></span></div>
+<div class="ch" data-a="turn"><span class="n">4</span><span class="s">Once the edges ___ golden, flip it.</span><span class="o"><button type="button">turn</button><button type="button">will turn</button></span></div>
+<div class="ch" data-a="savoury"><span class="n">5</span><span class="s">Ham and cheese crêpes are ___.</span><span class="o"><button type="button">sweet</button><button type="button">savoury</button></span></div>
+<h3 class="lk-sub">Write the missing word.</h3>
+<div class="ty" data-a="ladle"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Налий тісто черпаком. → Pour the batter with a ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="lumps"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Без грудочок. → No ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="up"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Згорни трубочкою. → Roll it ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; Sift · until · spatula · turn · savoury; ladle · lumps · up"><b>Відповіді:</b> Sift · until · spatula · turn · savoury; ladle · lumps · up</p>
+  </section>
+<section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-teens-crepes", "title": "Let’s make crêpes!", "homework": ["s2", "s3", "s4", "s5", "s6", "s11"], "hw": {"s2": [{"type": "choice", "instruction": "Знайди переклад.", "text": "flour {борошно|розтоплене вершкове масло|збиті вершки|миска для змішування}\na mixing bowl {миска для змішування|кухонний рушник|рідке тісто|черпак, ополоник}\na whisk {вінчик|розтоплене вершкове масло|миска для змішування|лопатка}\na sieve {сито|збиті вершки|миска для змішування|розтоплене вершкове масло}\nbatter {рідке тісто|сковорідка з антипригарним покриттям|збиті вершки|миска для змішування}\nlumps {грудочки|вінчик|рідке тісто|черпак, ополоник}\na non-stick pan {сковорідка з антипригарним покриттям|сито|розтоплене вершкове масло|кухонний рушник}\na ladle {черпак, ополоник|вінчик|грудочки|розтоплене вершкове масло}"}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "Mix the flour and milk in a large {mixing bowl|ladle|tea towel}.\nUse a {ladle|sieve|whisk} to pour the batter into the pan.\nTurn the crêpe over with a {spatula|sieve|bowl}.\nIf there are {lumps|spatulas|pans} in the batter, strain it.\nCrêpes don’t stick in a {non-stick pan|mixing bowl|sieve}.\nKeep the crêpes warm under a clean {tea towel|whisk|ladle}."}], "s3": [{"type": "choice", "instruction": "Знайди переклад.", "text": "to sift {просіювати|збивати вінчиком|помішувати|згортати трубочкою}\nto crack (an egg) {розбити (яйце)|складати|вбирати|згортати трубочкою}\nto whisk {збивати вінчиком|згортати трубочкою|перевертати|проціджувати}\nto pour {наливати, вливати|перевертати|проціджувати|розбити (яйце)}\nto stir {помішувати|складати стосом|просіювати|наливати, вливати}\nto strain {проціджувати|збивати вінчиком|складати стосом|розбити (яйце)}\nto tilt {нахиляти|розбити (яйце)|проціджувати|просіювати}\nto flip {перевертати|проціджувати|згортати трубочкою|складати стосом}"}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "{Sift|Flip|Stack} the flour, so there are no lumps.\n{Crack|Roll up|Tilt} two eggs into the middle of the flour.\n{Tilt|Sift|Soak up} the pan so the batter covers the bottom.\nAfter a minute, {flip|crack|strain} the crêpe and cook the other side.\nPut some cheese inside and {roll up|whisk|pour} the crêpe.\nIf the batter is lumpy, {strain|stack|tilt} it through a sieve."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "Розбий яйця. → [Crack] the eggs.\nПомішай. → [Stir] it.\nПереверни млинець. → [Flip] the crêpe.\nЗгорни трубочкою. → Roll it [up].\nСклади стосом. → [Stack] them."}], "s4": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "Why should you sift the flour? {So there are no lumps.|To make it sweet.|To keep it warm.}\nHow thick should the batter be? {as thin as single cream|as thick as bread dough|as thick as butter}\nWhy does the batter need to rest? {The flour soaks up the liquid.|The pan gets hot.|The butter melts.}\nWhat do you do right after you pour in the batter? {tilt and swirl the pan|flip the crêpe|add the sugar}\nWhen is it time to flip the crêpe? {when the edges curl and turn golden|after five minutes|when the batter is still liquid}\nWhat is a savoury filling from the text? {ham and cheese|Nutella and banana|berries and cream}"}], "s5": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "Whisk the batter {until|first|finally} it is smooth.\n{Once|Until|Then} the edges turn golden, flip the crêpe.\n{First|Finally|Until}, sift the flour. Then add the eggs.\nCook the crêpe until it {turns|will turn} golden.\n{Don’t|Not|No} touch the hot pan with your fingers!\nServe the crêpes as soon as they {are|will be} ready."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "[Pour] the milk slowly. (наливай)\nLet the batter rest [for] 30 minutes. (протягом)\nCook it [until] it is golden. (поки не)\n[Finally], top the crêpes with berries. (нарешті)\n[Don’t/Don't] forget the pinch of salt! (не)"}], "s6": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "What does Grandma add to the milk? {a little water|orange juice|more eggs}\nHow long should the batter rest? {thirty minutes|three minutes|one hour}\nWho eats the first crêpe? {the cook|the guests|the dog}\nWhat makes the kitchen smell wonderful? {vanilla|lemon|chocolate}\nGood crêpes are like {good friends|good books|good teachers}."}], "s11": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "{Sift|Flip} the flour into a bowl.\nWhisk {until|finally} the batter is smooth.\nTurn the crêpe over with a {spatula|sieve}.\nOnce the edges {turn|will turn} golden, flip it.\nHam and cheese crêpes are {savoury|sweet}."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "Налий тісто черпаком. → Pour the batter with a [ladle].\nБез грудочок. → No [lumps].\nЗгорни трубочкою. → Roll it [up]."}, {"type": "open", "instruction": "Напиши рецепт своєї улюбленої страви англійською (6-8 кроків). Використай First, Then, until, once і 5 слів з уроку. Можна додати фото.", "text": "My favourite dish is... First, ... Then, ... until ... Once ..., ..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {"t1": "Hello, my dears! It’s Grandma Rose. You want perfect crêpes? Then listen carefully. Tip number one: use milk and a little water. The crêpes will be lighter. Tip number two: never skip the rest. Thirty minutes, not three! Tip number three: the first crêpe is for the cook. It is usually ugly, so you eat it yourself, and nobody knows. Tip number four: a little vanilla in the batter makes the whole kitchen smell wonderful. And the last tip: don’t flip too early. Wait until the edges are golden. Be patient, my dears. Good crêpes are like good friends: they take time!"};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script>
+document.querySelectorAll('[data-bz]').forEach(function(box){
+  var Q=JSON.parse(box.dataset.bz), pts=[5,10,10,15,15,20,20,25], bonus=['Biscuit knocked the scores off the table: SWAP!','Biscuit STOLE 10 points from the other team!','DOUBLE tuna: x2 for this question!','Cat nap: OOPS, minus 5 points'];
+  var tiles=Q.map(function(q,i){return {q:q[0],a:q[1],p:pts[Math.floor(Math.random()*pts.length)],b:(i%6===4&&Math.random()<.7)?bonus[Math.floor(Math.random()*bonus.length)]:null}});
+  tiles.sort(function(){return Math.random()-.5});
+  var sc=[0,0],turn=0,cur=null;
+  box.innerHTML='<div class="bz-brand">Biscuit’s Snack Attack</div><div class="bz-top"><div class="bz-team on" data-t="0"><input value="'+(box.dataset.t1||'Student')+'"><b>0</b></div><div class="bz-team" data-t="1"><input value="'+(box.dataset.t2||'Teacher')+'"><b>0</b></div><button type="button" class="btn alt" data-bzr>New game</button></div><div class="bz-grid">'+tiles.map(function(t,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><div class="bz-ov"><div class="bz-card"><div class="bz-pts"></div><div class="bz-q"></div><div class="bz-a"></div><div class="bz-row"><button type="button" class="btn alt" data-x="ans">Show answer</button><button type="button" class="btn" data-x="ok">Correct</button><button type="button" class="btn alt" data-x="no">Wrong</button><button type="button" class="btn alt" data-x="say">Listen</button></div></div></div>';
+  var T=box.querySelectorAll('.bz-team'),ov=box.querySelector('.bz-ov');
+  function upd(){T.forEach(function(t,k){t.querySelector('b').textContent=sc[k];t.classList.toggle('on',k===turn)})}
+  function next(){turn=1-turn;upd()}
+  box.querySelector('[data-bzr]').onclick=function(){sc=[0,0];turn=0;upd();box.querySelectorAll('.bz-grid button').forEach(function(b){b.classList.remove('used')})};
+  box.querySelectorAll('.bz-grid button').forEach(function(b){b.onclick=function(){if(b.classList.contains('used'))return;cur=tiles[+b.dataset.i];b.classList.add('used');ov.querySelector('.bz-pts').textContent=cur.p+' points'+(cur.b?' · '+cur.b:'');ov.querySelector('.bz-q').textContent=cur.q;ov.querySelector('.bz-a').textContent='';ov.classList.add('on')}});
+  ov.querySelector('[data-x=ans]').onclick=function(){ov.querySelector('.bz-a').textContent=cur.a};
+  ov.querySelector('[data-x=say]').onclick=function(){if(window.say)say(cur.q)};
+  ov.querySelector('[data-x=ok]').onclick=function(){var p=cur.p;if(cur.b&&/DOUBLE/.test(cur.b))p*=2;sc[turn]+=p;if(cur.b&&/SWAP/.test(cur.b)){sc=[sc[1],sc[0]]}if(cur.b&&/STOLE/.test(cur.b)){sc[1-turn]-=10;sc[turn]+=10}if(cur.b&&/OOPS/.test(cur.b))sc[turn]-=5;ov.classList.remove('on');next()};
+  ov.querySelector('[data-x=no]').onclick=function(){ov.classList.remove('on');next()};
+  ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
+  upd();
+});
+</script>
+<script src="/game-lessons/kit.js" defer></script>
+</body>
+</html>
