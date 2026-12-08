@@ -97,12 +97,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
           <link
             rel="stylesheet"
-            href="https://api.fontshare.com/v2/css?f[]=boldonse@400&f[]=nippo@700,400&f[]=general-sans@500,600,700&display=swap"
+            href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"
           />
           <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-          {/* шрифти заголовків і курсиву локально і заздалегідь, щоб текст не «стрибав» при завантаженні */}
+          {/* два шрифти: Unbounded для заголовків (локально), General Sans для тексту */}
           <link rel="preload" href="/fonts/unbounded-700.woff2" as="font" type="font/woff2" crossOrigin="" />
-          <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossOrigin="" />
           {/* сторінка відкрита вікном на дошці: ховаємо меню й футер */}
           <script dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');` }} />
           {/* перша UTM-мітка відвідувача (90 днів), щоб знати, звідки прийшов новий вчитель */}

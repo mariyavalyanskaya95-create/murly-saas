@@ -5973,3 +5973,133 @@ body:has(.ch-send) .xp-hud,body:has(.ch-send) .mu-buddy{display:none}
 .bk-card__cover--img{padding:0;overflow:hidden}
 .bk-card__img{width:100%;height:100%;object-fit:cover;display:block}
 .bk-img{width:100%;max-width:440px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
+
+/* ===========================================================
+   ЧИСТОВИК v3 (грудень 2026)
+   Два шрифти: Unbounded тільки для заголовків, General Sans для всього іншого.
+   Три розміри заголовків, текст 17px, кнопки звичайними літерами,
+   одна головна кнопка + текстове посилання. Відступи: 8, 16, 24, 48, 96.
+   =========================================================== */
+:root {
+  --f-head: 'Unbounded', system-ui, sans-serif;
+  --f-body: 'General Sans', system-ui, sans-serif;
+  --mu-font-display: var(--f-head);
+  --mu-font-body: var(--f-body);
+  --h1: clamp(36px, 4.6vw, 64px);
+  --h2: clamp(28px, 3vw, 40px);
+  --h3: 22px;
+  --gap-sec: 96px;
+}
+html, body { font-family: var(--f-body); font-size: 17px; line-height: 1.55; }
+h1, h2, h3, h4 { font-family: var(--f-head); }
+/* курсив із засічками прибрали: виділене слово просто кольором */
+em, .mu-ital { font-family: inherit; }
+h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
+.mu-scribble { display: none; }
+.mu-logo { font-family: var(--f-head); font-weight: 800; letter-spacing: -.02em; }
+
+/* розміри заголовків */
+.mu-hero__title, .mu-page-hero h1, .auth-split__brand h1 { font-size: var(--h1); line-height: 1.05; letter-spacing: -.02em; }
+.mu-section__title, .mu-cta-box h2, .mu-page-hero--legal h1, .wl h1 { font-size: var(--h2); line-height: 1.12; letter-spacing: -.01em; }
+.mu-card__title, .mu-cards--4 .mu-card__title, .mu-role h3 { font-size: var(--h3); line-height: 1.2; }
+.mu-section__head { margin-bottom: 48px; }
+.mu-hero__lead, .mu-section__lead { font-size: 19px; line-height: 1.5; }
+
+/* кнопки: звичайні літери, однакова висота */
+.mu-btn {
+  font-family: var(--f-body); font-weight: 600; font-size: 16px; letter-spacing: 0;
+  text-transform: none; min-height: 48px; padding: 10px 22px; line-height: 1.2;
+}
+.mu-btn--lg { font-size: 17px; min-height: 56px; padding: 12px 28px; }
+.mu-nav__cta .mu-btn { min-height: 40px; }
+.lc__go { text-transform: none; font-weight: 700; }
+.mu-loader__txt { font-family: var(--f-body); letter-spacing: .04em; text-transform: none; font-size: 14px; }
+
+/* меню: мова одним перемикачем, менше елементів у рядку */
+.mu-lang.mu-nav__desk { display: none; }
+.mu-lang-sel.mu-nav__mob { display: inline-flex; }
+@media (max-width: 400px) { .mu-lang-sel.mu-nav__mob { display: none; } }
+.mu-nav__links a { font-size: 16px; font-weight: 600; }
+
+/* сніг тільки на першому екрані головної, під текстом */
+.mu-decor--hero { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: 100vh; z-index: 0; }
+
+/* футер: 4 колонки */
+@media (min-width: 900px) {
+  .mu-footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr !important; }
+  .mu-footer__grid > div:first-child { grid-column: auto !important; }
+}
+.mu-footer__h4b { margin-top: 24px; }
+.mu-footer .mu-lang--footer { margin-top: 16px; }
+
+/* ---------- Головна v3 ---------- */
+.hp-hero { position: relative; z-index: 1; padding: 64px 0 var(--gap-sec); }
+.hp-hero__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+.hp-hero__title { font-size: var(--h1); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 24px; max-width: 12ch; }
+.hp-hero__title em { color: var(--mu-violet); }
+.hp-hero__lead { font-size: 19px; line-height: 1.5; color: var(--mu-ink-soft); max-width: 30em; margin: 0 0 32px; }
+.hp-hero__cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.hp-hero__shot { position: relative; min-height: 380px; }
+.hp-shot { display: block; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; box-shadow: 0 18px 40px rgba(27, 33, 64, .14); }
+.hp-shot--main { width: 100%; height: auto; }
+.hp-shot--side { position: absolute; width: 46%; height: auto; right: -16px; bottom: -40px; }
+.hp-hero__cat { position: absolute; width: 104px; height: 104px; left: -24px; top: -64px; z-index: 2; }
+
+.hp-sec { padding: 0 0 var(--gap-sec); }
+.hp-sec--soft { padding: var(--gap-sec) 0; margin-bottom: var(--gap-sec); background: rgba(255, 255, 255, .55); border-block: 1.5px solid var(--mu-paper-dark); }
+.hp-sec--tight { padding-bottom: 48px; }
+.hp-h2 { font-size: var(--h2); line-height: 1.12; letter-spacing: -.01em; text-align: center; margin: 0 0 48px; }
+.hp-center { text-align: center; margin: 32px 0 0; }
+
+.hp-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.hp-role { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 2px solid var(--mu-ink); border-radius: 22px; background: #fff; color: var(--mu-ink); transition: transform .15s, box-shadow .15s; }
+.hp-role:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(27, 33, 64, .12); }
+.hp-role--a { background: #EEF2FD; } .hp-role--b { background: #FDF1F5; } .hp-role--c { background: #F1F6EE; }
+.hp-role__kit { width: 72px; height: 72px; }
+.hp-role h3 { font-size: var(--h3); line-height: 1.2; margin: 8px 0 0; }
+.hp-role p { margin: 0; flex: 1; color: var(--mu-ink-soft); }
+.hp-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 700; }
+.hp-more .mu-ic, .hp-more svg { width: 18px; height: 18px; transition: transform .2s; }
+.hp-role:hover .hp-more svg { transform: translateX(4px); }
+.hp-code { margin-top: 48px; scroll-margin-top: 110px; }
+
+.hp-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.hp-tile { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 22px; background: #fff; border: 1.5px solid var(--mu-paper-dark); color: var(--mu-ink); transition: border-color .15s, transform .15s; }
+.hp-tile:hover { border-color: var(--mu-ink); transform: translateY(-3px); }
+.hp-tile__ic { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: var(--mu-sky); }
+.hp-tile__ic svg { width: 30px; height: 30px; }
+.hp-tile h3 { font-size: var(--h3); line-height: 1.2; margin: 8px 0 0; }
+.hp-tile p { margin: 0; color: var(--mu-ink-soft); font-size: 16px; }
+
+.hp-how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: none; }
+.hp-how__step { position: relative; }
+.hp-how__step img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border: 1.5px solid var(--mu-paper-dark); border-radius: 18px; background: #fff; margin-bottom: 16px; }
+.hp-how__n { position: absolute; top: 12px; left: 12px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--mu-ink); color: #fff; font: 700 16px/1 var(--f-body); }
+.hp-how__step h3 { font-size: var(--h3); line-height: 1.2; margin: 0 0 8px; }
+.hp-how__step p { margin: 0; color: var(--mu-ink-soft); }
+
+.hp-nums { list-style: none; margin: 0; padding: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; background: var(--mu-ink); color: #fff; border-radius: 24px; text-align: center; }
+.hp-nums b { display: block; font: 700 clamp(32px, 3.4vw, 44px)/1.1 var(--f-head); color: var(--mu-lime); }
+.hp-nums span { font-size: 16px; opacity: .85; }
+
+.hp-final { position: relative; text-align: center; padding: 48px 24px; border: 2px solid var(--mu-ink); border-radius: 28px; background: #fff; }
+.hp-final .hp-h2 { margin-bottom: 16px; }
+.hp-final p { margin: 0 0 24px; color: var(--mu-ink-soft); }
+.hp-final__cat { width: 88px; height: 88px; display: block; margin: 0 auto 8px; }
+
+@media (max-width: 960px) {
+  .hp-hero { padding-top: 40px; }
+  .hp-hero__grid { grid-template-columns: 1fr; gap: 64px; }
+  .hp-hero__title { max-width: none; }
+  .hp-hero__shot { min-height: 0; margin-right: 16px; }
+  .hp-roles, .hp-how { grid-template-columns: 1fr; }
+  .hp-tiles, .hp-nums { grid-template-columns: 1fr 1fr; }
+  :root { --gap-sec: 64px; }
+}
+@media (max-width: 520px) {
+  .hp-hero__cat { width: 76px; height: 76px; left: -8px; top: -52px; }
+  .hp-shot--side { width: 52%; right: -10px; bottom: -28px; }
+  .hp-tiles { grid-template-columns: 1fr; }
+  .hp-nums { padding: 24px 16px; }
+  .hp-hero__cta .mu-btn { width: 100%; }
+}

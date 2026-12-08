@@ -2,15 +2,12 @@ import Link from 'next/link';
 import { alt } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
-import Stickers from '@/components/Stickers';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import JoinCode from '@/components/JoinCode';
 import { tr } from '@/lib/i18n-server';
 import type { T } from '@/lib/i18n';
 import Kit from '@/components/Kit';
-import Marquee from '@/components/Marquee';
-import MurlyCat from '@/components/MurlyCat';
 import Tour from '@/components/Tour';
 import { SITE_TOUR } from '@/lib/tours';
 
@@ -18,9 +15,9 @@ export function generateMetadata(): Metadata {
   const t = tr();
   const title = t({ uk: 'Murly (Мурлі): англійська онлайн для дітей і дорослих', ru: 'Murly (Мурли): английский онлайн для детей и взрослых', en: 'Murly: online English for kids, teens and adults' });
   const description = t({
-    uk: 'Мурлі (Murly), платформа англійської: граматика, неправильні дієслова, пробні НМТ, ігри і кабінет вчителя з розкладом і домашкою. Багато чого безкоштовно.',
-    ru: 'Мурли (Murly), платформа английского: грамматика, неправильные глаголы, пробные НМТ, игры и кабинет учителя с расписанием и домашкой. Многое бесплатно.',
-    en: 'An English platform: grammar, irregular verbs, NMT mock tests, games and a teacher dashboard with schedule and homework. Lots of it is free.',
+    uk: 'Мурлі (Murly), платформа англійської: готові уроки, домашка-гра, граматика, пробні НМТ і кабінет вчителя з розкладом. Зараз усе безкоштовно.',
+    ru: 'Мурли (Murly), платформа английского: готовые уроки, домашка-игра, грамматика, пробные НМТ и кабинет учителя с расписанием. Сейчас всё бесплатно.',
+    en: 'An English platform: ready lessons, homework as a game, grammar, NMT mock tests and a teacher dashboard with a schedule. Everything is free right now.',
   });
   return {
     title, description,
@@ -29,64 +26,47 @@ export function generateMetadata(): Metadata {
   };
 }
 
-// Хто ти: три дороги з головної
-const ROLES: { id: string; kit: string; icon: string; mod: string; who: T; pts: T[]; main: { href: string; label: T }; alt: { href: string; label: T } }[] = [
+// Хто ти: три дороги, у кожній одне посилання
+const ROLES: { id: string; kit: string; mod: string; who: T; line: T; link: { href: string; label: T } }[] = [
   {
-    id: 'students', kit: 'st-boy-backpack', icon: 'd-kid', mod: 'mu-role--lime',
-    who: { uk: 'Я учень', ru: 'Я ученик', en: 'I’m a student' },
-    pts: [{ uk: 'Граматика й ігри зі словами', ru: 'Грамматика и игры со словами', en: 'Grammar and word games' }, { uk: 'Домашка з автоперевіркою', ru: 'Домашка с автопроверкой', en: 'Auto-checked homework' }, { uk: 'Своє 3D-містечко за монетки', ru: 'Свой 3D-городок за монетки', en: 'Your own 3D town for coins' }],
-    main: { href: '/sign-up?role=student', label: { uk: 'Почати вчитися', ru: 'Начать учиться', en: 'Start learning' } },
-    alt: { href: '/grammar', label: { uk: 'Спробувати без реєстрації', ru: 'Попробовать без регистрации', en: 'Try without signing up' } },
+    id: 'teachers', kit: 'st-cat-coffee', mod: 'hp-role--a',
+    who: { uk: 'Вчителю', ru: 'Учителю', en: 'For teachers' },
+    line: { uk: 'Учні, розклад, готові уроки й домашка з автоперевіркою в одному кабінеті.', ru: 'Ученики, расписание, готовые уроки и домашка с автопроверкой в одном кабинете.', en: 'Students, schedule, ready lessons and auto-checked homework in one place.' },
+    link: { href: '/sign-up?role=teacher', label: { uk: 'Створити кабінет', ru: 'Создать кабинет', en: 'Create a dashboard' } },
   },
   {
-    id: 'teachers', kit: 'st-cat-coffee', icon: 'd-team', mod: 'mu-role--mustard',
-    who: { uk: 'Я вчитель', ru: 'Я учитель', en: 'I’m a teacher' },
-    pts: [{ uk: 'Учні, розклад, оплати', ru: 'Ученики, расписание, оплаты', en: 'Students, schedule, payments' }, { uk: 'Готові уроки на 60 хвилин', ru: 'Готовые уроки на 60 минут', en: 'Ready 60-minute lessons' }, { uk: 'Домашка з автоперевіркою', ru: 'Домашка с автопроверкой', en: 'Auto-checked homework' }, { uk: 'Словник кожного учня', ru: 'Словарь каждого ученика', en: 'A word list for every student' }],
-    main: { href: '/sign-up?role=teacher', label: { uk: 'Створити кабінет', ru: 'Создать кабинет', en: 'Create a dashboard' } },
-    alt: { href: '/for-teachers', label: { uk: 'Що вміє кабінет', ru: 'Что умеет кабинет', en: 'What it can do' } },
+    id: 'students', kit: 'st-boy-backpack', mod: 'hp-role--b',
+    who: { uk: 'Учню і батькам', ru: 'Ученику и родителям', en: 'Students and parents' },
+    line: { uk: 'Домашка-гра, свій словник і монетки за навчання. Для дітей з 6 років.', ru: 'Домашка-игра, свой словарь и монетки за учёбу. Для детей с 6 лет.', en: 'Homework as a game, your own word list and coins for learning. From age 6.' },
+    link: { href: '/sign-up?role=student', label: { uk: 'Почати вчитися', ru: 'Начать учиться', en: 'Start learning' } },
   },
   {
-    id: 'parents', kit: 'st-cat-heart', icon: 'd-heart', mod: 'mu-role--sky',
-    who: { uk: 'Я з батьків', ru: 'Я родитель', en: 'I’m a parent' },
-    pts: [{ uk: 'Кабінет для дитини з 6 років', ru: 'Кабинет для ребёнка с 6 лет', en: 'A child account from age 6' }, { uk: 'Домашка й успіхи в Telegram', ru: 'Домашка и успехи в Telegram', en: 'Homework and progress in Telegram' }, { uk: 'Монетки за навчання', ru: 'Монетки за учёбу', en: 'Coins for learning' }],
-    main: { href: '/for-parents', label: { uk: 'Для батьків', ru: 'Для родителей', en: 'For parents' } },
-    alt: { href: '/baby-english', label: { uk: 'Малюкам до 7 років', ru: 'Малышам до 7 лет', en: 'Kids under 7' } },
-  },
-  {
-    id: 'adults', kit: 'st-cat-coffee', icon: 'e-book', mod: 'mu-role--lilac',
-    who: { uk: 'Я дорослий або до НМТ', ru: 'Я взрослый или к НМТ', en: 'Adult or NMT prep' },
-    pts: [{ uk: 'Тексти й аудіо', ru: 'Тексты и аудио', en: 'Texts and audio' }, { uk: 'Граматика простими словами', ru: 'Грамматика простыми словами', en: 'Grammar made simple' }, { uk: '20 пробних НМТ з поясненнями', ru: '20 пробных НМТ с объяснениями', en: '20 NMT mock tests with explanations' }],
-    main: { href: '/sign-up?role=student&track=adult', label: { uk: 'Почати', ru: 'Начать', en: 'Start' } },
-    alt: { href: '/nmt/mock', label: { uk: 'Пробні НМТ', ru: 'Пробные НМТ', en: 'NMT mock tests' } },
+    id: 'nmt', kit: 'st-cat-cool', mod: 'hp-role--c',
+    who: { uk: 'До НМТ і дорослим', ru: 'К НМТ и взрослым', en: 'NMT and adults' },
+    line: { uk: '20 пробних НМТ з розбором, граматика простими словами й тексти з аудіо.', ru: '20 пробных НМТ с разбором, грамматика простыми словами и тексты с аудио.', en: '20 NMT mock tests with explanations, simple grammar and texts with audio.' },
+    link: { href: '/nmt', label: { uk: 'Готуватися до НМТ', ru: 'Готовиться к НМТ', en: 'Prepare for the NMT' } },
   },
 ];
 
-const FEATURES: { icon: string; mod: string; title: T; chips: T[]; href: string }[] = [
-  { icon: 'e-board', mod: 'mu-card--lime', href: '/lessons', title: { uk: 'Уроки на 60 хвилин', ru: 'Уроки на 60 минут', en: '60-minute lessons' }, chips: [{ uk: 'A1–C1' }, { uk: 'за темами', ru: 'по темам', en: 'by topic' }] },
-  { icon: 'e-pencil', mod: 'mu-card--mustard', href: '/for-teachers#homework', title: { uk: 'Домашка-гра', ru: 'Домашка-игра', en: 'Homework as a game' }, chips: [{ uk: 'автоперевірка', ru: 'автопроверка', en: 'auto-check' }, { uk: 'ігри зі словами', ru: 'игры со словами', en: 'word games' }] },
-  { icon: 'e-trophy', mod: '', href: '/level-test', title: { uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Level test' }, chips: [{ uk: 'A1–C1' }, { uk: 'для дітей гра', ru: 'для детей игра', en: 'a game for kids' }] },
-  { icon: 'e-abc', mod: 'mu-card--sky', href: '/grammar', title: { uk: 'Граматика простими словами', ru: 'Грамматика простыми словами', en: 'Grammar made simple' }, chips: [{ uk: '67 тем', ru: '67 тем', en: '67 topics' }, { uk: 'без реєстрації', ru: 'без регистрации', en: 'no sign-up' }] },
-  { icon: 'e-book', mod: '', href: '/irregular-verbs', title: { uk: 'Неправильні дієслова', ru: 'Неправильные глаголы', en: 'Irregular verbs' }, chips: [{ uk: 'з озвучкою', ru: 'с озвучкой', en: 'with audio' }, { uk: 'ігри', ru: 'игры', en: 'games' }] },
-  { icon: 'e-head', mod: 'mu-card--lime', href: '/practice', title: { uk: 'Діалоги й тексти з вправами', ru: 'Диалоги и тексты с упражнениями', en: 'Dialogues and texts with tasks' }, chips: [{ uk: 'аудіо', ru: 'аудио', en: 'audio' }, { uk: 'питання', ru: 'вопросы', en: 'questions' }] },
-  { icon: 'd-rocket', mod: 'mu-card--ink', href: '/games', title: { uk: 'Ігри', ru: 'Игры', en: 'Games' }, chips: [{ uk: '3D-містечко', ru: '3D-городок', en: '3D town' }, { uk: 'квізи', ru: 'квизы', en: 'quizzes' }] },
-  { icon: 'e-trophy', mod: 'mu-card--mustard', href: '/game-lessons', title: { uk: 'Уроки за іграми', ru: 'Уроки по играм', en: 'Game-based lessons' }, chips: [{ uk: 'Minecraft' }, { uk: 'Roblox' }, { uk: 'Among Us' }] },
-  { icon: 'e-trophy', mod: 'mu-card--sky', href: '/nmt', title: { uk: 'Підготовка до НМТ', ru: 'Подготовка к НМТ', en: 'NMT exam prep' }, chips: [{ uk: '20 пробних', ru: '20 пробных', en: '20 mocks' }, { uk: 'з розбором', ru: 'с разбором', en: 'with explanations' }] },
-  { icon: 'e-book', mod: 'mu-card--lime', href: '/books', title: { uk: 'Казки з перекладом', ru: 'Сказки с переводом', en: 'Fairy tales' }, chips: [{ uk: 'A1–B2' }, { uk: 'натисни слово', ru: 'нажми слово', en: 'tap a word' }] },
-  { icon: 'e-speak', mod: '', href: '/songs', title: { uk: 'Пісні й мультики', ru: 'Песни и мультики', en: 'Songs and cartoons' }, chips: [{ uk: 'офіційні кліпи', ru: 'официальные клипы', en: 'official videos' }, { uk: 'фрази', ru: 'фразы', en: 'phrases' }] },
-  { icon: 'e-pencil', mod: 'mu-card--ink', href: '/pricing#mini', title: { uk: 'Матеріали для друку', ru: 'Материалы для печати', en: 'Printables' }, chips: [{ uk: 'PDF' }, { uk: 'від 85 ₴', ru: 'от 85 ₴', en: 'from 85 ₴' }] },
+// Що всередині: чотири головні речі, решта в каталозі
+const INSIDE: { icon: string; href: string; title: T; line: T }[] = [
+  { icon: 'e-board', href: '/lessons', title: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' }, line: { uk: 'Готові уроки на 60 хвилин, A1-C1. Відкрив і ведеш.', ru: 'Готовые уроки на 60 минут, A1-C1. Открыл и ведёшь.', en: 'Ready 60-minute lessons, A1-C1. Open and teach.' } },
+  { icon: 'e-pencil', href: '/for-teachers#homework', title: { uk: 'Домашка', ru: 'Домашка', en: 'Homework' }, line: { uk: 'Задаєш у один клік, перевіряється сама.', ru: 'Задаёшь в один клик, проверяется сама.', en: 'Set it in one click, it checks itself.' } },
+  { icon: 'd-rocket', href: '/games', title: { uk: 'Ігри', ru: 'Игры', en: 'Games' }, line: { uk: 'Ігри зі словами учня і своє 3D-містечко.', ru: 'Игры со словами ученика и свой 3D-городок.', en: 'Games with the student’s words and a 3D town.' } },
+  { icon: 'e-trophy', href: '/nmt', title: { uk: 'НМТ', ru: 'НМТ', en: 'NMT' }, line: { uk: 'Пробні тести як на іспиті, з поясненнями.', ru: 'Пробные тесты как на экзамене, с объяснениями.', en: 'Exam-style mock tests with explanations.' } },
 ];
 
-
-const MQ: T[] = [
-  { uk: 'Murly' }, { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' }, { uk: 'Домашка-гра', ru: 'Домашка-игра', en: 'Homework game' }, { uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' },
-  { uk: 'Ігри', ru: 'Игры', en: 'Games' }, { uk: 'Слова', ru: 'Слова', en: 'Words' }, { uk: 'НМТ', ru: 'НМТ', en: 'NMT' },
+const HOW: { img: string; title: T; text: T }[] = [
+  { img: '/teach/students.webp', title: { uk: 'Створи кабінет', ru: 'Создай кабинет', en: 'Create a dashboard' }, text: { uk: 'Додай учнів і надішли кожному код.', ru: 'Добавь учеников и отправь каждому код.', en: 'Add students and send each one a code.' } },
+  { img: '/teach/lesson.webp', title: { uk: 'Проведи урок', ru: 'Проведи урок', en: 'Teach the lesson' }, text: { uk: 'Відкрий готовий урок і покажи екран учню.', ru: 'Открой готовый урок и покажи экран ученику.', en: 'Open a ready lesson and share your screen.' } },
+  { img: '/teach/homework.webp', title: { uk: 'Задай домашку', ru: 'Задай домашку', en: 'Set homework' }, text: { uk: 'Учень грає, отримує монетки, ти бачиш результат.', ru: 'Ученик играет, получает монетки, ты видишь результат.', en: 'The student plays, earns coins, you see the result.' } },
 ];
 
-const HOW: { n: string; icon: string; title: T; text: T }[] = [
-  { n: '01', icon: 'd-team', title: { uk: 'Учитель створює кабінет', ru: 'Учитель создаёт кабинет', en: 'The teacher creates a dashboard' }, text: { uk: 'Додає учнів і надсилає кожному код або посилання.', ru: 'Добавляет учеников и отправляет каждому код или ссылку.', en: 'Adds students and sends each one a code or a link.' } },
-  { n: '02', icon: 'd-kid', title: { uk: 'Учень приєднується', ru: 'Ученик присоединяется', en: 'The student joins' }, text: { uk: 'Вводить код, і в нього з’являються розклад, слова та домашка.', ru: 'Вводит код, и у него появляются расписание, слова и домашка.', en: 'Enters the code and gets a schedule, words and homework.' } },
-  { n: '03', icon: 'e-pencil', title: { uk: 'Вчиться і грає', ru: 'Учится и играет', en: 'Learns and plays' }, text: { uk: 'Уроки, вправи й ігри з його словами. Перевірка одразу.', ru: 'Уроки, упражнения и игры с его словами. Проверка сразу.', en: 'Lessons, exercises and games with their words. Checked instantly.' } },
-  { n: '04', icon: 'c-fish', title: { uk: 'Заробляє монетки', ru: 'Зарабатывает монетки', en: 'Earns coins' }, text: { uk: 'І витрачає їх у своєму містечку: нові кімнати, меблі, сад.', ru: 'И тратит их в своём городке: новые комнаты, мебель, сад.', en: 'And spends them in their town: new rooms, furniture, a garden.' } },
+const NUMS: { n: string; label: T }[] = [
+  { n: '140+', label: { uk: 'готових уроків', ru: 'готовых уроков', en: 'ready lessons' } },
+  { n: '67', label: { uk: 'тем граматики', ru: 'тем грамматики', en: 'grammar topics' } },
+  { n: '20', label: { uk: 'пробних НМТ', ru: 'пробных НМТ', en: 'NMT mock tests' } },
+  { n: '23', label: { uk: 'книжки з перекладом', ru: 'книжки с переводом', en: 'books with translation' } },
 ];
 
 export default function HomePage() {
@@ -95,115 +75,108 @@ export default function HomePage() {
     <>
       <SiteNav />
 
-      {/* HERO */}
-      <section className="mu-hero mu-hero--home" data-stickers="8">
-        <div className="mu-container mu-hero__inner">
-          <MurlyCat className="kit-home mcat--left" skin="peach" greet={2600} hi="Let’s play!" />
-          <MurlyCat className="kit-home" greet={1100} />
-          {t.lang === 'ru' ? (
-            <h1 className="mu-hero__title">Английский,<br />который <em>хочется</em><br />учить.</h1>
-          ) : t.lang === 'en' ? (
-            <h1 className="mu-hero__title">English<br />you actually<br /><em>want</em> to learn.</h1>
-          ) : (
-            <h1 className="mu-hero__title">Англійська,<br />яку <em>хочеться</em><br />вчити.</h1>
-          )}
-          <p className="mu-hero__lead">{t({ uk: 'Уроки, граматика, ігри зі словами й кабінети для вчителя та учня. Навчатися можна безкоштовно.', ru: 'Уроки, грамматика, игры со словами и кабинеты для учителя и ученика. Учиться можно бесплатно.', en: 'Lessons, grammar, word games and spaces for teachers and students. Learning is free.' })}</p>
-          <div className="mu-hero__cta" style={{ justifyContent: 'center' }}>
-            <Link href="/#who" className="mu-btn mu-btn--lime mu-btn--lg">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
-            <Link href="/level-test" className="mu-textlink">{t({ uk: 'Дізнатися свій рівень за 10 хвилин', ru: 'Узнать свой уровень за 10 минут', en: 'Find your level in 10 minutes' })}</Link>
-          </div>
-        </div>
-      </section>
-      <Marquee items={MQ.map((x) => t(x))} />
-
-      {/* ХТО ТИ */}
-      <section className="mu-section" id="who" style={{ paddingTop: 8 }}>
-        <div className="mu-container">
-          <div className="mu-section__head">
-            <h2 className="mu-section__title">{t({ uk: 'Хто', ru: 'Кто', en: 'Who are' })} <em>{t({ uk: 'ти?', ru: 'ты?', en: 'you?' })}</em></h2>
-          </div>
-          <div className="mu-roles">
-            {ROLES.map((r) => (
-              <div key={r.id} id={r.id} className={`mu-role ${r.mod}`}>
-                <span className="mu-role__ic"><Icon id={r.icon} /></span>
-                <Kit id={r.kit} className="mu-role__kit" />
-                <h3>{t(r.who)}</h3>
-                <ul className="mu-ticks">{r.pts.map((x) => <li key={x.uk}>{t(x)}</li>)}</ul>
-                <div className="mu-role__cta">
-                  <Link href={r.main.href} className="mu-btn mu-btn--ink">{t(r.main.label)}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
-                  <Link href={r.alt.href} className="mu-role__alt">{t(r.alt.label)}</Link>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div id="code" className="mu-join-wrap">
-            <JoinCode />
-          </div>
-        </div>
-      </section>
-
-      <div className="mu-scallop" style={{ backgroundColor: 'var(--mu-tomato)' }} />
-
-      {/* ЩО Є */}
-      <section className="mu-section mu-section--tomato" id="features" data-stickers="4">
-        <div className="mu-container">
-          <div className="mu-section__head">
-            <h2 className="mu-section__title">{t({ uk: 'Що є в', ru: 'Что есть в', en: 'What’s in' })} <em>Murly.</em></h2>
-          </div>
-          <div className="mu-cards mu-cards--4">
-            {FEATURES.map((f) => (
-              <Link key={f.title.uk} href={f.href} className={`mu-card mu-card--link ${f.mod}`}>
-                <div className="mu-card__icon"><Icon id={f.icon} /></div>
-                <h3 className="mu-card__title">{t(f.title)}</h3>
-                <div className="mu-chips">{f.chips.map((c) => <span key={c.uk}>{t(c)}</span>)}</div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="mu-scallop mu-scallop--up" style={{ backgroundColor: 'var(--mu-tomato)' }} />
-
-      {/* ЯК ЦЕ ПРАЦЮЄ */}
-      <section className="mu-section" id="how" data-stickers="4">
-        <div className="mu-container">
-          <div className="mu-section__head">
-            <h2 className="mu-section__title">{t({ uk: 'Як це', ru: 'Как это', en: 'How it' })} <em>{t({ uk: 'працює.', ru: 'работает.', en: 'works.' })}</em></h2>
-          </div>
-          <div className="mu-steps">
-            {HOW.map((s) => (
-              <div key={s.n} className="mu-step">
-                <span className="mu-step__ic"><Icon id={s.icon} /></span>
-                <div className="mu-step__num">{s.n}</div>
-                <h3 className="mu-step__title">{t(s.title)}</h3>
-                <p className="mu-step__text">{t(s.text)}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-      {/* CTA */}
-      <section className="mu-section" data-stickers="3" style={{ paddingTop: 24 }}>
-        <div className="mu-container">
-          <div className="mu-cta-box">
-            <MurlyCat className="mu-cta-cat" skin="peach" />
-            <h2>{t({ uk: 'Почни', ru: 'Начни', en: 'Start' })} <em>{t({ uk: 'безкоштовно', ru: 'бесплатно', en: 'for free' })}</em></h2>
-            <div className="mu-hero__cta" style={{ justifyContent: 'center' }}>
-              <Link href="/sign-up" className="mu-btn mu-btn--tomato mu-btn--lg">
-                {t({ uk: 'Створити акаунт', ru: 'Создать аккаунт', en: 'Create an account' })}
-                <span className="mu-btn__arrow mu-btn__arrow--lime"><Icon id="e-arrow" /></span>
-              </Link>
-              <Link href="/grammar" className="mu-textlink">{t({ uk: 'Спробувати без реєстрації', ru: 'Попробовать без регистрации', en: 'Try without signing up' })}</Link>
+      {/* 1. Перший екран: одна обіцянка, одна кнопка, справжній кабінет */}
+      <section className="hp-hero">
+        <div className="mu-container hp-hero__grid">
+          <div className="hp-hero__text">
+            <h1 className="hp-hero__title">
+              {t({ uk: 'Англійська, яку ', ru: 'Английский, который ', en: 'English you ' })}
+              <em>{t({ uk: 'хочеться', ru: 'хочется', en: 'actually want' })}</em>
+              {t({ uk: ' вчити', ru: ' учить', en: ' to learn' })}
+            </h1>
+            <p className="hp-hero__lead">{t({ uk: 'Обери готовий урок, проведи його і задай домашку-гру в один клік. Зараз усе безкоштовно.', ru: 'Выбери готовый урок, проведи его и задай домашку-игру в один клик. Сейчас всё бесплатно.', en: 'Pick a ready lesson, teach it and set game homework in one click. Everything is free right now.' })}</p>
+            <div className="hp-hero__cta">
+              <Link href="/sign-up" className="mu-btn mu-btn--ink mu-btn--lg">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
+              <Link href="/#code" className="mu-textlink">{t({ uk: 'Я учень, маю код', ru: 'Я ученик, есть код', en: 'I’m a student with a code' })}</Link>
             </div>
           </div>
+          <div className="hp-hero__shot" aria-hidden="true">
+            <Kit id="st-cat-blep" className="hp-hero__cat" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="hp-shot hp-shot--main" src="/teach/students.webp" alt="" width={1257} height={799} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="hp-shot hp-shot--side" src="/teach/homework.webp" alt="" width={1100} height={840} loading="lazy" />
+          </div>
         </div>
       </section>
 
-      <Tour id="site" steps={SITE_TOUR} />
-      <SiteFooter />
-      <Stickers />
+      {/* 2. Хто ти */}
+      <section className="hp-sec" id="who">
+        <div className="mu-container">
+          <h2 className="hp-h2">{t({ uk: 'Для кого Murly', ru: 'Для кого Murly', en: 'Who Murly is for' })}</h2>
+          <div className="hp-roles">
+            {ROLES.map((r) => (
+              <Link key={r.id} id={r.id} href={r.link.href} className={`hp-role ${r.mod}`}>
+                <Kit id={r.kit} className="hp-role__kit" />
+                <h3>{t(r.who)}</h3>
+                <p>{t(r.line)}</p>
+                <span className="hp-more">{t(r.link.label)}<Icon id="e-arrow" /></span>
+              </Link>
+            ))}
+          </div>
+          <div id="code" className="hp-code"><JoinCode /></div>
+        </div>
+      </section>
+
+      {/* 3. Що всередині */}
+      <section className="hp-sec hp-sec--soft" id="features">
+        <div className="mu-container">
+          <h2 className="hp-h2">{t({ uk: 'Що всередині', ru: 'Что внутри', en: 'What’s inside' })}</h2>
+          <div className="hp-tiles">
+            {INSIDE.map((f) => (
+              <Link key={f.href} href={f.href} className="hp-tile">
+                <span className="hp-tile__ic"><Icon id={f.icon} /></span>
+                <h3>{t(f.title)}</h3>
+                <p>{t(f.line)}</p>
+              </Link>
+            ))}
+          </div>
+          <p className="hp-center"><Link href="/learn" className="mu-textlink">{t({ uk: 'Усі матеріали: граматика, книжки, пісні, словник', ru: 'Все материалы: грамматика, книжки, песни, словарь', en: 'All materials: grammar, books, songs, words' })}</Link></p>
+        </div>
+      </section>
+
+      {/* 4. Як це працює */}
+      <section className="hp-sec" id="how">
+        <div className="mu-container">
+          <h2 className="hp-h2">{t({ uk: 'Як це працює', ru: 'Как это работает', en: 'How it works' })}</h2>
+          <ol className="hp-how">
+            {HOW.map((s, i) => (
+              <li key={s.img} className="hp-how__step">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.img} alt="" loading="lazy" />
+                <span className="hp-how__n">{i + 1}</span>
+                <h3>{t(s.title)}</h3>
+                <p>{t(s.text)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5. Цифри */}
+      <section className="hp-sec hp-sec--tight">
+        <div className="mu-container">
+          <ul className="hp-nums">
+            {NUMS.map((x) => <li key={x.n}><b>{x.n}</b><span>{t(x.label)}</span></li>)}
+          </ul>
+        </div>
+      </section>
+
+      {/* 6. Один фінальний заклик */}
+      <section className="hp-sec">
+        <div className="mu-container">
+          <div className="hp-final">
+            <Kit id="st-cat-heart" className="hp-final__cat" />
+            <h2 className="hp-h2">{t({ uk: 'Спробуй перший урок сьогодні', ru: 'Попробуй первый урок сегодня', en: 'Try your first lesson today' })}</h2>
+            <p>{t({ uk: 'Реєстрація за хвилину. Зараз усе безкоштовно.', ru: 'Регистрация за минуту. Сейчас всё бесплатно.', en: 'Sign up in a minute. Everything is free right now.' })}</p>
+            <Link href="/sign-up" className="mu-btn mu-btn--ink mu-btn--lg">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* навчання по сайту лише за посиланням у футері, без вікна на першому екрані */}
+      <Tour id="site" steps={SITE_TOUR} auto={false} />
+      <SiteFooter note={false} />
     </>
   );
 }
