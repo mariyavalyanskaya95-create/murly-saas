@@ -7,7 +7,7 @@ import { LessonForm, StudentForm } from '@/components/teacher/forms';
 import { balanceOf, balanceText, fmtMoney, localeOf, plural, sameDay, useTeacher , isBilled, isDemo } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
 import Onboarding from '@/components/teacher/Onboarding';
-import MurlyLoader from '@/components/MurlyLoader';
+import TSkeleton from '@/components/teacher/Skeleton';
 import { birthdayInfo } from '@/components/teacher/StudentDossier';
 
 export default function TeacherToday() {
@@ -16,7 +16,7 @@ export default function TeacherToday() {
   const [open, setOpen] = useState<'student' | 'lesson' | null>(null);
   // з листа «Додайте першого учня» (?start=student) одразу відкриваємо форму
   useEffect(() => { try { if (new URLSearchParams(window.location.search).get('start') === 'student') setOpen('student'); } catch { /* */ } }, []);
-  if (!ready) return <MurlyLoader />;
+  if (!ready) return <TSkeleton cards={3} />;
   const demo = data.students.find((s) => isDemo(s));
   const realCount = data.students.length - (demo ? 1 : 0);
 

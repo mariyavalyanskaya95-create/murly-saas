@@ -1,5 +1,5 @@
-import MurlyLoader from '@/components/MurlyLoader';
+import TSkeleton from '@/components/teacher/Skeleton';
 
 export default function Loading() {
-  return <MurlyLoader />;
+  return <TSkeleton cards={3} />;
 }
