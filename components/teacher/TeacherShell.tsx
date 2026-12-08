@@ -13,16 +13,16 @@ import { FeedbackButton, TrialPill } from './Growth';
 import Tour from '../Tour';
 import { TEACHER_TOUR } from '@/lib/tours';
 
-// Головне меню: 4 пункти + «Ще». Решту ховаємо в «Ще», щоб око бачило головне.
+// Головне меню: 5 пунктів + «Ще» (розклад відкривають щодня, тому він на виду). Решту ховаємо в «Ще», щоб око бачило головне.
 type NavItem = { href: string; icon: string; label: T; short?: T; priv?: boolean };
 const NAV: NavItem[] = [
   { href: '/teacher', icon: 'e-cal', label: { uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' }, priv: true },
+  { href: '/teacher/schedule', icon: 'd-clock', label: { uk: 'Розклад', ru: 'Расписание', en: 'Schedule' }, priv: true },
   { href: '/teacher/students', icon: 'd-kid', label: { uk: 'Учні', ru: 'Ученики', en: 'Students' } },
   { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Домашка', ru: 'Домашка', en: 'Homework' } },
   { href: '/teacher/lessons', icon: 'e-book', label: { uk: 'Бібліотека', ru: 'Библиотека', en: 'Library' } },
 ];
 const MORE: NavItem[] = [
-  { href: '/teacher/schedule', icon: 'd-clock', label: { uk: 'Розклад', ru: 'Расписание', en: 'Schedule' }, priv: true },
   { href: '/teacher/chats', icon: 'd-chat', label: { uk: 'Чати', ru: 'Чаты', en: 'Chats' } },
   { href: '/teacher/requests', icon: 'd-send', label: { uk: 'Заявки', ru: 'Заявки', en: 'Requests' }, priv: true },
   { href: '/teacher/payments', icon: 'd-money', label: { uk: 'Оплати', ru: 'Оплаты', en: 'Payments' }, priv: true },
