@@ -28,21 +28,23 @@ export default function BooksPage() {
       <section className="mu-page-hero" style={{ paddingBottom: 12 }}>
         <div className="mu-container">
           <Kit id="il-cat-read" className="kit-hero" />
-          <h1>{t({ uk: 'Казки', ru: 'Сказки', en: 'Fairy tales' })} <em>{t({ uk: 'англійською.', ru: 'на английском.', en: 'in English.' })}</em></h1>
+          <h1>{t({ uk: 'Казки та історії', ru: 'Сказки и истории', en: 'Stories' })} <em>{t({ uk: 'англійською.', ru: 'на английском.', en: 'in English.' })}</em></h1>
           <p className="bk-lead">{t({ uk: 'Натисни на будь-яке слово: побачиш переклад і почуєш вимову.', ru: 'Нажми на любое слово: увидишь перевод и услышишь произношение.', en: 'Tap any word to see the translation and hear it.' })}</p>
         </div>
       </section>
       {[
-        { key: 'a', title: t({ uk: 'Для початківців · A1-A2', ru: 'Для начинающих · A1-A2', en: 'Beginners · A1-A2' }), list: BOOKS.filter((b) => !b.level.startsWith('B')) },
-        { key: 'b', title: t({ uk: 'Для впевнених · B1-B2', ru: 'Для уверенных · B1-B2', en: 'Confident readers · B1-B2' }), list: BOOKS.filter((b) => b.level.startsWith('B')) },
+        { key: 'c', title: t({ uk: 'Кіт Біскіт · смішні історії A1-A2', ru: 'Кот Бискит · смешные истории A1-A2', en: 'Biscuit the cat · funny stories A1-A2' }), lead: t({ uk: 'Рудий кіт Біскіт любить поїсти і щоразу щось утне, поки хазяйки немає вдома. Читайте по черзі: частина 1, 2, 3...', ru: 'Рыжий кот Бискит любит поесть и каждый раз что-то вытворяет, пока хозяйки нет дома. Читайте по порядку: часть 1, 2, 3...', en: 'Biscuit is a big orange cat who loves food and gets into trouble whenever his owner is out. Read them in order: part 1, 2, 3...' }), list: BOOKS.filter((b) => b.id.startsWith('biscuit-')) },
+        { key: 'a', title: t({ uk: 'Казки для початківців · A1-A2', ru: 'Сказки для начинающих · A1-A2', en: 'Fairy tales for beginners · A1-A2' }), lead: '', list: BOOKS.filter((b) => !b.level.startsWith('B') && !b.id.startsWith('biscuit-')) },
+        { key: 'b', title: t({ uk: 'Казки для впевнених · B1-B2', ru: 'Сказки для уверенных · B1-B2', en: 'Fairy tales for confident readers · B1-B2' }), lead: '', list: BOOKS.filter((b) => b.level.startsWith('B')) },
       ].map((g) => (
         <section key={g.key} className="mu-section" style={{ paddingTop: 8 }}>
           <div className="mu-container">
             <h2 className="bk-group">{g.title}</h2>
+            {g.lead && <p className="bk-lead" style={{ marginTop: -4, textAlign: 'left', marginLeft: 0 }}>{g.lead}</p>}
             <div className="bk-grid">
               {g.list.map((b) => (
                 <Link key={b.id} href={`/books/${b.id}`} className="bk-card" style={{ ['--bk' as string]: b.color }}>
-                  <span className="bk-card__cover"><Kit id={b.kit} className="bk-card__kit" /></span>
+                  <span className={`bk-card__cover${b.img ? ' bk-card__cover--img' : ''}`}>{b.img ? <img src={b.img} alt="" className="bk-card__img" loading="lazy" width={960} height={640} /> : <Kit id={b.kit} className="bk-card__kit" />}</span>
                   <span className="bk-card__body">
                     <b>{b.title}</b>
                     <small>{t(b.titleT)}</small>
