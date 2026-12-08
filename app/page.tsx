@@ -15,9 +15,9 @@ export function generateMetadata(): Metadata {
   const t = tr();
   const title = t({ uk: 'Murly (Мурлі): англійська онлайн для дітей і дорослих', ru: 'Murly (Мурли): английский онлайн для детей и взрослых', en: 'Murly: online English for kids, teens and adults' });
   const description = t({
-    uk: 'Мурлі (Murly), платформа англійської: готові уроки, домашка-гра, граматика, пробні НМТ і кабінет вчителя з розкладом. Зараз усе безкоштовно.',
-    ru: 'Мурли (Murly), платформа английского: готовые уроки, домашка-игра, грамматика, пробные НМТ и кабинет учителя с расписанием. Сейчас всё бесплатно.',
-    en: 'An English platform: ready lessons, homework as a game, grammar, NMT mock tests and a teacher dashboard with a schedule. Everything is free right now.',
+    uk: 'Мурлі (Murly), платформа англійської: готові уроки, домашка-гра, граматика, пробні НМТ і кабінет вчителя з розкладом.',
+    ru: 'Мурли (Murly), платформа английского: готовые уроки, домашка-игра, грамматика, пробные НМТ и кабинет учителя с расписанием.',
+    en: 'An English platform: ready lessons, homework as a game, grammar, NMT mock tests and a teacher dashboard with a schedule.',
   });
   return {
     title, description,
@@ -84,7 +84,7 @@ export default function HomePage() {
               <em>{t({ uk: 'хочеться', ru: 'хочется', en: 'actually want' })}</em>
               {t({ uk: ' вчити', ru: ' учить', en: ' to learn' })}
             </h1>
-            <p className="hp-hero__lead">{t({ uk: 'Обери готовий урок, проведи його і задай домашку-гру в один клік. Зараз усе безкоштовно.', ru: 'Выбери готовый урок, проведи его и задай домашку-игру в один клик. Сейчас всё бесплатно.', en: 'Pick a ready lesson, teach it and set game homework in one click. Everything is free right now.' })}</p>
+            <p className="hp-hero__lead">{t({ uk: 'Обери готовий урок, проведи його і задай домашку-гру в один клік.', ru: 'Выбери готовый урок, проведи его и задай домашку-игру в один клик.', en: 'Pick a ready lesson, teach it and set game homework in one click.' })}</p>
             <div className="hp-hero__cta">
               <Link href="/sign-up" className="mu-btn mu-btn--ink mu-btn--lg">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
               <Link href="/#code" className="mu-textlink">{t({ uk: 'Я учень, маю код', ru: 'Я ученик, есть код', en: 'I’m a student with a code' })}</Link>
@@ -168,8 +168,8 @@ export default function HomePage() {
           <div className="hp-final">
             <Kit id="st-cat-heart" className="hp-final__cat" />
             <h2 className="hp-h2">{t({ uk: 'Спробуй перший урок сьогодні', ru: 'Попробуй первый урок сегодня', en: 'Try your first lesson today' })}</h2>
-            <p>{t({ uk: 'Реєстрація за хвилину. Зараз усе безкоштовно.', ru: 'Регистрация за минуту. Сейчас всё бесплатно.', en: 'Sign up in a minute. Everything is free right now.' })}</p>
-            <Link href="/sign-up" className="mu-btn mu-btn--ink mu-btn--lg">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
+            <p>{t({ uk: 'Реєстрація займає хвилину.', ru: 'Регистрация занимает минуту.', en: 'Signing up takes a minute.' })}</p>
+            <Link href="/sign-up" className="mu-btn mu-btn--ink mu-btn--lg">{t({ uk: 'Почати', ru: 'Начать', en: 'Get started' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
           </div>
         </div>
       </section>
