@@ -3831,7 +3831,7 @@ details.bb-tip > p:last-child{margin-bottom:22px}
 .mu-cookie__ic { width: 34px; height: 34px; flex: none; }
 .mu-cookie span { white-space: nowrap; }
 .mu-cookie button { font: inherit; font-weight: 700; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
-.mu-cookie__no { background: transparent; color: #FFFFFF; border: 1.5px solid rgba(255,255,255,.6); }
+.mu-cookie__no { background: transparent; color: rgba(255,255,255,.7); border: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600 !important; padding: 7px 6px !important; }
 .mu-cookie__yes { background: var(--mu-lime); color: var(--mu-lime-ink); border: 1.5px solid var(--mu-lime); }
 .mu-cookie button:focus-visible { outline: 2px solid var(--mu-lime); outline-offset: 2px; }
 @keyframes mu-cookie-in { from { transform: translate(-50%, 30px); opacity: 0; } }
