@@ -6187,3 +6187,8 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 /* розклад компактний: година 36px, блок уроку вміщує ім'я і час */
 .wg-l { padding: 2px 6px; overflow: hidden; }
 .wg-l span { line-height: 1.1; }
+/* розклад: доба 0-24 у вікні на ~14 годин, дні тижня лишаються вгорі при прокрутці */
+.wg .wg-scroll { max-height: calc(14 * 36px + 64px); overflow: auto; overscroll-behavior: contain; }
+.wg .wg-head, .wg .wg-corner { position: sticky; top: 0; z-index: 4; }
+.wg-hours { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+@media (max-width: 720px) { .wg .wg-scroll { max-height: 70vh; } }
