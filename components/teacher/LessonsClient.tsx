@@ -1,4 +1,5 @@
 'use client';
+import TSkeleton from '@/components/teacher/Skeleton';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
@@ -45,7 +46,7 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
     && (!onlyFav || favs.includes(p.id))
     && (!q.trim() || `${p.title} ${p.topic ?? ''} ${p.about ?? ''}`.toLowerCase().includes(q.trim().toLowerCase())));
   const lib = useMemo(() => filter(LIBRARY), [age, level, q, focus, LIBRARY, onlyFav, favs]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!ready) return null;
+  if (!ready) return <TSkeleton cards={3} />;
   const mine = filter(data.plans.map(toCard));
   const showMocks = mockFits({ focus, age, level, q });
 

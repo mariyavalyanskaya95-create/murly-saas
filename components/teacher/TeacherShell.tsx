@@ -13,17 +13,21 @@ import { FeedbackButton, TrialPill } from './Growth';
 import Tour from '../Tour';
 import { TEACHER_TOUR } from '@/lib/tours';
 
-// порядок = що найчастіше потрібно: на телефоні перші пункти видно в нижній панелі без прокрутки
-const NAV: { href: string; icon: string; label: T; short?: T; priv?: boolean }[] = [
+// Головне меню: 4 пункти + «Ще». Решту ховаємо в «Ще», щоб око бачило головне.
+type NavItem = { href: string; icon: string; label: T; short?: T; priv?: boolean };
+const NAV: NavItem[] = [
   { href: '/teacher', icon: 'e-cal', label: { uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' }, priv: true },
-  { href: '/teacher/schedule', icon: 'd-clock', label: { uk: 'Розклад', ru: 'Расписание', en: 'Schedule' }, priv: true },
   { href: '/teacher/students', icon: 'd-kid', label: { uk: 'Учні', ru: 'Ученики', en: 'Students' } },
-  { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Перевірити домашку', ru: 'Проверить домашку', en: 'Check homework' }, short: { uk: 'Перевірка', ru: 'Проверка', en: 'Review' } },
-  { href: '/teacher/chats', icon: 'd-chat', label: { uk: 'Чати', ru: 'Чаты', en: 'Chats' } },
+  { href: '/teacher/review', icon: 'e-pencil', label: { uk: 'Домашка', ru: 'Домашка', en: 'Homework' } },
   { href: '/teacher/lessons', icon: 'e-book', label: { uk: 'Бібліотека', ru: 'Библиотека', en: 'Library' } },
+];
+const MORE: NavItem[] = [
+  { href: '/teacher/schedule', icon: 'd-clock', label: { uk: 'Розклад', ru: 'Расписание', en: 'Schedule' }, priv: true },
+  { href: '/teacher/chats', icon: 'd-chat', label: { uk: 'Чати', ru: 'Чаты', en: 'Chats' } },
   { href: '/teacher/requests', icon: 'd-send', label: { uk: 'Заявки', ru: 'Заявки', en: 'Requests' }, priv: true },
   { href: '/teacher/payments', icon: 'd-money', label: { uk: 'Оплати', ru: 'Оплаты', en: 'Payments' }, priv: true },
-  { href: '/teacher/settings', icon: 'd-log', label: { uk: 'Налаштування', ru: 'Настройки', en: 'Settings' }, short: { uk: 'Ще', ru: 'Ещё', en: 'More' }, priv: true },
+  { href: '/teacher/settings', icon: 'd-log', label: { uk: 'Налаштування', ru: 'Настройки', en: 'Settings' }, priv: true },
+  { href: '/teacher/guide', icon: 'd-bulb', label: { uk: 'Допомога', ru: 'Помощь', en: 'Help' } },
 ];
 
 export default function TeacherShell(props: { userId: string; name: string; children: React.ReactNode }) {
@@ -35,8 +39,11 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
   const path = usePathname();
   const router = useRouter();
   const lesson = useLessonMode();
+  const inMore = MORE.some((n) => path.startsWith(n.href));
+  const [more, setMore] = useState(false);
+  useEffect(() => { setMore(false); }, [path]);
   const active = (href: string) => (href === '/teacher' ? path === href : path.startsWith(href) || (href === '/teacher/students' && path.startsWith('/teacher/groups')));
-  const privPage = NAV.some((n) => n.priv && (n.href === '/teacher' ? path === '/teacher' : path.startsWith(n.href)));
+  const privPage = [...NAV, ...MORE].some((n) => n.priv && (n.href === '/teacher' ? path === '/teacher' : path.startsWith(n.href)));
   // у режимі уроку зі сторінок з розкладом і грошима переходимо до учнів
   useEffect(() => { if (lesson.ready && lesson.on && privPage) router.replace('/teacher/students'); }, [lesson.ready, lesson.on, privPage, router]);
 
@@ -62,12 +69,21 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className={`t-side__link ${active(n.href) ? 'is-on' : ''} ${n.priv ? 't-private' : ''}`}
                 aria-current={active(n.href) ? 'page' : undefined}>
-                <Icon id={n.icon} /><span className="t-side__full">{t(n.label)}</span><span className="t-side__short">{t(n.short ?? n.label)}</span>{n.href === '/teacher/review' && <ReviewBadge />}{n.href === '/teacher/requests' && <RequestBadge />}{n.href === '/teacher/chats' && <ChatBadge />}
+                <Icon id={n.icon} /><span className="t-side__full">{t(n.label)}</span><span className="t-side__short">{t(n.short ?? n.label)}</span>{n.href === '/teacher/review' && <ReviewBadge />}
               </Link>
             ))}
-            <div className="t-side__sep" />
-            <Link href="/teacher/guide" className={`t-side__link t-side__extra ${active('/teacher/guide') ? 'is-on' : ''}`}><Icon id="d-bulb" />{t({ uk: 'Допомога', ru: 'Помощь', en: 'Help' })}</Link>
-            <FeedbackButton name={name} />
+            <button type="button" className={`t-side__link t-side__more ${inMore ? 'is-on' : ''}`} aria-expanded={more || inMore} onClick={() => setMore(!more)}>
+              <Icon id="d-spark" /><span>{t({ uk: 'Ще', ru: 'Ещё', en: 'More' })}</span>{!more && <><RequestBadge /><ChatBadge /></>}
+            </button>
+            <div className={`t-more ${more ? 'is-open' : ''} ${inMore ? 'is-in' : ''}`}>
+              {MORE.map((n) => (
+                <Link key={n.href} href={n.href} className={`t-side__link ${active(n.href) ? 'is-on' : ''} ${n.priv ? 't-private' : ''}`}
+                  aria-current={active(n.href) ? 'page' : undefined}>
+                  <Icon id={n.icon} /><span>{t(n.label)}</span>{n.href === '/teacher/requests' && <RequestBadge />}{n.href === '/teacher/chats' && <ChatBadge />}
+                </Link>
+              ))}
+              <FeedbackButton name={name} />
+            </div>
           </nav>
           <main className="t-main">
             <SyncBanner />
