@@ -12,7 +12,7 @@ const RELATED: Record<string, string[]> = {
   writing: ['nmt-phrases', 'grammar-a1b1', 'idioms-50'], 'kids-pack': ['grammar-easy', 'verbs-30', 'idioms-50'],
   'idioms-50': ['slang', 'phrasal-60', 'writing'], slang: ['idioms-50', 'phrasal-60', 'nmt-phrases'],
   'nmt-phrases': ['words-100', 'nmt-checklist', 'writing'], 'grammar-easy': ['tenses', 'grammar-a1b1', 'verbs-30'],
-  'speaking-club': ['first-lesson', 'kids-pack', 'idioms-50'], 'first-lesson': ['speaking-club', 'kids-pack', 'grammar-easy'],
+  'speaking-club': ['first-lesson', 'xmas-pack', 'kids-pack'], 'xmas-pack': ['speaking-club', 'kids-pack', 'first-lesson'], 'first-lesson': ['speaking-club', 'kids-pack', 'grammar-easy'],
 };
 const NMT = ['nmt-checklist', 'words-100', 'verbs-30', 'grammar-a1b1', 'tenses', 'phrasal-60', 'writing', 'nmt-phrases'];
 
