@@ -1,4 +1,5 @@
 'use client';
+import TSkeleton from '@/components/teacher/Skeleton';
 import { useEffect, useState } from 'react';
 import LessonRow from '@/components/teacher/LessonRow';
 import { LessonForm } from '@/components/teacher/forms';
@@ -29,7 +30,7 @@ export default function SchedulePage() {
   // пастельна тема розкладу, запам'ятовуємо на цьому пристрої
   const [theme, setTheme] = useState('lavender');
   useEffect(() => { try { const v = localStorage.getItem('murly:wg-theme'); if (v) setTheme(v); } catch { /* */ } }, []);
-  if (!ready) return null;
+  if (!ready) return <TSkeleton cards={2} />;
 
   const monday = startOfWeek(new Date()); monday.setDate(monday.getDate() + offset * 7);
   const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(monday); d.setDate(d.getDate() + i); return d; });
