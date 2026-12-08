@@ -6115,7 +6115,7 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .t-more .t-side__link { padding: 8px 12px; font-size: 15px; }
 .t-more .t-fb-btn { margin-top: 6px; }
 @media (max-width: 900px) {
-  .t-side { grid-auto-flow: row !important; grid-template-columns: repeat(5, 1fr) !important; grid-auto-columns: auto !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .t-side { grid-auto-flow: column !important; grid-template-columns: none !important; grid-auto-columns: 1fr !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
   .t-side__more { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 11px; text-align: center; justify-content: center; border: 0; border-radius: 12px; }
   .t-side__more .t-side__badge { position: absolute; top: 2px; right: 8px; min-width: 18px; height: 18px; font-size: 11px; padding: 0 5px; margin: 0; }
   .t-more, .t-more.is-in { display: none; }
@@ -6139,3 +6139,21 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .t-skel__line--s { width: 55%; }
 @keyframes t-skel { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .t-skel__line { animation: none; } }
+
+/* ---------- Кабінет учня v3: головні розділи + «Ще» ---------- */
+.s-navw { position: relative; }
+.s-nav__more { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-pill); font: inherit; font-weight: 700; font-size: 14px; background: #fff; color: var(--mu-ink); cursor: pointer; white-space: nowrap; }
+.s-nav__more .mu-ic { width: 18px; height: 18px; }
+.s-nav__more.is-on, .s-nav__more[aria-expanded="true"] { background: var(--mu-ink); color: #fff; }
+.s-more { position: absolute; z-index: 30; top: calc(100% + 6px); left: 28px; display: grid; gap: 4px; min-width: 220px; padding: 8px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(27, 33, 64, .18); }
+.s-more a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-weight: 600; color: var(--mu-ink); }
+.s-more a:hover, .s-more a.is-on { background: var(--mu-sky); }
+.s-more .mu-ic { width: 20px; height: 20px; }
+@media (max-width: 720px) { .s-more { left: 16px; right: 16px; } }
+/* головна на телефоні: плитки по дві */
+@media (max-width: 520px) {
+  .hp-tiles { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hp-tile { padding: 16px; }
+  .hp-tile h3 { font-size: 18px; }
+  .hp-tile p { font-size: 14px; }
+}
