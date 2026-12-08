@@ -1,4 +1,5 @@
 'use client';
+import TSkeleton from '@/components/teacher/Skeleton';
 import { useEffect, useState } from 'react';
 import { Settings, useTeacher } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
@@ -23,7 +24,7 @@ export default function SettingsPage() {
   useEffect(() => { if (ready) setF(data.settings); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   // Пояс учителя ще не обрано: беремо з браузера і зберігаємо одразу, щоб бот писав у твоєму часі
   useEffect(() => { if (ready && !data.settings.tz) saveSettings({ ...data.settings, tz: browserTz() }); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!ready) return null;
+  if (!ready) return <TSkeleton cards={2} />;
 
   const kind = KINDS.find((k) => k.id === f.linkKind)!;
   const validLink = !f.link || /^https?:\/\//.test(f.link);
