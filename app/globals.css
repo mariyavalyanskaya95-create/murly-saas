@@ -5950,4 +5950,26 @@ body:has(.ch-send) .xp-hud,body:has(.ch-send) .mu-buddy{display:none}
 .s-more,.s-more__body,.s-more__body>.t-card{grid-template-columns:minmax(0,1fr);min-width:0}
 .tz-select{max-width:100%;min-width:0;flex-wrap:wrap}
 .tz-select select{max-width:100%;min-width:0}
-.s-hw__todo{margin-left:10px;padding:3px 10px;border-radius:99px;background:var(--mu-ink);color:#fff;font-size:13px;font-weight:700;vertical-align:middle;white-space:nowrap}
+.s-hw__todo{margin-left:10px;padding:3px 10px;letter-spacing:0;word-spacing:.25em;border-radius:99px;background:var(--mu-ink);color:#fff;font-size:13px;font-weight:700;vertical-align:middle;white-space:nowrap}
+/* зимовий челендж /challenge */
+.wc{max-width:760px;margin:0 auto;display:grid;gap:18px}
+.wc-progress{display:grid;gap:10px;text-align:center}
+.wc-bar{height:14px;border-radius:99px;background:var(--mu-lav,#EEF0FA);border:2px solid var(--mu-ink);overflow:hidden}
+.wc-bar span{display:block;height:100%;background:#BDE5C4;transition:width .3s}
+.wc-coins{font-weight:700;color:#5A5FCF}
+.wc-win{font-weight:700;margin:0}
+.wc-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.wc-day{display:flex;gap:16px;align-items:flex-start}
+.wc-day.is-done{background:#EAF7EE}
+.wc-num{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--mu-ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;background:#FFE08A}
+.wc-day.is-done .wc-num{background:#BDE5C4}
+.wc-body{min-width:0;flex:1}
+.wc-body h3{margin:4px 0 4px;font-size:20px}
+.wc-body p{margin:0 0 10px}
+.wc-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (max-width:480px){.wc-day{gap:10px;padding:16px 14px}.wc-num{width:34px;height:34px;font-size:15px;border-width:2.5px}.wc-body h3{font-size:18px}.wc-acts{gap:8px}.wc-acts .g-chip{font-size:13px;padding-inline:12px}}
+
+/* обкладинки-картинки історій (кіт Біскіт) */
+.bk-card__cover--img{padding:0;overflow:hidden}
+.bk-card__img{width:100%;height:100%;object-fit:cover;display:block}
+.bk-img{width:100%;max-width:440px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
