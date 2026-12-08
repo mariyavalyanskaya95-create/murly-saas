@@ -8,7 +8,7 @@ import { useT } from '@/components/LangProvider';
 import SeriesTools from './SeriesTools';
 import StudentColor from './StudentColor';
 
-const ROW = 36; // висота години в пікселях: увесь день 8-22 влазить на екран
+const ROW = 36; // висота години в пікселях; у вікні видно ~14 годин, решта прокручується
 
 export default function WeekGrid({ days, theme = 'lavender' }: { days: Date[]; theme?: string }) {
   const t = useT();
@@ -25,10 +25,18 @@ export default function WeekGrid({ days, theme = 'lavender' }: { days: Date[]; t
   const lessons = data.lessons.filter((l) => { const d = new Date(l.start); return d >= days[0] && d < end; });
   const hours = lessons.map((l) => new Date(l.start).getHours());
   const ends = lessons.map((l) => { const d = new Date(l.start); return d.getHours() + Math.ceil((d.getMinutes() + l.duration) / 60); });
-  // завжди весь робочий день 8:00-22:00 (ранкові й вечірні уроки видно і можна перетягнути),
-  // а якщо є заняття раніше чи пізніше, сітка розширюється
-  const from = Math.max(0, Math.min(8, ...hours));
-  const to = Math.min(24, Math.max(22, ...ends));
+  // сітка на всю добу 0-24, у вікні видно ~14 годин, решта прокручується.
+  // Відкриваємо з 8:00 або з першого раннього заняття; про нічні й пізні заняття підказуємо кнопкою.
+  const from = 0;
+  const to = 24;
+  const scroller = useRef<HTMLDivElement>(null);
+  const firstH = hours.length ? Math.min(...hours) : 8;
+  const startH = Math.min(8, firstH);
+  const weekKey = days[0].toDateString();
+  useEffect(() => { const el = scroller.current; if (el) el.scrollTop = Math.max(0, (startH - 0.5) * ROW); }, [weekKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const late = lessons.filter((l) => { const d = new Date(l.start); return d.getHours() * 60 + d.getMinutes() + l.duration > 22 * 60; });
+  const early = lessons.filter((l) => new Date(l.start).getHours() < 7);
+  const goTo = (h: number) => { const el = scroller.current; if (el) el.scrollTo({ top: Math.max(0, (h - 0.5) * ROW), behavior: 'smooth' }); };
   const H = Array.from({ length: to - from }, (_, i) => from + i);
   const today = new Date();
   // групові заняття показуємо одним блоком: той самий groupId і час
@@ -115,7 +123,13 @@ export default function WeekGrid({ days, theme = 'lavender' }: { days: Date[]; t
 
   return (
     <div className={`wg wg--${theme}`}>
-      <div className="wg-scroll">
+      {(early.length > 0 || late.length > 0) && (
+        <div className="wg-hours">
+          {early.length > 0 && <button type="button" className="g-chip" onClick={() => goTo(Math.min(...early.map((l) => new Date(l.start).getHours())))}>↑ {t({ uk: 'Ранні заняття', ru: 'Ранние занятия', en: 'Early lessons' })} ({early.length})</button>}
+          {late.length > 0 && <button type="button" className="g-chip" onClick={() => goTo(Math.min(...late.map((l) => new Date(l.start).getHours())))}>↓ {t({ uk: 'Пізні заняття', ru: 'Поздние занятия', en: 'Late lessons' })} ({late.length})</button>}
+        </div>
+      )}
+      <div className="wg-scroll" ref={scroller}>
         <div className="wg-grid" style={{ gridTemplateColumns: `52px repeat(7, minmax(92px, 1fr))` }}>
           <div className="wg-corner" />
           {days.map((d) => (
