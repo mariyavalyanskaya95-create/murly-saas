@@ -95,7 +95,7 @@ function useStore(userId: string) {
         if (!res.ok) throw new Error(String(res.status));
         const json = await res.json();
         // новий вчитель (щойно створено демо): подія реєстрації для GA4 / GTM
-        if (json.newTeacher) { try { const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void }; w.gtag?.('event', 'sign_up', { method: 'teacher' }); (w.dataLayer = w.dataLayer || []).push({ event: 'teacher_sign_up' }); } catch { /* */ } }
+        if (json.newTeacher) { try { const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void }; (w.dataLayer = w.dataLayer || []).push({ event: 'teacher_sign_up' }); } catch { /* */ } }
         let remote: Data = { ...EMPTY, ...json };
         // Перший вхід після підключення бази: переносимо дані з браузера
         if (!remote.students.length && local?.students.length) {

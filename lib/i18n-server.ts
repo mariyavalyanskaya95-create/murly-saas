@@ -8,10 +8,8 @@ export function getLang(): Lang {
   if (isLang(q)) return q;
   const v = cookies().get(LANG_COOKIE)?.value;
   if (isLang(v)) return v;
-  // Мову ще не обирали: якщо телефон чи браузер російською, одразу показуємо російську
-  const al = (headers().get('accept-language') || '').toLowerCase();
-  const first = al.split(',')[0]?.trim() || '';
-  if (first.startsWith('ru')) return 'ru';
+  // Мову ще не обирали: сайт український, тож за замовчуванням українська.
+  // Російську чи англійську людина вмикає сама перемикачем (запам'ятовуємо в cookie).
   return DEFAULT_LANG;
 }
 // Зручно в серверних компонентах: const t = tr(); t({ uk, ru, en })
