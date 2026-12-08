@@ -149,6 +149,8 @@ export default function PlanPage({ id, libPlans }: { id: string; libPlans?: Reco
 
   useEffect(() => { if (own && !draft) { setDraft(own); if (!own.blocks.length) setMode('edit'); } }, [own, draft]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  // прийшли з «Задати учню»: одразу відкриваємо панель відправки (менше кліків до домашки)
+  useEffect(() => { try { if (new URLSearchParams(window.location.search).get('send') === '1') setSending(true); } catch { /* */ } }, []);
 
   useEffect(() => {
     if (!sel) return;
@@ -202,7 +204,7 @@ export default function PlanPage({ id, libPlans }: { id: string; libPlans?: Reco
         <div>
           <span className="le-head__meta">{plan.level} · {ageLabel(plan.age, t.lang)}{plan.topic ? ` · ${plan.topic}` : ''}{lib ? ` · ${t({ uk: 'Бібліотека Murly', ru: 'Библиотека Murly', en: 'Murly library' })}` : ''}</span>
           <h1>{plan.title || t({ uk: 'Без назви', ru: 'Без названия', en: 'Untitled' })}</h1>
-          {kitUrl(plan.id) && <a href={kitUrl(plan.id)!} target="_blank" rel="noreferrer" className="mu-btn mu-btn--lime" style={{ margin: '10px 0' }}>{t({ uk: 'Відкрити урок', ru: 'Открыть урок', en: 'Open lesson' })}</a>}
+          {kitUrl(plan.id) && <a href={kitUrl(plan.id)!} target="_blank" rel="noreferrer" className="mu-btn mu-btn--lime" style={{ margin: '12px 0 8px', display: 'flex', width: 'fit-content' }}>{t({ uk: 'Відкрити урок', ru: 'Открыть урок', en: 'Open lesson' })}</a>}
           <span className="le-head__meta">{plan.duration ? `${plan.duration} ${t({ uk: 'хв', ru: 'мин', en: 'min' })} · ` : ''}{plural(plan.blocks.length, t.lang, BLOCKS)} · {plural(points, t.lang, POINTS)} {t({ uk: 'у вправах', ru: 'в упражнениях', en: 'in exercises' })}</span>
         </div>
         <div className="t-head__actions">

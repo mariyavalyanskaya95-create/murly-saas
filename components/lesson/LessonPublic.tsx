@@ -50,7 +50,7 @@ export default function LessonPublic({ plan, isTeacher, signedIn }: { plan: Plan
             <button className="mu-btn mu-btn--ink" onClick={() => setSlides(true)}><Icon id="e-board" />{t({ uk: 'Презентація на урок', ru: 'Презентация на урок', en: 'Online presentation' })}</button>
             <button className="mu-btn" onClick={() => window.print()}><Icon id="e-book" />{t({ uk: 'Друк A4', ru: 'Печать A4', en: 'Print A4' })}</button>
             {isTeacher
-              ? <Link href={`/teacher/lessons/${plan.id}`} className="mu-btn mu-btn--lime">{t({ uk: 'Задати учню', ru: 'Задать ученику', en: 'Assign to a student' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
+              ? <Link href={`/teacher/lessons/${plan.id}?send=1`} className="mu-btn mu-btn--lime">{t({ uk: 'Задати учню', ru: 'Задать ученику', en: 'Assign to a student' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
               : <Link href="/sign-up?role=teacher" className="mu-btn mu-btn--lime">{t({ uk: 'Вести цей урок', ru: 'Вести этот урок', en: 'Teach this lesson' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>}
           </div>
         </div>
