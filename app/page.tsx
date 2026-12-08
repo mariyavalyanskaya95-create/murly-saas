@@ -93,7 +93,7 @@ export default function HomePage() {
           <div className="hp-hero__shot" aria-hidden="true">
             <Kit id="st-cat-blep" className="hp-hero__cat" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="hp-shot hp-shot--main" src="/teach/students.webp" alt="" width={1257} height={799} />
+            <img className="hp-shot hp-shot--main" src="/teach/students.webp" alt="" width={1257} height={799} fetchPriority="high" decoding="async" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hp-shot hp-shot--side" src="/teach/homework.webp" alt="" width={1100} height={840} loading="lazy" />
           </div>
