@@ -6184,3 +6184,6 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .s-world { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
 .s-world > * { margin: 0 !important; height: 100%; }
 @media (max-width: 720px) { .s-world { grid-template-columns: 1fr; } .s-zone { margin-top: 32px; } }
+/* розклад компактний: година 36px, блок уроку вміщує ім'я і час */
+.wg-l { padding: 2px 6px; overflow: hidden; }
+.wg-l span { line-height: 1.1; }
