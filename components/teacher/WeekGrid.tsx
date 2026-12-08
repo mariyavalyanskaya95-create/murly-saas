@@ -8,7 +8,7 @@ import { useT } from '@/components/LangProvider';
 import SeriesTools from './SeriesTools';
 import StudentColor from './StudentColor';
 
-const ROW = 40; // висота години в пікселях (компактно, щоб тиждень влазив на екран)
+const ROW = 36; // висота години в пікселях: увесь день 8-22 влазить на екран
 
 export default function WeekGrid({ days, theme = 'lavender' }: { days: Date[]; theme?: string }) {
   const t = useT();
@@ -25,10 +25,10 @@ export default function WeekGrid({ days, theme = 'lavender' }: { days: Date[]; t
   const lessons = data.lessons.filter((l) => { const d = new Date(l.start); return d >= days[0] && d < end; });
   const hours = lessons.map((l) => new Date(l.start).getHours());
   const ends = lessons.map((l) => { const d = new Date(l.start); return d.getHours() + Math.ceil((d.getMinutes() + l.duration) / 60); });
-  // показуємо лише години з заняттями (+1 година запасу з кожного боку для перетягування), а не весь день
-  let from = hours.length ? Math.max(0, Math.min(...hours) - 1) : 14;
-  let to = ends.length ? Math.min(24, Math.max(...ends) + 1) : 20;
-  if (to - from < 6) { to = Math.min(24, from + 6); from = Math.max(0, to - 6); }
+  // завжди весь робочий день 8:00-22:00 (ранкові й вечірні уроки видно і можна перетягнути),
+  // а якщо є заняття раніше чи пізніше, сітка розширюється
+  const from = Math.max(0, Math.min(8, ...hours));
+  const to = Math.min(24, Math.max(22, ...ends));
   const H = Array.from({ length: to - from }, (_, i) => from + i);
   const today = new Date();
   // групові заняття показуємо одним блоком: той самий groupId і час
