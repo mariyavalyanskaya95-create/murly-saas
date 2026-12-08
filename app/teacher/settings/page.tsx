@@ -2,7 +2,7 @@
 import TSkeleton from '@/components/teacher/Skeleton';
 import { useEffect, useState } from 'react';
 import { Settings, useTeacher } from '@/lib/teacher-store';
-import { useT } from '@/components/LangProvider';
+import { LangSwitch, useT } from '@/components/LangProvider';
 import ProfileCard from '@/components/ProfileCard';
 import AppInstall from '@/components/AppInstall';
 import { InviteCard } from '@/components/teacher/Growth';
@@ -32,6 +32,11 @@ export default function SettingsPage() {
   return (
     <div className="t-page">
       <div className="t-head"><div><p className="t-eyebrow">{t({ uk: 'Налаштування', ru: 'Настройки', en: 'Settings' })}</p><h1>{t({ uk: 'Твій кабінет', ru: 'Твой кабинет', en: 'Your dashboard' })}</h1></div></div>
+      <section className="t-card">
+        <h2>{t({ uk: 'Мова сайту', ru: 'Язык сайта', en: 'Site language' })}</h2>
+        <p className="t-muted">{t({ uk: 'За замовчуванням українська. Обери зручну мову, і ми її запам’ятаємо.', ru: 'По умолчанию украинский. Выбери удобный язык, и мы его запомним.', en: 'Ukrainian by default. Pick the language you like and we’ll remember it.' })}</p>
+        <LangSwitch />
+      </section>
       <ProfileCard />
       <TelegramCard />
       <AppInstall who="teacher" />
