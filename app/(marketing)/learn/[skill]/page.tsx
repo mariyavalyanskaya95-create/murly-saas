@@ -22,7 +22,7 @@ export function generateMetadata({ params, searchParams }: { params: { skill: st
     const L = lv.trim();
     const n = catalog(t.lang).filter((x) => x.skill === 'listening' && (x.level === L || x.level === 'all')).length;
     return {
-      title: t({ uk: `Listening ${L} онлайн: ${n} аудіо з завданнями і відповідями, безкоштовно | Murly`, ru: `Listening ${L} онлайн: ${n} аудио с заданиями и ответами, бесплатно | Murly`, en: `Listening ${L} practice online: ${n} free audio tasks with answers | Murly` }),
+      title: t({ uk: `Listening ${L}: ${n} аудіо онлайн з завданнями, безкоштовно`, ru: `Listening ${L}: ${n} аудио онлайн с заданиями, бесплатно`, en: `Listening ${L} practice: ${n} free audio tasks online` }),
       description: t({ uk: `Аудіювання англійською рівня ${L}: діалоги й оголошення з озвучкою, скрипт, завдання з автоперевіркою і перекладом. Слухайте онлайн без реєстрації.`, ru: `Аудирование на английском уровня ${L}: диалоги и объявления с озвучкой, скрипт, задания с автопроверкой и переводом. Слушайте онлайн без регистрации.`, en: `English listening practice at ${L}: dialogues and announcements with audio, scripts and auto-checked tasks. Listen online, no sign-up.` }),
       alternates: alt(`/learn/listening?level=${L}`),
     };
