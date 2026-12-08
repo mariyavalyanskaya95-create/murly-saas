@@ -1,4 +1,5 @@
 'use client';
+import TSkeleton from '@/components/teacher/Skeleton';
 import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '@/components/Icon';
@@ -13,7 +14,7 @@ export default function GroupsPage() {
   const t = useT();
   const { data, ready } = useTeacher();
   const [adding, setAdding] = useState(false);
-  if (!ready) return null;
+  if (!ready) return <TSkeleton cards={2} />;
   const groups = data.groups ?? [];
   return (
     <div className="t-page">
