@@ -6173,3 +6173,14 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 @media (max-width: 520px) { .t-seg { width: 100%; } .t-seg__btn { flex: 1; justify-content: center; padding: 10px 8px; font-size: 14px; } }
 /* заголовки сторінок кабінету спокійніші */
 .t-head h1 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
+
+/* ---------- Кабінет учня: три зони «Зараз · Слова · Мій світ» ---------- */
+.s-zone { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 40px 0 4px; }
+.t-head + .s-zone { margin-top: 8px; }
+.s-zone__ic { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--mu-sky); }
+.s-zone__ic .mu-ic, .s-zone__ic svg { width: 22px; height: 22px; }
+.s-zone b { font-family: var(--f-head); font-weight: 700; font-size: 22px; line-height: 1.2; }
+.s-zone small { color: var(--mu-ink-muted); font-size: 15px; }
+.s-world { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+.s-world > * { margin: 0 !important; height: 100%; }
+@media (max-width: 720px) { .s-world { grid-template-columns: 1fr; } .s-zone { margin-top: 32px; } }
