@@ -1,4 +1,5 @@
 'use client';
+import TSkeleton from '@/components/teacher/Skeleton';
 import { useState } from 'react';
 import { HomeworkItem } from '@/components/teacher/StudentCard';
 import { useTeacher } from '@/lib/teacher-store';
@@ -11,7 +12,7 @@ export default function ReviewPage() {
   const t = useT();
   const { data, ready } = useTeacher();
   const [view, setView] = useState<View>('done');
-  if (!ready) return null;
+  if (!ready) return <TSkeleton cards={2} />;
 
   const now = Date.now();
   const byTime = (a: { doneAt?: string; createdAt: string }, b: { doneAt?: string; createdAt: string }) => (b.doneAt || b.createdAt).localeCompare(a.doneAt || a.createdAt);
