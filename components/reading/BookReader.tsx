@@ -92,7 +92,7 @@ export default function BookReader({ b }: { b: Book }) {
 
       {!end ? (
         <div className={`bk-page ${b.level.startsWith('B') ? 'bk-page--long' : ''}`} style={{ ['--bk' as string]: b.color }}>
-          <div className="bk-pic" aria-hidden="true"><Kit id={b.kit} className="bk-kit" /><span>{page + 1} / {total}</span></div>
+          <div className="bk-pic" aria-hidden="true">{b.img ? <img src={b.img} alt="" className="bk-img" width={960} height={640} /> : <Kit id={b.kit} className="bk-kit" />}<span>{page + 1} / {total}</span></div>
           <p className="bk-text">
             {tokens.map((x, i) => x.w
               ? <span key={i} className="bk-nw">{x.head}<button type="button" className={`bk-w ${b.words.includes(key(x.s)) ? 'is-key' : ''} ${saved.includes(key(x.s)) ? 'is-saved' : ''}`} onClick={(e) => open(x.s, x.at, e.currentTarget)}>{x.s}</button>{x.tail}</span>
@@ -117,7 +117,7 @@ export default function BookReader({ b }: { b: Book }) {
         </div>
       ) : (
         <div className="bk-page bk-end" style={{ ['--bk' as string]: b.color }}>
-          <h2>{t({ uk: 'Питання до казки', ru: 'Вопросы к сказке', en: 'Story questions' })}</h2>
+          <h2>{t({ uk: 'Питання до історії', ru: 'Вопросы к истории', en: 'Story questions' })}</h2>
           {b.questions.map((q, i) => (
             <div key={i} className="bk-q">
               <p>{i + 1}. {q.q}</p>
@@ -136,7 +136,7 @@ export default function BookReader({ b }: { b: Book }) {
       </div>
 
       <details className="bk-gloss">
-        <summary>{t({ uk: 'Головні слова казки', ru: 'Главные слова сказки', en: 'Key words' })}</summary>
+        <summary>{t({ uk: 'Головні слова', ru: 'Главные слова', en: 'Key words' })}</summary>
         <ul>{b.words.map((w) => <li key={w}><button type="button" className="bk-w is-key" onClick={() => say(w)}>{w}</button> {tr(w)}</li>)}</ul>
       </details>
     </div>
