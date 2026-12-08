@@ -9,7 +9,8 @@ export default function RelatedPosts({ slugs }: { slugs: string[] }) {
   const t = tr();
   const l = t.lang === 'ru' ? 'ru' : 'uk';
   const posts = slugs.map(getPost).filter((p): p is NonNullable<ReturnType<typeof getPost>> => !!p);
-  if (!posts.length) return null;
+  // статті блогу є лише українською й російською: англомовним не показуємо чужу мову
+  if (!posts.length || t.lang === 'en') return null;
   return (
     <section className="mu-section">
       <div className="mu-container">
