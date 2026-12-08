@@ -6157,3 +6157,6 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
   .hp-tile h3 { font-size: 18px; }
   .hp-tile p { font-size: 14px; }
 }
+/* наліпки: ряд кімнат гортається, а не розтягує сторінку на телефоні */
+.sr-rooms { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+.sr-rooms::-webkit-scrollbar { display: none; }
