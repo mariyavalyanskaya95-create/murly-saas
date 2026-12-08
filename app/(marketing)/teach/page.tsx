@@ -7,15 +7,15 @@ import { LangSwitch } from '@/components/LangProvider';
 import { tr } from '@/lib/i18n-server';
 import type { T } from '@/lib/i18n';
 
-// Сторінка під рекламу для вчителів: без меню сайту, одна дія «Спробувати безкоштовно»
+// Сторінка під рекламу для вчителів: без меню сайту, одна дія «Створити кабінет»
 export function generateMetadata(): Metadata {
   const t = tr();
   return {
     title: t({ uk: 'Кабінет для вчителя англійської: готові уроки й домашка | Murly', ru: 'Кабинет для учителя английского: готовые уроки и домашка | Murly', en: 'A dashboard for English teachers: ready lessons and homework | Murly' }),
     description: t({
-      uk: '112 готових інтерактивних уроків, пульт учителя з відповідями, домашка з автоперевіркою, учні й розклад. Зараз усе безкоштовно.',
-      ru: '112 готовых интерактивных уроков, пульт учителя с ответами, домашка с автопроверкой, ученики и расписание. Сейчас всё бесплатно.',
-      en: '112 ready interactive lessons, a teacher panel with answers, auto-checked homework, students and schedule. Everything is free right now.',
+      uk: '140+ готових інтерактивних уроків, пульт учителя з відповідями, домашка з автоперевіркою, учні й розклад.',
+      ru: '140+ готовых интерактивных уроков, пульт учителя с ответами, домашка с автопроверкой, ученики и расписание.',
+      en: '140+ ready interactive lessons, a teacher panel with answers, auto-checked homework, students and schedule.',
     }),
     robots: { index: false, follow: true },
   };
@@ -84,7 +84,7 @@ export default function TeachLanding() {
   const t = tr();
   const cta = (cls = 'mu-btn--lime') => (
     <Link href={SIGNUP} className={`mu-btn ${cls} mu-btn--lg`}>
-      {t({ uk: 'Спробувати безкоштовно', ru: 'Попробовать бесплатно', en: 'Try it for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span>
+      {t({ uk: 'Створити кабінет', ru: 'Создать кабинет', en: 'Create your dashboard' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span>
     </Link>
   );
   return (
