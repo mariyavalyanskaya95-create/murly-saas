@@ -6022,7 +6022,8 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .mu-nav__links a { font-size: 16px; font-weight: 600; }
 
 /* сніг тільки на першому екрані головної, під текстом */
-.mu-decor--hero { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: 100vh; z-index: 0; }
+.mu-decor--hero { position: absolute; top: 0; left: 0; right: 0; bottom: auto; width: 100% !important; height: 100vh; z-index: 0; }
+.hp-hero { overflow-x: clip; }
 
 /* футер: 4 колонки */
 @media (min-width: 900px) {
@@ -6035,7 +6036,7 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 /* ---------- Головна v3 ---------- */
 .hp-hero { position: relative; z-index: 1; padding: 64px 0 var(--gap-sec); }
 .hp-hero__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
-.hp-hero__title { font-size: var(--h1); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 24px; max-width: 12ch; }
+.hp-hero__title { font-size: var(--h1); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 24px; max-width: 13ch; }
 .hp-hero__title em { color: var(--mu-violet); }
 .hp-hero__lead { font-size: 19px; line-height: 1.5; color: var(--mu-ink-soft); max-width: 30em; margin: 0 0 32px; }
 .hp-hero__cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
@@ -6103,3 +6104,38 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
   .hp-nums { padding: 24px 16px; }
   .hp-hero__cta .mu-btn { width: 100%; }
 }
+
+/* ---------- Кабінет вчителя v3: 4 пункти + «Ще», заготовки, кнопка в картці ---------- */
+.t-top__badge, .t-eyebrow { text-transform: none; letter-spacing: 0; }
+.t-side__more { width: 100%; font: inherit; font-weight: 600; background: none; cursor: pointer; text-align: left; }
+.t-side__more .t-side__badge { margin-left: 4px; }
+.t-side__more + .t-more { margin-top: -2px; }
+.t-more { display: none; }
+.t-more.is-open, .t-more.is-in { display: grid; gap: 4px; margin-left: 18px; padding-left: 10px; border-left: 2px solid var(--mu-paper-dark); }
+.t-more .t-side__link { padding: 8px 12px; font-size: 15px; }
+.t-more .t-fb-btn { margin-top: 6px; }
+@media (max-width: 900px) {
+  .t-side { grid-auto-flow: row !important; grid-template-columns: repeat(5, 1fr) !important; grid-auto-columns: auto !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .t-side__more { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 11px; text-align: center; justify-content: center; border: 0; border-radius: 12px; }
+  .t-side__more .t-side__badge { position: absolute; top: 2px; right: 8px; min-width: 18px; height: 18px; font-size: 11px; padding: 0 5px; margin: 0; }
+  .t-more, .t-more.is-in { display: none; }
+  .t-more.is-open { display: grid; position: fixed; right: 8px; left: auto; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; min-width: 230px; margin: 0; padding: 8px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(27, 33, 64, .2); }
+  .t-more.is-open .t-side__link { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 12px; font-size: 15px; text-align: left; white-space: nowrap; }
+  .t-more.is-open .t-side__link .t-side__badge { position: static; margin-left: auto; }
+}
+/* кнопка «Почати урок» усередині картки учня */
+.t-student-wrap { display: flex; flex-direction: column; gap: 0; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); background: #fff; box-shadow: var(--mu-shadow-stamp); overflow: hidden; transition: transform .15s; }
+.t-student-wrap:hover { transform: translateY(-3px); }
+.t-student-wrap > .t-student { border: 0; border-radius: 0; box-shadow: none; flex: 1; }
+.t-student-wrap > .t-student:hover { transform: none; }
+.t-student-wrap > .t-student__last { margin: 0 20px 12px; }
+.t-student-wrap > .t-student__acts { padding: 0 20px 20px; }
+/* заготовки, поки кабінет вантажиться */
+.t-skel { display: grid; gap: 16px; }
+.t-skel__card { display: grid; gap: 12px; padding: 20px; border-radius: var(--mu-radius-lg); background: #fff; border: 1.5px solid var(--mu-paper-dark); }
+.t-skel__line { height: 14px; width: 80%; border-radius: 8px; background: linear-gradient(90deg, #E4E7F4 0%, #F1F3FB 50%, #E4E7F4 100%); background-size: 200% 100%; animation: t-skel 1.3s ease-in-out infinite; }
+.t-skel__line--h { height: 34px; width: 46%; }
+.t-skel__line--m { height: 20px; width: 40%; }
+.t-skel__line--s { width: 55%; }
+@keyframes t-skel { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .t-skel__line { animation: none; } }

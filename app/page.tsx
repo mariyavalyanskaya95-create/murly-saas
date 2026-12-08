@@ -58,7 +58,7 @@ const INSIDE: { icon: string; href: string; title: T; line: T }[] = [
 
 const HOW: { img: string; title: T; text: T }[] = [
   { img: '/teach/students.webp', title: { uk: 'Створи кабінет', ru: 'Создай кабинет', en: 'Create a dashboard' }, text: { uk: 'Додай учнів і надішли кожному код.', ru: 'Добавь учеников и отправь каждому код.', en: 'Add students and send each one a code.' } },
-  { img: '/teach/lesson.webp', title: { uk: 'Проведи урок', ru: 'Проведи урок', en: 'Teach the lesson' }, text: { uk: 'Відкрий готовий урок і покажи екран учню.', ru: 'Открой готовый урок и покажи экран ученику.', en: 'Open a ready lesson and share your screen.' } },
+  { img: '/teach/vocab.webp', title: { uk: 'Проведи урок', ru: 'Проведи урок', en: 'Teach the lesson' }, text: { uk: 'Відкрий готовий урок і покажи екран учню.', ru: 'Открой готовый урок и покажи экран ученику.', en: 'Open a ready lesson and share your screen.' } },
   { img: '/teach/homework.webp', title: { uk: 'Задай домашку', ru: 'Задай домашку', en: 'Set homework' }, text: { uk: 'Учень грає, отримує монетки, ти бачиш результат.', ru: 'Ученик играет, получает монетки, ты видишь результат.', en: 'The student plays, earns coins, you see the result.' } },
 ];
 
