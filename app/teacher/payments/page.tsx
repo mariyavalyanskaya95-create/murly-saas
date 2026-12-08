@@ -1,4 +1,5 @@
 'use client';
+import TSkeleton from '@/components/teacher/Skeleton';
 import Link from 'next/link';
 import { useState } from 'react';
 import { balanceOf, balanceText, fmtDate, fmtMoney, localeOf, useTeacher } from '@/lib/teacher-store';
@@ -11,7 +12,7 @@ export default function PaymentsPage() {
   const [sid, setSid] = useState('');
   const [amount, setAmount] = useState('');
   const [saved, setSaved] = useState('');
-  if (!ready) return null;
+  if (!ready) return <TSkeleton cards={2} />;
   const save = (e: React.FormEvent) => {
     e.preventDefault();
     const st = data.students.find((x) => x.id === (sid || data.students[0]?.id));
