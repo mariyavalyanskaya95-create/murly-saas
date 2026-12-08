@@ -1,4 +1,5 @@
 'use client';
+import TSkeleton from '@/components/teacher/Skeleton';
 import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '@/components/Icon';
@@ -18,7 +19,7 @@ export default function StudentsPage() {
   const { data, ready } = useTeacher();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
-  if (!ready) return null;
+  if (!ready) return <TSkeleton cards={3} />;
 
   const list = data.students.filter((s) => s.name.toLowerCase().includes(q.trim().toLowerCase()));
   const nextLesson = (id: string) => data.lessons
