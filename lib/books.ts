@@ -514,6 +514,91 @@ export const BOOKS: Book[] = [
   ]
  },
  {
+  "id": "biscuit-7",
+  "img": "/books/biscuit-7.webp",
+  "title": "Biscuit 7: Emma the detective",
+  "titleT": {
+   "uk": "Біскіт, частина 7: Емма-детектив",
+   "ru": "Бискит, часть 7: Эмма-детектив",
+   "en": "Biscuit, part 7: Emma the detective"
+  },
+  "level": "A1-A2",
+  "age": "6-99",
+  "kit": "st-cat-coffee",
+  "color": "#C6E6D2",
+  "about": {
+   "uk": "Емма бачить фото в газеті й вирішує простежити за Біскітом. Хто ж він, той таємничий кіт із кафе?",
+   "ru": "Эмма видит фото в газете и решает проследить за Бискитом. Кто же он, тот таинственный кот из кафе?",
+   "en": "Emma sees the photo in the newspaper and decides to follow Biscuit. Who is the mystery cat from the cafe?"
+  },
+  "pages": [
+   "Emma read the newspaper again. A mystery cat? In a cafe? Her lazy cat? No, it wasn’t possible. But then she looked at Biscuit. There was a very small piece of fish on his whiskers. “Hmm,” said Emma. “I think I need to be a detective.”",
+   "The next morning Emma said very loudly, “Bye, Biscuit! I’m going to work now!” She closed the door. But she didn’t go to work. She put on her sunglasses, took the newspaper and hid behind a big tree in the street. Then she waited.",
+   "Five minutes later, an orange head came out of the kitchen window. Biscuit jumped onto the wall, onto the bin and onto the street. Emma followed him. When Biscuit stopped, Emma stopped. When he looked back, she hid behind her newspaper. A man with a dog looked at her. “Are you OK?” “Yes! I’m... a detective,” said Emma.",
+   "Biscuit walked into The Blue Boat. Mr Jones smiled. “Good morning, sir! Your usual table?” Biscuit sat on his chair. Mr Jones put a little blue napkin around his neck and gave him a plate of fish. All the customers waved. “Hi, Biscuit!”",
+   "Then Emma walked in. “Excuse me! That’s my cat!” Biscuit looked at her. Then he looked at the wall. Who is this woman? He never saw her before in his life. Everybody laughed. “So you are Emma!” said Mr Jones. “Your cat is famous. After his photo was in the newspaper, a lot of new customers came to my cafe.”",
+   "Then Mr Jones had an idea. “Biscuit can visit every Saturday. And you can come too. Fish and chips are free for you!” Emma agreed. Now every Saturday there is a sign on the door of The Blue Boat: “The manager is here today. Please don’t feed him. He is on a diet.” But Biscuit doesn’t read signs."
+  ],
+  "words": [
+   "detective",
+   "sunglasses",
+   "hid",
+   "waited",
+   "followed",
+   "usual",
+   "napkin",
+   "waved",
+   "famous",
+   "agreed",
+   "sign",
+   "feed"
+  ],
+  "questions": [
+   {
+    "q": "Why did Emma decide to be a detective?",
+    "options": [
+     "She wanted to know about the mystery cat.",
+     "She lost her job.",
+     "She found a detective book."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Where did Emma hide in the morning?",
+    "options": [
+     "under the bed",
+     "behind a big tree",
+     "in the cafe kitchen"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did Mr Jones put around Biscuit’s neck?",
+    "options": [
+     "a tie",
+     "a scarf",
+     "a little blue napkin"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "What does the sign on the cafe door say?",
+    "options": [
+     "No cats in the cafe.",
+     "Please don’t feed him.",
+     "Closed on Saturday."
+    ],
+    "answer": 1
+   }
+  ],
+  "talk": [
+   "Would you follow your pet? Why or why not?",
+   "Why did Biscuit look at the wall?",
+   "Is it a good idea to have a cat in a cafe?",
+   "What happens in part 8? Make up the story!"
+  ]
+ },
+ {
   "id": "three-little-pigs",
   "title": "The Three Little Pigs",
   "titleT": {

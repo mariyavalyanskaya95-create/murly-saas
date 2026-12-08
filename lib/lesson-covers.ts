@@ -116,6 +116,7 @@ const COVERS: Record<string, string> = {
   'lib-teens-resolutions': '1535379665706-aea78de84a41',
   'lib-adults-hygge-home': '1773847400278-3b409bd5aa76',
   'lib-adults-holiday-survival': '1601118964938-228a89955311',
+  'lib-teens-crepes': '1771250248306-3da13dac0a50',
   'lib-kids-silly-monster': '1744608257868-b3a034a85d22',
   'lib-kids-pirate-treasure': '1691404819847-dab7d769aca7',
   'lib-kids-funny-jobs': '1630613621806-653ebc93ec17',
