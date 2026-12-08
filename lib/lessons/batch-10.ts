@@ -160,4 +160,70 @@ export const BATCH_10: Plan[] = [
       t("**Що в уроці (60 хв):**\n1. Nice to meet you і Ask me\n2. Слова: картки, колокації, фразові дієслова\n3. Listening від A2 до C1\n4. Граматична драбина від A1 до C1\n5. Читання: тексти A і B\n6. Role-play: кафе, готель, співбесіда, скарга\n7. Speaking: теми й опис фото\n8. Боулінг на говоріння\n9. Цілі й план\n10. Рівень і розмова про план (лише для вчителя)\nПісля уроку: «Підсумок пробного уроку» в кабінеті вчителя, одним посиланням"),
     ],
   },
+  {
+    id: 'lib-kids-decorate-tree', title: "Let’s decorate the tree!", level: 'A1', age: 'kids', topic: "Різдво і прикраси", color: 'lime', source: 'murly',
+    focus: ["Vocabulary", "Grammar", "Reading", "Listening", "Speaking"],
+    aims: "Вивчимо 12 різдвяних слів: ялинка, зірка, кулька, дзвіночок, подарунок\nНавчимося казати, що де: There is / There are + on, under, next to, in\nПрочитаємо смішну історію про кошеня, яке теж «прикрашало» ялинку\nНамалюємо ялинку на слух і прикрасимо свою ялинку англійською",
+    duration: 60,
+    blocks: [
+      h("Let’s decorate the tree!"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-kids-decorate-tree.html"),
+      t("**Що в уроці (60 хв):**\n1. Warm-up і Look and talk: ялинка біля каміна\n2. Vocabulary: 12 різдвяних слів із картинками, загадки\n3. Grammar: There is / There are, on, under, next to, in\n4. Reading: Mittens and the Christmas tree\n5. Listening game: Draw my tree\n6. Speaking: My Christmas\n7. Game: Biscuit’s Snack Attack\n8. Wrap-up: ялинка моєї мрії\n9. Extra practice\n10. Homework plus"),
+    ],
+  },
+  {
+    id: 'lib-kids-santa-night', title: "Santa’s busy night", level: 'A2', age: 'kids', topic: "Різдво · Present Continuous", color: 'tomato', source: 'murly',
+    focus: ["Vocabulary", "Grammar", "Reading", "Listening", "Speaking"],
+    aims: "Вивчимо 12 слів про різдвяну ніч: олень, сани, димар, пакувати подарунки\nНавчимося розповідати, що відбувається просто зараз: Present Continuous\nПослухаємо «пряму трансляцію» Murly News з ночі Санти\nПограємо в пантоміму і з’ясуємо, що роблять ельфи",
+    duration: 60,
+    blocks: [
+      h("Santa’s busy night"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-kids-santa-night.html"),
+      t("**Що в уроці (60 хв):**\n1. Warm-up і Look and talk: будинок у вогниках\n2. Vocabulary: 12 слів про різдвяну ніч\n3. Grammar: Present Continuous\n4. Reading: Murly News з Північного полюса\n5. Listening: телефонний дзвінок Санти\n6. Look and describe: що вони роблять?\n7. Game: Elf charades\n8. Wrap-up: ти репортер\n9. Extra practice\n10. Homework plus"),
+    ],
+  },
+  {
+    id: 'lib-teens-weird-traditions', title: "Weird Christmas traditions", level: 'B1', age: 'teens', topic: "Свята у світі · Passive", color: 'sky', source: 'murly',
+    focus: ["Reading", "Vocabulary", "Grammar", "Speaking"],
+    aims: "Дізнаємося про найдивніші різдвяні традиції світу: від KFC у Японії до поліна, що «дарує» солодощі\nВивчимо слова про свята і традиції: celebrate, exchange gifts, superstition, feast\nНавчимося розповідати про традиції в пасиві: KFC is eaten, brooms are hidden\nВигадаємо власну традицію і зіграємо в «Правда чи фейк»",
+    duration: 60,
+    blocks: [
+      h("Weird Christmas traditions"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-teens-weird-traditions.html"),
+      t("**Що в уроці (60 хв):**\n1. Warm-up і Look and talk: різдвяний ярмарок\n2. Vocabulary: свята і традиції\n3. Reading: 8 дивних традицій світу\n4. Grammar: Present Simple Passive\n5. Game: True or fake?\n6. Speaking: Would you try it?\n7. Вигадай свою традицію\n8. Wrap-up\n9. Extra practice\n10. Homework plus"),
+    ],
+  },
+  {
+    id: 'lib-teens-resolutions', title: "New Year’s resolutions", level: 'B1', age: 'teens', topic: "Новий рік · will / going to", color: 'pink', source: 'murly',
+    focus: ["Vocabulary", "Reading", "Grammar", "Speaking", "Writing"],
+    aims: "Поговоримо про новорічні обіцянки: які ми даємо і чому їх так легко порушити\nВивчимо вирази: keep a promise, give up, take up, stick to, a habit\nРозберемося, коли казати will, а коли be going to\nСкладемо реальний план на рік і лист собі в майбутнє",
+    duration: 60,
+    blocks: [
+      h("New Year’s resolutions"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-teens-resolutions.html"),
+      t("**Що в уроці (60 хв):**\n1. Warm-up і Look and talk: салют опівночі\n2. Vocabulary: звички і цілі\n3. Reading: чому обіцянки не працюють\n4. Grammar: will чи be going to\n5. Game: генератор дурних обіцянок і вікторина\n6. Speaking: справжні цілі\n7. Мій план: три маленькі обіцянки\n8. Wrap-up\n9. Extra practice\n10. Homework plus"),
+    ],
+  },
+  {
+    id: 'lib-adults-hygge-home', title: "Hygge: the art of cosy", level: 'B1', age: 'adults', topic: "Затишок і святковий дім · Speaking club", color: 'mustard', source: 'murly',
+    focus: ["Vocabulary", "Reading", "Grammar", "Speaking"],
+    aims: "Поговоримо про затишок, данське hygge і те, як ми прикрашаємо дім до свят\nВивчимо слова для опису інтер’єру: cosy, snug, cluttered, a throw, fairy lights\nВивчимо фразові дієслова: put up, take down, curl up, light up, go all out\nНавчимося ставити кілька прикметників у правильному порядку: a lovely old wooden table",
+    duration: 60,
+    blocks: [
+      h("Hygge: the art of cosy"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-adults-hygge-home.html"),
+      t("**Що в уроці (60 хв):**\n1. Warm-up і Look and talk: вітальня з каміном\n2. Vocabulary: затишний дім\n3. Фразові дієслова: прикрашаємо і відпочиваємо\n4. Reading: що таке hygge\n5. Порівнюємо три домівки\n6. Grammar: порядок прикметників\n7. Speaking club: hygge or hype?\n8. Wrap-up\n9. Extra practice\n10. Homework plus"),
+    ],
+  },
+  {
+    id: 'lib-adults-holiday-survival', title: "Holiday survival guide", level: 'B2', age: 'adults', topic: "Свята, родина, подарунки · Speaking club", color: 'lilac', source: 'murly',
+    focus: ["Speaking", "Vocabulary", "Reading", "Grammar"],
+    aims: "Поговоримо чесно про свята: родинні застілля, незручні питання, подарунки, які не подобаються\nВивчимо лексику: regift, Secret Santa, on a budget, leftovers, to overdo it\nНавчимося ввічливо реагувати на подарунки й ухилятися від незручних питань\nЗгадаємо дитинство з used to і would",
+    duration: 60,
+    blocks: [
+      h("Holiday survival guide"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-adults-holiday-survival.html"),
+      t("**Що в уроці (60 хв):**\n1. Warm-up і Look and talk: святкова вечеря\n2. Vocabulary: святковий сезон\n3. Reading: Confessions of a regifter\n4. Фрази для виживання: подарунки і незручні питання, рольова гра\n5. Grammar: used to і would\n6. Speaking club: чесно про свята\n7. Game: Biscuit’s Snack Attack\n8. Wrap-up\n9. Extra practice\n10. Homework plus"),
+    ],
+  },
 ];
