@@ -116,6 +116,8 @@ export default function SeasonalDecor() {
     } catch { setOff(false); }
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) k = null;
     if (document.documentElement.classList.contains('is-embed')) k = null;
+    // на телефоні сніг не малюємо: береже батарею і швидкість сторінки
+    if (window.innerWidth < 760) k = null;
     setKind(k);
   }, []);
 

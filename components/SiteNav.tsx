@@ -107,7 +107,7 @@ export default function SiteNav() {
             <Link href="/dashboard" className="mu-btn mu-btn--lime mu-nav__cab"><span className="mu-nav__cab-l">{t({ uk: 'Мій кабінет', ru: 'Мой кабинет', en: 'My dashboard' })}</span><span className="mu-nav__cab-s">{t({ uk: 'Кабінет', ru: 'Кабинет', en: 'Account' })}</span></Link>
             <UserButton />
           </SignedIn>
-          <button className="mu-menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mu-mega">
+          <button className="mu-menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mu-mega" aria-label={open ? t({ uk: 'Закрити меню', ru: 'Закрыть меню', en: 'Close menu' }) : t({ uk: 'Усі матеріали', ru: 'Все материалы', en: 'All materials' })}>
             <span className="mu-burger" aria-hidden="true"><span /><span /><span /></span>
             <span className="mu-menu-btn__txt">{open ? t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' }) : t({ uk: 'Усі матеріали', ru: 'Все материалы', en: 'All materials' })}</span>
           </button>

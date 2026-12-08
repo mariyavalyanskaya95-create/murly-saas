@@ -26,7 +26,7 @@ export default function SiteFooter({ note = true }: { note?: boolean } = {}) {
             <LangSwitch className="mu-lang--footer" />
           </div>
           <div>
-            <h4>Murly</h4>
+            <h4 aria-level={3}>Murly</h4>
             <ul>
               <li><Link href="/#students">{t({ uk: 'Учням', ru: 'Ученикам', en: 'Students' })}</Link></li>
               <li><Link href="/for-teachers">{t({ uk: 'Вчителям', ru: 'Учителям', en: 'Teachers' })}</Link></li>
@@ -42,7 +42,7 @@ export default function SiteFooter({ note = true }: { note?: boolean } = {}) {
             </ul>
           </div>
           <div>
-            <h4>{t({ uk: 'НМТ', ru: 'НМТ', en: 'NMT' })}</h4>
+            <h4 aria-level={3}>{t({ uk: 'НМТ', ru: 'НМТ', en: 'NMT' })}</h4>
             <ul>
               <li><Link href="/nmt/english">{t({ uk: 'НМТ з англійської 2027', ru: 'НМТ по английскому 2027', en: 'NMT English 2027' })}</Link></li>
               <li><Link href="/nmt/mock">{t({ uk: 'Пробні НМТ', ru: 'Пробные НМТ', en: 'Mock NMT tests' })}</Link></li>
@@ -50,7 +50,7 @@ export default function SiteFooter({ note = true }: { note?: boolean } = {}) {
               <li><Link href="/bonus/nmt-checklist">{t({ uk: 'НМТ: чек-листи', ru: 'НМТ: чек-листы', en: 'NMT checklists' })}</Link></li>
               <li><Link href="/bonus/100-words">{t({ uk: '100 слів для НМТ', ru: '100 слов для НМТ', en: '100 NMT words' })}</Link></li>
             </ul>
-            <h4 className="mu-footer__h4b">{t({ uk: 'Для уроку', ru: 'Для урока', en: 'For lessons' })}</h4>
+            <h4 aria-level={3} className="mu-footer__h4b">{t({ uk: 'Для уроку', ru: 'Для урока', en: 'For lessons' })}</h4>
             <ul>
               <li><Link href="/activities">{t({ uk: 'Розмовні activities', ru: 'Разговорные activities', en: 'Speaking activities' })}</Link></li>
               <li><Link href="/blog/temy-dlya-rozmovy-anglijskoyu">{t({ uk: 'Розмовні теми з англійської', ru: 'Темы для разговора на английском', en: 'Speaking topics' })}</Link></li>
@@ -59,7 +59,7 @@ export default function SiteFooter({ note = true }: { note?: boolean } = {}) {
             </ul>
           </div>
           <div>
-            <h4>{t({ uk: 'Вчитися', ru: 'Учиться', en: 'Learn' })}</h4>
+            <h4 aria-level={3}>{t({ uk: 'Вчитися', ru: 'Учиться', en: 'Learn' })}</h4>
             <ul>
               <li><Link href="/level-test">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Level test' })}</Link></li>
               <li><Link href="/challenge">{t({ uk: 'Челендж на канікули', ru: 'Челлендж на каникулы', en: 'Holiday challenge' })}</Link></li>
@@ -80,7 +80,7 @@ export default function SiteFooter({ note = true }: { note?: boolean } = {}) {
             </ul>
           </div>
           <div>
-            <h4>{t({ uk: 'Мова сайту', ru: 'Язык сайта', en: 'Language' })}</h4>
+            <h4 aria-level={3}>{t({ uk: 'Мова сайту', ru: 'Язык сайта', en: 'Language' })}</h4>
             <LangSwitch className="mu-lang--footer" />
           </div>
         </div>
