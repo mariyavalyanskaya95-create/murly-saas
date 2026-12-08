@@ -22,7 +22,7 @@ function rawMetadata({ params }: { params: { book: string; unit: string } }): Me
   // сторінки з показами в Google: заголовок і опис під реальні запити
   const SEO: Record<string, { title: { uk: string; ru: string; en: string }; desc: { uk: string; ru: string; en: string } }> = {
     'am-is-are': {
-      title: { uk: 'Am, is, are: правило, таблиця, 20 прикладів і вправи з відповідями | Murly', ru: 'Am, is, are: правило, таблица, 20 примеров и упражнения с ответами | Murly', en: 'Am, is, are: rule, table, examples and exercises | Murly' },
+      title: { uk: 'Am, is, are: правило з таблицею, приклади і вправи онлайн', ru: 'Am, is, are: правило с таблицей, примеры и упражнения онлайн', en: 'Am, is, are: rule, table, examples and exercises | Murly' },
       desc: { uk: 'Коли вживати am, is, are: просте правило з таблицею, заперечення і питання, 20 речень з перекладом, типові помилки та вправи з відповідями. Безкоштовно.', ru: 'Когда употреблять am, is, are: простое правило с таблицей, отрицание и вопросы, 20 предложений с переводом, типичные ошибки и упражнения с ответами. Бесплатно.', en: 'When to use am, is, are: a simple rule with a table, negatives and questions, 20 examples, common mistakes and exercises with answers.' },
     },
   };
