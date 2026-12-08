@@ -1,4 +1,5 @@
 'use client';
+import TSkeleton from '@/components/teacher/Skeleton';
 // Усі чати вчителя: зліва учні (з непрочитаними зверху), справа розмова
 import { useEffect, useState } from 'react';
 import ChatBox from '@/components/chat/ChatBox';
@@ -21,7 +22,7 @@ export default function ChatsPage() {
   }, []);
   useEffect(() => { const s = new URLSearchParams(window.location.search).get('student'); if (s) setCur(s); }, []);
 
-  if (!ready) return null;
+  if (!ready) return <TSkeleton cards={2} />;
   const list = data.students
     .filter((s) => !q || s.name.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => (unread[b.id] || 0) - (unread[a.id] || 0) || a.name.localeCompare(b.name));
