@@ -12,11 +12,10 @@ import Kit from '@/components/Kit';
 
 // Головні розділи: видно завжди
 const TOP: { href: string; label: T }[] = [
-  { href: '/#students', label: { uk: 'Учням', ru: 'Ученикам', en: 'Students' } },
   { href: '/for-teachers', label: { uk: 'Вчителям', ru: 'Учителям', en: 'Teachers' } },
-  { href: '/for-parents', label: { uk: 'Батькам', ru: 'Родителям', en: 'Parents' } },
-  { href: '/nmt/mock', label: { uk: 'НМТ', ru: 'НМТ', en: 'NMT exam' } },
+  { href: '/lessons', label: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' } },
   { href: '/games', label: { uk: 'Ігри', ru: 'Игры', en: 'Games' } },
+  { href: '/nmt', label: { uk: 'НМТ', ru: 'НМТ', en: 'NMT' } },
 ];
 
 // Усе, що є на сайті: відкривається кнопкою «Меню»
@@ -110,7 +109,7 @@ export default function SiteNav() {
           </SignedIn>
           <button className="mu-menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mu-mega">
             <span className="mu-burger" aria-hidden="true"><span /><span /><span /></span>
-            <span className="mu-menu-btn__txt">{open ? t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' }) : t({ uk: 'Меню', ru: 'Меню', en: 'Menu' })}</span>
+            <span className="mu-menu-btn__txt">{open ? t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' }) : t({ uk: 'Усі матеріали', ru: 'Все материалы', en: 'All materials' })}</span>
           </button>
         </div>
       </div>

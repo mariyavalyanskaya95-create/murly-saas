@@ -2,6 +2,7 @@
 // Словник учня просто на уроці: учитель відкриває панель на будь-якій сторінці, пише англійське слово,
 // переклад підставляється сам, Enter додає слово учню. Учень бачить нові слова в «Моєму словнику» без перезавантаження.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Icon from './Icon';
 import { useT } from './LangProvider';
 import { speakEn } from '@/lib/speak';
@@ -13,6 +14,7 @@ const TRL = 'murly-lessondict-tr';
 
 export default function LessonDict() {
   const t = useT();
+  const path = usePathname();
   const [students, setStudents] = useState<St[] | null>(null);
   const [open, setOpen] = useState(false);
   const [sid, setSid] = useState('');
@@ -88,7 +90,8 @@ export default function LessonDict() {
     await fetch(`/api/word-pick?id=${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
   };
 
-  if (!students) return null;
+  // на головній кнопка словника не потрібна: там тільки одна дія
+  if (!students || path === '/') return null;
   const today = new Date().toDateString();
   const fresh = words.filter((w) => w.at && new Date(w.at).toDateString() === today);
   const older = words.filter((w) => !fresh.includes(w)).slice(0, 30);

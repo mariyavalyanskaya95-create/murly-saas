@@ -8,11 +8,11 @@ import FreeNote from '@/components/FreeNote';
 import { LEGAL } from '@/lib/legal-config';
 import { LEGAL_DOCS } from '@/lib/legal';
 
-export default function SiteFooter() {
+export default function SiteFooter({ note = true }: { note?: boolean } = {}) {
   const t = tr();
   return (
     <>
-    <FreeNote />
+    {note && <FreeNote />}
     <footer className="mu-footer">
       <div className="mu-container">
         <div className="mu-footer__grid">
@@ -23,6 +23,7 @@ export default function SiteFooter() {
               ru: 'Онлайн-платформа английского для детей, подростков и взрослых. Кабинеты для учителя и ученика.',
               en: 'An online English platform for kids, teens and adults. Dashboards for teachers and students.',
             })}</p>
+            <LangSwitch className="mu-lang--footer" />
           </div>
           <div>
             <h4>Murly</h4>
@@ -33,6 +34,10 @@ export default function SiteFooter() {
               <li><Link href="/baby-english">{t({ uk: 'Англійська з малюком', ru: 'Английский с малышом', en: 'English with little ones' })}</Link></li>
               <li><Link href="/pricing">{t({ uk: 'Тарифи', ru: 'Тарифы', en: 'Pricing' })}</Link></li>
               <li><Link href="/shop">{t({ uk: 'Магазин', ru: 'Магазин', en: 'Shop' })}</Link></li>
+              <li><Link href="/?tour=site">{t({ uk: 'Як користуватися сайтом', ru: 'Как пользоваться сайтом', en: 'How to use the site' })}</Link></li>
+              <li><Link href="/blog">{t({ uk: 'Блог', ru: 'Блог', en: 'Blog' })}</Link></li>
+              <li><Link href="/about">{t({ uk: 'Про нас', ru: 'О нас', en: 'About us' })}</Link></li>
+              <li><Link href="/contact">{t({ uk: 'Контакти', ru: 'Контакты', en: 'Contact' })}</Link></li>
               <li><Link href="/thanks">{t({ uk: 'Подякувати Murly', ru: 'Сказать спасибо', en: 'Say thanks' })}</Link></li>
             </ul>
           </div>
@@ -44,6 +49,13 @@ export default function SiteFooter() {
               <li><Link href="/nmt/calculator">{t({ uk: 'Калькулятор балів НМТ', ru: 'Калькулятор баллов НМТ', en: 'NMT score calculator' })}</Link></li>
               <li><Link href="/bonus/nmt-checklist">{t({ uk: 'НМТ: чек-листи', ru: 'НМТ: чек-листы', en: 'NMT checklists' })}</Link></li>
               <li><Link href="/bonus/100-words">{t({ uk: '100 слів для НМТ', ru: '100 слов для НМТ', en: '100 NMT words' })}</Link></li>
+            </ul>
+            <h4 className="mu-footer__h4b">{t({ uk: 'Для уроку', ru: 'Для урока', en: 'For lessons' })}</h4>
+            <ul>
+              <li><Link href="/activities">{t({ uk: 'Розмовні activities', ru: 'Разговорные activities', en: 'Speaking activities' })}</Link></li>
+              <li><Link href="/blog/temy-dlya-rozmovy-anglijskoyu">{t({ uk: 'Розмовні теми з англійської', ru: 'Темы для разговора на английском', en: 'Speaking topics' })}</Link></li>
+              <li><Link href="/lessons">{t({ uk: 'Готові уроки', ru: 'Готовые уроки', en: 'Ready lessons' })}</Link></li>
+              <li><Link href="/tongue-twisters">{t({ uk: 'Скоромовки', ru: 'Скороговорки', en: 'Tongue twisters' })}</Link></li>
             </ul>
           </div>
           <div>
@@ -65,24 +77,6 @@ export default function SiteFooter() {
               <li><Link href="/stories">{t({ uk: 'Історії й серіали', ru: 'Истории и сериалы', en: 'Stories and series' })}</Link></li>
               <li><Link href="/practice">{t({ uk: 'Діалоги й тексти', ru: 'Диалоги и тексты', en: 'Dialogues and texts' })}</Link></li>
               <li><Link href="/games">{t({ uk: 'Ігри', ru: 'Игры', en: 'Games' })}</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4>{t({ uk: 'Для уроку', ru: 'Для урока', en: 'For lessons' })}</h4>
-            <ul>
-              <li><Link href="/activities">{t({ uk: 'Розмовні activities', ru: 'Разговорные activities', en: 'Speaking activities' })}</Link></li>
-              <li><Link href="/blog/temy-dlya-rozmovy-anglijskoyu">{t({ uk: 'Розмовні теми з англійської', ru: 'Темы для разговора на английском', en: 'Speaking topics' })}</Link></li>
-              <li><Link href="/lessons">{t({ uk: 'Готові уроки', ru: 'Готовые уроки', en: 'Ready lessons' })}</Link></li>
-              <li><Link href="/tongue-twisters">{t({ uk: 'Скоромовки', ru: 'Скороговорки', en: 'Tongue twisters' })}</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4>{t({ uk: 'Компанія', ru: 'Компания', en: 'Company' })}</h4>
-            <ul>
-              <li><Link href="/?tour=site"><Icon id="d-bulb" />{t({ uk: 'Як користуватися сайтом', ru: 'Как пользоваться сайтом', en: 'How to use the site' })}</Link></li>
-              <li><Link href="/blog"><Icon id="e-book" />{t({ uk: 'Блог', ru: 'Блог', en: 'Blog' })}</Link></li>
-              <li><Link href="/about"><Icon id="c-cat" />{t({ uk: 'Про нас', ru: 'О нас', en: 'About us' })}</Link></li>
-              <li><Link href="/contact"><Icon id="d-phone" />{t({ uk: 'Контакти', ru: 'Контакты', en: 'Contact' })}</Link></li>
             </ul>
           </div>
           <div>

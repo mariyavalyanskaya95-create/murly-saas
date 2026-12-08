@@ -10,7 +10,7 @@ export default function FreeNote() {
       <div className="mu-freenote">
         <Icon id="d-spark" className="mu-freenote__ic" />
         <p>
-          <b>{t({ uk: 'Murly безкоштовний для нових користувачів.', ru: 'Murly бесплатный для новых пользователей.', en: 'Murly is free for new users.' })}</b>{' '}
+          <b>{t({ uk: 'Зараз усе безкоштовно.', ru: 'Сейчас всё бесплатно.', en: 'Everything is free right now.' })}</b>{' '}
           {t({ uk: 'Користуйтеся матеріалами, підключайте своїх учнів або навчайтеся самі.', ru: 'Пользуйтесь материалами, подключайте своих учеников или учитесь сами.', en: 'Use the materials, invite your students or learn on your own.' })}
         </p>
         <Link href="/sign-up" className="mu-btn mu-btn--lime">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}</Link>

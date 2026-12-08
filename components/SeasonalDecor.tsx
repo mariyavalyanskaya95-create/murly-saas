@@ -10,10 +10,9 @@ const KEY = 'murly:decor-off';
 
 export function seasonNow(d = new Date()): Kind | null {
   const m = d.getMonth() + 1, day = d.getDate();
-  // зима (сніг) з 30 листопада
-  if (m === 12 || (m === 11 && day >= 30) || (m === 1) || (m === 2 && day <= 1)) return 'snow';
+  // сніг лише на свята: з 1 грудня до 7 січня
+  if (m === 12 || (m === 1 && day <= 7)) return 'snow';
   if (m === 2 && day <= 15) return 'hearts';
-  if (m === 2) return 'snow';
   if ((m === 4) || (m === 5 && day <= 20)) return 'petals';
   if ((m === 9 && day >= 15) || m === 10 || m === 11) return 'leaves';
   return null;
@@ -120,7 +119,8 @@ export default function SeasonalDecor() {
     setKind(k);
   }, []);
 
-  const active = kind && !off && !SKIP.test(path);
+  // прикраса тільки на першому екрані головної: далі сторінка спокійна
+  const active = kind && !off && path === '/';
 
   useEffect(() => {
     if (!active || !kind) return;
@@ -155,23 +155,12 @@ export default function SeasonalDecor() {
   }, [active, kind]);
 
   if (SKIP.test(path)) return null;
-  if (!kind) return off ? null : <Buddy kind={null} t={t} />;
-  const name = kind === 'snow' ? t({ uk: 'сніг', ru: 'снег', en: 'snow' }) : kind === 'leaves' ? t({ uk: 'листопад', ru: 'листопад', en: 'falling leaves' }) : kind === 'hearts' ? t({ uk: 'сердечка', ru: 'сердечки', en: 'hearts' }) : t({ uk: 'пелюстки', ru: 'лепестки', en: 'petals' });
-  const toggle = () => { const v = !off; setOff(v); try { localStorage.setItem(KEY, v ? '1' : '0'); } catch { /* */ } };
+  // котик з підбадьорюванням лише в кабінеті учня, на сайті й у кабінеті вчителя нічого не вискакує
+  const buddy = !off && /^\/student/.test(path);
   return (
     <>
-      {active && <canvas ref={ref} aria-hidden="true" className="mu-decor" />}
-      {!off && <Buddy kind={kind} t={t} />}
-      <button type="button" className="mu-decor-btn" onClick={toggle} aria-pressed={!off}
-        title={off ? t({ uk: `Увімкнути ${name}`, ru: `Включить ${name}`, en: `Turn on ${name}` }) : t({ uk: `Вимкнути ${name}`, ru: `Выключить ${name}`, en: `Turn off ${name}` })}>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          {kind === 'snow' && <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M12 6l-2-2M12 6l2-2M12 18l-2 2M12 18l2 2" />}
-          {kind === 'leaves' && <><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z" /><path d="M5 19L14 10" /></>}
-          {kind === 'hearts' && <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />}
-          {kind === 'petals' && <><circle cx="12" cy="12" r="2.2" /><path d="M12 9.8c-1.6-3.5 1.6-5.3 0-6.8-1.6 1.5 1.6 3.3 0 6.8zM12 14.2c1.6 3.5-1.6 5.3 0 6.8 1.6-1.5-1.6-3.3 0-6.8z" /></>}
-          {off && <path d="M4 4l16 16" />}
-        </svg>
-      </button>
+      {active && <canvas ref={ref} aria-hidden="true" className="mu-decor mu-decor--hero" />}
+      {buddy && <Buddy kind={kind} t={t} />}
     </>
   );
 }
