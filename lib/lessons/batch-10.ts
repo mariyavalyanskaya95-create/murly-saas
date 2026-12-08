@@ -226,4 +226,15 @@ export const BATCH_10: Plan[] = [
       t("**Що в уроці (60 хв):**\n1. Warm-up і Look and talk: святкова вечеря\n2. Vocabulary: святковий сезон\n3. Reading: Confessions of a regifter\n4. Фрази для виживання: подарунки і незручні питання, рольова гра\n5. Grammar: used to і would\n6. Speaking club: чесно про свята\n7. Game: Biscuit’s Snack Attack\n8. Wrap-up\n9. Extra practice\n10. Homework plus"),
     ],
   },
+  {
+    id: 'lib-teens-crepes', title: "Let’s make crêpes!", level: 'B1', age: 'teens', topic: "Кухня і рецепти", color: 'pink', source: 'murly',
+    focus: ["Vocabulary", "Reading", "Grammar", "Listening", "Speaking"],
+    aims: "Вивчимо слова для кухні: a whisk, a ladle, a spatula, batter, a non-stick pan\nВивчимо дієслова для готування: to sift, to whisk, to pour, to flip, to roll up\nПрочитаємо рецепт млинців і перекладемо його разом\nНавчимося пояснювати рецепт: наказовий спосіб і слова first, until, once, as soon as",
+    duration: 60,
+    blocks: [
+      h("Let’s make crêpes!"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-teens-crepes.html"),
+      t("**Що в уроці (60 хв):**\n1. Warm-up і Look and talk: шеф готує млинці\n2. Vocabulary: на кухні\n3. Дієслова для готування\n4. Reading: рецепт млинців і переклад разом\n5. Grammar: як давати інструкції\n6. Listening: секрети бабусі Роуз\n7. Speaking: солодкі чи несолодкі?\n8. Game: Biscuit’s Snack Attack\n9. Wrap-up\n10. Translation practice\n11. Homework plus"),
+    ],
+  },
 ];
