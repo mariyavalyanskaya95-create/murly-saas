@@ -1,5 +1,5 @@
 'use client';
-// Плашка про cookies: маленька, внизу, з нашим печивом. «Відхилити» вимикає аналітику (GA4 consent mode, Clarity).
+// Плашка про cookies: маленька, внизу, з нашим печивом. Головна кнопка «Добре»; «Ні, дякую» скромним посиланням вимикає cookies аналітики (GA4 consent mode, Clarity без cookies).
 import { useEffect, useState } from 'react';
 import { useT } from './LangProvider';
 
@@ -33,9 +33,9 @@ export default function CookieBar() {
         <circle cx="16" cy="20" r="2.6" fill="#6B4026" /><circle cx="27" cy="31" r="2.6" fill="#6B4026" /><circle cx="15" cy="32" r="2" fill="#6B4026" /><circle cx="33" cy="24" r="1.8" fill="#6B4026" />
         <path d="M21 26c1 1.4 3 1.4 4 0" fill="none" stroke="#1B2140" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span>{t({ uk: 'Ми використовуємо cookies. Мур-мур.', ru: 'Мы используем cookies. Мур-мур.', en: 'We use cookies. Purr-purr.' })}</span>
-      <button type="button" className="mu-cookie__no" onClick={() => pick('no')}>{t({ uk: 'Відхилити', ru: 'Отклонить', en: 'Reject' })}</button>
-      <button type="button" className="mu-cookie__yes" onClick={() => pick('yes')}>{t({ uk: 'Прийняти', ru: 'Принять', en: 'Accept' })}</button>
+      <span>{t({ uk: 'Cookies допомагають робити Murly зручнішим. Мур-мур.', ru: 'Cookies помогают делать Murly удобнее. Мур-мур.', en: 'Cookies help us make Murly better. Purr-purr.' })}</span>
+      <button type="button" className="mu-cookie__no" onClick={() => pick('no')}>{t({ uk: 'Ні, дякую', ru: 'Нет, спасибо', en: 'No, thanks' })}</button>
+      <button type="button" className="mu-cookie__yes" onClick={() => pick('yes')}>{t({ uk: 'Добре', ru: 'Хорошо', en: 'OK' })}</button>
     </div>
   );
 }
