@@ -1,8 +1,518 @@
 // Книжки для читання з дітьми: власні прості перекази класичних казок (суспільне надбання), рівні A1-A2.
 // Текст наш, без чужих ілюстрацій і без версій студій. Кожне слово клікабельне: переклад з BOOK_DICT, озвучка, «+ у словник».
 import type { T } from '@/lib/i18n';
-export type Book = { id: string; title: string; titleT: T; level: string; age: string; kit: string; color: string; about: T; pages: string[]; words: string[]; questions: { q: string; options: string[]; answer: number }[]; talk: string[]; base?: string; harder?: string };
+export type Book = { id: string; title: string; titleT: T; level: string; age: string; kit: string; color: string; about: T; pages: string[]; words: string[]; questions: { q: string; options: string[]; answer: number }[]; talk: string[]; base?: string; harder?: string; img?: string };
 export const BOOKS: Book[] = [
+{
+  "id": "biscuit-1",
+  "img": "/books/biscuit-1.webp",
+  "title": "Biscuit 1: The online shopping cat",
+  "titleT": {
+   "uk": "Біскіт, частина 1: кіт, який замовляв онлайн",
+   "ru": "Бискит, часть 1: кот, который заказывал онлайн",
+   "en": "Biscuit, part 1: The online shopping cat"
+  },
+  "level": "A1-A2",
+  "age": "6-99",
+  "kit": "st-cat-box",
+  "color": "#FFE08A",
+  "about": {
+   "uk": "Емма йде на роботу і забуває вимкнути ноутбук. А Біскіт дуже любить тунця і знає, де кнопка «Купити».",
+   "ru": "Эмма уходит на работу и забывает выключить ноутбук. А Бискит очень любит тунца и знает, где кнопка «Купить».",
+   "en": "Emma goes to work and forgets to turn off her laptop. Biscuit loves tuna and knows where the “Buy” button is."
+  },
+  "pages": [
+   "This is Biscuit. Biscuit is a big orange cat. He lives with Emma in a small flat in London. Biscuit loves three things: food, sleep and more food.",
+   "One morning Emma was late for work. She drank her coffee very fast, took her bag and ran to the door. “Bye, Biscuit! Be a good cat!” But she forgot one thing. Her laptop was open on the table.",
+   "Biscuit jumped on the table and looked at the laptop. There was a shop on the screen. And in the shop there was a picture of a can of tuna. Biscuit’s eyes got very big. He put his paw on the button. Click! He put his paw on it again. Click, click, click!",
+   "Then he found more nice things: a cat bed like a big fish, a toy mouse that can sing, and a hat with cat ears. Click! Click! Click! After that, Biscuit was very tired. Shopping is hard work. He slept on the keyboard for three hours.",
+   "In the afternoon the doorbell rang. Ding-dong! Then it rang again. And again. Soon there were twenty boxes in front of the door. The delivery man looked at the boxes. “Who lives here? A hungry lion?”",
+   "At six o’clock Emma came home. She saw the boxes and opened her mouth. Inside the boxes there were one hundred cans of tuna, a fish bed, a singing mouse and a hat with cat ears. And Biscuit? He wasn’t in his new fish bed. He was asleep in an empty box. Of course."
+  ],
+  "words": [
+   "laptop",
+   "screen",
+   "button",
+   "paw",
+   "click",
+   "keyboard",
+   "doorbell",
+   "delivery",
+   "box",
+   "tuna",
+   "hungry",
+   "empty"
+  ],
+  "questions": [
+   {
+    "q": "What does Biscuit love?",
+    "options": [
+     "food and sleep",
+     "music and dancing",
+     "dogs and parks"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What did Emma forget?",
+    "options": [
+     "her bag",
+     "her open laptop",
+     "her coffee"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How many cans of tuna did Biscuit buy?",
+    "options": [
+     "ten",
+     "twenty",
+     "one hundred"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Where did Biscuit sleep at the end?",
+    "options": [
+     "in an empty box",
+     "in the fish bed",
+     "on the keyboard"
+    ],
+    "answer": 0
+   }
+  ],
+  "talk": [
+   "What would Biscuit buy for you?",
+   "What do you like to buy online?",
+   "Why do cats love boxes?",
+   "What should Emma do now?"
+  ]
+ },
+ {
+  "id": "biscuit-2",
+  "img": "/books/biscuit-2.webp",
+  "title": "Biscuit 2: The birthday cake",
+  "titleT": {
+   "uk": "Біскіт, частина 2: торт на день народження",
+   "ru": "Бискит, часть 2: торт на день рождения",
+   "en": "Biscuit, part 2: The birthday cake"
+  },
+  "level": "A1-A2",
+  "age": "6-99",
+  "kit": "st-cat-blep",
+  "color": "#F5C6D6",
+  "about": {
+   "uk": "Емма пече торт для подруги і на хвилинку виходить. Біскіт вирішує, що торт треба перевірити.",
+   "ru": "Эмма печёт торт для подруги и на минутку выходит. Бискит решает, что торт надо проверить.",
+   "en": "Emma bakes a cake for her friend and goes out for a minute. Biscuit decides the cake needs checking."
+  },
+  "pages": [
+   "It was Saturday. Emma’s best friend Lucy had a birthday, and Emma made a big chocolate cake. It had white cream, pink sugar flowers and the words “Happy Birthday, Lucy!” on top.",
+   "Biscuit sat on the kitchen chair and watched. He didn’t blink. Emma looked at him. “No, Biscuit. This cake is for Lucy. Not for cats.” Biscuit looked at the ceiling. Who, me?",
+   "Then Emma’s phone rang. “Hi, Mum! Wait, I need to get the candles from the shop.” She put on her coat and left. The door closed. The kitchen was very quiet. Biscuit and the cake looked at each other.",
+   "Biscuit only wanted to smell the cream. Then he only wanted to taste one flower. Just one. Then one more. When Emma came back, there were no pink flowers. And on top of the cake there were lots of little paw prints in the cream.",
+   "Emma looked at the cake. Then she looked at Biscuit. He had white cream on his nose and on his whiskers. He looked at the goldfish. The goldfish looked at Biscuit. “It was the fish,” said Biscuit’s face.",
+   "Emma laughed. She didn’t have time to make a new cake. So she took the cake to the party with the paw prints. Lucy loved it. “It’s the best cake ever! Who made the cat paws?” Emma smiled. “A very special chef.”"
+  ],
+  "words": [
+   "birthday",
+   "cream",
+   "blink",
+   "ceiling",
+   "candles",
+   "quiet",
+   "smell",
+   "taste",
+   "sugar",
+   "whiskers",
+   "goldfish",
+   "chef"
+  ],
+  "questions": [
+   {
+    "q": "Who was the cake for?",
+    "options": [
+     "Emma",
+     "Lucy",
+     "Mum"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Why did Emma go out?",
+    "options": [
+     "to buy candles",
+     "to buy fish",
+     "to see Lucy"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What did Biscuit eat?",
+    "options": [
+     "the candles",
+     "the pink sugar flowers",
+     "the goldfish"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did Lucy think of the cake?",
+    "options": [
+     "It was terrible.",
+     "It was the best cake ever.",
+     "It was too small."
+    ],
+    "answer": 1
+   }
+  ],
+  "talk": [
+   "Was Biscuit a bad cat or a good chef?",
+   "What is your favourite cake?",
+   "Did you ever eat something that was for somebody else?",
+   "Who did Biscuit want to blame? Why?"
+  ]
+ },
+ {
+  "id": "biscuit-3",
+  "img": "/books/biscuit-3.webp",
+  "title": "Biscuit 3: The video call",
+  "titleT": {
+   "uk": "Біскіт, частина 3: відеодзвінок",
+   "ru": "Бискит, часть 3: видеозвонок",
+   "en": "Biscuit, part 3: The video call"
+  },
+  "level": "A1-A2",
+  "age": "6-99",
+  "kit": "st-cat-cool",
+  "color": "#AFC3F0",
+  "about": {
+   "uk": "Емма працює вдома, і в неї важлива зустріч з босом. Біскіт теж хоче на зустріч.",
+   "ru": "Эмма работает из дома, и у неё важная встреча с боссом. Бискит тоже хочет на встречу.",
+   "en": "Emma works from home and has an important meeting with her boss. Biscuit wants to join the meeting too."
+  },
+  "pages": [
+   "On Monday Emma worked at home. At ten o’clock she had a very important video call with her boss, Mr Brown, and ten people from her office. Emma wore a nice shirt, but she was still in her pyjama trousers.",
+   "Before the call Emma went to the kitchen to make tea. The laptop was on the table. Biscuit walked across the keyboard. The camera turned on. The microphone turned on. And Biscuit sat down right in front of the screen.",
+   "Ten faces looked at a big orange cat. “Good morning, everybody,” said Mr Brown. “Who is this?” “Meow,” said Biscuit. Then he turned around and showed everybody his fluffy back. Everybody laughed.",
+   "In the kitchen Emma heard the laughing. She ran back with her tea. “I’m so sorry, Mr Brown! This is Biscuit!” Mr Brown smiled. “Don’t worry, Emma. He is the best manager in this meeting. He doesn’t talk too much.”",
+   "For the rest of the call Biscuit sat on Emma’s lap. When Mr Brown talked about money, Biscuit yawned. When Mr Brown talked about the new project, Biscuit fell asleep and snored. Everybody watched the cat, not the slides.",
+   "The next day there was a new picture on the office wall: a big orange cat with a little tie. Under it there were the words “Employee of the Month: Biscuit”. Emma still doesn’t know how he did it."
+  ],
+  "words": [
+   "call",
+   "boss",
+   "important",
+   "pyjama",
+   "camera",
+   "microphone",
+   "turned",
+   "fluffy",
+   "lap",
+   "yawned",
+   "snored",
+   "employee"
+  ],
+  "questions": [
+   {
+    "q": "Where did Emma work on Monday?",
+    "options": [
+     "at the office",
+     "at home",
+     "in a cafe"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did Biscuit do with the keyboard?",
+    "options": [
+     "He walked across it.",
+     "He broke it.",
+     "He hid it."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What did Mr Brown say about Biscuit?",
+    "options": [
+     "He is too loud.",
+     "He is the best manager in the meeting.",
+     "He must leave."
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What was on the office wall the next day?",
+    "options": [
+     "a picture of Emma",
+     "a picture of Biscuit with a tie",
+     "a new clock"
+    ],
+    "answer": 1
+   }
+  ],
+  "talk": [
+   "Have you ever had a funny video call?",
+   "Why didn’t Mr Brown get angry?",
+   "Would you like a cat at your school or office?",
+   "What would Biscuit do in your English lesson?"
+  ]
+ },
+ {
+  "id": "biscuit-4",
+  "img": "/books/biscuit-4.webp",
+  "title": "Biscuit 4: Biscuit on a diet",
+  "titleT": {
+   "uk": "Біскіт, частина 4: Біскіт на дієті",
+   "ru": "Бискит, часть 4: Бискит на диете",
+   "en": "Biscuit, part 4: Biscuit on a diet"
+  },
+  "level": "A1-A2",
+  "age": "6-99",
+  "kit": "st-cat-loaf",
+  "color": "#BDE5C4",
+  "about": {
+   "uk": "Ветеринар каже, що Біскіт заважкий. Нова дієта! Але чомусь сосиски зникають із холодильника.",
+   "ru": "Ветеринар говорит, что Бискит слишком тяжёлый. Новая диета! Но почему-то сосиски исчезают из холодильника.",
+   "en": "The vet says Biscuit is too heavy. A new diet! But somehow the sausages keep disappearing from the fridge."
+  },
+  "pages": [
+   "Emma took Biscuit to the vet. The vet put Biscuit on the scales and looked at the number. “Hmm. Your cat is a little bit too heavy. He needs a diet. Less food and more exercise.” Biscuit looked at the vet like she was his worst enemy.",
+   "At home Emma put a small bowl of special diet food on the floor. Biscuit looked at it. He smelled it. Then he walked away and lay down next to the bowl, very sad, like an actor in a long film.",
+   "The next morning Emma opened the fridge. Where were the sausages? Yesterday there were six. Now there were only two. “Strange,” said Emma. The next day the cheese was gone too. And on Wednesday half a chicken disappeared.",
+   "Emma decided to be a detective. In the evening she put her phone on the shelf and turned on the camera. Then she said loudly, “Good night, Biscuit!” and went to bed.",
+   "In the morning she watched the video. At two o’clock at night a big orange shadow came into the kitchen. It jumped on the chair, put its paw on the fridge door and pulled. The door opened. The shadow took a sausage and ran.",
+   "Now Emma has a lock on the fridge. Biscuit is on a diet, and he goes for walks with Emma in the park. He hates it. But yesterday he caught a leaf, and he looked very proud. The vet says he is a much healthier cat now."
+  ],
+  "words": [
+   "vet",
+   "scales",
+   "heavy",
+   "diet",
+   "exercise",
+   "enemy",
+   "bowl",
+   "fridge",
+   "disappeared",
+   "detective",
+   "shadow",
+   "lock"
+  ],
+  "questions": [
+   {
+    "q": "What did the vet say?",
+    "options": [
+     "Biscuit is too heavy.",
+     "Biscuit is ill.",
+     "Biscuit is too small."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What disappeared from the fridge?",
+    "options": [
+     "milk and eggs",
+     "sausages, cheese and chicken",
+     "only fish"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "How did Emma find the thief?",
+    "options": [
+     "She asked a neighbour.",
+     "She filmed the kitchen at night.",
+     "She called the police."
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What does Biscuit do now?",
+    "options": [
+     "He goes for walks in the park.",
+     "He eats all night.",
+     "He sleeps in the fridge."
+    ],
+    "answer": 0
+   }
+  ],
+  "talk": [
+   "Is it easy to go on a diet? Why?",
+   "What food could you never give up?",
+   "How did Emma solve the mystery?",
+   "What will Biscuit try next?"
+  ]
+ },
+ {
+  "id": "biscuit-5",
+  "img": "/books/biscuit-5.webp",
+  "title": "Biscuit 5: Biscuit and the Christmas tree",
+  "titleT": {
+   "uk": "Біскіт, частина 5: Біскіт і ялинка",
+   "ru": "Бискит, часть 5: Бискит и ёлка",
+   "en": "Biscuit, part 5: Biscuit and the Christmas tree"
+  },
+  "level": "A1-A2",
+  "age": "6-99",
+  "kit": "st-cat-nightcap",
+  "color": "#EEF0FA",
+  "about": {
+   "uk": "Емма прикрасила ялинку й пішла по подарунки. Біскіт думає, що ялинка це найкращий котячий атракціон.",
+   "ru": "Эмма украсила ёлку и ушла за подарками. Бискит думает, что ёлка это лучший кошачий аттракцион.",
+   "en": "Emma decorated the tree and went to buy presents. Biscuit thinks the tree is the best cat ride in the world."
+  },
+  "pages": [
+   "It was December. Emma bought a tall Christmas tree and decorated it with red baubles, gold bells, candy canes and long silver tinsel. At the top there was a beautiful star. “Perfect!” said Emma.",
+   "Biscuit sat under the tree. His tail moved from side to side. A shiny bauble moved a little. Biscuit’s eyes followed it. Left. Right. Left. Emma saw his face. “Biscuit, no. Don’t even think about it.”",
+   "Then Emma went to the shops to buy presents. As soon as the door closed, Biscuit jumped. First he caught a bauble. It rolled under the sofa. Then he ate a candy cane. It was sweet and crunchy. Then he looked up at the star.",
+   "Biscuit climbed. Higher and higher. The tree moved a little. Then it moved a lot. Then... CRASH! The tree fell on the floor. Bells rang, baubles rolled, and Biscuit sat in the middle of it all with silver tinsel around his neck like a scarf.",
+   "When Emma came home, she saw the tree on the floor. And on the sofa she saw Biscuit, with the tinsel scarf and the star on his head. He looked like a very proud, very sparkly king.",
+   "Emma took a photo and laughed. Then they put the tree back up together. Well, Emma put it up, and Biscuit watched. That year Emma’s Christmas card had a picture of a cat with a star on his head. Everybody loved it."
+  ],
+  "words": [
+   "tall",
+   "decorated",
+   "tinsel",
+   "shiny",
+   "followed",
+   "rolled",
+   "crunchy",
+   "climbed",
+   "fell",
+   "neck",
+   "sparkly",
+   "proud"
+  ],
+  "questions": [
+   {
+    "q": "What was at the top of the tree?",
+    "options": [
+     "a star",
+     "a bell",
+     "a cat"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Where did Emma go?",
+    "options": [
+     "to work",
+     "to the shops to buy presents",
+     "to the vet"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What happened when Biscuit climbed?",
+    "options": [
+     "The tree fell.",
+     "Emma came back.",
+     "The star sang."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What was on Emma’s Christmas card?",
+    "options": [
+     "a tree",
+     "a cat with a star on his head",
+     "a snowman"
+    ],
+    "answer": 1
+   }
+  ],
+  "talk": [
+   "Do cats and Christmas trees go well together?",
+   "What decorations do you have at home?",
+   "What is the funniest thing your pet (or a friend’s pet) did?",
+   "What would you put on a Christmas card?"
+  ]
+ },
+ {
+  "id": "biscuit-6",
+  "img": "/books/biscuit-6.webp",
+  "title": "Biscuit 6: The great escape",
+  "titleT": {
+   "uk": "Біскіт, частина 6: велика втеча",
+   "ru": "Бискит, часть 6: большой побег",
+   "en": "Biscuit, part 6: The great escape"
+  },
+  "level": "A1-A2",
+  "age": "6-99",
+  "kit": "st-cat-shock",
+  "color": "#F2A9A9",
+  "about": {
+   "uk": "Хтось залишив вікно відчиненим. Біскіт іде за запахом риби, знаходить кафе і стає зіркою району.",
+   "ru": "Кто-то оставил окно открытым. Бискит идёт на запах рыбы, находит кафе и становится звездой района.",
+   "en": "Someone left the window open. Biscuit follows the smell of fish, finds a cafe and becomes the star of the street."
+  },
+  "pages": [
+   "It was a warm spring morning. Emma opened the kitchen window, kissed Biscuit on the head and went to work. Biscuit sat on the windowsill. Outside, the street was full of interesting smells. And one smell was the most interesting of all: fish.",
+   "Biscuit looked left. He looked right. Then he jumped out of the window onto the wall, from the wall onto the bin, and from the bin onto the street. He was free! He followed the smell down the street and around the corner.",
+   "The smell came from a little cafe called The Blue Boat. The door was open. Inside, the cafe owner, Mr Jones, was cooking fish and chips. Biscuit walked in and sat on a chair like a customer. “Meow,” he said. That means “a table for one, please”.",
+   "Mr Jones laughed. “Well, hello! You’re a hungry gentleman.” He gave Biscuit a small plate of fish. The customers took photos. A little girl gave him some milk. A man gave him a piece of his sandwich. It was the best day of Biscuit’s life.",
+   "At five o’clock Biscuit walked back home, climbed onto the bin, onto the wall and through the window. When Emma came home, he was asleep on the sofa. “Did you sleep all day again, lazy cat?” Biscuit didn’t answer. He was too full.",
+   "The next morning Emma opened the local newspaper. On the first page there was a big photo: an orange cat on a chair in The Blue Boat cafe. Under it: “Mystery cat is the cafe’s best customer!” Emma looked at Biscuit. Biscuit looked at the window. To be continued..."
+  ],
+  "words": [
+   "warm",
+   "windowsill",
+   "smell",
+   "bin",
+   "free",
+   "corner",
+   "owner",
+   "customer",
+   "gentleman",
+   "full",
+   "newspaper",
+   "mystery"
+  ],
+  "questions": [
+   {
+    "q": "How did Biscuit get out?",
+    "options": [
+     "through the open window",
+     "through the door",
+     "in Emma’s bag"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What did Biscuit smell?",
+    "options": [
+     "cake",
+     "fish",
+     "flowers"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What did Mr Jones give Biscuit?",
+    "options": [
+     "a plate of fish",
+     "a hat",
+     "a toy mouse"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How did Emma find out about Biscuit’s day?",
+    "options": [
+     "Mr Jones called her.",
+     "She saw his photo in the newspaper.",
+     "Biscuit told her."
+    ],
+    "answer": 1
+   }
+  ],
+  "talk": [
+   "Where would you go if you were Biscuit?",
+   "Do you have a favourite cafe? What do you order?",
+   "Is Biscuit lazy or clever?",
+   "What happens in part 7? Make up the story!"
+  ]
+ },
  {
   "id": "three-little-pigs",
   "title": "The Three Little Pigs",

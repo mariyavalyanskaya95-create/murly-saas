@@ -25,6 +25,8 @@ export const FREE_LINKS: Record<string, { label: L; note: L }> = {
   '/lessons': { label: { uk: 'Готові уроки на 60 хвилин', ru: 'Готовые уроки на 60 минут', en: 'Ready 60-minute lessons' }, note: { uk: 'версія учня і вчителя', ru: 'версия ученика и учителя', en: 'student and teacher versions' } },
   '/games': { label: { uk: 'Ігри англійською для дітей', ru: 'Игры на английском для детей', en: 'English games for kids' }, note: { uk: 'квести, наліпки, 3D-містечко', ru: 'квесты, наклейки, 3D-городок', en: 'quests, stickers, a 3D town' } },
   '/play/stickers': { label: { uk: 'Sticker Room: гра з наліпками', ru: 'Sticker Room: игра с наклейками', en: 'Sticker Room: sticker game' }, note: { uk: 'слова про дім для A1', ru: 'слова про дом для A1', en: 'home words for A1' } },
+  '/songs': { label: { uk: 'Пісні англійською з розбором фраз', ru: 'Песни на английском с разбором фраз', en: 'English songs with phrase breakdowns' }, note: { uk: 'різдвяні пісні, кліпи й квізи', ru: 'рождественские песни, клипы и квизы', en: 'Christmas songs, videos and quizzes' } },
+  '/crosswords': { label: { uk: 'Кросворди англійською з відповідями', ru: 'Кроссворды на английском с ответами', en: 'English crosswords with answers' }, note: { uk: 'Christmas, Winter і ще 18 тем', ru: 'Christmas, Winter и ещё 18 тем', en: 'Christmas, Winter and 18 more topics' } },
   '/baby-english': { label: { uk: 'Англійська для малюків', ru: 'Английский для малышей', en: 'English for little ones' }, note: { uk: 'для батьків дітей до 7 років', ru: 'для родителей детей до 7 лет', en: 'for parents of kids under 7' } },
 };
 
@@ -327,6 +329,28 @@ export const SHOP_SEO: Record<string, ShopSeo> = {
       Q_LANG,
     ],
     free: ['/level-test', '/lessons', '/activities', '/tongue-twisters'],
+  },
+  'xmas-pack': {
+    title: { uk: 'Новорічний урок англійської: готовий набір для друку', ru: 'Новогодний урок английского: готовый набор для печати', en: 'Christmas English lesson: printable pack' },
+    desc: { uk: 'Готовий новорічний урок англійської на 60 хвилин: 20 святкових слів, пошук слів, 28 карток, лист Санті, вправи з ключами. PDF для вчителів, A1-B1.', ru: 'Готовый новогодний урок английского на 60 минут: 20 праздничных слов, поиск слов, 28 карточек, письмо Санте, упражнения с ключами. PDF для учителей, A1-B1.', en: 'A ready 60-minute Christmas English lesson: 20 holiday words, a word search, 28 cards, a letter to Santa and tasks with keys. PDF for teachers, A1-B1.' },
+    intro: { uk: 'Святковий урок без підготовки: план по хвилинах, таблиця з 20 словами і прикладами, пошук слів, гра «What’s in the box?», 16 карток Would you rather, шаблон листа Санті, вправи на going to і will з ключами та питання для підсумків року. Підходить дітям, підліткам і дорослим, онлайн і в класі.', ru: 'Праздничный урок без подготовки: план по минутам, таблица с 20 словами и примерами, поиск слов, игра «What’s in the box?», 16 карточек Would you rather, шаблон письма Санте, упражнения на going to и will с ключами и вопросы для итогов года. Подходит детям, подросткам и взрослым, онлайн и в классе.', en: 'A holiday lesson with no prep: a minute-by-minute plan, 20 words with examples, a word search, the “What’s in the box?” game, 16 Would you rather cards, a letter to Santa template, going to / will tasks with keys and end-of-year questions. For kids, teens and adults, online or in class.' },
+    who: [
+      { uk: 'Репетиторам перед святами', ru: 'Репетиторам перед праздниками', en: 'Tutors before the holidays' },
+      { uk: 'Вчителям у школі та на курсах', ru: 'Учителям в школе и на курсах', en: 'School and course teachers' },
+      { uk: 'Батькам, які займаються з дитиною', ru: 'Родителям, которые занимаются с ребёнком', en: 'Parents who study with their child' },
+    ],
+    how: [
+      { uk: 'Роздрукуйте набір або покажіть PDF на екрані', ru: 'Распечатайте набор или покажите PDF на экране', en: 'Print the pack or share the PDF on screen' },
+      { uk: 'Оберіть 3 активності з плану під вік учня', ru: 'Выберите 3 активности из плана под возраст ученика', en: 'Pick 3 activities from the plan for your student’s age' },
+      { uk: 'Слова й вправи учень повторює онлайн за QR-кодом', ru: 'Слова и упражнения ученик повторяет онлайн по QR-коду', en: 'The student reviews words and tasks online via the QR code' },
+    ],
+    faq: [
+      { q: { uk: 'Для якого віку набір?', ru: 'Для какого возраста набор?', en: 'What age is the pack for?' }, a: { uk: 'Від 6 років до дорослих, рівень A1-B1. У плані підказано, що брати дітям, а що підліткам і дорослим.', ru: 'От 6 лет до взрослых, уровень A1-B1. В плане подсказано, что брать детям, а что подросткам и взрослым.', en: 'From age 6 to adults, level A1-B1. The plan shows what to use with kids and what with teens and adults.' } },
+      Q_PRINT,
+      Q_FILES,
+      Q_LANG,
+    ],
+    free: ['/songs', '/crosswords', '/lessons', '/activities'],
   },
 };
 
