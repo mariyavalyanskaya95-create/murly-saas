@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weird Christmas traditions (B1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Урок англійської для підлітків B1 про дивні різдвяні традиції світу: читання, лексика про свята, Present Simple Passive, гра «правда чи фейк», говоріння.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-teens-weird-traditions.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1765044203136-fa42c59771ff?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+.voc div img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#eef0fa}
+
+.scene{margin:6px 0 14px}
+.scene svg{display:block;width:100%;height:auto;border-radius:16px;border:3px solid var(--ink);background:#fff}
+.lis+details{margin:6px 0 10px}
+</style>
+<link rel="stylesheet" href="/game-lessons/kit.css">
+</head>
+<style>
+.bz-brand{font-weight:900;font-size:20px;letter-spacing:.5px;margin:6px 0 2px;color:var(--violet)}
+.bz-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bz-team{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:800}
+.bz-team input{font:inherit;font-weight:800;border:0;width:110px;background:transparent}
+.bz-team b{font-size:24px;min-width:40px;text-align:right}
+.bz-team.on{background:#DDEED7;box-shadow:0 0 0 3px #3d8b37}
+.bz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bz-grid button{font:inherit;font-size:22px;font-weight:900;aspect-ratio:1.3;border:2px solid var(--ink);border-radius:14px;background:var(--violet);color:#fff;cursor:pointer}
+.bz-grid button.used{background:#E7E3DA;color:#9a9a9a;cursor:default}
+.bz-ov{position:fixed;inset:0;background:rgba(10,10,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.bz-ov.on{display:flex}
+.bz-card{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:26px;text-align:center;border:3px solid var(--ink)}
+.bz-card .bz-q{font-size:24px;font-weight:700;margin:6px 0 14px}
+.bz-card .bz-a{font-size:20px;color:#2d6a2a;font-weight:700;min-height:28px;margin-bottom:14px}
+.bz-card .bz-pts{font-size:14px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.bz-card .bz-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.bz-grid{grid-template-columns:repeat(4,1fr)}}
+.xl-tip{background:#EEF6EC;border:2px solid #9CC79A;border-radius:14px;padding:12px 16px;margin:12px 0}
+.xl-tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.xl-tbl th,.xl-tbl td{border:2px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+.xl-tbl th{background:#EEF0FA}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B1 · teens · Свята у світі · Passive</div>
+  <h1>Weird Christmas traditions</h1>
+  <p>B1 · 10 parts · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Дізнаємося про найдивніші різдвяні традиції світу: від KFC у Японії до поліна, що «дарує» солодощі</li><li>Вивчимо слова про свята і традиції: celebrate, exchange gifts, superstition, feast</li><li>Навчимося розповідати про традиції в пасиві: KFC is eaten, brooms are hidden</li><li>Вигадаємо власну традицію і зіграємо в «Правда чи фейк»</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+    <section id="s1" data-stage="warm-up" data-min="6">
+    <h2><span class="lk-n">1</span>Warm-up <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>How does your family celebrate Christmas or New Year?</div><div>What is the one thing you always eat during the holidays?</div><div>Do you prefer Christmas or New Year? Why?</div><div>What is the weirdest holiday tradition you know?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; 1) We usually decorate the tree together and have a big dinner. 2) We always eat Olivier salad. 3) I prefer New Year because we stay up late and watch fireworks. 4) In my family, we write wishes on paper and burn them at midnight."><b>Зразок відповідей:</b> 1) We usually decorate the tree together and have a big dinner. 2) We always eat Olivier salad. 3) I prefer New Year because we stay up late and watch fireworks. 4) In my family, we write wishes on paper and burn them at midnight.</p>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1765044203136-fa42c59771ff?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>Where are these people?</div><div>What can you buy at a place like this?</div><div>Have you ever been to a Christmas market?</div><div>What would you buy here with 10 dollars?</div></div></div>
+<p class="lk-tnote mk-hint" data-ru="Ученик описывает фото 1-2 минуты сам. Подкинь слова stall, festive, crowded, если нужно.">Учень описує фото 1-2 хвилини сам. Підкинь слова stall, mulled drinks, festive, crowded, if needed.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt; It’s a Christmas market in the evening. There are lots of wooden stalls with lights. People are walking around, buying gifts and probably eating something hot. It looks festive but very crowded."><b>Зразок опису:</b> It’s a Christmas market in the evening. There are lots of wooden stalls with lights. People are walking around, buying gifts and probably eating something hot. It looks festive but very crowded.</p>
+<p class="lk-tnote" data-ru="Последний вопрос разогревает тему: обычно ученики вспоминают что-то семейное. Скажи: Today we’ll find out that some countries are much weirder than your family! Не исправляй ошибки, собирай их для блока грамматики.">Остання питання розігріває тему: зазвичай учні згадують щось родинне. Скажи: Today we’ll find out that some countries are much weirder than your family! Не виправляй помилки, збирай їх для блоку граматики.</p>
+  </section>
+  <section id="s2" data-stage="vocabulary" data-min="9">
+    <h2><span class="lk-n">2</span>Vocabulary: holidays and traditions <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="tradition. It’s an old family tradition."><b>tradition</b><span><span data-tr-uk="традиція" data-tr-ru="традиция">традиція</span></span><em>It’s an old family tradition.</em></div>
+<div data-say="to celebrate. We celebrate New Year with friends."><b>to celebrate</b><span><span data-tr-uk="святкувати" data-tr-ru="праздновать">святкувати</span></span><em>We celebrate New Year with friends.</em></div>
+<div data-say="Christmas Eve. Presents are opened on Christmas Eve."><b>Christmas Eve</b><span><span data-tr-uk="Святвечір, переддень Різдва" data-tr-ru="Сочельник, канун Рождества">Святвечір, переддень Різдва</span></span><em>Presents are opened on Christmas Eve.</em></div>
+<div data-say="to exchange gifts. Friends exchange gifts after dinner."><b>to exchange gifts</b><span><span data-tr-uk="обмінюватися подарунками" data-tr-ru="обмениваться подарками">обмінюватися подарунками</span></span><em>Friends exchange gifts after dinner.</em></div>
+<div data-say="a feast. Grandma always cooks a huge feast."><b>a feast</b><span><span data-tr-uk="бенкет, святкова вечеря" data-tr-ru="пир, праздничный ужин">бенкет, святкова вечеря</span></span><em>Grandma always cooks a huge feast.</em></div>
+<div data-say="superstition. It’s a superstition, but we still do it."><b>superstition</b><span><span data-tr-uk="забобон, прикмета" data-tr-ru="суеверие, примета">забобон, прикмета</span></span><em>It’s a superstition, but we still do it.</em></div>
+<div data-say="to hide. The brooms are hidden at night."><b>to hide</b><span><span data-tr-uk="ховати" data-tr-ru="прятать">ховати</span></span><em>The brooms are hidden at night.</em></div>
+<div data-say="to hang. Stockings are hung on the fireplace."><b>to hang</b><span><span data-tr-uk="вішати" data-tr-ru="вешать">вішати</span></span><em>Stockings are hung on the fireplace.</em></div>
+<div data-say="to pull. Two people pull a cracker. Bang!"><b>to pull</b><span><span data-tr-uk="тягнути, смикати" data-tr-ru="тянуть, дёргать">тягнути, смикати</span></span><em>Two people pull a cracker. Bang!</em></div>
+<div data-say="to stay up late. Kids stay up late on New Year’s Eve."><b>to stay up late</b><span><span data-tr-uk="не лягати допізна" data-tr-ru="не ложиться допоздна">не лягати допізна</span></span><em>Kids stay up late on New Year’s Eve.</em></div>
+<div data-say="festive. The city looks really festive."><b>festive</b><span><span data-tr-uk="святковий" data-tr-ru="праздничный">святковий</span></span><em>The city looks really festive.</em></div>
+<div data-say="to make a wish. Make a wish at midnight!"><b>to make a wish</b><span><span data-tr-uk="загадати бажання" data-tr-ru="загадать желание">загадати бажання</span></span><em>Make a wish at midnight!</em></div></div>
+<h3 class="lk-sub">Match the word and the translation.</h3>
+<div class="mt" data-mt="m22" data-pairs="[[&quot;tradition&quot;, &quot;традиція&quot;], [&quot;to celebrate&quot;, &quot;святкувати&quot;], [&quot;Christmas Eve&quot;, &quot;Святвечір, переддень Різдва&quot;], [&quot;to exchange gifts&quot;, &quot;обмінюватися подарунками&quot;], [&quot;a feast&quot;, &quot;бенкет, святкова вечеря&quot;], [&quot;superstition&quot;, &quot;забобон, прикмета&quot;], [&quot;to hide&quot;, &quot;ховати&quot;], [&quot;to hang&quot;, &quot;вішати&quot;]]" data-pairs-uk="[[&quot;tradition&quot;, &quot;традиція&quot;], [&quot;to celebrate&quot;, &quot;святкувати&quot;], [&quot;Christmas Eve&quot;, &quot;Святвечір, переддень Різдва&quot;], [&quot;to exchange gifts&quot;, &quot;обмінюватися подарунками&quot;], [&quot;a feast&quot;, &quot;бенкет, святкова вечеря&quot;], [&quot;superstition&quot;, &quot;забобон, прикмета&quot;], [&quot;to hide&quot;, &quot;ховати&quot;], [&quot;to hang&quot;, &quot;вішати&quot;]]" data-pairs-ru="[[&quot;tradition&quot;, &quot;традиция&quot;], [&quot;to celebrate&quot;, &quot;праздновать&quot;], [&quot;Christmas Eve&quot;, &quot;Сочельник, канун Рождества&quot;], [&quot;to exchange gifts&quot;, &quot;обмениваться подарками&quot;], [&quot;a feast&quot;, &quot;пир, праздничный ужин&quot;], [&quot;superstition&quot;, &quot;суеверие, примета&quot;], [&quot;to hide&quot;, &quot;прятать&quot;], [&quot;to hang&quot;, &quot;вешать&quot;]]"></div><div class="score" data-mtres="m22"></div>
+<h3 class="lk-sub">Choose the right word.</h3>
+<div class="ch" data-a="celebrate"><span class="n">1</span><span class="s">We always ___ New Year at my grandma’s house.</span><span class="o"><button type="button">hide</button><button type="button">pull</button><button type="button">celebrate</button></span></div>
+<div class="ch" data-a="make"><span class="n">2</span><span class="s">Close your eyes and ___ a wish!</span><span class="o"><button type="button">make</button><button type="button">take</button><button type="button">do</button></span></div>
+<div class="ch" data-a="stay up"><span class="n">3</span><span class="s">On New Year’s Eve kids are allowed to ___ late.</span><span class="o"><button type="button">stay on</button><button type="button">stay up</button><button type="button">stand up</button></span></div>
+<div class="ch" data-a="superstition"><span class="n">4</span><span class="s">My uncle says that a black cat brings bad luck. It’s a silly ___.</span><span class="o"><button type="button">stocking</button><button type="button">superstition</button><button type="button">feast</button></span></div>
+<div class="ch" data-a="exchange"><span class="n">5</span><span class="s">After dinner we ___ gifts.</span><span class="o"><button type="button">celebrate</button><button type="button">exchange</button><button type="button">hang</button></span></div>
+<div class="ch" data-a="festive"><span class="n">6</span><span class="s">The whole street looks so ___ with all these lights!</span><span class="o"><button type="button">festive</button><button type="button">weird</button><button type="button">hidden</button></span></div>
+<p class="lk-tnote" data-ru="Слова на карточках: ученик нажимает, слушает и читает пример. Попроси составить по одному предложению о своей семье со словами tradition, stay up late, make a wish. Обрати внимание на сочетание make a wish (не do).">Слова з картками: учень натискає, слухає і читає приклад. Попроси скласти по одному реченню про свою сім’ю зі словами tradition, stay up late, make a wish. Зверни увагу на колокацію make a wish (не do).</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; celebrate · make · stay up · superstition · exchange · festive"><b>Відповіді:</b> celebrate · make · stay up · superstition · exchange · festive</p>
+  </section>
+  <section id="s3" data-stage="reading" data-min="12">
+    <h2><span class="lk-n">3</span>Reading: 8 weird traditions <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Read about eight Christmas traditions from around the world. Which one is the weirdest?</p>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1639527924446-3edc522ae4b0?w=900&q=70&auto=format&fit=crop" alt="Iceland: a book and a blanket" loading="lazy"><figcaption>Iceland: a book and a blanket<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1763463608554-1a1d7ec7147b?w=900&q=70&auto=format&fit=crop" alt="The UK: a festive dinner table" loading="lazy"><figcaption>The UK: a festive dinner table<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1605941407951-fa62495beb54?w=900&q=70&auto=format&fit=crop" alt="Spain: midnight on New Year’s Eve" loading="lazy"><figcaption>Spain: midnight on New Year’s Eve<small>Photo: Unsplash</small></figcaption></figure></div>
+<div class="text"><p><b>Around the world in eight traditions</b></p><p><b>1. Japan: a bucket of chicken.</b> Christmas isn’t a big holiday in Japan, but on Christmas Eve millions of families eat... KFC fried chicken! It started with an advertising campaign in 1974. Today the chicken is ordered weeks in advance, and the queues are huge.</p><p><b>2. Iceland: the Christmas book flood.</b> In Iceland, books are given as presents on Christmas Eve. Then everybody gets into bed with their new book and some chocolate and reads all night. Icelanders call it Jólabókaflóð, the “Christmas book flood”.</p><p><b>3. Iceland again: the Yule Cat.</b> Icelandic children are told about a giant cat that walks around at Christmas. Legend says that it eats people who didn’t get any new clothes for Christmas! That’s why new socks are a very popular gift.</p><p><b>4. Norway: hide your broom!</b> An old Norwegian superstition says that witches come out on Christmas Eve and steal brooms to fly on. So in some homes, brooms are still hidden before people go to bed.</p><p><b>5. Catalonia, Spain: the pooping log.</b> Caga Tió is a small wooden log with a painted face and a red hat. In December it is “fed” every night and covered with a blanket. On Christmas, children hit it with sticks and sing a song, and the log “poops” sweets and small presents. Yes, really.</p><p><b>6. The UK: crackers and paper crowns.</b> At Christmas dinner, colourful paper tubes called crackers are pulled by two people. Bang! Inside there is a small toy, a paper crown and a terrible joke. Everybody wears the crown during dinner, even grandpa.</p><p><b>7. Spain: twelve grapes.</b> On New Year’s Eve, twelve grapes are eaten at midnight, one with each strike of the clock. If you finish them all in time, you will have twelve lucky months. It’s harder than it sounds!</p><p><b>8. Australia: Christmas on the beach.</b> In Australia, Christmas is in summer. Many families have a barbecue or a picnic on the beach, and Santa sometimes arrives on a surfboard.</p></div>
+<h3 class="lk-sub">Read and choose.</h3>
+<div class="ch" data-a="weeks before Christmas"><span class="n">1</span><span class="s">In Japan, KFC chicken is often ordered ___.</span><span class="o"><button type="button">weeks before Christmas</button><button type="button">only by tourists</button><button type="button">on New Year’s Day</button></span></div>
+<div class="ch" data-a="books are given on Christmas Eve"><span class="n">2</span><span class="s">In Iceland, people read in bed because ___.</span><span class="o"><button type="button">it’s a school rule</button><button type="button">books are given on Christmas Eve</button><button type="button">there is no TV</button></span></div>
+<div class="ch" data-a="didn’t get new clothes"><span class="n">3</span><span class="s">The Yule Cat is dangerous for people who ___.</span><span class="o"><button type="button">didn’t eat fish</button><button type="button">stayed up late</button><button type="button">didn’t get new clothes</button></span></div>
+<div class="ch" data-a="witches"><span class="n">4</span><span class="s">In Norway, brooms are hidden because of ___.</span><span class="o"><button type="button">witches</button><button type="button">cats</button><button type="button">children</button></span></div>
+<div class="ch" data-a="sweets and small presents"><span class="n">5</span><span class="s">Caga Tió “gives” children ___.</span><span class="o"><button type="button">books</button><button type="button">new socks</button><button type="button">sweets and small presents</button></span></div>
+<div class="ch" data-a="a joke and a paper crown"><span class="n">6</span><span class="s">In a British cracker you can find ___.</span><span class="o"><button type="button">a joke and a paper crown</button><button type="button">chicken</button><button type="button">a grape</button></span></div>
+<div class="ch" data-a="at midnight on New Year’s Eve"><span class="n">7</span><span class="s">Twelve grapes are eaten ___.</span><span class="o"><button type="button">for breakfast on Christmas</button><button type="button">at midnight on New Year’s Eve</button><button type="button">on the beach</button></span></div>
+<div class="ch" data-a="summer"><span class="n">8</span><span class="s">In Australia, Christmas is in ___.</span><span class="o"><button type="button">spring</button><button type="button">winter</button><button type="button">summer</button></span></div>
+<h3 class="lk-sub">Answer the questions. 1-3 words.</h3>
+<div class="ty" data-a="Australia|in Australia"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>In which country is Christmas in summer?</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="chocolate"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>What do people in Iceland eat while they read?</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="twelve|12"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>How many grapes do you eat at midnight in Spain?</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="a paper crown|paper crowns|crowns|a crown"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>What do people wear at Christmas dinner in the UK?</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Можно читать «пазлом»: ученик читает традиции 1-4 вслух, ты 5-8, потом каждый пересказывает свои другому 2-3 предложениями. Все факты реальные. Обсудите: Which tradition would you like to try? Which one is the weirdest? Rank them from 1 to 8. Обрати внимание ученика на формы is ordered, are given, are hidden: это грамматика следующего блока.">Можна читати «пазлом»: учень читає традиції 1-4 вголос, ти 5-8, потім кожен переказує свої іншому 2-3 реченнями. Усі факти реальні. Обговоріть: Which tradition would you like to try? Which one is the weirdest? Rank them from 1 to 8. Зверни увагу учня на форми is ordered, are given, are hidden: це граматика наступного блоку.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; weeks before Christmas · books are given on Christmas Eve · didn’t get new clothes · witches · sweets and small presents · a joke and a paper crown · at midnight on New Year’s Eve · summer; Australia · chocolate · twelve · a paper crown"><b>Відповіді:</b> weeks before Christmas · books are given on Christmas Eve · didn’t get new clothes · witches · sweets and small presents · a joke and a paper crown · at midnight on New Year’s Eve · summer; Australia · chocolate · twelve · a paper crown</p>
+  </section>
+  <section id="s4" data-stage="grammar" data-min="10">
+    <h2><span class="lk-n">4</span>Grammar: Present Simple Passive <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Active</h3><span class="f">people + verb + thing</span><p>People <b>eat</b> twelve grapes.<br>Families <b>hide</b> their brooms.</p></div><div class="gb g2"><h3>Passive</h3><span class="f">thing + is / are + V3</span><p>Twelve grapes <b>are eaten</b>.<br>The brooms <b>are hidden</b>.</p></div><div class="gb g3"><h3>Why passive?</h3><span class="f">the action is more important than who does it</span><p>Books <b>are given</b> on Christmas Eve.<br>Crackers <b>are pulled</b> at dinner.</p></div><div class="gb g4"><h3>Questions &amp; by</h3><span class="f">Is it...? Are they...? · by + who</span><p><b>Is</b> the log <b>fed</b> every night?<br>The presents <b>are brought by</b> Santa.</p></div></div>
+<div class="xl-tip"><b>Lifehack:</b> passive = <b>be + third form (V3)</b>. Check the irregular ones: eat → <b>eaten</b>, give → <b>given</b>, hide → <b>hidden</b>, hang → <b>hung</b>, sing → <b>sung</b>, make → <b>made</b>, buy → <b>bought</b>, tell → <b>told</b>.</div>
+<h3 class="lk-sub">Choose the right form.</h3>
+<div class="ch" data-a="are eaten"><span class="n">1</span><span class="s">Twelve grapes ___ at midnight.</span><span class="o"><button type="button">are eaten</button><button type="button">is eaten</button><button type="button">are eat</button></span></div>
+<div class="ch" data-a="is put"><span class="n">2</span><span class="s">The tree ___ in the living room.</span><span class="o"><button type="button">is put</button><button type="button">are put</button><button type="button">is putting</button></span></div>
+<div class="ch" data-a="are left"><span class="n">3</span><span class="s">Presents ___ under the tree.</span><span class="o"><button type="button">are leaving</button><button type="button">are left</button><button type="button">is left</button></span></div>
+<div class="ch" data-a="are given"><span class="n">4</span><span class="s">In Iceland, books ___ on Christmas Eve.</span><span class="o"><button type="button">are gave</button><button type="button">is given</button><button type="button">are given</button></span></div>
+<div class="ch" data-a="is cooked"><span class="n">5</span><span class="s">The turkey ___ for six hours.</span><span class="o"><button type="button">is cooked</button><button type="button">are cooked</button><button type="button">cooks</button></span></div>
+<div class="ch" data-a="Are"><span class="n">6</span><span class="s">___ the brooms hidden every year? Yes, they are.</span><span class="o"><button type="button">Is</button><button type="button">Do</button><button type="button">Are</button></span></div>
+<div class="ch" data-a="is sung"><span class="n">7</span><span class="s">The song ___ by the whole family.</span><span class="o"><button type="button">are sung</button><button type="button">is sang</button><button type="button">is sung</button></span></div>
+<div class="ch" data-a="are made"><span class="n">8</span><span class="s">These decorations ___ by hand.</span><span class="o"><button type="button">are made</button><button type="button">are make</button><button type="button">is made</button></span></div>
+<h3 class="lk-sub">Write the verb in the passive.</h3>
+<div class="ty" data-a="are hung"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Stockings ___ (hang) on the fireplace.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is decorated"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>The table ___ (decorate) with candles.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are pulled"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Crackers ___ (pull) before dinner.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is ordered"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>KFC chicken ___ (order) weeks in advance.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are told"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>Children ___ (tell) about the Yule Cat.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is eaten"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>A lot of chocolate ___ (eat) in bed!</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Начни с двух предложений из текста: People eat twelve grapes / Twelve grapes are eaten. Спроси: what is more important here, the people or the grapes? Пассив нужен, когда неважно, кто делает. Ученик должен сам сформулировать правило: is/are + V3. Проверь, знает ли третью форму: hidden, given, hung, sung.">Почни з двох речень з тексту: People eat twelve grapes / Twelve grapes are eaten. Запитай: what is more important here, the people or the grapes? Пасив потрібен, коли не важливо, хто робить. Учень має сам скласти правило: is/are + V3. Перевір, чи знає третю форму: hidden, given, hung, sung.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; are eaten · is put · are left · are given · is cooked · Are · is sung · are made; are hung · is decorated · are pulled · is ordered · are told · is eaten"><b>Відповіді:</b> are eaten · is put · are left · are given · is cooked · Are · is sung · are made; are hung · is decorated · are pulled · is ordered · are told · is eaten</p>
+  </section>
+  <section id="s5" data-stage="game" data-min="7">
+    <h2><span class="lk-n">5</span>Game: True or fake? <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Some of these traditions are real, some are fake. Choose a number, read the sentence and decide: true or fake?</p>
+<div class="bz" data-bz="[[&quot;In Japan, KFC chicken is eaten on Christmas Eve.&quot;, &quot;TRUE&quot;], [&quot;In Iceland, books are given on Christmas Eve.&quot;, &quot;TRUE&quot;], [&quot;In the UK, a paper crown is worn at Christmas dinner.&quot;, &quot;TRUE&quot;], [&quot;In Norway, shoes are thrown on the roof for good luck.&quot;, &quot;FAKE (brooms are hidden)&quot;], [&quot;In Spain, twelve grapes are eaten at midnight on New Year’s Eve.&quot;, &quot;TRUE&quot;], [&quot;In Australia, snowmen are built on Christmas Day.&quot;, &quot;FAKE (it’s summer there)&quot;], [&quot;In Catalonia, a wooden log is “fed” every night in December.&quot;, &quot;TRUE&quot;], [&quot;In Iceland, children are told about a giant Christmas cat.&quot;, &quot;TRUE&quot;], [&quot;In the UK, Christmas crackers are eaten for dessert.&quot;, &quot;FAKE (they are pulled)&quot;], [&quot;In Japan, Christmas is the biggest family holiday of the year.&quot;, &quot;FAKE (New Year is bigger)&quot;], [&quot;In Australia, Santa sometimes arrives on a surfboard.&quot;, &quot;TRUE&quot;], [&quot;Say this in the passive: People eat grapes.&quot;, &quot;Grapes are eaten.&quot;], [&quot;Say this in the passive: People hide the brooms.&quot;, &quot;The brooms are hidden.&quot;], [&quot;Third form: give, hide, eat&quot;, &quot;given, hidden, eaten&quot;], [&quot;Make a wish in English!&quot;, &quot;I wish...&quot;]]" data-t1="Student" data-t2="Teacher"></div>
+<p class="lk-tnote" data-ru="Игра на двоих. Ученик отвечает True или Fake и объясняет: It’s fake because... Фейковые утверждения сразу исправляйте предложением из текста. Карточки с пассивом засчитываются, только если форма полностью правильная.">Гра на двох. Учень відповідає True або Fake і пояснює: It’s fake because... Фейкові твердження одразу виправляйте реченням з тексту. Карти з пасивом рахуються, лише якщо форма повністю правильна.</p>
+  </section>
+  <section id="s6" data-stage="speaking" data-min="8">
+    <h2><span class="lk-n">6</span>Speaking: Would you try it? <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Which tradition from the text would you like to try? Why?</div><div>Which one would you never try?</div><div>Would you prefer a book flood or a KFC Christmas? Why?</div><div>Is it OK to celebrate Christmas in summer? Would it feel like Christmas to you?</div><div>Do you know any superstitions about New Year? Do you believe in them?</div><div>What traditions are there in your family that a foreigner would find weird?</div><div>If you could get rid of one holiday tradition, which one would it be?</div><div>Are traditions important, or are they just old habits?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; I’d love to try the book flood because I like reading in bed and chocolate is a bonus. I would never try the pooping log, it sounds really weird. A foreigner would probably find it weird that we eat so many salads with mayonnaise at New Year!"><b>Зразок відповідей:</b> I’d love to try the book flood because I like reading in bed and chocolate is a bonus. I would never try the pooping log, it sounds really weird. A foreigner would probably find it weird that we eat so many salads with mayonnaise at New Year!</p>
+<p class="lk-tnote" data-ru="Это «сердце» урока. Попроси ученика расставить традиции от самой странной до самой лучшей и защитить свой выбор. Подталкивай к I’d (I would) try... because... It sounds... (weird, fun, disgusting, cosy). Говорите по очереди, ты тоже отвечаешь.">Це «серце» уроку. Попроси учня розставити традиції від найдивнішої до найкращої і захистити свій вибір. Підштовхуй до I’d (I would) try... because... It sounds... (weird, fun, disgusting, cosy). Говоріть по черзі, ти теж відповідаєш.</p>
+  </section>
+  <section id="s7" data-stage="speaking" data-min="6">
+    <h2><span class="lk-n">7</span>Create your own tradition <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Invent a brand new holiday tradition for your town, school or family. Use the passive. Present it to your teacher in 5 sentences.</p>
+<div class="qs"><div>What is the tradition called?</div><div>When is it celebrated?</div><div>What is eaten, worn or made?</div><div>What is hidden, given or thrown?</div><div>Why is it lucky?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец:&lt;/b&gt; It’s called Sock Day. It is celebrated on December 30th. Odd socks are worn by everyone in the family. Old socks are hidden around the house and the children have to find them. The person who finds the most socks makes the first wish of the year."><b>Зразок:</b> It’s called Sock Day. It is celebrated on December 30th. Odd socks are worn by everyone in the family. Old socks are hidden around the house and the children have to find them. The person who finds the most socks makes the first wish of the year.</p>
+<p class="lk-tnote" data-ru="Пусть ученик фантазирует, чем смешнее, тем лучше. Главное: 3-4 предложения в пассиве. Можно оформить как постер или сторис.">Хай учень фантазує, чим смішніше, тим краще. Головне: 3-4 речення в пасиві. Можна оформити як постер або сторіз.</p>
+  </section>
+  <section id="s8" data-stage="wrap-up" data-min="2">
+    <h2><span class="lk-n">8</span>Wrap-up <span class="tag">wrap-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Name three traditions from today’s lesson.</div><div>Say one sentence in the passive about your family’s New Year.</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец:&lt;/b&gt; KFC in Japan, the book flood in Iceland and twelve grapes in Spain. In my family, the presents are opened after midnight."><b>Зразок:</b> KFC in Japan, the book flood in Iceland and twelve grapes in Spain. In my family, the presents are opened after midnight.</p>
+  </section>
+  <section id="s9" data-stage="practice" data-min="8">
+    <h2><span class="lk-n">9</span>Extra practice · якщо лишився час або на наступний урок <span class="tag">practice</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Write the passive.</h3>
+<div class="ty" data-a="is decorated"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>The house ___ (decorate) in December.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are sung"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Carols ___ (sing) in the streets.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is baked"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>A special cake ___ (bake) on Christmas Eve.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are seen"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Fireworks ___ (see) all over the city at midnight.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are wrapped"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>The presents ___ (wrap) in gold paper.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is spent"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>A lot of money ___ (spend) on gifts.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<h3 class="lk-sub">Choose the right answer.</h3>
+<div class="ch" data-a="is celebrated"><span class="n">1</span><span class="s">In my country, New Year ___ with fireworks.</span><span class="o"><button type="button">is celebrated</button><button type="button">celebrates</button></span></div>
+<div class="ch" data-a="are put"><span class="n">2</span><span class="s">Gifts ___ under the tree.</span><span class="o"><button type="button">are put</button><button type="button">are putting</button></span></div>
+<div class="ch" data-a="are"><span class="n">3</span><span class="s">Where ___ the decorations kept?</span><span class="o"><button type="button">do</button><button type="button">are</button></span></div>
+<div class="ch" data-a="is"><span class="n">4</span><span class="s">Is the turkey cooked by your dad? Yes, it ___.</span><span class="o"><button type="button">does</button><button type="button">is</button></span></div>
+<div class="ch" data-a="is taken down"><span class="n">5</span><span class="s">The tree ___ in January.</span><span class="o"><button type="button">takes down</button><button type="button">is taken down</button></span></div>
+<p class="lk-tnote" data-ru="Повторение пассива. Если времени нет, задай домашкой.">Повторення пасиву. Якщо часу немає, задай домашкою.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; is decorated · are sung · is baked · are seen · are wrapped · is spent; is celebrated · are put · are · is · is taken down"><b>Відповіді:</b> is decorated · are sung · is baked · are seen · are wrapped · is spent; is celebrated · are put · are · is · is taken down</p>
+  </section>
+  <section id="s10" data-stage="homework" data-min="8">
+    <h2><span class="lk-n">10</span>Homework plus <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote mk-hint" data-ru="Домашка с автопроверкой. Открытое задание проверь вручную.">Домашка з автоперевіркою. Відкрите завдання перевір вручну.</p>
+<h3 class="lk-sub">Choose the right answer.</h3>
+<div class="ch" data-a="are given"><span class="n">1</span><span class="s">Books ___ on Christmas Eve in Iceland.</span><span class="o"><button type="button">are given</button><button type="button">are give</button></span></div>
+<div class="ch" data-a="is eaten"><span class="n">2</span><span class="s">KFC chicken ___ in Japan at Christmas.</span><span class="o"><button type="button">is eat</button><button type="button">is eaten</button></span></div>
+<div class="ch" data-a="is worn"><span class="n">3</span><span class="s">A paper crown ___ at dinner in the UK.</span><span class="o"><button type="button">is worn</button><button type="button">is wear</button></span></div>
+<div class="ch" data-a="make"><span class="n">4</span><span class="s">We always ___ a wish at midnight.</span><span class="o"><button type="button">make</button><button type="button">do</button></span></div>
+<div class="ch" data-a="stay up"><span class="n">5</span><span class="s">Kids love to ___ late on New Year’s Eve.</span><span class="o"><button type="button">stay up</button><button type="button">stand up</button></span></div>
+<h3 class="lk-sub">Translate. Write the missing words.</h3>
+<div class="ty" data-a="are exchanged"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Подарунки обмінюються після вечері. → Gifts ___ after dinner.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is decorated"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Ялинку прикрашають у грудні. → The tree ___ in December.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="tradition"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Це стара традиція. → It’s an old ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; are given · is eaten · is worn · make · stay up; are exchanged · is decorated · tradition"><b>Відповіді:</b> are given · is eaten · is worn · make · stay up; are exchanged · is decorated · tradition</p>
+  </section>
+<section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-teens-weird-traditions", "title": "Weird Christmas traditions", "homework": ["s2", "s3", "s4", "s8", "s9", "s10"], "hw": {"s2": [{"type": "choice", "instruction": "Знайди переклад.", "text": "tradition {традиція|святковий|не лягати допізна|загадати бажання}\nto celebrate {святкувати|вішати|не лягати допізна|традиція}\nChristmas Eve {Святвечір, переддень Різдва|обмінюватися подарунками|забобон, прикмета|святковий}\nto exchange gifts {обмінюватися подарунками|Святвечір, переддень Різдва|не лягати допізна|бенкет, святкова вечеря}\na feast {бенкет, святкова вечеря|Святвечір, переддень Різдва|забобон, прикмета|обмінюватися подарунками}\nsuperstition {забобон, прикмета|обмінюватися подарунками|тягнути, смикати|вішати}\nto hide {ховати|святкувати|тягнути, смикати|загадати бажання}\nto hang {вішати|загадати бажання|Святвечір, переддень Різдва|не лягати допізна}"}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "We always {celebrate|hide|pull} New Year at my grandma’s house.\nClose your eyes and {make|do|take} a wish!\nOn New Year’s Eve kids are allowed to {stay up|stay on|stand up} late.\nMy uncle says that a black cat brings bad luck. It’s a silly {superstition|feast|stocking}.\nAfter dinner we {exchange|celebrate|hang} gifts.\nThe whole street looks so {festive|weird|hidden} with all these lights!"}], "s3": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "In Japan, KFC chicken is often ordered {weeks before Christmas|on New Year’s Day|only by tourists}.\nIn Iceland, people read in bed because {books are given on Christmas Eve|there is no TV|it’s a school rule}.\nThe Yule Cat is dangerous for people who {didn’t get new clothes|didn’t eat fish|stayed up late}.\nIn Norway, brooms are hidden because of {witches|cats|children}.\nCaga Tió “gives” children {sweets and small presents|books|new socks}.\nIn a British cracker you can find {a joke and a paper crown|chicken|a grape}.\nTwelve grapes are eaten {at midnight on New Year’s Eve|for breakfast on Christmas|on the beach}.\nIn Australia, Christmas is in {summer|winter|spring}."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "In which country is Christmas in summer? [Australia/in Australia]\nWhat do people in Iceland eat while they read? [chocolate]\nHow many grapes do you eat at midnight in Spain? [twelve/12]\nWhat do people wear at Christmas dinner in the UK? [a paper crown/paper crowns/crowns/a crown]"}], "s4": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "Twelve grapes {are eaten|is eaten|are eat} at midnight.\nThe tree {is put|are put|is putting} in the living room.\nPresents {are left|is left|are leaving} under the tree.\nIn Iceland, books {are given|are gave|is given} on Christmas Eve.\nThe turkey {is cooked|are cooked|cooks} for six hours.\n{Are|Is|Do} the brooms hidden every year? Yes, they are.\nThe song {is sung|is sang|are sung} by the whole family.\nThese decorations {are made|are make|is made} by hand."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "Stockings [are hung] (hang) on the fireplace.\nThe table [is decorated] (decorate) with candles.\nCrackers [are pulled] (pull) before dinner.\nKFC chicken [is ordered] (order) weeks in advance.\nChildren [are told] (tell) about the Yule Cat.\nA lot of chocolate [is eaten] (eat) in bed!"}], "s8": [{"type": "open", "instruction": "Опиши 5 реченнями традиції своєї сім’ї на Новий рік або Різдво. Використай пасив хоча б 3 рази.", "text": "In my family, New Year is celebrated... The table is... Presents are..."}], "s9": [{"type": "gap", "instruction": "Напиши відповідь.", "text": "The house [is decorated] (decorate) in December.\nCarols [are sung] (sing) in the streets.\nA special cake [is baked] (bake) on Christmas Eve.\nFireworks [are seen] (see) all over the city at midnight.\nThe presents [are wrapped] (wrap) in gold paper.\nA lot of money [is spent] (spend) on gifts."}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "In my country, New Year {is celebrated|celebrates} with fireworks.\nGifts {are put|are putting} under the tree.\nWhere {are|do} the decorations kept?\nIs the turkey cooked by your dad? Yes, it {is|does}.\nThe tree {is taken down|takes down} in January."}], "s10": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "Books {are given|are give} on Christmas Eve in Iceland.\nKFC chicken {is eaten|is eat} in Japan at Christmas.\nA paper crown {is worn|is wear} at dinner in the UK.\nWe always {make|do} a wish at midnight.\nKids love to {stay up|stand up} late on New Year’s Eve."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "Подарунки обмінюються після вечері. → Gifts [are exchanged] after dinner.\nЯлинку прикрашають у грудні. → The tree [is decorated] in December.\nЦе стара традиція. → It’s an old [tradition]."}, {"type": "open", "instruction": "Знайди ще одну дивну традицію будь-якої країни і опиши її 4-5 реченнями з пасивом.", "text": "In ..., ... is / are ..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script>
+document.querySelectorAll('[data-bz]').forEach(function(box){
+  var Q=JSON.parse(box.dataset.bz), pts=[5,10,10,15,15,20,20,25], bonus=['Biscuit knocked the scores off the table: SWAP!','Biscuit STOLE 10 points from the other team!','DOUBLE tuna: x2 for this question!','Cat nap: OOPS, minus 5 points'];
+  var tiles=Q.map(function(q,i){return {q:q[0],a:q[1],p:pts[Math.floor(Math.random()*pts.length)],b:(i%6===4&&Math.random()<.7)?bonus[Math.floor(Math.random()*bonus.length)]:null}});
+  tiles.sort(function(){return Math.random()-.5});
+  var sc=[0,0],turn=0,cur=null;
+  box.innerHTML='<div class="bz-brand">Biscuit’s Snack Attack</div><div class="bz-top"><div class="bz-team on" data-t="0"><input value="'+(box.dataset.t1||'Student')+'"><b>0</b></div><div class="bz-team" data-t="1"><input value="'+(box.dataset.t2||'Teacher')+'"><b>0</b></div><button type="button" class="btn alt" data-bzr>New game</button></div><div class="bz-grid">'+tiles.map(function(t,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><div class="bz-ov"><div class="bz-card"><div class="bz-pts"></div><div class="bz-q"></div><div class="bz-a"></div><div class="bz-row"><button type="button" class="btn alt" data-x="ans">Show answer</button><button type="button" class="btn" data-x="ok">Correct</button><button type="button" class="btn alt" data-x="no">Wrong</button><button type="button" class="btn alt" data-x="say">Listen</button></div></div></div>';
+  var T=box.querySelectorAll('.bz-team'),ov=box.querySelector('.bz-ov');
+  function upd(){T.forEach(function(t,k){t.querySelector('b').textContent=sc[k];t.classList.toggle('on',k===turn)})}
+  function next(){turn=1-turn;upd()}
+  box.querySelector('[data-bzr]').onclick=function(){sc=[0,0];turn=0;upd();box.querySelectorAll('.bz-grid button').forEach(function(b){b.classList.remove('used')})};
+  box.querySelectorAll('.bz-grid button').forEach(function(b){b.onclick=function(){if(b.classList.contains('used'))return;cur=tiles[+b.dataset.i];b.classList.add('used');ov.querySelector('.bz-pts').textContent=cur.p+' points'+(cur.b?' · '+cur.b:'');ov.querySelector('.bz-q').textContent=cur.q;ov.querySelector('.bz-a').textContent='';ov.classList.add('on')}});
+  ov.querySelector('[data-x=ans]').onclick=function(){ov.querySelector('.bz-a').textContent=cur.a};
+  ov.querySelector('[data-x=say]').onclick=function(){if(window.say)say(cur.q)};
+  ov.querySelector('[data-x=ok]').onclick=function(){var p=cur.p;if(cur.b&&/DOUBLE/.test(cur.b))p*=2;sc[turn]+=p;if(cur.b&&/SWAP/.test(cur.b)){sc=[sc[1],sc[0]]}if(cur.b&&/STOLE/.test(cur.b)){sc[1-turn]-=10;sc[turn]+=10}if(cur.b&&/OOPS/.test(cur.b))sc[turn]-=5;ov.classList.remove('on');next()};
+  ov.querySelector('[data-x=no]').onclick=function(){ov.classList.remove('on');next()};
+  ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
+  upd();
+});
+</script>
+<script src="/game-lessons/kit.js" defer></script>
+</body>
+</html>

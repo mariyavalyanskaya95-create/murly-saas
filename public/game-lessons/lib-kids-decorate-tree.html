@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let’s decorate the tree! (A1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Різдвяний урок англійської для дітей A1: 12 слів про ялинку і прикраси, there is / there are, прийменники on, under, next to, історія, малюнок на слух, гра.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-kids-decorate-tree.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1640101128550-cfb12d3d1f43?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+.voc div img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#eef0fa}
+
+.scene{margin:6px 0 14px}
+.scene svg{display:block;width:100%;height:auto;border-radius:16px;border:3px solid var(--ink);background:#fff}
+.lis+details{margin:6px 0 10px}
+</style>
+<link rel="stylesheet" href="/game-lessons/kit.css">
+</head>
+<style>
+.bz-brand{font-weight:900;font-size:20px;letter-spacing:.5px;margin:6px 0 2px;color:var(--violet)}
+.bz-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bz-team{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:800}
+.bz-team input{font:inherit;font-weight:800;border:0;width:110px;background:transparent}
+.bz-team b{font-size:24px;min-width:40px;text-align:right}
+.bz-team.on{background:#DDEED7;box-shadow:0 0 0 3px #3d8b37}
+.bz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bz-grid button{font:inherit;font-size:22px;font-weight:900;aspect-ratio:1.3;border:2px solid var(--ink);border-radius:14px;background:var(--violet);color:#fff;cursor:pointer}
+.bz-grid button.used{background:#E7E3DA;color:#9a9a9a;cursor:default}
+.bz-ov{position:fixed;inset:0;background:rgba(10,10,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.bz-ov.on{display:flex}
+.bz-card{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:26px;text-align:center;border:3px solid var(--ink)}
+.bz-card .bz-q{font-size:24px;font-weight:700;margin:6px 0 14px}
+.bz-card .bz-a{font-size:20px;color:#2d6a2a;font-weight:700;min-height:28px;margin-bottom:14px}
+.bz-card .bz-pts{font-size:14px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.bz-card .bz-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.bz-grid{grid-template-columns:repeat(4,1fr)}}
+.xl-tip{background:#EEF6EC;border:2px solid #9CC79A;border-radius:14px;padding:12px 16px;margin:12px 0}
+.xl-tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.xl-tbl th,.xl-tbl td{border:2px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+.xl-tbl th{background:#EEF0FA}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A1 · kids · Різдво і прикраси</div>
+  <h1>Let’s decorate the tree!</h1>
+  <p>A1 · 10 parts · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Вивчимо 12 різдвяних слів: ялинка, зірка, кулька, дзвіночок, подарунок і інші</li><li>Навчимося казати, що де: There is / There are + on, under, next to, in</li><li>Прочитаємо смішну історію про кошеня, яке теж «прикрашало» ялинку</li><li>Намалюємо ялинку на слух і прикрасимо свою ялинку англійською</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+    <section id="s1" data-stage="warm-up" data-min="7">
+    <h2><span class="lk-n">1</span>Warm-up <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Do you like winter?</div><div>Have you got a Christmas tree at home?</div><div>What colour is your favourite decoration?</div><div>Do you like snow?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; 1) Yes, I do! I love snow. 2) Yes, I have. It is big and green. 3) My favourite decoration is red. 4) Yes, I do!"><b>Зразок відповідей:</b> 1) Yes, I do! I love snow. 2) Yes, I have. It is big and green. 3) My favourite decoration is red. 4) Yes, I do!</p>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1640101128550-cfb12d3d1f43?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>What can you see?</div><div>Is the tree big or small?</div><div>How many colours can you see?</div><div>Is it cosy? I think it is...</div></div></div>
+<p class="lk-tnote mk-hint" data-ru="Опиши картинку: сначала ребёнок говорит сам 1 минуту, ты только киваешь и спрашиваешь What else? Подсказывай цвета и числа. Новые слова запиши, они пригодятся в следующем блоке.">Опиши картинку: спершу дитина говорить сама 1 хвилину, ти лише киваєш і питаєш What else? Підказуй кольори і числа. Нові слова запиши, вони знадобляться в наступному блоці.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt; I can see a big green tree. There are lights on the tree. There is a fireplace next to the tree. It is very cosy!"><b>Зразок опису:</b> I can see a big green tree. There are lights on the tree. There is a fireplace next to the tree. It is very cosy!</p>
+<p class="lk-tnote" data-ru="Начни с игры «Snowball»: ты говоришь одно зимнее слово (snow), ребёнок добавляет своё (snow, cold), ты третье (snow, cold, hat). Кто первый забыл, тот проиграл. Потом вопросы и фото. Ошибки на этом этапе не исправляй, главное настроить на праздник.">Почни з гри «Snowball»: ти кажеш одне зимове слово (snow), дитина додає своє (snow, cold), ти третє (snow, cold, hat). Хто перший забув, той програв. Потім питання і фото. Помилки на цьому етапі не виправляй, головне налаштувати на свято.</p>
+  </section>
+  <section id="s2" data-stage="vocabulary" data-min="10">
+    <h2><span class="lk-n">2</span>Vocabulary: Christmas things <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="Christmas tree. Our Christmas tree is very big."><img src="https://images.unsplash.com/photo-1543258103-a62bdc069871?w=900&q=70&auto=format&fit=crop" alt="Christmas tree" loading="lazy"><b>Christmas tree</b><span><span data-tr-uk="ялинка" data-tr-ru="ёлка">ялинка</span></span><em>Our Christmas tree is very big.</em></div>
+<div data-say="star. There is a gold star on the top."><img src="https://images.unsplash.com/photo-1767153434535-89b4a3db366d?w=900&q=70&auto=format&fit=crop" alt="star" loading="lazy"><b>star</b><span><span data-tr-uk="зірка" data-tr-ru="звезда">зірка</span></span><em>There is a gold star on the top.</em></div>
+<div data-say="bauble. I have got a red bauble."><img src="https://images.unsplash.com/photo-1512474932049-78ac69ede12c?w=900&q=70&auto=format&fit=crop" alt="bauble" loading="lazy"><b>bauble</b><span><span data-tr-uk="ялинкова кулька" data-tr-ru="ёлочный шар">ялинкова кулька</span></span><em>I have got a red bauble.</em></div>
+<div data-say="bell. The bell says ding-dong!"><img src="https://images.unsplash.com/photo-1449885164684-02f9f7f1caa5?w=900&q=70&auto=format&fit=crop" alt="bell" loading="lazy"><b>bell</b><span><span data-tr-uk="дзвіночок" data-tr-ru="колокольчик">дзвіночок</span></span><em>The bell says ding-dong!</em></div>
+<div data-say="lights. The lights are yellow and warm."><img src="https://images.unsplash.com/photo-1551564874-2c247864797e?w=900&q=70&auto=format&fit=crop" alt="lights" loading="lazy"><b>lights</b><span><span data-tr-uk="гірлянда, вогники" data-tr-ru="гирлянда, огоньки">гірлянда, вогники</span></span><em>The lights are yellow and warm.</em></div>
+<div data-say="candy cane. A candy cane is red and white."><img src="https://images.unsplash.com/photo-1576025916944-438d601fc0bf?w=900&q=70&auto=format&fit=crop" alt="candy cane" loading="lazy"><b>candy cane</b><span><span data-tr-uk="льодяникова паличка" data-tr-ru="леденцовая трость">льодяникова паличка</span></span><em>A candy cane is red and white.</em></div>
+<div data-say="present. There are three presents under the tree."><img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=900&q=70&auto=format&fit=crop" alt="present" loading="lazy"><b>present</b><span><span data-tr-uk="подарунок" data-tr-ru="подарок">подарунок</span></span><em>There are three presents under the tree.</em></div>
+<div data-say="stocking. My stocking is on the wall."><img src="https://images.unsplash.com/photo-1607900177462-ac553f1f5d97?w=900&q=70&auto=format&fit=crop" alt="stocking" loading="lazy"><b>stocking</b><span><span data-tr-uk="різдвяна шкарпетка" data-tr-ru="рождественский носок">різдвяна шкарпетка</span></span><em>My stocking is on the wall.</em></div>
+<div data-say="snowman. The snowman has got a carrot nose."><img src="https://images.unsplash.com/photo-1603739421258-4aa79ad860df?w=900&q=70&auto=format&fit=crop" alt="snowman" loading="lazy"><b>snowman</b><span><span data-tr-uk="сніговик" data-tr-ru="снеговик">сніговик</span></span><em>The snowman has got a carrot nose.</em></div>
+<div data-say="gingerbread man. The gingerbread man is brown and funny."><img src="https://images.unsplash.com/photo-1765972085883-5116781753e2?w=900&q=70&auto=format&fit=crop" alt="gingerbread man" loading="lazy"><b>gingerbread man</b><span><span data-tr-uk="пряниковий чоловічок" data-tr-ru="пряничный человечек">пряниковий чоловічок</span></span><em>The gingerbread man is brown and funny.</em></div>
+<div data-say="Santa hat. Dad is wearing a Santa hat."><img src="https://images.unsplash.com/photo-1607575152608-2236fcae4ff4?w=900&q=70&auto=format&fit=crop" alt="Santa hat" loading="lazy"><b>Santa hat</b><span><span data-tr-uk="шапка Санти" data-tr-ru="шапка Санты">шапка Санти</span></span><em>Dad is wearing a Santa hat.</em></div>
+<div data-say="wreath. There is a wreath on the door."><img src="https://images.unsplash.com/photo-1480930700499-dc44aa7cb2cf?w=900&q=70&auto=format&fit=crop" alt="wreath" loading="lazy"><b>wreath</b><span><span data-tr-uk="різдвяний вінок" data-tr-ru="рождественский венок">різдвяний вінок</span></span><em>There is a wreath on the door.</em></div></div>
+<h3 class="lk-sub">Match the word and the translation.</h3>
+<div class="mt" data-mt="m22" data-pairs="[[&quot;Christmas tree&quot;, &quot;ялинка&quot;], [&quot;star&quot;, &quot;зірка&quot;], [&quot;bauble&quot;, &quot;ялинкова кулька&quot;], [&quot;bell&quot;, &quot;дзвіночок&quot;], [&quot;lights&quot;, &quot;гірлянда, вогники&quot;], [&quot;candy cane&quot;, &quot;льодяникова паличка&quot;], [&quot;present&quot;, &quot;подарунок&quot;], [&quot;stocking&quot;, &quot;різдвяна шкарпетка&quot;]]" data-pairs-uk="[[&quot;Christmas tree&quot;, &quot;ялинка&quot;], [&quot;star&quot;, &quot;зірка&quot;], [&quot;bauble&quot;, &quot;ялинкова кулька&quot;], [&quot;bell&quot;, &quot;дзвіночок&quot;], [&quot;lights&quot;, &quot;гірлянда, вогники&quot;], [&quot;candy cane&quot;, &quot;льодяникова паличка&quot;], [&quot;present&quot;, &quot;подарунок&quot;], [&quot;stocking&quot;, &quot;різдвяна шкарпетка&quot;]]" data-pairs-ru="[[&quot;Christmas tree&quot;, &quot;ёлка&quot;], [&quot;star&quot;, &quot;звезда&quot;], [&quot;bauble&quot;, &quot;ёлочный шар&quot;], [&quot;bell&quot;, &quot;колокольчик&quot;], [&quot;lights&quot;, &quot;гирлянда, огоньки&quot;], [&quot;candy cane&quot;, &quot;леденцовая трость&quot;], [&quot;present&quot;, &quot;подарок&quot;], [&quot;stocking&quot;, &quot;рождественский носок&quot;]]"></div><div class="score" data-mtres="m22"></div>
+<h3 class="lk-sub">Riddles: what is it?</h3>
+<div class="ch" data-a="candy cane"><span class="n">1</span><span class="s">It is red and white. You can eat it. It is a ___.</span><span class="o"><button type="button">candy cane</button><button type="button">star</button><button type="button">bell</button></span></div>
+<div class="ch" data-a="star"><span class="n">2</span><span class="s">It is on the top of the tree. It is a ___.</span><span class="o"><button type="button">stocking</button><button type="button">star</button><button type="button">present</button></span></div>
+<div class="ch" data-a="snowman"><span class="n">3</span><span class="s">It is white and cold. It has got a carrot nose. It is a ___.</span><span class="o"><button type="button">wreath</button><button type="button">snowman</button><button type="button">bauble</button></span></div>
+<div class="ch" data-a="present"><span class="n">4</span><span class="s">It is a box with a bow. It is a ___.</span><span class="o"><button type="button">bell</button><button type="button">present</button><button type="button">lights</button></span></div>
+<div class="ch" data-a="bell"><span class="n">5</span><span class="s">It says ding-dong! It is a ___.</span><span class="o"><button type="button">bell</button><button type="button">star</button><button type="button">candy cane</button></span></div>
+<div class="ch" data-a="wreath"><span class="n">6</span><span class="s">You hang it on the door. It is green and round. It is a ___.</span><span class="o"><button type="button">stocking</button><button type="button">Santa hat</button><button type="button">wreath</button></span></div>
+<p class="lk-tnote" data-ru="Нажми на карточку, и слово прозвучит. Игра «What’s missing?»: ребёнок закрывает глаза, ты закрываешь одну карточку рукой или курсором, ребёнок угадывает, какой нет. Потом загадки: ребёнок отвечает вслух, а потом нажимает. Слова bauble и wreath сложные, повтори их несколько раз шёпотом и громко.">Натисни на картку, і слово прозвучить. Гра «What’s missing?»: дитина заплющує очі, ти закриваєш одну картку рукою чи курсором, дитина вгадує, якої немає. Потім загадки: дитина відповідає вголос, а тоді натискає. Слова bauble і wreath складні, повтори їх кілька разів пошепки й голосно.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; candy cane · star · snowman · present · bell · wreath"><b>Відповіді:</b> candy cane · star · snowman · present · bell · wreath</p>
+  </section>
+  <section id="s3" data-stage="grammar" data-min="10">
+    <h2><span class="lk-n">3</span>Grammar: There is / There are <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>There is + one</h3><span class="f">There is a + слово</span><p>There <b>is</b> a star <b>on</b> the tree.<br>There <b>is</b> a cat <b>under</b> the tree.</p></div><div class="gb g2"><h3>There are + many</h3><span class="f">There are + слова з -s</span><p>There <b>are</b> five baubles on the tree.<br>There <b>are</b> two presents next to the tree.</p></div><div class="gb g3"><h3>Where?</h3><span class="f">on · under · next to · in</span><p><b>on</b> the tree · <b>under</b> the tree<br><b>next to</b> the tree · <b>in</b> the box</p></div><div class="gb g4"><h3>Questions</h3><span class="f">Is there...? Are there...?</span><p><b>Is there</b> a bell? Yes, there is.<br><b>Are there</b> lights? Yes, there are.</p></div></div>
+<div class="xl-tip"><b>Lifehack:</b> one thing, say <b>is</b>. Many things with <b>-s</b>, say <b>are</b>. There is a star. There are stars.</div>
+<h3 class="lk-sub">Choose is or are, on, under or in.</h3>
+<div class="ch" data-a="is"><span class="n">1</span><span class="s">There ___ a star on the tree.</span><span class="o"><button type="button">is</button><button type="button">are</button></span></div>
+<div class="ch" data-a="are"><span class="n">2</span><span class="s">There ___ three presents under the tree.</span><span class="o"><button type="button">is</button><button type="button">are</button></span></div>
+<div class="ch" data-a="is"><span class="n">3</span><span class="s">There ___ a cat next to the tree.</span><span class="o"><button type="button">are</button><button type="button">is</button></span></div>
+<div class="ch" data-a="are"><span class="n">4</span><span class="s">There ___ lots of lights on the tree.</span><span class="o"><button type="button">are</button><button type="button">is</button></span></div>
+<div class="ch" data-a="under"><span class="n">5</span><span class="s">The presents are ___ the tree.</span><span class="o"><button type="button">in</button><button type="button">under</button></span></div>
+<div class="ch" data-a="on"><span class="n">6</span><span class="s">The star is ___ the top of the tree.</span><span class="o"><button type="button">under</button><button type="button">on</button></span></div>
+<div class="ch" data-a="in"><span class="n">7</span><span class="s">The candy canes are ___ the box.</span><span class="o"><button type="button">on</button><button type="button">in</button></span></div>
+<div class="ch" data-a="Is"><span class="n">8</span><span class="s">___ there a bell on the tree? Yes, there is.</span><span class="o"><button type="button">Are</button><button type="button">Is</button></span></div>
+<h3 class="lk-sub">Write is, are, Is or Are.</h3>
+<div class="ty" data-a="are"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>There ___ two stockings on the wall.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>There ___ a wreath on the door.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>There ___ five baubles on the tree.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>There ___ a snowman in the garden.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Is"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>___ there a present for me? Yes, there is!</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Are"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>___ there candy canes? Yes, there are.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Покажи на фото из разминки: Look! There is a fireplace. There are lights. Пусть ребёнок сам найдёт 3 вещи: There is... / There are... Потом предлоги: положи любую игрушку на стол, под стол, рядом со стаканом, в коробку, ребёнок говорит, где она. Лайфхак: одна вещь, говорим is, много вещей с -s, говорим are.">Покажи на фото з розминки: Look! There is a fireplace. There are lights. Нехай дитина сама знайде 3 речі: There is... / There are... Потім прийменники: поклади будь-яку іграшку на стіл, під стіл, поруч зі склянкою, у коробку, дитина каже, де вона. Лайфхак: одна річ, кажемо is, багато речей з -s, кажемо are.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; is · are · is · are · under · on · in · Is; are · is · are · is · Is · Are"><b>Відповіді:</b> is · are · is · are · under · on · in · Is; are · is · are · is · Is · Are</p>
+  </section>
+  <section id="s4" data-stage="reading" data-min="10">
+    <h2><span class="lk-n">4</span>Reading: Mittens and the Christmas tree <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<div class="text"><p><b>Mittens and the Christmas tree</b></p><p>It is Christmas Eve. Lily and her dad have got a big Christmas tree. It is green and it smells very nice.</p><p>Lily has got a box of decorations. In the box there are red baubles, gold bells, lights and five candy canes. Dad puts the lights on the tree. Lily puts the baubles on the tree. Then Dad puts a big gold star on the top.</p><p>Lily has got a little grey kitten. His name is Mittens. Mittens likes the tree too. He likes the baubles very much!</p><p>Lily and Dad go to the kitchen for hot chocolate. When they come back, there is a big surprise. There is a bauble under the sofa. There are two bells in Dad’s slipper. There is a candy cane in the cat bed. And where is Mittens? He is on the top of the tree, next to the star!</p><p>“Mittens!” says Lily. “You are not a decoration!” Dad laughs. “He is our new Christmas star!”</p></div>
+<h3 class="lk-sub">Read and choose.</h3>
+<div class="ch" data-a="big and green"><span class="n">1</span><span class="s">The tree is ___.</span><span class="o"><button type="button">small and white</button><button type="button">big and red</button><button type="button">big and green</button></span></div>
+<div class="ch" data-a="Dad"><span class="n">2</span><span class="s">Who puts the star on the top?</span><span class="o"><button type="button">Lily</button><button type="button">Mittens</button><button type="button">Dad</button></span></div>
+<div class="ch" data-a="kitten"><span class="n">3</span><span class="s">Mittens is a little grey ___.</span><span class="o"><button type="button">puppy</button><button type="button">mouse</button><button type="button">kitten</button></span></div>
+<div class="ch" data-a="hot chocolate"><span class="n">4</span><span class="s">Lily and Dad go to the kitchen for ___.</span><span class="o"><button type="button">hot chocolate</button><button type="button">candy canes</button><button type="button">pizza</button></span></div>
+<div class="ch" data-a="under the sofa"><span class="n">5</span><span class="s">Where is the bauble?</span><span class="o"><button type="button">on the door</button><button type="button">in the slipper</button><button type="button">under the sofa</button></span></div>
+<div class="ch" data-a="in Dad’s slipper"><span class="n">6</span><span class="s">Where are the two bells?</span><span class="o"><button type="button">in the box</button><button type="button">in Dad’s slipper</button><button type="button">under the tree</button></span></div>
+<div class="ch" data-a="on the top of the tree"><span class="n">7</span><span class="s">Where is Mittens at the end?</span><span class="o"><button type="button">on the top of the tree</button><button type="button">in the cat bed</button><button type="button">in the kitchen</button></span></div>
+<p class="lk-tnote" data-ru="Читайте по очереди: одно предложение ты, одно ребёнок. После текста спроси: Is Mittens a good decorator? What does your cat or dog do at Christmas? Если дома нет животного: What can a cat do with a Christmas tree?">Читайте по черзі: одне речення ти, одне дитина. Натисни на речення, якщо треба послухати вимову. Після тексту запитай: Is Mittens a good decorator? What does your cat or dog do at Christmas? Якщо вдома немає тварини: What can a cat do with a Christmas tree?</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; big and green · Dad · kitten · hot chocolate · under the sofa · in Dad’s slipper · on the top of the tree"><b>Відповіді:</b> big and green · Dad · kitten · hot chocolate · under the sofa · in Dad’s slipper · on the top of the tree</p>
+  </section>
+  <section id="s5" data-stage="listening" data-min="8">
+    <h2><span class="lk-n">5</span>Listening game: Draw my tree <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Take a piece of paper and colour pencils. Listen and draw the tree. Then answer the questions.</p>
+<h3 class="lk-sub">My Christmas tree</h3>
+<div class="lis"><button class="btn" type="button" data-play="t1">Play</button><button class="btn alt" type="button" data-play="t1" data-slow="1">Play slowly</button><button class="btn alt" type="button" data-stop="1">Stop</button></div>
+<details><summary><b>Show the text</b></summary><div class="text" style="margin-top:8px"><p>This is my Christmas tree. It is big and green. There is a yellow star on the top. There are five red baubles on the tree. There are two blue bells. There is a candy cane next to the star. There are three presents under the tree. There is a stocking next to the tree. And there is a small snowman next to the presents. Merry Christmas!</p></div></details>
+<h3 class="lk-sub">Look at your picture and choose.</h3>
+<div class="ch" data-a="five"><span class="n">1</span><span class="s">How many red baubles are there?</span><span class="o"><button type="button">five</button><button type="button">three</button><button type="button">two</button></span></div>
+<div class="ch" data-a="yellow"><span class="n">2</span><span class="s">What colour is the star?</span><span class="o"><button type="button">red</button><button type="button">blue</button><button type="button">yellow</button></span></div>
+<div class="ch" data-a="blue"><span class="n">3</span><span class="s">What colour are the bells?</span><span class="o"><button type="button">gold</button><button type="button">green</button><button type="button">blue</button></span></div>
+<div class="ch" data-a="a candy cane"><span class="n">4</span><span class="s">What is next to the star?</span><span class="o"><button type="button">a bell</button><button type="button">a candy cane</button><button type="button">a snowman</button></span></div>
+<div class="ch" data-a="under the tree"><span class="n">5</span><span class="s">Where are the presents?</span><span class="o"><button type="button">on the tree</button><button type="button">in the stocking</button><button type="button">under the tree</button></span></div>
+<div class="ch" data-a="a small snowman"><span class="n">6</span><span class="s">What is next to the presents?</span><span class="o"><button type="button">a stocking</button><button type="button">a small snowman</button><button type="button">a cat</button></span></div>
+<p class="lk-tnote" data-ru="Сначала нажми Play slowly. Ребёнок рисует, можно ставить на паузу после каждого предложения (Stop, потом снова Play). Потом сравните рисунок с текстом (Show the text). В конце поменяйтесь: ребёнок описывает свою ёлку, а ты рисуешь. Специально нарисуй одну вещь неправильно, пусть ребёнок тебя исправит.">Спершу натисни Play slowly. Дитина малює, ти можеш ставити на паузу після кожного речення (Stop, потім знову Play). Потім порівняйте малюнок з текстом (Show the text). Наприкінці поміняйтеся: дитина описує свою ялинку, а ти малюєш. Свідомо намалюй одну річ неправильно, хай дитина тебе виправить.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; five · yellow · blue · a candy cane · under the tree · a small snowman"><b>Відповіді:</b> five · yellow · blue · a candy cane · under the tree · a small snowman</p>
+  </section>
+  <section id="s6" data-stage="speaking" data-min="6">
+    <h2><span class="lk-n">6</span>Speaking: My Christmas <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>What is on your Christmas tree?</div><div>Who decorates the tree in your family?</div><div>Is your tree big or small?</div><div>Have you got a stocking?</div><div>What is your favourite present?</div><div>Do you like candy canes? Yuck or yum?</div><div>Is there snow in your town now?</div><div>Can you make a snowman?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; There are red baubles and lights on my tree. · My mum and I decorate the tree. · It is small. · Yes, I have. It is red. · My favourite present is a puzzle. · Yum! · No, there isn’t. · Yes, I can!"><b>Зразок відповідей:</b> There are red baubles and lights on my tree. · My mum and I decorate the tree. · It is small. · Yes, I have. It is red. · My favourite present is a puzzle. · Yum! · No, there isn’t. · Yes, I can!</p>
+<p class="lk-tnote" data-ru="Говорите как на настоящем празднике: вопросы задаёте по очереди, ты тоже отвечаешь. Если ребёнок отвечает одним словом, помоги развернуть: Red? There are red baubles on my tree. Повторите вместе.">Говоріть як на справжньому святі: питання задаєте по черзі, ти теж відповідаєш. Якщо дитина каже одним словом, допоможи розгорнути: Red? There are red baubles on my tree. Повтори разом.</p>
+  </section>
+  <section id="s7" data-stage="game" data-min="6">
+    <h2><span class="lk-n">7</span>Game: Biscuit’s Snack Attack <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Play in two teams: you and your teacher. Choose a number, answer the question and win points!</p>
+<div class="bz" data-bz="[[&quot;Say three things on a Christmas tree.&quot;, &quot;a star, baubles, lights&quot;], [&quot;What colour is a candy cane?&quot;, &quot;red and white&quot;], [&quot;Spell STAR.&quot;, &quot;S-T-A-R&quot;], [&quot;It is white and has got a carrot nose. What is it?&quot;, &quot;a snowman&quot;], [&quot;Finish: There ___ two presents.&quot;, &quot;are&quot;], [&quot;Finish: There ___ a star.&quot;, &quot;is&quot;], [&quot;What is on the door at Christmas?&quot;, &quot;a wreath&quot;], [&quot;Say “ding-dong” like a bell!&quot;, &quot;Ding-dong!&quot;], [&quot;Count to ten in English!&quot;, &quot;one, two, ... ten&quot;], [&quot;Where is the cat? It is ___ the tree. (під)&quot;, &quot;under&quot;], [&quot;What do you hang on the wall for presents?&quot;, &quot;a stocking&quot;], [&quot;Who has got a red hat and a white beard?&quot;, &quot;Santa&quot;], [&quot;What colour is a gingerbread man?&quot;, &quot;brown&quot;], [&quot;Name two winter clothes.&quot;, &quot;a hat, a scarf, mittens, a coat&quot;], [&quot;Say “Merry Christmas!” in a funny voice!&quot;, &quot;Merry Christmas!&quot;]]" data-t1="Student" data-t2="Teacher"></div>
+<p class="lk-tnote" data-ru="Игра на двух игроков: ребёнок и ты. Ребёнок выбирает номер, отвечает, ты нажимаешь Correct или Wrong. Иногда выпадают бонусы: поменять счёт, украсть баллы. Подыгрывай, ребёнок должен выиграть с небольшим отрывом.">Гра на два гравці: дитина і ти. Дитина обирає номер, відповідає, ти натискаєш Correct або Wrong. Іноді випадають бонуси: поміняти рахунок, вкрасти бали. Підігравай, дитина має виграти з невеликим відривом.</p>
+  </section>
+  <section id="s8" data-stage="wrap-up" data-min="3">
+    <h2><span class="lk-n">8</span>Wrap-up: My dream tree <span class="tag">wrap-up</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Imagine your dream Christmas tree. Tell your teacher about it.</p>
+<div class="qs"><div>My dream tree is... (big / small / pink / blue)</div><div>There is... on the top.</div><div>There are... on the tree.</div><div>There is... under the tree.</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец:&lt;/b&gt; My dream tree is pink! There is a big cat on the top. There are gold bells and gingerbread men on the tree. There are ten presents under the tree."><b>Зразок:</b> My dream tree is pink! There is a big cat on the top. There are gold bells and gingerbread men on the tree. There are ten presents under the tree.</p>
+<p class="lk-tnote" data-ru="Пусть ребёнок фантазирует: розовая ёлка, кот вместо звезды, пицца под ёлкой, всё можно. Главное использовать There is и There are. Похвали за каждое полное предложение.">Хай дитина фантазує: рожева ялинка, кіт замість зірки, піца під ялинкою, усе можна. Головне вжити There is і There are. Похвали за кожне повне речення.</p>
+  </section>
+  <section id="s9" data-stage="practice" data-min="8">
+    <h2><span class="lk-n">9</span>Extra practice · якщо лишився час або на наступний урок <span class="tag">practice</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Write the full word.</h3>
+<div class="ty" data-a="star"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>st _ r (зірка)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="bell"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>b _ ll (дзвіночок)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="present"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>pres _ nt (подарунок)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="snowman"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>sn _ wman (сніговик)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="wreath"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>wr _ ath (вінок)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="stocking"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>stock _ ng (шкарпетка)</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<h3 class="lk-sub">Choose the right answer.</h3>
+<div class="ch" data-a="are"><span class="n">1</span><span class="s">There ___ six baubles.</span><span class="o"><button type="button">are</button><button type="button">is</button></span></div>
+<div class="ch" data-a="is"><span class="n">2</span><span class="s">There ___ a gingerbread man.</span><span class="o"><button type="button">are</button><button type="button">is</button></span></div>
+<div class="ch" data-a="in"><span class="n">3</span><span class="s">The cat is ___ the box.</span><span class="o"><button type="button">on</button><button type="button">in</button></span></div>
+<div class="ch" data-a="there are"><span class="n">4</span><span class="s">Are there lights on the tree? Yes, ___.</span><span class="o"><button type="button">there are</button><button type="button">there is</button></span></div>
+<div class="ch" data-a="there is"><span class="n">5</span><span class="s">Is there a snowman? Yes, ___.</span><span class="o"><button type="button">there are</button><button type="button">there is</button></span></div>
+<div class="ch" data-a="next to"><span class="n">6</span><span class="s">The stocking is ___ the fireplace.</span><span class="o"><button type="button">next to</button><button type="button">under</button></span></div>
+<p class="lk-tnote" data-ru="Дополнительные упражнения на повторение. Если времени нет, задай их домашкой кнопкой «Задать домашкой».">Додаткові вправи на повторення. Якщо часу немає, задай їх домашкою кнопкою «Задати домашкою».</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; star · bell · present · snowman · wreath · stocking; are · is · in · there are · there is · next to"><b>Відповіді:</b> star · bell · present · snowman · wreath · stocking; are · is · in · there are · there is · next to</p>
+  </section>
+  <section id="s10" data-stage="homework" data-min="8">
+    <h2><span class="lk-n">10</span>Homework plus <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote mk-hint" data-ru="Дополнительная домашка: ученик делает это сам дома. Задай кнопкой «Задать домашкой», задания придут в кабинет ученика с автопроверкой.">Додаткова домашка: учень робить це сам удома. Задай кнопкою «Задати домашкою», завдання прийдуть у кабінет учня з автоперевіркою.</p>
+<h3 class="lk-sub">Choose the right answer.</h3>
+<div class="ch" data-a="is"><span class="n">1</span><span class="s">There ___ a star on my tree.</span><span class="o"><button type="button">are</button><button type="button">is</button></span></div>
+<div class="ch" data-a="are"><span class="n">2</span><span class="s">There ___ four candy canes.</span><span class="o"><button type="button">is</button><button type="button">are</button></span></div>
+<div class="ch" data-a="under"><span class="n">3</span><span class="s">The presents are ___ the tree.</span><span class="o"><button type="button">under</button><button type="button">on</button></span></div>
+<div class="ch" data-a="white"><span class="n">4</span><span class="s">A snowman is ___.</span><span class="o"><button type="button">green</button><button type="button">white</button></span></div>
+<div class="ch" data-a="gingerbread man"><span class="n">5</span><span class="s">You can eat a ___.</span><span class="o"><button type="button">bell</button><button type="button">gingerbread man</button></span></div>
+<div class="ch" data-a="hat"><span class="n">6</span><span class="s">Santa has got a red ___.</span><span class="o"><button type="button">hat</button><button type="button">tree</button></span></div>
+<h3 class="lk-sub">Write the word.</h3>
+<div class="ty" data-a="tree"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>ялинка → a Christmas ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="present|gift"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>подарунок → a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>На ялинці є зірка. → There ___ a star on the tree.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Під ялинкою три подарунки. → There ___ three presents under the tree.</span><input type="text" autocomplete="off" spellcheck="false" style="width:160px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; is · are · under · white · gingerbread man · hat; tree · present · is · are"><b>Відповіді:</b> is · are · under · white · gingerbread man · hat; tree · present · is · are</p>
+  </section>
+<section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-kids-decorate-tree", "title": "Let’s decorate the tree!", "homework": ["s2", "s3", "s4", "s5", "s8", "s9", "s10"], "hw": {"s2": [{"type": "choice", "instruction": "Знайди переклад.", "text": "Christmas tree {ялинка|гірлянда, вогники|подарунок|пряниковий чоловічок}\nstar {зірка|подарунок|гірлянда, вогники|різдвяний вінок}\nbauble {ялинкова кулька|шапка Санти|подарунок|гірлянда, вогники}\nbell {дзвіночок|пряниковий чоловічок|подарунок|ялинкова кулька}\nlights {гірлянда, вогники|різдвяний вінок|пряниковий чоловічок|дзвіночок}\ncandy cane {льодяникова паличка|зірка|ялинка|шапка Санти}\npresent {подарунок|зірка|льодяникова паличка|шапка Санти}\nstocking {різдвяна шкарпетка|подарунок|гірлянда, вогники|різдвяний вінок}"}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "It is red and white. You can eat it. It is a {candy cane|bell|star}.\nIt is on the top of the tree. It is a {star|stocking|present}.\nIt is white and cold. It has got a carrot nose. It is a {snowman|bauble|wreath}.\nIt is a box with a bow. It is a {present|bell|lights}.\nIt says ding-dong! It is a {bell|star|candy cane}.\nYou hang it on the door. It is green and round. It is a {wreath|stocking|Santa hat}."}], "s3": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "There {is|are} a star on the tree.\nThere {are|is} three presents under the tree.\nThere {is|are} a cat next to the tree.\nThere {are|is} lots of lights on the tree.\nThe presents are {under|in} the tree.\nThe star is {on|under} the top of the tree.\nThe candy canes are {in|on} the box.\n{Is|Are} there a bell on the tree? Yes, there is."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "There [are] two stockings on the wall.\nThere [is] a wreath on the door.\nThere [are] five baubles on the tree.\nThere [is] a snowman in the garden.\n[Is] there a present for me? Yes, there is!\n[Are] there candy canes? Yes, there are."}], "s4": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "The tree is {big and green|small and white|big and red}.\nWho puts the star on the top? {Dad|Lily|Mittens}\nMittens is a little grey {kitten|puppy|mouse}.\nLily and Dad go to the kitchen for {hot chocolate|pizza|candy canes}.\nWhere is the bauble? {under the sofa|in the slipper|on the door}\nWhere are the two bells? {in Dad’s slipper|in the box|under the tree}\nWhere is Mittens at the end? {on the top of the tree|in the cat bed|in the kitchen}"}], "s5": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "How many red baubles are there? {five|three|two}\nWhat colour is the star? {yellow|red|blue}\nWhat colour are the bells? {blue|gold|green}\nWhat is next to the star? {a candy cane|a snowman|a bell}\nWhere are the presents? {under the tree|on the tree|in the stocking}\nWhat is next to the presents? {a small snowman|a stocking|a cat}"}], "s8": [{"type": "open", "instruction": "Опиши ялинку своєї мрії (4 речення).", "text": "My dream tree is... There is... on the top. There are... on the tree. There are... under the tree."}], "s9": [{"type": "gap", "instruction": "Напиши відповідь.", "text": "st _ r (зірка) [star]\nb _ ll (дзвіночок) [bell]\npres _ nt (подарунок) [present]\nsn _ wman (сніговик) [snowman]\nwr _ ath (вінок) [wreath]\nstock _ ng (шкарпетка) [stocking]"}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "There {are|is} six baubles.\nThere {is|are} a gingerbread man.\nThe cat is {in|on} the box.\nAre there lights on the tree? Yes, {there are|there is}.\nIs there a snowman? Yes, {there is|there are}.\nThe stocking is {next to|under} the fireplace."}], "s10": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "There {is|are} a star on my tree.\nThere {are|is} four candy canes.\nThe presents are {under|on} the tree.\nA snowman is {white|green}.\nYou can eat a {gingerbread man|bell}.\nSanta has got a red {hat|tree}."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "ялинка → a Christmas [tree]\nподарунок → a [present/gift]\nНа ялинці є зірка. → There [is] a star on the tree.\nПід ялинкою три подарунки. → There [are] three presents under the tree."}, {"type": "open", "instruction": "Намалюй свою ялинку і напиши про неї 3 речення.", "text": "There is... There are... There is... under the tree."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {"t1": "This is my Christmas tree. It is big and green. There is a yellow star on the top. There are five red baubles on the tree. There are two blue bells. There is a candy cane next to the star. There are three presents under the tree. There is a stocking next to the tree. And there is a small snowman next to the presents. Merry Christmas!"};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script>
+document.querySelectorAll('[data-bz]').forEach(function(box){
+  var Q=JSON.parse(box.dataset.bz), pts=[5,10,10,15,15,20,20,25], bonus=['Biscuit knocked the scores off the table: SWAP!','Biscuit STOLE 10 points from the other team!','DOUBLE tuna: x2 for this question!','Cat nap: OOPS, minus 5 points'];
+  var tiles=Q.map(function(q,i){return {q:q[0],a:q[1],p:pts[Math.floor(Math.random()*pts.length)],b:(i%6===4&&Math.random()<.7)?bonus[Math.floor(Math.random()*bonus.length)]:null}});
+  tiles.sort(function(){return Math.random()-.5});
+  var sc=[0,0],turn=0,cur=null;
+  box.innerHTML='<div class="bz-brand">Biscuit’s Snack Attack</div><div class="bz-top"><div class="bz-team on" data-t="0"><input value="'+(box.dataset.t1||'Student')+'"><b>0</b></div><div class="bz-team" data-t="1"><input value="'+(box.dataset.t2||'Teacher')+'"><b>0</b></div><button type="button" class="btn alt" data-bzr>New game</button></div><div class="bz-grid">'+tiles.map(function(t,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><div class="bz-ov"><div class="bz-card"><div class="bz-pts"></div><div class="bz-q"></div><div class="bz-a"></div><div class="bz-row"><button type="button" class="btn alt" data-x="ans">Show answer</button><button type="button" class="btn" data-x="ok">Correct</button><button type="button" class="btn alt" data-x="no">Wrong</button><button type="button" class="btn alt" data-x="say">Listen</button></div></div></div>';
+  var T=box.querySelectorAll('.bz-team'),ov=box.querySelector('.bz-ov');
+  function upd(){T.forEach(function(t,k){t.querySelector('b').textContent=sc[k];t.classList.toggle('on',k===turn)})}
+  function next(){turn=1-turn;upd()}
+  box.querySelector('[data-bzr]').onclick=function(){sc=[0,0];turn=0;upd();box.querySelectorAll('.bz-grid button').forEach(function(b){b.classList.remove('used')})};
+  box.querySelectorAll('.bz-grid button').forEach(function(b){b.onclick=function(){if(b.classList.contains('used'))return;cur=tiles[+b.dataset.i];b.classList.add('used');ov.querySelector('.bz-pts').textContent=cur.p+' points'+(cur.b?' · '+cur.b:'');ov.querySelector('.bz-q').textContent=cur.q;ov.querySelector('.bz-a').textContent='';ov.classList.add('on')}});
+  ov.querySelector('[data-x=ans]').onclick=function(){ov.querySelector('.bz-a').textContent=cur.a};
+  ov.querySelector('[data-x=say]').onclick=function(){if(window.say)say(cur.q)};
+  ov.querySelector('[data-x=ok]').onclick=function(){var p=cur.p;if(cur.b&&/DOUBLE/.test(cur.b))p*=2;sc[turn]+=p;if(cur.b&&/SWAP/.test(cur.b)){sc=[sc[1],sc[0]]}if(cur.b&&/STOLE/.test(cur.b)){sc[1-turn]-=10;sc[turn]+=10}if(cur.b&&/OOPS/.test(cur.b))sc[turn]-=5;ov.classList.remove('on');next()};
+  ov.querySelector('[data-x=no]').onclick=function(){ov.classList.remove('on');next()};
+  ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
+  upd();
+});
+</script>
+<script src="/game-lessons/kit.js" defer></script>
+</body>
+</html>

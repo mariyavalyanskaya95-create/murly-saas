@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year’s resolutions (B1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Урок англійської для підлітків B1 про новорічні обіцянки: лексика про звички і цілі, will і be going to, читання, гра, говоріння і лист собі в майбутнє.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-teens-resolutions.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1535379665706-aea78de84a41?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+.voc div img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#eef0fa}
+
+.scene{margin:6px 0 14px}
+.scene svg{display:block;width:100%;height:auto;border-radius:16px;border:3px solid var(--ink);background:#fff}
+.lis+details{margin:6px 0 10px}
+</style>
+<link rel="stylesheet" href="/game-lessons/kit.css">
+</head>
+<style>
+.bz-brand{font-weight:900;font-size:20px;letter-spacing:.5px;margin:6px 0 2px;color:var(--violet)}
+.bz-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bz-team{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:800}
+.bz-team input{font:inherit;font-weight:800;border:0;width:110px;background:transparent}
+.bz-team b{font-size:24px;min-width:40px;text-align:right}
+.bz-team.on{background:#DDEED7;box-shadow:0 0 0 3px #3d8b37}
+.bz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bz-grid button{font:inherit;font-size:22px;font-weight:900;aspect-ratio:1.3;border:2px solid var(--ink);border-radius:14px;background:var(--violet);color:#fff;cursor:pointer}
+.bz-grid button.used{background:#E7E3DA;color:#9a9a9a;cursor:default}
+.bz-ov{position:fixed;inset:0;background:rgba(10,10,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.bz-ov.on{display:flex}
+.bz-card{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:26px;text-align:center;border:3px solid var(--ink)}
+.bz-card .bz-q{font-size:24px;font-weight:700;margin:6px 0 14px}
+.bz-card .bz-a{font-size:20px;color:#2d6a2a;font-weight:700;min-height:28px;margin-bottom:14px}
+.bz-card .bz-pts{font-size:14px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.bz-card .bz-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.bz-grid{grid-template-columns:repeat(4,1fr)}}
+.xl-tip{background:#EEF6EC;border:2px solid #9CC79A;border-radius:14px;padding:12px 16px;margin:12px 0}
+.xl-tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.xl-tbl th,.xl-tbl td{border:2px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+.xl-tbl th{background:#EEF0FA}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B1 · teens · Новий рік · will / going to</div>
+  <h1>New Year’s resolutions</h1>
+  <p>B1 · 10 parts · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Поговоримо про новорічні обіцянки: які ми даємо і чому їх так легко порушити</li><li>Вивчимо вирази: keep a promise, give up, take up, stick to, a habit</li><li>Розберемося, коли казати will, а коли be going to</li><li>Складемо реальний план на рік і лист собі в майбутнє</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+    <section id="s1" data-stage="warm-up" data-min="6">
+    <h2><span class="lk-n">1</span>Warm-up <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>What are you going to do on New Year’s Eve?</div><div>Do you stay up until midnight?</div><div>Have you ever made a New Year’s resolution? Did you keep it?</div><div>What was the best thing that happened to you this year?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; 1) I’m going to celebrate with my family and then video call my friends. 2) Yes, always! 3) Yes, I promised to do sport every day. I kept it for about a week. 4) I went to a summer camp and made new friends."><b>Зразок відповідей:</b> 1) I’m going to celebrate with my family and then video call my friends. 2) Yes, always! 3) Yes, I promised to do sport every day. I kept it for about a week. 4) I went to a summer camp and made new friends.</p>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1535379665706-aea78de84a41?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>What’s happening in this photo?</div><div>How do the people feel?</div><div>Do you prefer watching fireworks outside or on TV?</div><div>What do you think these people are wishing for?</div></div></div>
+<p class="lk-tnote mk-hint" data-ru="Ученик описывает фото сам 1-2 минуты. Подкинь слова crowd, sky, to light up, to cheer.">Учень описує фото сам 1-2 хвилини. Підкинь слова crowd, sky, to light up, to cheer.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt; A crowd of people is watching fireworks at night. The sky is lit up with colours. They look excited, maybe they are counting down to midnight. I think they are wishing for a happy year."><b>Зразок опису:</b> A crowd of people is watching fireworks at night. The sky is lit up with colours. They look excited, maybe they are counting down to midnight. I think they are wishing for a happy year.</p>
+<p class="lk-tnote" data-ru="Вопрос 3 подводит к теме. Если ученик говорит, что обещания никогда не выполняет, отлично: Today we’re going to find out why, and make a plan that actually works.">Питання 3 підводить до теми. Якщо учень каже, що обіцянки ніколи не виконує, чудово: Today we’re going to find out why, and make a plan that actually works.</p>
+  </section>
+  <section id="s2" data-stage="vocabulary" data-min="8">
+    <h2><span class="lk-n">2</span>Vocabulary: habits and goals <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1643186921363-d9fb2191f798?w=900&q=70&auto=format&fit=crop" alt="A new start" loading="lazy"><figcaption>A new start<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900&q=70&auto=format&fit=crop" alt="New Year’s Eve party" loading="lazy"><figcaption>New Year’s Eve party<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1703934915711-439a6d16a1f3?w=900&q=70&auto=format&fit=crop" alt="Happy New Year!" loading="lazy"><figcaption>Happy New Year!<small>Photo: Unsplash</small></figcaption></figure></div>
+<div class="voc"><div data-say="a resolution. My resolution is to read more."><b>a resolution</b><span><span data-tr-uk="новорічна обіцянка, рішення" data-tr-ru="новогоднее обещание, решение">новорічна обіцянка, рішення</span></span><em>My resolution is to read more.</em></div>
+<div data-say="a goal. Set a small goal for every week."><b>a goal</b><span><span data-tr-uk="мета, ціль" data-tr-ru="цель">мета, ціль</span></span><em>Set a small goal for every week.</em></div>
+<div data-say="a habit. Checking my phone at night is a bad habit."><b>a habit</b><span><span data-tr-uk="звичка" data-tr-ru="привычка">звичка</span></span><em>Checking my phone at night is a bad habit.</em></div>
+<div data-say="to keep a promise. I always keep my promises."><b>to keep a promise</b><span><span data-tr-uk="дотримати обіцянки" data-tr-ru="сдержать обещание">дотримати обіцянки</span></span><em>I always keep my promises.</em></div>
+<div data-say="to break a promise. He broke his promise on January 3rd."><b>to break a promise</b><span><span data-tr-uk="порушити обіцянку" data-tr-ru="нарушить обещание">порушити обіцянку</span></span><em>He broke his promise on January 3rd.</em></div>
+<div data-say="to give up. Don’t give up after one bad day!"><b>to give up</b><span><span data-tr-uk="кинути, здатися" data-tr-ru="бросить, сдаться">кинути, здатися</span></span><em>Don’t give up after one bad day!</em></div>
+<div data-say="to take up. I’m going to take up guitar."><b>to take up</b><span><span data-tr-uk="почати (хобі, спорт)" data-tr-ru="начать (хобби, спорт)">почати (хобі, спорт)</span></span><em>I’m going to take up guitar.</em></div>
+<div data-say="to stick to. It’s hard to stick to a plan."><b>to stick to</b><span><span data-tr-uk="дотримуватися (плану)" data-tr-ru="придерживаться (плана)">дотримуватися (плану)</span></span><em>It’s hard to stick to a plan.</em></div>
+<div data-say="screen time. I want to cut down my screen time."><b>screen time</b><span><span data-tr-uk="час біля екрана" data-tr-ru="время у экрана">час біля екрана</span></span><em>I want to cut down my screen time.</em></div>
+<div data-say="to cut down on. I’ll cut down on sweets."><b>to cut down on</b><span><span data-tr-uk="скоротити, менше" data-tr-ru="сократить, меньше">скоротити, менше</span></span><em>I’ll cut down on sweets.</em></div>
+<div data-say="to save money. I’m saving money for new headphones."><b>to save money</b><span><span data-tr-uk="відкладати гроші" data-tr-ru="копить деньги">відкладати гроші</span></span><em>I’m saving money for new headphones.</em></div>
+<div data-say="to procrastinate. Stop procrastinating and start now!"><b>to procrastinate</b><span><span data-tr-uk="відкладати на потім" data-tr-ru="откладать на потом, прокрастинировать">відкладати на потім</span></span><em>Stop procrastinating and start now!</em></div></div>
+<h3 class="lk-sub">Match the word and the translation.</h3>
+<div class="mt" data-mt="m23" data-pairs="[[&quot;a resolution&quot;, &quot;новорічна обіцянка, рішення&quot;], [&quot;a goal&quot;, &quot;мета, ціль&quot;], [&quot;a habit&quot;, &quot;звичка&quot;], [&quot;to keep a promise&quot;, &quot;дотримати обіцянки&quot;], [&quot;to break a promise&quot;, &quot;порушити обіцянку&quot;], [&quot;to give up&quot;, &quot;кинути, здатися&quot;], [&quot;to take up&quot;, &quot;почати (хобі, спорт)&quot;], [&quot;to stick to&quot;, &quot;дотримуватися (плану)&quot;]]" data-pairs-uk="[[&quot;a resolution&quot;, &quot;новорічна обіцянка, рішення&quot;], [&quot;a goal&quot;, &quot;мета, ціль&quot;], [&quot;a habit&quot;, &quot;звичка&quot;], [&quot;to keep a promise&quot;, &quot;дотримати обіцянки&quot;], [&quot;to break a promise&quot;, &quot;порушити обіцянку&quot;], [&quot;to give up&quot;, &quot;кинути, здатися&quot;], [&quot;to take up&quot;, &quot;почати (хобі, спорт)&quot;], [&quot;to stick to&quot;, &quot;дотримуватися (плану)&quot;]]" data-pairs-ru="[[&quot;a resolution&quot;, &quot;новогоднее обещание, решение&quot;], [&quot;a goal&quot;, &quot;цель&quot;], [&quot;a habit&quot;, &quot;привычка&quot;], [&quot;to keep a promise&quot;, &quot;сдержать обещание&quot;], [&quot;to break a promise&quot;, &quot;нарушить обещание&quot;], [&quot;to give up&quot;, &quot;бросить, сдаться&quot;], [&quot;to take up&quot;, &quot;начать (хобби, спорт)&quot;], [&quot;to stick to&quot;, &quot;придерживаться (плана)&quot;]]"></div><div class="score" data-mtres="m23"></div>
+<h3 class="lk-sub">Choose the right phrase.</h3>
+<div class="ch" data-a="take up"><span class="n">1</span><span class="s">I’m going to ___ chess. It looks like a cool hobby.</span><span class="o"><button type="button">cut down</button><button type="button">take up</button><button type="button">give up</button></span></div>
+<div class="ch" data-a="gave up"><span class="n">2</span><span class="s">My dad ___ sugar in his coffee. Now he drinks it black.</span><span class="o"><button type="button">gave up</button><button type="button">kept up</button><button type="button">took up</button></span></div>
+<div class="ch" data-a="stick to"><span class="n">3</span><span class="s">It’s easy to make a plan but hard to ___ it.</span><span class="o"><button type="button">stick to</button><button type="button">break</button><button type="button">take up</button></span></div>
+<div class="ch" data-a="cut down on"><span class="n">4</span><span class="s">I want to ___ my screen time. Six hours a day is too much!</span><span class="o"><button type="button">keep</button><button type="button">cut down on</button><button type="button">save</button></span></div>
+<div class="ch" data-a="habit"><span class="n">5</span><span class="s">Biting your nails is a bad ___.</span><span class="o"><button type="button">habit</button><button type="button">resolution</button><button type="button">goal</button></span></div>
+<div class="ch" data-a="break"><span class="n">6</span><span class="s">You promised! Don’t ___ your promise!</span><span class="o"><button type="button">break</button><button type="button">give</button><button type="button">stick</button></span></div>
+<p class="lk-tnote" data-ru="Разбери пары-противоположности: keep / break a promise, take up / give up. Попроси ученика рассказать об одной привычке, которую хочет бросить (give up), и одном хобби, которое хочет начать (take up).">Розбери пари-протилежності: keep / break a promise, take up / give up. Попроси учня розповісти про одну звичку, яку хоче кинути (give up), і одне хобі, яке хоче почати (take up).</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; take up · gave up · stick to · cut down on · habit · break"><b>Відповіді:</b> take up · gave up · stick to · cut down on · habit · break</p>
+  </section>
+  <section id="s3" data-stage="reading" data-min="11">
+    <h2><span class="lk-n">3</span>Reading: Why do resolutions fail? <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<div class="text"><p><b>Why do New Year’s resolutions fail (and how to keep yours)</b></p><p>Every January, millions of people promise to change their lives. They’re going to get fit, learn a language, stop eating junk food and finally clean their room. And by February, most of them have given up. Why?</p><p><b>The goal is too big.</b> “I will run every day” sounds great on January 1st. On January 3rd, when it’s dark, cold and raining, it sounds terrible. Big goals are scary, so our brain finds excuses.</p><p><b>There’s no plan.</b> “I’m going to read more” isn’t a plan. What will you read? When? For how long? Without a plan, “more” quickly becomes “never”.</p><p><b>All or nothing.</b> Many people miss one day and think: “That’s it, I’ve failed.” But one bad day doesn’t ruin a habit. Two or three bad days in a row do.</p><p><b>How to keep yours.</b> Start tiny: not “I’ll study English for two hours a day”, but “I’ll learn five words after breakfast”. Tell a friend about your goal, because it’s harder to quit when someone is watching. Track your progress with ticks in a calendar. And if you miss a day, follow one simple rule: never miss twice.</p><p>Small steps feel boring. But small steps every day are how big changes happen.</p></div>
+<h3 class="lk-sub">Read and choose.</h3>
+<div class="ch" data-a="People give up."><span class="n">1</span><span class="s">What happens to most resolutions by February?</span><span class="o"><button type="button">People forget their names.</button><button type="button">People finish them.</button><button type="button">People give up.</button></span></div>
+<div class="ch" data-a="They are scary, so we find excuses."><span class="n">2</span><span class="s">Why are big goals a problem?</span><span class="o"><button type="button">They are too easy.</button><button type="button">They are scary, so we find excuses.</button><button type="button">They are expensive.</button></span></div>
+<div class="ch" data-a="It doesn’t say what, when or how long."><span class="n">3</span><span class="s">Why isn’t “I’m going to read more” a good plan?</span><span class="o"><button type="button">It is too specific.</button><button type="button">It doesn’t say what, when or how long.</button><button type="button">Reading is boring.</button></span></div>
+<div class="ch" data-a="missing several days in a row"><span class="n">4</span><span class="s">According to the article, what really breaks a habit?</span><span class="o"><button type="button">telling a friend</button><button type="button">missing one day</button><button type="button">missing several days in a row</button></span></div>
+<div class="ch" data-a="It’s harder to quit when someone is watching."><span class="n">5</span><span class="s">Why should you tell a friend about your goal?</span><span class="o"><button type="button">It’s a tradition.</button><button type="button">It’s harder to quit when someone is watching.</button><button type="button">Your friend will do it for you.</button></span></div>
+<div class="ch" data-a="If you miss one day, do it the next day."><span class="n">6</span><span class="s">What does “never miss twice” mean?</span><span class="o"><button type="button">Never miss a single day.</button><button type="button">If you miss one day, do it the next day.</button><button type="button">Do everything twice.</button></span></div>
+<p class="lk-tnote" data-ru="Читайте абзацами по очереди. После каждого абзаца 1 вопрос: Has this happened to you? Самое полезное в тексте правило never miss twice: попроси ученика объяснить его своими словами. Новые слова: excuses, in a row, ruin, track, tiny.">Читайте абзацами по черзі. Після кожного абзацу 1 питання: Has this happened to you? Найкорисніше в тексті правило never miss twice: попроси учня пояснити його своїми словами. Нові слова: excuses, in a row, ruin, track, tiny.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; People give up. · They are scary, so we find excuses. · It doesn’t say what, when or how long. · missing several days in a row · It’s harder to quit when someone is watching. · If you miss one day, do it the next day."><b>Відповіді:</b> People give up. · They are scary, so we find excuses. · It doesn’t say what, when or how long. · missing several days in a row · It’s harder to quit when someone is watching. · If you miss one day, do it the next day.</p>
+  </section>
+  <section id="s4" data-stage="grammar" data-min="10">
+    <h2><span class="lk-n">4</span>Grammar: will or be going to? <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>be going to: a plan</h3><span class="f">you decided before now</span><p>I<b>’m going to</b> take up boxing in January. I’ve already found a club.</p></div><div class="gb g2"><h3>will: a decision now</h3><span class="f">you decide at this moment</span><p>It’s so cold! I<b>’ll</b> close the window.<br>Pizza or pasta? I<b>’ll</b> have pizza.</p></div><div class="gb g3"><h3>will: a promise</h3><span class="f">I promise / I swear</span><p>I <b>will</b> clean my room, Mum, I promise!<br>I<b>’ll</b> never eat sushi again.</p></div><div class="gb g4"><h3>Predictions</h3><span class="f">evidence now → going to · opinion → will</span><p>Look at those clouds! It<b>’s going to</b> snow.<br>I think it <b>will</b> be a great year.</p></div></div>
+<div class="xl-tip"><b>Lifehack:</b> if you can see the plan in your calendar or the evidence with your eyes, use <b>going to</b>. If you decide, promise or guess right now, use <b>will</b>.</div>
+<h3 class="lk-sub">Choose will or be going to.</h3>
+<div class="ch" data-a="am going to"><span class="n">1</span><span class="s">I ___ learn to swim this year. I’ve already bought a swimming pass.</span><span class="o"><button type="button">am going to</button><button type="button">will</button></span></div>
+<div class="ch" data-a="will"><span class="n">2</span><span class="s">The phone is ringing. I ___ answer it!</span><span class="o"><button type="button">will</button><button type="button">am going to</button></span></div>
+<div class="ch" data-a="is going to"><span class="n">3</span><span class="s">Look at the sky! It ___ snow.</span><span class="o"><button type="button">will</button><button type="button">is going to</button></span></div>
+<div class="ch" data-a="won’t"><span class="n">4</span><span class="s">I promise I ___ tell anyone your secret.</span><span class="o"><button type="button">won’t</button><button type="button">am not going to</button></span></div>
+<div class="ch" data-a="will be"><span class="n">5</span><span class="s">I think this year ___ amazing.</span><span class="o"><button type="button">will be</button><button type="button">is going to being</button></span></div>
+<div class="ch" data-a="are going to"><span class="n">6</span><span class="s">We ___ celebrate at Grandma’s. Mum has already bought the tickets.</span><span class="o"><button type="button">will</button><button type="button">are going to</button></span></div>
+<div class="ch" data-a="will"><span class="n">7</span><span class="s">“I’m so thirsty.” “I ___ get you some water.”</span><span class="o"><button type="button">am going to</button><button type="button">will</button></span></div>
+<div class="ch" data-a="are going to"><span class="n">8</span><span class="s">Be careful! You ___ fall!</span><span class="o"><button type="button">will</button><button type="button">are going to</button></span></div>
+<h3 class="lk-sub">Write will or be going to + verb.</h3>
+<div class="ty" data-a="is going to take up|’s going to take up|&#x27;s going to take up"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>My sister ___ (take up) yoga. She has already signed up.</span><input type="text" autocomplete="off" spellcheck="false" style="width:280px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="’ll turn on|&#x27;ll turn on|will turn on"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>“It’s dark in here.” “I ___ (turn on) the lights.”</span><input type="text" autocomplete="off" spellcheck="false" style="width:280px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="won’t be|won&#x27;t be|will not be"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>I promise I ___ (not / be) late again.</span><input type="text" autocomplete="off" spellcheck="false" style="width:280px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is going to eat|’s going to eat|&#x27;s going to eat"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Look at him! He ___ (eat) the whole cake!</span><input type="text" autocomplete="off" spellcheck="false" style="width:280px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="will live"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>I think people ___ (live) on Mars one day.</span><input type="text" autocomplete="off" spellcheck="false" style="width:280px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are going to watch|’re going to watch|&#x27;re going to watch"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>We ___ (watch) the fireworks from the roof. It’s all planned.</span><input type="text" autocomplete="off" spellcheck="false" style="width:280px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Главная разница: going to, когда решение принято раньше (есть план, билет, запись), will, когда решаем сейчас, обещаем или предполагаем. Мини-игра: ты называешь ситуацию (The doorbell is ringing / You bought a guitar yesterday), ученик реагирует предложением. Напомни: won’t = will not.">Головна різниця: going to, коли рішення вже прийняте раніше (є план, квиток, запис), will, коли вирішуємо зараз, обіцяємо чи гадаємо. Проведи міні-гру: ти кажеш ситуацію (The doorbell is ringing / You bought a guitar yesterday), учень реагує реченням. Нагадай: won’t = will not.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; am going to · will · is going to · won’t · will be · are going to · will · are going to; is going to take up · ’ll turn on · won’t be · is going to eat · will live · are going to watch"><b>Відповіді:</b> am going to · will · is going to · won’t · will be · are going to · will · are going to; is going to take up · ’ll turn on · won’t be · is going to eat · will live · are going to watch</p>
+  </section>
+  <section id="s5" data-stage="game" data-min="7">
+    <h2><span class="lk-n">5</span>Game: The silly resolution generator <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click for a silly resolution. You must defend it for 30 seconds: why is it a great idea? Use will and going to!</p>
+<div class="spin"><div class="card" id="g51">Click "Next resolution"</div><br><button class="btn" type="button" data-spin="[&quot;I’m going to eat only green food for a month.&quot;, &quot;I will say “thank you” to every cat I see.&quot;, &quot;I’m going to learn to juggle with oranges.&quot;, &quot;I will speak only English on Fridays.&quot;, &quot;I’m going to wake up at 5 a.m. every day.&quot;, &quot;I will never use emojis again.&quot;, &quot;I’m going to walk backwards to school once a week.&quot;, &quot;I will read one book a week.&quot;, &quot;I’m going to give up chocolate. Forever.&quot;, &quot;I will learn the names of all my neighbours.&quot;, &quot;I’m going to do 100 push-ups a day.&quot;, &quot;I will drink water instead of soda.&quot;, &quot;I’m going to take up knitting and make socks for everyone.&quot;, &quot;I will go to bed before 10 p.m.&quot;, &quot;I’m going to keep a diary in English.&quot;, &quot;I will compliment one person every day.&quot;]" data-target="g51">Next resolution</button></div>
+<h3 class="lk-sub">Quick quiz</h3>
+<div class="bz" data-bz="[[&quot;Will or going to? “I’ve bought a ticket. I ___ see the show.”&quot;, &quot;I’m going to see&quot;], [&quot;Will or going to? “I’m cold.” “I ___ close the window.”&quot;, &quot;I’ll close&quot;], [&quot;Make a promise with “won’t”.&quot;, &quot;I won’t...&quot;], [&quot;Opposite of “take up a hobby”?&quot;, &quot;give up&quot;], [&quot;Finish: Don’t break your ___!&quot;, &quot;promise&quot;], [&quot;What is “screen time”?&quot;, &quot;time on your phone, TV, computer&quot;], [&quot;Say a prediction about next year.&quot;, &quot;I think it will...&quot;], [&quot;What does “never miss twice” mean?&quot;, &quot;if you miss a day, don’t miss the next one&quot;], [&quot;Name 3 bad habits.&quot;, &quot;e.g. procrastinating, biting nails, eating junk food&quot;], [&quot;Correct form: She ___ (go) to take up tennis.&quot;, &quot;is going&quot;], [&quot;Say a resolution for your teacher!&quot;, &quot;You’re going to...&quot;], [&quot;What is a “habit”?&quot;, &quot;something you do regularly&quot;]]" data-t1="Student" data-t2="Teacher"></div>
+<p class="lk-tnote" data-ru="Сначала генератор: ученик защищает глупое обещание 30 секунд, ты задаёшь каверзные вопросы (But what will you do at a party?). Потом быстрая викторина. Кто проиграл, берёт на себя настоящее маленькое обещание на неделю.">Спершу генератор: учень захищає дурну обіцянку 30 секунд, ти ставиш каверзні питання (But what will you do at a party?). Потім швидка вікторина. Хто програв, бере на себе справжню маленьку обіцянку на тиждень.</p>
+  </section>
+  <section id="s6" data-stage="speaking" data-min="9">
+    <h2><span class="lk-n">6</span>Speaking: Real goals <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>What is one habit you would like to give up? Why is it hard?</div><div>What hobby are you going to take up next year?</div><div>Do you think resolutions work, or are they just a fun tradition?</div><div>Is it better to make one big promise or many small ones?</div><div>Who in your family is the best at keeping promises?</div><div>How much screen time do you have a day? Is it too much?</div><div>What will your life be like in five years?</div><div>If you could make a resolution for the whole world, what would it be?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; I’d like to give up checking my phone at night, but it’s hard because all my friends text late. I’m going to take up skateboarding. I think resolutions work only if they are small and specific."><b>Зразок відповідей:</b> I’d like to give up checking my phone at night, but it’s hard because all my friends text late. I’m going to take up skateboarding. I think resolutions work only if they are small and specific.</p>
+<p class="lk-tnote" data-ru="Говорите по-настоящему: ты тоже отвечаешь на каждый вопрос. Записывай 3-4 ошибки ученика в will/going to и разбери их в конце в форме «как сказать лучше».">Говоріть по-справжньому: ти теж відповідаєш на кожне питання. Записуй 3-4 помилки учня в will/going to і розбери їх наприкінці у формі «як сказати краще».</p>
+  </section>
+  <section id="s7" data-stage="speaking" data-min="7">
+    <h2><span class="lk-n">7</span>My plan: three tiny resolutions <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Write three tiny, specific resolutions. Answer: What? When? How will you track it? Then read them to your teacher.</p>
+<div style="overflow-x:auto"><table class="xl-tbl"><thead><tr><th>Resolution</th><th>When?</th><th>How will I track it?</th></tr></thead><tbody><tr><td>I’m going to learn 5 English words</td><td>every day after breakfast</td><td>ticks in my calendar</td></tr><tr><td>I will go to bed before 11</td><td>on school nights</td><td>an alarm at 10:30</td></tr><tr><td>...</td><td>...</td><td>...</td></tr></tbody></table></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец:&lt;/b&gt; I’m going to read 10 pages every evening before bed. I’ll track it in my notes app. I’m going to take up running: twice a week, on Tuesday and Saturday, with my friend Kate. And I will never miss twice!"><b>Зразок:</b> I’m going to read 10 pages every evening before bed. I’ll track it in my notes app. I’m going to take up running: twice a week, on Tuesday and Saturday, with my friend Kate. And I will never miss twice!</p>
+<p class="lk-tnote" data-ru="Хорошо, если ученик сфотографирует свою таблицу и повесит над столом. Письмо себе в будущее ученики очень любят, предложи открыть его вместе в конце года.">Добре, якщо учень сфотографує свою таблицю і повісить над столом. Лист собі в майбутнє учні дуже люблять, запропонуй відкрити його разом наприкінці року.</p>
+  </section>
+  <section id="s8" data-stage="wrap-up" data-min="2">
+    <h2><span class="lk-n">8</span>Wrap-up <span class="tag">wrap-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>What is your main resolution?</div><div>What will you do if you miss a day?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец:&lt;/b&gt; I’m going to learn five words a day. If I miss a day, I won’t miss the next one!"><b>Зразок:</b> I’m going to learn five words a day. If I miss a day, I won’t miss the next one!</p>
+  </section>
+  <section id="s9" data-stage="practice" data-min="8">
+    <h2><span class="lk-n">9</span>Extra practice · якщо лишився час або на наступний урок <span class="tag">practice</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Choose will or going to.</h3>
+<div class="ch" data-a="will"><span class="n">1</span><span class="s">I ___ help you with your homework, don’t worry.</span><span class="o"><button type="button">will</button><button type="button">am going to</button></span></div>
+<div class="ch" data-a="are going to"><span class="n">2</span><span class="s">They ___ move to a new flat in March. They’ve signed the contract.</span><span class="o"><button type="button">are going to</button><button type="button">will</button></span></div>
+<div class="ch" data-a="will"><span class="n">3</span><span class="s">I’m sure you ___ pass the exam.</span><span class="o"><button type="button">will</button><button type="button">are going to</button></span></div>
+<div class="ch" data-a="is going to"><span class="n">4</span><span class="s">Watch out! That glass ___ fall!</span><span class="o"><button type="button">is going to</button><button type="button">will</button></span></div>
+<div class="ch" data-a="will have"><span class="n">5</span><span class="s">I think I ___ the chocolate cake, please.</span><span class="o"><button type="button">will have</button><button type="button">am going to have</button></span></div>
+<div class="ch" data-a="won’t"><span class="n">6</span><span class="s">I promise I ___ give up.</span><span class="o"><button type="button">won’t</button><button type="button">am not</button></span></div>
+<h3 class="lk-sub">Write the missing word.</h3>
+<div class="ty" data-a="up"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>He gave ___ smoking last year.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="up"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>I want to take ___ painting.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="to"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Try to stick ___ your plan.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="on"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>We need to cut down ___ sugar.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Повторение. Если времени нет, задай домашкой.">Повторення. Якщо часу немає, задай домашкою.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; will · are going to · will · is going to · will have · won’t; up · up · to · on"><b>Відповіді:</b> will · are going to · will · is going to · will have · won’t; up · up · to · on</p>
+  </section>
+  <section id="s10" data-stage="homework" data-min="8">
+    <h2><span class="lk-n">10</span>Homework plus <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote mk-hint" data-ru="Домашка с автопроверкой, письмо себе в будущее проверь вручную.">Домашка з автоперевіркою, лист собі в майбутнє перевір вручну.</p>
+<h3 class="lk-sub">Choose the right answer.</h3>
+<div class="ch" data-a="am going to"><span class="n">1</span><span class="s">I’ve already bought a guitar. I ___ take lessons.</span><span class="o"><button type="button">am going to</button><button type="button">will</button></span></div>
+<div class="ch" data-a="will"><span class="n">2</span><span class="s">“There’s no milk.” “I ___ buy some.”</span><span class="o"><button type="button">will</button><button type="button">am going to</button></span></div>
+<div class="ch" data-a="break"><span class="n">3</span><span class="s">Don’t ___ your promise!</span><span class="o"><button type="button">give</button><button type="button">break</button></span></div>
+<div class="ch" data-a="cut down on"><span class="n">4</span><span class="s">I want to ___ my screen time.</span><span class="o"><button type="button">take up</button><button type="button">cut down on</button></span></div>
+<div class="ch" data-a="habit"><span class="n">5</span><span class="s">Biting nails is a bad ___.</span><span class="o"><button type="button">goal</button><button type="button">habit</button></span></div>
+<h3 class="lk-sub">Translate. Write the missing words.</h3>
+<div class="ty" data-a="take up"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Я збираюся почати йогу. → I’m going to ___ yoga.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="won’t|won&#x27;t|will not"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Я обіцяю, що не здамся. → I promise I ___ give up.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="habit"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Це погана звичка. → It’s a bad ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; am going to · will · break · cut down on · habit; take up · won’t · habit"><b>Відповіді:</b> am going to · will · break · cut down on · habit; take up · won’t · habit</p>
+  </section>
+<section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-teens-resolutions", "title": "New Year’s resolutions", "homework": ["s2", "s3", "s4", "s7", "s9", "s10"], "hw": {"s2": [{"type": "choice", "instruction": "Знайди переклад.", "text": "a resolution {новорічна обіцянка, рішення|дотримуватися (плану)|відкладати гроші|час біля екрана}\na goal {мета, ціль|дотримати обіцянки|скоротити, менше|дотримуватися (плану)}\na habit {звичка|кинути, здатися|новорічна обіцянка, рішення|відкладати на потім}\nto keep a promise {дотримати обіцянки|кинути, здатися|скоротити, менше|дотримуватися (плану)}\nto break a promise {порушити обіцянку|почати (хобі, спорт)|новорічна обіцянка, рішення|кинути, здатися}\nto give up {кинути, здатися|відкладати гроші|дотримуватися (плану)|час біля екрана}\nto take up {почати (хобі, спорт)|відкладати на потім|звичка|дотримати обіцянки}\nto stick to {дотримуватися (плану)|скоротити, менше|час біля екрана|новорічна обіцянка, рішення}"}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "I’m going to {take up|give up|cut down} chess. It looks like a cool hobby.\nMy dad {gave up|took up|kept up} sugar in his coffee. Now he drinks it black.\nIt’s easy to make a plan but hard to {stick to|take up|break} it.\nI want to {cut down on|save|keep} my screen time. Six hours a day is too much!\nBiting your nails is a bad {habit|goal|resolution}.\nYou promised! Don’t {break|give|stick} your promise!"}], "s3": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "What happens to most resolutions by February? {People give up.|People finish them.|People forget their names.}\nWhy are big goals a problem? {They are scary, so we find excuses.|They are too easy.|They are expensive.}\nWhy isn’t “I’m going to read more” a good plan? {It doesn’t say what, when or how long.|Reading is boring.|It is too specific.}\nAccording to the article, what really breaks a habit? {missing several days in a row|missing one day|telling a friend}\nWhy should you tell a friend about your goal? {It’s harder to quit when someone is watching.|Your friend will do it for you.|It’s a tradition.}\nWhat does “never miss twice” mean? {If you miss one day, do it the next day.|Never miss a single day.|Do everything twice.}"}], "s4": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "I {am going to|will} learn to swim this year. I’ve already bought a swimming pass.\nThe phone is ringing. I {will|am going to} answer it!\nLook at the sky! It {is going to|will} snow.\nI promise I {won’t|am not going to} tell anyone your secret.\nI think this year {will be|is going to being} amazing.\nWe {are going to|will} celebrate at Grandma’s. Mum has already bought the tickets.\n“I’m so thirsty.” “I {will|am going to} get you some water.”\nBe careful! You {are going to|will} fall!"}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "My sister [is going to take up/’s going to take up/'s going to take up] (take up) yoga. She has already signed up.\n“It’s dark in here.” “I [’ll turn on/'ll turn on/will turn on] (turn on) the lights.”\nI promise I [won’t be/won't be/will not be] (not / be) late again.\nLook at him! He [is going to eat/’s going to eat/'s going to eat] (eat) the whole cake!\nI think people [will live] (live) on Mars one day.\nWe [are going to watch/’re going to watch/'re going to watch] (watch) the fireworks from the roof. It’s all planned."}], "s7": [{"type": "open", "instruction": "Лист собі в майбутнє: напиши собі листа, який відкриєш 31 грудня наступного року. 6-8 речень з will і going to.", "text": "Dear future me, This year I’m going to... I think I will... I promise I won’t..."}], "s9": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "I {will|am going to} help you with your homework, don’t worry.\nThey {are going to|will} move to a new flat in March. They’ve signed the contract.\nI’m sure you {will|are going to} pass the exam.\nWatch out! That glass {is going to|will} fall!\nI think I {will have|am going to have} the chocolate cake, please.\nI promise I {won’t|am not} give up."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "He gave [up] smoking last year.\nI want to take [up] painting.\nTry to stick [to] your plan.\nWe need to cut down [on] sugar."}], "s10": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "I’ve already bought a guitar. I {am going to|will} take lessons.\n“There’s no milk.” “I {will|am going to} buy some.”\nDon’t {break|give} your promise!\nI want to {cut down on|take up} my screen time.\nBiting nails is a bad {habit|goal}."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "Я збираюся почати йогу. → I’m going to [take up] yoga.\nЯ обіцяю, що не здамся. → I promise I [won’t/won't/will not] give up.\nЦе погана звичка. → It’s a bad [habit]."}, {"type": "open", "instruction": "Напиши 3 маленькі обіцянки на рік: що, коли і як будеш відстежувати.", "text": "I’m going to... every... I will track it..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script>
+document.querySelectorAll('[data-bz]').forEach(function(box){
+  var Q=JSON.parse(box.dataset.bz), pts=[5,10,10,15,15,20,20,25], bonus=['Biscuit knocked the scores off the table: SWAP!','Biscuit STOLE 10 points from the other team!','DOUBLE tuna: x2 for this question!','Cat nap: OOPS, minus 5 points'];
+  var tiles=Q.map(function(q,i){return {q:q[0],a:q[1],p:pts[Math.floor(Math.random()*pts.length)],b:(i%6===4&&Math.random()<.7)?bonus[Math.floor(Math.random()*bonus.length)]:null}});
+  tiles.sort(function(){return Math.random()-.5});
+  var sc=[0,0],turn=0,cur=null;
+  box.innerHTML='<div class="bz-brand">Biscuit’s Snack Attack</div><div class="bz-top"><div class="bz-team on" data-t="0"><input value="'+(box.dataset.t1||'Student')+'"><b>0</b></div><div class="bz-team" data-t="1"><input value="'+(box.dataset.t2||'Teacher')+'"><b>0</b></div><button type="button" class="btn alt" data-bzr>New game</button></div><div class="bz-grid">'+tiles.map(function(t,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><div class="bz-ov"><div class="bz-card"><div class="bz-pts"></div><div class="bz-q"></div><div class="bz-a"></div><div class="bz-row"><button type="button" class="btn alt" data-x="ans">Show answer</button><button type="button" class="btn" data-x="ok">Correct</button><button type="button" class="btn alt" data-x="no">Wrong</button><button type="button" class="btn alt" data-x="say">Listen</button></div></div></div>';
+  var T=box.querySelectorAll('.bz-team'),ov=box.querySelector('.bz-ov');
+  function upd(){T.forEach(function(t,k){t.querySelector('b').textContent=sc[k];t.classList.toggle('on',k===turn)})}
+  function next(){turn=1-turn;upd()}
+  box.querySelector('[data-bzr]').onclick=function(){sc=[0,0];turn=0;upd();box.querySelectorAll('.bz-grid button').forEach(function(b){b.classList.remove('used')})};
+  box.querySelectorAll('.bz-grid button').forEach(function(b){b.onclick=function(){if(b.classList.contains('used'))return;cur=tiles[+b.dataset.i];b.classList.add('used');ov.querySelector('.bz-pts').textContent=cur.p+' points'+(cur.b?' · '+cur.b:'');ov.querySelector('.bz-q').textContent=cur.q;ov.querySelector('.bz-a').textContent='';ov.classList.add('on')}});
+  ov.querySelector('[data-x=ans]').onclick=function(){ov.querySelector('.bz-a').textContent=cur.a};
+  ov.querySelector('[data-x=say]').onclick=function(){if(window.say)say(cur.q)};
+  ov.querySelector('[data-x=ok]').onclick=function(){var p=cur.p;if(cur.b&&/DOUBLE/.test(cur.b))p*=2;sc[turn]+=p;if(cur.b&&/SWAP/.test(cur.b)){sc=[sc[1],sc[0]]}if(cur.b&&/STOLE/.test(cur.b)){sc[1-turn]-=10;sc[turn]+=10}if(cur.b&&/OOPS/.test(cur.b))sc[turn]-=5;ov.classList.remove('on');next()};
+  ov.querySelector('[data-x=no]').onclick=function(){ov.classList.remove('on');next()};
+  ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
+  upd();
+});
+</script>
+<script src="/game-lessons/kit.js" defer></script>
+</body>
+</html>

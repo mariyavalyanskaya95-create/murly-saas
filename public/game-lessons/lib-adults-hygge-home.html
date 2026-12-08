@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hygge: the art of cosy (B1-B2) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Урок англійської для дорослих B1-B2 про затишок, hygge і святковий декор дому: лексика інтер’єру, фразові дієслова, порядок прикметників, опис фото, розмовний клуб.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-adults-hygge-home.html">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1773847400278-3b409bd5aa76?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+.voc div img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#eef0fa}
+
+.scene{margin:6px 0 14px}
+.scene svg{display:block;width:100%;height:auto;border-radius:16px;border:3px solid var(--ink);background:#fff}
+.lis+details{margin:6px 0 10px}
+</style>
+<link rel="stylesheet" href="/game-lessons/kit.css">
+</head>
+<style>
+.bz-brand{font-weight:900;font-size:20px;letter-spacing:.5px;margin:6px 0 2px;color:var(--violet)}
+.bz-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bz-team{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:800}
+.bz-team input{font:inherit;font-weight:800;border:0;width:110px;background:transparent}
+.bz-team b{font-size:24px;min-width:40px;text-align:right}
+.bz-team.on{background:#DDEED7;box-shadow:0 0 0 3px #3d8b37}
+.bz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bz-grid button{font:inherit;font-size:22px;font-weight:900;aspect-ratio:1.3;border:2px solid var(--ink);border-radius:14px;background:var(--violet);color:#fff;cursor:pointer}
+.bz-grid button.used{background:#E7E3DA;color:#9a9a9a;cursor:default}
+.bz-ov{position:fixed;inset:0;background:rgba(10,10,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.bz-ov.on{display:flex}
+.bz-card{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:26px;text-align:center;border:3px solid var(--ink)}
+.bz-card .bz-q{font-size:24px;font-weight:700;margin:6px 0 14px}
+.bz-card .bz-a{font-size:20px;color:#2d6a2a;font-weight:700;min-height:28px;margin-bottom:14px}
+.bz-card .bz-pts{font-size:14px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.bz-card .bz-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.bz-grid{grid-template-columns:repeat(4,1fr)}}
+.xl-tip{background:#EEF6EC;border:2px solid #9CC79A;border-radius:14px;padding:12px 16px;margin:12px 0}
+.xl-tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+.xl-tbl th,.xl-tbl td{border:2px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+.xl-tbl th{background:#EEF0FA}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B1-B2 · adults · Затишок і святковий дім</div>
+  <h1>Hygge: the art of cosy</h1>
+  <p>B1-B2 · 10 parts · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Поговоримо про затишок, данське hygge і те, як ми прикрашаємо дім до свят</li><li>Вивчимо слова для опису інтер’єру: cosy, snug, cluttered, a throw, fairy lights</li><li>Вивчимо фразові дієслова: put up, take down, curl up, light up, go all out</li><li>Навчимося ставити кілька прикметників у правильному порядку: a lovely old wooden table</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+    <section id="s1" data-stage="warm-up" data-min="6">
+    <h2><span class="lk-n">1</span>Warm-up <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>What does a perfect cosy evening look like for you?</div><div>Which room in your home is the cosiest? Why?</div><div>When do you usually put up holiday decorations?</div><div>Are you a “December 1st” person or a “day before New Year” person?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; A blanket, a good series and a big mug of tea. The living room, because of the soft sofa and warm lights. We usually put up the tree in mid-December. I’m definitely a December 1st person, I need the festive mood as soon as possible!"><b>Зразок відповідей:</b> A blanket, a good series and a big mug of tea. The living room, because of the soft sofa and warm lights. We usually put up the tree in mid-December. I’m definitely a December 1st person, I need the festive mood as soon as possible!</p>
+<h3 class="mk-pic-h">Look and talk</h3>
+<div class="mk-pic"><img src="https://images.unsplash.com/photo-1773847400278-3b409bd5aa76?w=900&q=70&auto=format&fit=crop" alt="" loading="lazy"><div class="qs"><div>How would you describe this room in three words?</div><div>What makes it feel cosy (or not)?</div><div>What would you add or remove?</div><div>Who do you think lives here?</div></div></div>
+<p class="lk-tnote mk-hint" data-ru="Ученик описывает фото 1-2 минуты сам, потом вопросы. Новые слова запиши, они пригодятся в следующем блоке.">Учень описує фото 1-2 хвилини сам, потім питання. Нові слова запиши, вони знадобляться в наступному блоці.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец описания:&lt;/b&gt; It’s a spacious living room with a stone fireplace and two comfortable armchairs. The fire is lit, so it feels warm and inviting. I would add a soft rug and some candles. I imagine a couple who love reading lives here."><b>Зразок опису:</b> It’s a spacious living room with a stone fireplace and two comfortable armchairs. The fire is lit, so it feels warm and inviting. I would add a soft rug and some candles. I imagine a couple who love reading lives here.</p>
+<p class="lk-tnote" data-ru="Лёгкий старт: все любят говорить о своём доме. Последний вопрос шуточный, оба ответа нормальные. Собирай слова, которых ученику не хватает, чтобы потом показать их в вокабуляре.">Легкий старт: усі люблять говорити про свій дім. Останнє питання жартівливе, обидві відповіді нормальні. Збирай слова, які учневі бракує, щоб потім показати їх у вокабулярі.</p>
+  </section>
+  <section id="s2" data-stage="vocabulary" data-min="10">
+    <h2><span class="lk-n">2</span>Vocabulary: a cosy home <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="cosy (US: cozy). This little café is so cosy."><img src="https://images.unsplash.com/photo-1759203111456-b63e81a03cec?w=900&q=70&auto=format&fit=crop" alt="cosy (US: cozy)" loading="lazy"><b>cosy (US: cozy)</b><span><span data-tr-uk="затишний" data-tr-ru="уютный">затишний</span></span><em>This little café is so cosy.</em></div>
+<div data-say="snug. I feel snug under this blanket."><img src="https://images.unsplash.com/photo-1639527924446-3edc522ae4b0?w=900&q=70&auto=format&fit=crop" alt="snug" loading="lazy"><b>snug</b><span><span data-tr-uk="теплий і затишний (про місце, одяг)" data-tr-ru="тёплый и уютный (о месте, одежде)">теплий і затишний (про місце, одяг)</span></span><em>I feel snug under this blanket.</em></div>
+<div data-say="a throw. There’s a knitted throw on the sofa."><img src="https://images.unsplash.com/photo-1761330440315-7550eb161354?w=900&q=70&auto=format&fit=crop" alt="a throw" loading="lazy"><b>a throw</b><span><span data-tr-uk="плед, покривало" data-tr-ru="плед, покрывало">плед, покривало</span></span><em>There’s a knitted throw on the sofa.</em></div>
+<div data-say="fairy lights. We hung fairy lights over the window."><img src="https://images.unsplash.com/photo-1573689705959-7786e029b31e?w=900&q=70&auto=format&fit=crop" alt="fairy lights" loading="lazy"><b>fairy lights</b><span><span data-tr-uk="гірлянда (вогники)" data-tr-ru="гирлянда (огоньки)">гірлянда (вогники)</span></span><em>We hung fairy lights over the window.</em></div>
+<div data-say="a candle. She lit a few candles before dinner."><img src="https://images.unsplash.com/photo-1765541268140-c40997e7a61b?w=900&q=70&auto=format&fit=crop" alt="a candle" loading="lazy"><b>a candle</b><span><span data-tr-uk="свічка" data-tr-ru="свеча">свічка</span></span><em>She lit a few candles before dinner.</em></div>
+<div data-say="a fireplace. We sat by the fireplace all evening."><img src="https://images.unsplash.com/photo-1696814543693-31fcf942ccb7?w=900&q=70&auto=format&fit=crop" alt="a fireplace" loading="lazy"><b>a fireplace</b><span><span data-tr-uk="камін" data-tr-ru="камин">камін</span></span><em>We sat by the fireplace all evening.</em></div>
+<div data-say="a mug. He handed me a mug of hot tea."><img src="https://images.unsplash.com/photo-1787998861095-053316c5713d?w=900&q=70&auto=format&fit=crop" alt="a mug" loading="lazy"><b>a mug</b><span><span data-tr-uk="кухоль, чашка" data-tr-ru="кружка">кухоль, чашка</span></span><em>He handed me a mug of hot tea.</em></div>
+<div data-say="a wreath. There’s a wreath on our front door."><img src="https://images.unsplash.com/photo-1764590544482-6a18e84b5ef8?w=900&q=70&auto=format&fit=crop" alt="a wreath" loading="lazy"><b>a wreath</b><span><span data-tr-uk="вінок" data-tr-ru="венок">вінок</span></span><em>There’s a wreath on our front door.</em></div>
+<div data-say="inviting. The room looks warm and inviting."><img src="https://images.unsplash.com/photo-1761319914911-71b059a655d8?w=900&q=70&auto=format&fit=crop" alt="inviting" loading="lazy"><b>inviting</b><span><span data-tr-uk="привабливий, що запрошує" data-tr-ru="манящий, располагающий">привабливий, що запрошує</span></span><em>The room looks warm and inviting.</em></div>
+<div data-say="cluttered. My desk is so cluttered I can’t find anything."><img src="https://images.unsplash.com/photo-1670868685735-04f5a31547dc?w=900&q=70&auto=format&fit=crop" alt="cluttered" loading="lazy"><b>cluttered</b><span><span data-tr-uk="захаращений" data-tr-ru="загромождённый">захаращений</span></span><em>My desk is so cluttered I can’t find anything.</em></div>
+<div data-say="minimalist. Their flat is very minimalist: white walls, no decor."><img src="https://images.unsplash.com/photo-1761330440315-7550eb161354?w=900&q=70&auto=format&fit=crop" alt="minimalist" loading="lazy"><b>minimalist</b><span><span data-tr-uk="мінімалістичний" data-tr-ru="минималистичный">мінімалістичний</span></span><em>Their flat is very minimalist: white walls, no decor.</em></div>
+<div data-say="festive. The table looks really festive."><img src="https://images.unsplash.com/photo-1763463608554-1a1d7ec7147b?w=900&q=70&auto=format&fit=crop" alt="festive" loading="lazy"><b>festive</b><span><span data-tr-uk="святковий" data-tr-ru="праздничный">святковий</span></span><em>The table looks really festive.</em></div></div>
+<h3 class="lk-sub">Match the word and the translation.</h3>
+<div class="mt" data-mt="m22" data-pairs="[[&quot;cosy (US: cozy)&quot;, &quot;затишний&quot;], [&quot;snug&quot;, &quot;теплий і затишний (про місце, одяг)&quot;], [&quot;a throw&quot;, &quot;плед, покривало&quot;], [&quot;fairy lights&quot;, &quot;гірлянда (вогники)&quot;], [&quot;a candle&quot;, &quot;свічка&quot;], [&quot;a fireplace&quot;, &quot;камін&quot;], [&quot;a mug&quot;, &quot;кухоль, чашка&quot;], [&quot;a wreath&quot;, &quot;вінок&quot;]]" data-pairs-uk="[[&quot;cosy (US: cozy)&quot;, &quot;затишний&quot;], [&quot;snug&quot;, &quot;теплий і затишний (про місце, одяг)&quot;], [&quot;a throw&quot;, &quot;плед, покривало&quot;], [&quot;fairy lights&quot;, &quot;гірлянда (вогники)&quot;], [&quot;a candle&quot;, &quot;свічка&quot;], [&quot;a fireplace&quot;, &quot;камін&quot;], [&quot;a mug&quot;, &quot;кухоль, чашка&quot;], [&quot;a wreath&quot;, &quot;вінок&quot;]]" data-pairs-ru="[[&quot;cosy (US: cozy)&quot;, &quot;уютный&quot;], [&quot;snug&quot;, &quot;тёплый и уютный (о месте, одежде)&quot;], [&quot;a throw&quot;, &quot;плед, покрывало&quot;], [&quot;fairy lights&quot;, &quot;гирлянда (огоньки)&quot;], [&quot;a candle&quot;, &quot;свеча&quot;], [&quot;a fireplace&quot;, &quot;камин&quot;], [&quot;a mug&quot;, &quot;кружка&quot;], [&quot;a wreath&quot;, &quot;венок&quot;]]"></div><div class="score" data-mtres="m22"></div>
+<h3 class="lk-sub">Choose the right word.</h3>
+<div class="ch" data-a="throw"><span class="n">1</span><span class="s">Grab a ___ and get comfortable on the sofa.</span><span class="o"><button type="button">throw</button><button type="button">wreath</button><button type="button">mug</button></span></div>
+<div class="ch" data-a="cluttered"><span class="n">2</span><span class="s">Their living room is so ___: there are books, toys and plants everywhere.</span><span class="o"><button type="button">cluttered</button><button type="button">minimalist</button><button type="button">snug</button></span></div>
+<div class="ch" data-a="inviting"><span class="n">3</span><span class="s">With all the candles and music, the restaurant felt warm and ___.</span><span class="o"><button type="button">inviting</button><button type="button">empty</button><button type="button">cluttered</button></span></div>
+<div class="ch" data-a="fairy lights"><span class="n">4</span><span class="s">We wrapped ___ around the balcony railing.</span><span class="o"><button type="button">throws</button><button type="button">candles</button><button type="button">fairy lights</button></span></div>
+<div class="ch" data-a="minimalist"><span class="n">5</span><span class="s">I love my flat, but it’s a bit too ___ for winter: just white walls and one chair.</span><span class="o"><button type="button">snug</button><button type="button">festive</button><button type="button">minimalist</button></span></div>
+<div class="ch" data-a="fireplace"><span class="n">6</span><span class="s">Kids, sit by the ___ and warm up!</span><span class="o"><button type="button">candle</button><button type="button">wreath</button><button type="button">fireplace</button></span></div>
+<p class="lk-tnote" data-ru="Нажимай на карточки: ученик слышит произношение. Обрати внимание: cosy (британское написание) и cozy (американское) оба правильные. Snug чаще о чувстве тепла и защищённости (snug in bed). Попроси описать свою гостиную 3 словами с карточек.">Натискай на картки: учень чує вимову. Зверни увагу: cosy (британське написання) і cozy (американське) обидва правильні. Snug частіше про відчуття тепла і захищеності (snug in bed). Попроси описати свою вітальню 3 словами з картки.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; throw · cluttered · inviting · fairy lights · minimalist · fireplace"><b>Відповіді:</b> throw · cluttered · inviting · fairy lights · minimalist · fireplace</p>
+  </section>
+  <section id="s3" data-stage="vocabulary" data-min="9">
+    <h2><span class="lk-n">3</span>Phrasal verbs: decorating and relaxing <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>put up / take down</h3><span class="f">decorations, the tree, lights</span><p>We <b>put up</b> the tree on the 1st.<br>We <b>take</b> it <b>down</b> after the holidays.</p></div><div class="gb g2"><h3>light up</h3><span class="f">make bright</span><p>The lights <b>light up</b> the whole street.<br>Her face <b>lit up</b> when she saw the gift.</p></div><div class="gb g3"><h3>curl up / snuggle up</h3><span class="f">sit or lie in a warm, comfortable way</span><p>I love to <b>curl up</b> with a book.<br>The kids <b>snuggled up</b> under a blanket.</p></div><div class="gb g4"><h3>go all out / tone down</h3><span class="f">do a lot / do less</span><p>Our neighbours <b>go all out</b>: 5000 lights!<br>This year we’re <b>toning</b> it <b>down</b>.</p></div></div>
+<div class="xl-tip"><b>Lifehack:</b> with a pronoun, the small word goes at the end: put <b>it</b> up, take <b>them</b> down, tone <b>it</b> down.</div>
+<h3 class="lk-sub">Choose the right phrasal verb.</h3>
+<div class="ch" data-a="put up"><span class="n">1</span><span class="s">When do you usually ___ the Christmas tree?</span><span class="o"><button type="button">put up</button><button type="button">light up</button><button type="button">curl up</button></span></div>
+<div class="ch" data-a="take down"><span class="n">2</span><span class="s">We never ___ the decorations before January 7th.</span><span class="o"><button type="button">go all out</button><button type="button">take down</button><button type="button">put up</button></span></div>
+<div class="ch" data-a="goes all out"><span class="n">3</span><span class="s">My dad ___ every year: lights on the roof, a reindeer in the garden, music.</span><span class="o"><button type="button">curls up</button><button type="button">goes all out</button><button type="button">tones down</button></span></div>
+<div class="ch" data-a="curl up"><span class="n">4</span><span class="s">On Sunday evenings I just want to ___ on the sofa with my cat.</span><span class="o"><button type="button">take down</button><button type="button">put up</button><button type="button">curl up</button></span></div>
+<div class="ch" data-a="lit up"><span class="n">5</span><span class="s">The fireworks ___ the sky over the river.</span><span class="o"><button type="button">put up</button><button type="button">took down</button><button type="button">lit up</button></span></div>
+<div class="ch" data-a="tone them down"><span class="n">6</span><span class="s">These decorations are a bit too much. Can we ___?</span><span class="o"><button type="button">tone them up</button><button type="button">tone them down</button><button type="button">tone down them</button></span></div>
+<h3 class="lk-sub">Write the missing word.</h3>
+<div class="ty" data-a="up"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Can you help me put the lights ___?</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="down"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>It’s February! Please take the tree ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="up"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>His eyes lit ___ when he saw the cake.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="up"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Let’s snuggle ___ and watch a film.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="all"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>The neighbours really go ___ out for Halloween.</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="it"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>Put ___ up, please. (the wreath)</span><input type="text" autocomplete="off" spellcheck="false" style="width:120px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Эти глаголы звучат очень естественно в разговоре. Попроси ученика рассказать о своей семье: Who goes all out? Who wants to tone it down? When do you take the tree down? Обрати внимание на порядок слов с местоимением: put it up.">Ці дієслова звучать дуже природно в розмові. Попроси учня розповісти про свою сім’ю: Who goes all out? Who wants to tone it down? When do you take the tree down? Зверни увагу на порядок слів із займенником: put it up.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; put up · take down · goes all out · curl up · lit up · tone them down; up · down · up · up · all · it"><b>Відповіді:</b> put up · take down · goes all out · curl up · lit up · tone them down; up · down · up · up · all · it</p>
+  </section>
+  <section id="s4" data-stage="reading" data-min="11">
+    <h2><span class="lk-n">4</span>Reading: What is hygge? <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<div class="text"><p><b>Hygge: why the Danes are good at winter</b></p><p>Denmark has long, dark, wet winters. In December the sun sets before four in the afternoon. And yet, the Danes regularly appear near the top of world happiness rankings. Many people say the secret is a small word: <b>hygge</b> (pronounced “hoo-ga”).</p><p>Hygge doesn’t have an exact translation. It’s the feeling of being warm, safe and relaxed, usually with people you like. It’s a candlelit dinner with friends, a long breakfast on a Sunday, wearing thick socks and reading by the window while it rains outside. It’s not about expensive things. In fact, the simpler, the better.</p><p>Candles are a big part of it. Danes are said to burn more candles per person than almost anyone else in Europe, and not only at Christmas: candles are lit at breakfast, at work meetings and even in some classrooms. Soft light is important too. Bright ceiling lamps are a hygge crime; several small lamps in the corners are much better.</p><p>Around 2016, hygge became a global trend. Bookshops were suddenly full of hygge guides, and shops started selling “hygge” blankets, mugs and sweaters. Some Danes found this funny: for them, hygge is not something you buy. You can’t have hygge alone with your phone, they say, but you can have it with a cheap candle, a pot of soup and two friends.</p><p>So, if winter makes you sad this year, maybe don’t fight it. Turn off the big light, invite someone over, and put the kettle on.</p></div>
+<h3 class="lk-sub">Read and choose.</h3>
+<div class="ch" data-a="It’s long, dark and wet."><span class="n">1</span><span class="s">Why is winter in Denmark difficult?</span><span class="o"><button type="button">It’s very hot.</button><button type="button">There is too much snow.</button><button type="button">It’s long, dark and wet.</button></span></div>
+<div class="ch" data-a="feeling warm, safe and relaxed"><span class="n">2</span><span class="s">Hygge is mainly about ___.</span><span class="o"><button type="button">buying nice things</button><button type="button">travelling in winter</button><button type="button">feeling warm, safe and relaxed</button></span></div>
+<div class="ch" data-a="a bright ceiling lamp"><span class="n">3</span><span class="s">According to the text, a “hygge crime” is ___.</span><span class="o"><button type="button">a cheap candle</button><button type="button">thick socks</button><button type="button">a bright ceiling lamp</button></span></div>
+<div class="ch" data-a="not only at Christmas"><span class="n">4</span><span class="s">When are candles lit in Denmark?</span><span class="o"><button type="button">not only at Christmas</button><button type="button">only at Christmas</button><button type="button">only in restaurants</button></span></div>
+<div class="ch" data-a="Hygge became a global trend."><span class="n">5</span><span class="s">What happened around 2016?</span><span class="o"><button type="button">Hygge got a translation.</button><button type="button">Denmark banned candles.</button><button type="button">Hygge became a global trend.</button></span></div>
+<div class="ch" data-a="For them hygge is not something you buy."><span class="n">6</span><span class="s">Why did some Danes find the trend funny?</span><span class="o"><button type="button">The books were too expensive.</button><button type="button">For them hygge is not something you buy.</button><button type="button">They don’t like candles.</button></span></div>
+<p class="lk-tnote" data-ru="После чтения обсудите: Do you have a word for this feeling in your language? (уют / затишок). Is hygge possible in a big city flat? Is it something you can buy? Попроси ученика найти в тексте 3 фразы, которые он хочет запомнить.">Після читання обговоріть: Do you have a word for this feeling in your language? (затишок / уют). Is hygge possible in a big city flat? Is it something you can buy? Попроси учня знайти в тексті 3 фрази, які він хоче запам’ятати.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; It’s long, dark and wet. · feeling warm, safe and relaxed · a bright ceiling lamp · not only at Christmas · Hygge became a global trend. · For them hygge is not something you buy."><b>Відповіді:</b> It’s long, dark and wet. · feeling warm, safe and relaxed · a bright ceiling lamp · not only at Christmas · Hygge became a global trend. · For them hygge is not something you buy.</p>
+  </section>
+  <section id="s5" data-stage="speaking" data-min="8">
+    <h2><span class="lk-n">5</span>Look and compare: three homes <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1761330440315-7550eb161354?w=900&q=70&auto=format&fit=crop" alt="A · minimalist" loading="lazy"><figcaption>A · minimalist<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1670868685735-04f5a31547dc?w=900&q=70&auto=format&fit=crop" alt="B · all out" loading="lazy"><figcaption>B · all out<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1761319914911-71b059a655d8?w=900&q=70&auto=format&fit=crop" alt="C · cosy" loading="lazy"><figcaption>C · cosy<small>Photo: Unsplash</small></figcaption></figure></div>
+<p class="lk-ins">Compare the photos. Use: <i>It looks... · It must be... · It’s a bit too... for my taste · I’d feel... there · I’d rather...</i></p>
+<div class="qs"><div>Which home would you choose for the holidays? Why?</div><div>Who do you think lives in each place?</div><div>Which one would be the hardest to clean?</div><div>What would your neighbours say about house B?</div><div>What would you change in each photo?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец:&lt;/b&gt; Photo A looks very calm, but it’s a bit too minimalist for my taste, I’d feel like I was in a hotel. The owners of house B must love Christmas, they really went all out! It looks fun, but I wouldn’t like to pay their electricity bill. I’d rather spend the holidays in C: it looks warm and inviting."><b>Зразок:</b> Photo A looks very calm, but it’s a bit too minimalist for my taste, I’d feel like I was in a hotel. The owners of house B must love Christmas, they really went all out! It looks fun, but I wouldn’t like to pay their electricity bill. I’d rather spend the holidays in C: it looks warm and inviting.</p>
+<p class="lk-tnote mk-hint" data-ru="Ученик сравнивает фото 2-3 минуты, используя фразы из подсказки. Похвали за It must be... (предположение) и I’d rather.">Учень порівнює фото 2-3 хвилини, використовуючи фрази з підказки. Похвали за It must be... (припущення) і I’d rather.</p>
+  </section>
+  <section id="s6" data-stage="grammar" data-min="8">
+    <h2><span class="lk-n">6</span>Grammar: adjective order <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">When we use several adjectives, they usually go in this order:</p>
+<div style="overflow-x:auto"><table class="xl-tbl"><thead><tr><th>opinion</th><th>size</th><th>age</th><th>shape</th><th>colour</th><th>origin</th><th>material</th><th>NOUN</th></tr></thead><tbody><tr><td>lovely</td><td>big</td><td>old</td><td>round</td><td>red</td><td>Danish</td><td>wooden</td><td>table</td></tr><tr><td>cosy</td><td>little</td><td></td><td></td><td></td><td></td><td></td><td>café</td></tr><tr><td>beautiful</td><td></td><td>new</td><td></td><td>white</td><td></td><td>woollen</td><td>throw</td></tr></tbody></table></div>
+<div class="xl-tip"><b>Lifehack:</b> remember <b>O-S-A-Sh-C-O-M</b>: Opinion, Size, Age, Shape, Colour, Origin, Material. In real life we rarely use more than three: <b>a lovely little wooden house</b>.</div>
+<h3 class="lk-sub">Choose the natural order.</h3>
+<div class="ch" data-a="comfortable big grey"><span class="n">1</span><span class="s">We bought a ___ sofa.</span><span class="o"><button type="button">big grey comfortable</button><button type="button">comfortable big grey</button><button type="button">grey big comfortable</button></span></div>
+<div class="ch" data-a="cute little ceramic"><span class="n">2</span><span class="s">She gave me a ___ mug.</span><span class="o"><button type="button">cute little ceramic</button><button type="button">little ceramic cute</button><button type="button">ceramic little cute</button></span></div>
+<div class="ch" data-a="beautiful old Turkish"><span class="n">3</span><span class="s">There’s a ___ rug in the hall.</span><span class="o"><button type="button">old beautiful Turkish</button><button type="button">Turkish old beautiful</button><button type="button">beautiful old Turkish</button></span></div>
+<div class="ch" data-a="funny red woollen"><span class="n">4</span><span class="s">He wore a ___ sweater.</span><span class="o"><button type="button">funny red woollen</button><button type="button">red funny woollen</button><button type="button">woollen red funny</button></span></div>
+<div class="ch" data-a="tiny modern"><span class="n">5</span><span class="s">They live in a ___ flat.</span><span class="o"><button type="button">tiny modern</button><button type="button">modern tiny</button></span></div>
+<div class="ch" data-a="lovely round glass"><span class="n">6</span><span class="s">I found a ___ candle holder at the market.</span><span class="o"><button type="button">glass round lovely</button><button type="button">round lovely glass</button><button type="button">lovely round glass</button></span></div>
+<h3 class="lk-sub">Put the adjectives in order.</h3>
+<div class="ty" data-a="small wooden"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>a / wooden / small / box → a ___ box</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="soft white"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>a / blanket / soft / white → a ___ blanket</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="old Italian"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>a / Italian / old / car → an ___ car</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="tiny gold"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>fairy lights / gold / tiny → ___ fairy lights</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="beautiful round"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>a / table / beautiful / round → a ___ table</span><input type="text" autocomplete="off" spellcheck="false" style="width:220px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Носители не учат это правило, они просто «слышат», как звучит естественно. Начни с игры: опиши какую-то вещь в комнате ученика тремя прилагательными. Потом таблица и упражнения. Лайфхак OSASCOM: в жизни редко бывает больше трёх прилагательных.">Носії не вчать це правило, вони просто «чують», як звучить природно. Почни з гри: опиши якусь річ у кімнаті учня трьома прикметниками. Потім таблиця і вправи. Лайфхак OSASCOM: у житті рідко буває більше трьох прикметників.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; comfortable big grey · cute little ceramic · beautiful old Turkish · funny red woollen · tiny modern · lovely round glass; small wooden · soft white · old Italian · tiny gold · beautiful round"><b>Відповіді:</b> comfortable big grey · cute little ceramic · beautiful old Turkish · funny red woollen · tiny modern · lovely round glass; small wooden · soft white · old Italian · tiny gold · beautiful round</p>
+  </section>
+  <section id="s7" data-stage="speaking" data-min="6">
+    <h2><span class="lk-n">7</span>Speaking club: hygge or hype? <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Real tree or artificial tree? Defend your choice.</div><div>When is the right time to put up decorations? And to take them down?</div><div>Minimalism or “more is more” at Christmas?</div><div>Is hygge a real thing or just a marketing trick?</div><div>What is the cosiest place you have ever been to?</div><div>Can you feel cosy in a big city? How?</div><div>What three things would you buy (or not buy) to make your home cosier?</div><div>Do you prefer a cosy night in or a big night out on New Year’s Eve?</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец ответов:&lt;/b&gt; I’m team real tree: the smell is half of Christmas. But I admit it’s messy. Honestly, I think hygge is a bit of both: the feeling is real, but the shops definitely turned it into a trend. I’d rather have a cosy night in with friends than a crowded party."><b>Зразок відповідей:</b> I’m team real tree: the smell is half of Christmas. But I admit it’s messy. Honestly, I think hygge is a bit of both: the feeling is real, but the shops definitely turned it into a trend. I’d rather have a cosy night in with friends than a crowded party.</p>
+<p class="lk-tnote" data-ru="Разговорный клуб: выбирай 4-5 вопросов, которые больше всего зацепили. Спорь с учеником, займи противоположную позицию, чтобы он аргументировал. Записывай удачные фразы ученика и хвали за фразовые глаголы из урока.">Розмовний клуб: обирай 4-5 питань, які найбільше зачепили. Сперечайся з учнем, займи протилежну позицію, щоб він аргументував. Записуй вдалі фрази учня і хвали за фразові дієслова з уроку.</p>
+  </section>
+  <section id="s8" data-stage="wrap-up" data-min="2">
+    <h2><span class="lk-n">8</span>Wrap-up <span class="tag">wrap-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="qs"><div>Describe your perfect cosy winter evening in 3 sentences.</div><div>Use one phrasal verb and one “adjective + adjective + noun”.</div></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Образец:&lt;/b&gt; I’d curl up on the sofa under a soft woollen throw. There would be some tiny gold fairy lights and a big mug of cocoa. And no phone!"><b>Зразок:</b> I’d curl up on the sofa under a soft woollen throw. There would be some tiny gold fairy lights and a big mug of cocoa. And no phone!</p>
+  </section>
+  <section id="s9" data-stage="practice" data-min="8">
+    <h2><span class="lk-n">9</span>Extra practice · якщо лишився час або на наступний урок <span class="tag">practice</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Choose the right answer.</h3>
+<div class="ch" data-a="take down"><span class="n">1</span><span class="s">We usually ___ the tree on January 14th.</span><span class="o"><button type="button">take down</button><button type="button">put up</button></span></div>
+<div class="ch" data-a="tone down"><span class="n">2</span><span class="s">Can you ___ the music? It’s too loud.</span><span class="o"><button type="button">tone down</button><button type="button">light up</button></span></div>
+<div class="ch" data-a="cluttered"><span class="n">3</span><span class="s">The house was so ___ that we couldn’t find the cat.</span><span class="o"><button type="button">minimalist</button><button type="button">cluttered</button></span></div>
+<div class="ch" data-a="lovely soft grey"><span class="n">4</span><span class="s">I bought a ___ throw.</span><span class="o"><button type="button">grey soft lovely</button><button type="button">lovely soft grey</button></span></div>
+<div class="ch" data-a="snuggle up"><span class="n">5</span><span class="s">Let’s ___ by the fire.</span><span class="o"><button type="button">snuggle up</button><button type="button">put up</button></span></div>
+<div class="ch" data-a="inviting"><span class="n">6</span><span class="s">The café felt warm and ___.</span><span class="o"><button type="button">inviting</button><button type="button">invited</button></span></div>
+<h3 class="lk-sub">Write the missing word.</h3>
+<div class="ty" data-a="cosy"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>уютний (2 варіанти написання) → ___ / cozy</span><input type="text" autocomplete="off" spellcheck="false" style="width:140px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="lights"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>гірлянда → fairy ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:140px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="up"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>прикрасити ялинку (поставити) → put ___ the tree</span><input type="text" autocomplete="off" spellcheck="false" style="width:140px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="candle"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>свічка → a ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:140px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote" data-ru="Повторение. Если времени нет, задай домашкой.">Повторення. Якщо часу немає, задай домашкою.</p>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; take down · tone down · cluttered · lovely soft grey · snuggle up · inviting; cosy · lights · up · candle"><b>Відповіді:</b> take down · tone down · cluttered · lovely soft grey · snuggle up · inviting; cosy · lights · up · candle</p>
+  </section>
+  <section id="s10" data-stage="homework" data-min="8">
+    <h2><span class="lk-n">10</span>Homework plus <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-tnote mk-hint" data-ru="Домашка с автопроверкой, текст проверь вручную.">Домашка з автоперевіркою, текст перевір вручну.</p>
+<h3 class="lk-sub">Choose the right answer.</h3>
+<div class="ch" data-a="go all out"><span class="n">1</span><span class="s">Our neighbours ___: the whole house is covered in lights.</span><span class="o"><button type="button">take it down</button><button type="button">go all out</button></span></div>
+<div class="ch" data-a="curl up"><span class="n">2</span><span class="s">I love to ___ with a book on rainy days.</span><span class="o"><button type="button">put up</button><button type="button">curl up</button></span></div>
+<div class="ch" data-a="beautiful old wooden"><span class="n">3</span><span class="s">She has a ___ table.</span><span class="o"><button type="button">beautiful old wooden</button><button type="button">wooden old beautiful</button></span></div>
+<div class="ch" data-a="Denmark"><span class="n">4</span><span class="s">The word hygge is from ___.</span><span class="o"><button type="button">Norway</button><button type="button">Denmark</button></span></div>
+<div class="ch" data-a="cosy"><span class="n">5</span><span class="s">A bright ceiling lamp is not very ___.</span><span class="o"><button type="button">cluttered</button><button type="button">cosy</button></span></div>
+<h3 class="lk-sub">Translate. Write the missing words.</h3>
+<div class="ty" data-a="put up"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Ми ставимо ялинку 20 грудня. → We ___ the tree on December 20th.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="it down"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Прибери її, будь ласка. (ялинку) → Take ___, please.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="cosy|cozy"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Кімната виглядає затишною. → The room looks ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<p class="lk-tnote mk-model" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; go all out · curl up · beautiful old wooden · Denmark · cosy; put up · it down · cosy"><b>Відповіді:</b> go all out · curl up · beautiful old wooden · Denmark · cosy; put up · it down · cosy</p>
+  </section>
+<section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-adults-hygge-home", "title": "Hygge: the art of cosy", "homework": ["s2", "s3", "s4", "s6", "s8", "s9", "s10"], "hw": {"s2": [{"type": "choice", "instruction": "Знайди переклад.", "text": "cosy (US: cozy) {затишний|святковий|кухоль, чашка|захаращений}\nsnug {теплий і затишний (про місце, одяг)|свічка|камін|святковий}\na throw {плед, покривало|гірлянда (вогники)|теплий і затишний (про місце, одяг)|привабливий, що запрошує}\nfairy lights {гірлянда (вогники)|свічка|затишний|теплий і затишний (про місце, одяг)}\na candle {свічка|вінок|камін|кухоль, чашка}\na fireplace {камін|привабливий, що запрошує|мінімалістичний|затишний}\na mug {кухоль, чашка|вінок|гірлянда (вогники)|теплий і затишний (про місце, одяг)}\na wreath {вінок|камін|привабливий, що запрошує|свічка}"}, {"type": "choice", "instruction": "Обери правильний варіант.", "text": "Grab a {throw|wreath|mug} and get comfortable on the sofa.\nTheir living room is so {cluttered|minimalist|snug}: there are books, toys and plants everywhere.\nWith all the candles and music, the restaurant felt warm and {inviting|cluttered|empty}.\nWe wrapped {fairy lights|candles|throws} around the balcony railing.\nI love my flat, but it’s a bit too {minimalist|festive|snug} for winter: just white walls and one chair.\nKids, sit by the {fireplace|wreath|candle} and warm up!"}], "s3": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "When do you usually {put up|light up|curl up} the Christmas tree?\nWe never {take down|put up|go all out} the decorations before January 7th.\nMy dad {goes all out|tones down|curls up} every year: lights on the roof, a reindeer in the garden, music.\nOn Sunday evenings I just want to {curl up|take down|put up} on the sofa with my cat.\nThe fireworks {lit up|put up|took down} the sky over the river.\nThese decorations are a bit too much. Can we {tone them down|tone down them|tone them up}?"}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "Can you help me put the lights [up]?\nIt’s February! Please take the tree [down].\nHis eyes lit [up] when he saw the cake.\nLet’s snuggle [up] and watch a film.\nThe neighbours really go [all] out for Halloween.\nPut [it] up, please. (the wreath)"}], "s4": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "Why is winter in Denmark difficult? {It’s long, dark and wet.|It’s very hot.|There is too much snow.}\nHygge is mainly about {feeling warm, safe and relaxed|buying nice things|travelling in winter}.\nAccording to the text, a “hygge crime” is {a bright ceiling lamp|a cheap candle|thick socks}.\nWhen are candles lit in Denmark? {not only at Christmas|only at Christmas|only in restaurants}\nWhat happened around 2016? {Hygge became a global trend.|Denmark banned candles.|Hygge got a translation.}\nWhy did some Danes find the trend funny? {For them hygge is not something you buy.|They don’t like candles.|The books were too expensive.}"}], "s6": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "We bought a {comfortable big grey|grey big comfortable|big grey comfortable} sofa.\nShe gave me a {cute little ceramic|ceramic little cute|little ceramic cute} mug.\nThere’s a {beautiful old Turkish|Turkish old beautiful|old beautiful Turkish} rug in the hall.\nHe wore a {funny red woollen|woollen red funny|red funny woollen} sweater.\nThey live in a {tiny modern|modern tiny} flat.\nI found a {lovely round glass|glass round lovely|round lovely glass} candle holder at the market."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "a / wooden / small / box → a [small wooden] box\na / blanket / soft / white → a [soft white] blanket\na / Italian / old / car → an [old Italian] car\nfairy lights / gold / tiny → [tiny gold] fairy lights\na / table / beautiful / round → a [beautiful round] table"}], "s8": [{"type": "open", "instruction": "Опиши свою ідеально затишну кімнату або вечір (6-8 речень). Використай 3 фразові дієслова й 3 словосполучення з кількома прикметниками.", "text": "My perfect cosy evening... I’d curl up... There would be a ... ... throw..."}], "s9": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "We usually {take down|put up} the tree on January 14th.\nCan you {tone down|light up} the music? It’s too loud.\nThe house was so {cluttered|minimalist} that we couldn’t find the cat.\nI bought a {lovely soft grey|grey soft lovely} throw.\nLet’s {snuggle up|put up} by the fire.\nThe café felt warm and {inviting|invited}."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "уютний (2 варіанти написання) → [cosy] / cozy\nгірлянда → fairy [lights]\nприкрасити ялинку (поставити) → put [up] the tree\nсвічка → a [candle]"}], "s10": [{"type": "choice", "instruction": "Обери правильний варіант.", "text": "Our neighbours {go all out|take it down}: the whole house is covered in lights.\nI love to {curl up|put up} with a book on rainy days.\nShe has a {beautiful old wooden|wooden old beautiful} table.\nThe word hygge is from {Denmark|Norway}.\nA bright ceiling lamp is not very {cosy|cluttered}."}, {"type": "gap", "instruction": "Напиши відповідь.", "text": "Ми ставимо ялинку 20 грудня. → We [put up] the tree on December 20th.\nПрибери її, будь ласка. (ялинку) → Take [it down], please.\nКімната виглядає затишною. → The room looks [cosy/cozy]."}, {"type": "open", "instruction": "Сфотографуй найзатишніший куточок свого дому і опиши його 5 реченнями.", "text": "This is my favourite corner. There is a ... I usually curl up here..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+<script>
+document.querySelectorAll('[data-bz]').forEach(function(box){
+  var Q=JSON.parse(box.dataset.bz), pts=[5,10,10,15,15,20,20,25], bonus=['Biscuit knocked the scores off the table: SWAP!','Biscuit STOLE 10 points from the other team!','DOUBLE tuna: x2 for this question!','Cat nap: OOPS, minus 5 points'];
+  var tiles=Q.map(function(q,i){return {q:q[0],a:q[1],p:pts[Math.floor(Math.random()*pts.length)],b:(i%6===4&&Math.random()<.7)?bonus[Math.floor(Math.random()*bonus.length)]:null}});
+  tiles.sort(function(){return Math.random()-.5});
+  var sc=[0,0],turn=0,cur=null;
+  box.innerHTML='<div class="bz-brand">Biscuit’s Snack Attack</div><div class="bz-top"><div class="bz-team on" data-t="0"><input value="'+(box.dataset.t1||'Student')+'"><b>0</b></div><div class="bz-team" data-t="1"><input value="'+(box.dataset.t2||'Teacher')+'"><b>0</b></div><button type="button" class="btn alt" data-bzr>New game</button></div><div class="bz-grid">'+tiles.map(function(t,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><div class="bz-ov"><div class="bz-card"><div class="bz-pts"></div><div class="bz-q"></div><div class="bz-a"></div><div class="bz-row"><button type="button" class="btn alt" data-x="ans">Show answer</button><button type="button" class="btn" data-x="ok">Correct</button><button type="button" class="btn alt" data-x="no">Wrong</button><button type="button" class="btn alt" data-x="say">Listen</button></div></div></div>';
+  var T=box.querySelectorAll('.bz-team'),ov=box.querySelector('.bz-ov');
+  function upd(){T.forEach(function(t,k){t.querySelector('b').textContent=sc[k];t.classList.toggle('on',k===turn)})}
+  function next(){turn=1-turn;upd()}
+  box.querySelector('[data-bzr]').onclick=function(){sc=[0,0];turn=0;upd();box.querySelectorAll('.bz-grid button').forEach(function(b){b.classList.remove('used')})};
+  box.querySelectorAll('.bz-grid button').forEach(function(b){b.onclick=function(){if(b.classList.contains('used'))return;cur=tiles[+b.dataset.i];b.classList.add('used');ov.querySelector('.bz-pts').textContent=cur.p+' points'+(cur.b?' · '+cur.b:'');ov.querySelector('.bz-q').textContent=cur.q;ov.querySelector('.bz-a').textContent='';ov.classList.add('on')}});
+  ov.querySelector('[data-x=ans]').onclick=function(){ov.querySelector('.bz-a').textContent=cur.a};
+  ov.querySelector('[data-x=say]').onclick=function(){if(window.say)say(cur.q)};
+  ov.querySelector('[data-x=ok]').onclick=function(){var p=cur.p;if(cur.b&&/DOUBLE/.test(cur.b))p*=2;sc[turn]+=p;if(cur.b&&/SWAP/.test(cur.b)){sc=[sc[1],sc[0]]}if(cur.b&&/STOLE/.test(cur.b)){sc[1-turn]-=10;sc[turn]+=10}if(cur.b&&/OOPS/.test(cur.b))sc[turn]-=5;ov.classList.remove('on');next()};
+  ov.querySelector('[data-x=no]').onclick=function(){ov.classList.remove('on');next()};
+  ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
+  upd();
+});
+</script>
+<script src="/game-lessons/kit.js" defer></script>
+</body>
+</html>
