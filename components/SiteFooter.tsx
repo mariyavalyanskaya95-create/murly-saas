@@ -50,6 +50,7 @@ export default function SiteFooter() {
             <h4>{t({ uk: 'Вчитися', ru: 'Учиться', en: 'Learn' })}</h4>
             <ul>
               <li><Link href="/level-test">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Level test' })}</Link></li>
+              <li><Link href="/challenge">{t({ uk: 'Челендж на канікули', ru: 'Челлендж на каникулы', en: 'Holiday challenge' })}</Link></li>
               <li><Link href="/grammar">{t({ uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' })}</Link></li>
               <li><Link href="/grammar-book/beginner/am-is-are">{t({ uk: 'Am, is, are: правило', ru: 'Am, is, are: правило', en: 'Am, is, are rule' })}</Link></li>
               <li><Link href="/lessons/gr-have-you-ever">{t({ uk: 'Have you ever: приклади', ru: 'Have you ever: примеры', en: 'Have you ever examples' })}</Link></li>
