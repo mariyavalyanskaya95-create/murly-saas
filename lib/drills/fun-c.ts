@@ -2,7 +2,7 @@ import type { DrillFun } from './types';
 
 export const FUN_C: Record<string, DrillFun> = {
   'can-cant': {
-    title: 'Біскіт уміє майже все',
+    title: 'Бісквітик уміє майже все',
     lines: [
       { who: 'Mia', text: 'Can your dog swim?' },
       { who: 'Tom', text: 'Yes, he can. Biscuit can swim, run and jump.' },
@@ -102,7 +102,7 @@ export const FUN_C: Record<string, DrillFun> = {
     point: 'Sleeping on my essay замість which is sleeping, printed замість which was printed. Having eaten: це сталося раніше. Not knowing: причина, «бо не знала».',
   },
   'cleft-sentences': {
-    title: 'Це не я, це Біскіт',
+    title: 'Це не я, це Бісквітик',
     lines: [
       { who: 'Mrs Green', text: 'Who ate the last cookie?' },
       { who: 'Leo', text: 'It wasn’t me. It was Biscuit who ate it.' },
@@ -122,7 +122,7 @@ export const FUN_C: Record<string, DrillFun> = {
     point: 'Після It’s high time, as if, would rather + інша людина і suppose ставимо Past Simple (gave, owned, didn’t sleep, bought), хоча йдеться про тепер.',
   },
   'reporting-verbs': {
-    title: 'Біскіт усе заперечує',
+    title: 'Бісквітик усе заперечує',
     lines: [
       { who: 'Sophie', text: 'So what did Biscuit’s trainer say?' },
       { who: 'Harry', text: 'She advised us to hide our socks and suggested buying him a toy.' },

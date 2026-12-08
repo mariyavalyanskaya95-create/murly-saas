@@ -233,7 +233,7 @@ export const FUN_A: Record<string, DrillFun> = {
     point: 'Give up (кинути), wake up (прокинутися), pick up (підняти), look after (доглядати): частка повністю міняє значення дієслова.',
   },
   'plurals-countable': {
-    title: 'Скільки сиру? Багато, Біскіт допомагає',
+    title: 'Скільки сиру? Багато, Бісквітик допомагає',
     lines: [
       { who: 'Mrs Green', text: 'How many potatoes do we need?' },
       { who: 'Leo', text: 'Three potatoes, two tomatoes and some cheese.' },
