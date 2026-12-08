@@ -6109,19 +6109,19 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .t-top__badge, .t-eyebrow { text-transform: none; letter-spacing: 0; }
 .t-side__more { width: 100%; font: inherit; font-weight: 600; background: none; cursor: pointer; text-align: left; }
 .t-side__more .t-side__badge { margin-left: 4px; }
-.t-side__more + .t-more { margin-top: -2px; }
-.t-more { display: none; }
-.t-more.is-open, .t-more.is-in { display: grid; gap: 4px; margin-left: 18px; padding-left: 10px; border-left: 2px solid var(--mu-paper-dark); }
-.t-more .t-side__link { padding: 8px 12px; font-size: 15px; }
-.t-more .t-fb-btn { margin-top: 6px; }
+.t-side__more + .t-navmore { margin-top: -2px; }
+.t-navmore { display: none; }
+.t-navmore.is-open, .t-navmore.is-in { display: grid; gap: 4px; margin-left: 18px; padding-left: 10px; border-left: 2px solid var(--mu-paper-dark); }
+.t-navmore .t-side__link { padding: 8px 12px; font-size: 15px; }
+.t-navmore .t-fb-btn { margin-top: 6px; }
 @media (max-width: 900px) {
   .t-side { grid-auto-flow: column !important; grid-template-columns: none !important; grid-auto-columns: 1fr !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
   .t-side__more { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 11px; text-align: center; justify-content: center; border: 0; border-radius: 12px; }
   .t-side__more .t-side__badge { position: absolute; top: 2px; right: 8px; min-width: 18px; height: 18px; font-size: 11px; padding: 0 5px; margin: 0; }
-  .t-more, .t-more.is-in { display: none; }
-  .t-more.is-open { display: grid; position: fixed; right: 8px; left: auto; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; min-width: 230px; margin: 0; padding: 8px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(27, 33, 64, .2); }
-  .t-more.is-open .t-side__link { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 12px; font-size: 15px; text-align: left; white-space: nowrap; }
-  .t-more.is-open .t-side__link .t-side__badge { position: static; margin-left: auto; }
+  .t-navmore, .t-navmore.is-in { display: none; }
+  .t-navmore.is-open { display: grid; position: fixed; right: 8px; left: auto; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; min-width: 230px; margin: 0; padding: 8px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(27, 33, 64, .2); }
+  .t-navmore.is-open .t-side__link { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 12px; font-size: 15px; text-align: left; white-space: nowrap; }
+  .t-navmore.is-open .t-side__link .t-side__badge { position: static; margin-left: auto; }
 }
 /* кнопка «Почати урок» усередині картки учня */
 .t-student-wrap { display: flex; flex-direction: column; gap: 0; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); background: #fff; box-shadow: var(--mu-shadow-stamp); overflow: hidden; transition: transform .15s; }
@@ -6160,3 +6160,16 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 /* наліпки: ряд кімнат гортається, а не розтягує сторінку на телефоні */
 .sr-rooms { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
 .sr-rooms::-webkit-scrollbar { display: none; }
+
+/* ---------- Картка учня: 3 групи замість 9 вкладок ---------- */
+.t-groups { display: grid; gap: 12px; margin: 8px 0 16px; }
+.t-seg { display: inline-flex; gap: 4px; padding: 4px; border: 2px solid var(--mu-ink); border-radius: 999px; background: #fff; width: fit-content; max-width: 100%; }
+.t-seg__btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 0; border-radius: 999px; background: none; font: inherit; font-weight: 700; font-size: 16px; color: var(--mu-ink); cursor: pointer; }
+.t-seg__btn .mu-ic { width: 20px; height: 20px; }
+.t-seg__btn.is-on { background: var(--mu-ink); color: #fff; }
+.t-tabs--sub { gap: 6px; }
+.t-tabs--sub .t-tab { padding: 6px 14px; font-size: 14px; border-width: 1.5px; }
+.t-tabs--sub .t-tab.is-on { background: var(--mu-lime); }
+@media (max-width: 520px) { .t-seg { width: 100%; } .t-seg__btn { flex: 1; justify-content: center; padding: 10px 8px; font-size: 14px; } }
+/* заголовки сторінок кабінету спокійніші */
+.t-head h1 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
