@@ -78,6 +78,7 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
       </div>
 
 
+      <Zone icon="e-cal" title={t({ uk: 'Зараз', ru: 'Сейчас', en: 'Now' })} hint={t({ uk: 'Урок і домашка', ru: 'Урок и домашка', en: 'Lesson and homework' })} />
       <section className={`t-card s-next ${next ? '' : 's-next--empty'}`}>
         <h2><Icon id="e-cal" />{t({ uk: 'Наступне заняття', ru: 'Следующее занятие', en: 'Next lesson' })}</h2>
         {next ? (
@@ -106,10 +107,10 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
       {/* «Сьогодні»: спершу те, що треба зробити: домашка, слова на повторення, гра */}
       <HomeworkList key={e.studentId} homework={e.homework} words={e.words} passOk={e.passOk} />
 
-      <WordReview key={`r${e.studentId}`} words={e.words} adult={e.adult} />
-
-      {!e.adult && <IslandCard />}
       {top}
+
+      <Zone icon="e-abc" title={t({ uk: 'Слова', ru: 'Слова', en: 'Words' })} hint={t({ uk: 'Повторюю і граю', ru: 'Повторяю и играю', en: 'Review and play' })} />
+      <WordReview key={`r${e.studentId}`} words={e.words} adult={e.adult} />
       <section className="t-card" id="words">
         <div className="t-card__head">
           <h2><Icon id="e-abc" />{t({ uk: 'Мій словник', ru: 'Мой словарь', en: 'My dictionary' })} ({e.words.length})</h2>
@@ -125,6 +126,21 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
             onPlay={(ws) => { if (ws.length < 4) return; setPool(ws); setPlay(true); document.getElementById('words')?.scrollIntoView({ behavior: 'smooth' }); }} />
         ) : <p className="t-empty">{t({ uk: 'Тут з’являться слова, які додасть учитель.', ru: 'Здесь появятся слова, которые добавит учитель.', en: 'Words from your teacher will appear here.' })}</p>}
       </section>
+      {!e.adult && (
+        <>
+          <Zone icon="c-fish" title={t({ uk: 'Мій світ', ru: 'Мой мир', en: 'My world' })} hint={t({ uk: 'Монетки за навчання', ru: 'Монетки за учёбу', en: 'Coins for learning' })} />
+          <div className="s-world">
+            <CoinsCard />
+            <IslandCard />
+          </div>
+          <XpCard />
+        </>
+      )}
+      <Progress e={e} />
+
+      <details className="t-card s-more">
+        <summary><h2>{t({ uk: 'Ще: матеріали, Telegram, мій вхід', ru: 'Ещё: материалы, Telegram, мой вход', en: 'More: materials, Telegram, my login' })}</h2></summary>
+        <div className="s-more__body">
       {e.materials.length > 0 && (
         <section className="t-card" id="materials">
           <h2><Icon id="e-book" />{t({ uk: 'Матеріали з уроків', ru: 'Материалы с уроков', en: 'Lesson materials' })}</h2>
@@ -136,14 +152,7 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
           ))}
         </section>
       )}
-      <details className="t-card s-more">
-        <summary><h2>{t({ uk: 'Ще: прогрес, монетки, налаштування', ru: 'Ещё: прогресс, монетки, настройки', en: 'More: progress, coins, settings' })}</h2></summary>
-        <div className="s-more__body">
           <a href={`/student/board?s=${e.studentId}`} className="mu-btn"><Icon id="e-pencil" />{t({ uk: 'Моя дошка', ru: 'Моя доска', en: 'My board' })}</a>
-      {!e.adult && <XpCard />}
-      <Progress e={e} />
-
-      {!e.adult && <CoinsCard />}
 
 
       <section className="t-card">
@@ -255,5 +264,16 @@ function MyTz({ studentId, tz0 }: { studentId: string; tz0?: string }) {
       <p className="t-muted">{t({ uk: 'Нагадування про заняття в Telegram приходять у твоєму часі.', ru: 'Напоминания о занятиях в Telegram приходят в твоём времени.', en: 'Lesson reminders in Telegram come in your local time.' })}</p>
       <TzSelect value={tz || undefined} onChange={save} />
     </section>
+  );
+}
+
+// Підпис зони кабінету: «Зараз», «Слова», «Мій світ»
+function Zone({ icon, title, hint }: { icon: string; title: string; hint: string }) {
+  return (
+    <div className="s-zone">
+      <span className="s-zone__ic"><Icon id={icon} /></span>
+      <b>{title}</b>
+      <small>{hint}</small>
+    </div>
   );
 }
