@@ -47,7 +47,7 @@ export default function StudentNav({ any, nmt, games }: { any: boolean; nmt: boo
           <button type="button" className={`s-nav__more ${moreOn ? 'is-on' : ''}`} aria-expanded={open} onClick={() => setOpen(!open)}><Icon id="d-spark" />{t({ uk: 'Ще', ru: 'Ещё', en: 'More' })}</button>
         </nav>
         {open && (
-          <div className="s-more">
+          <div className="s-navmenu">
             {more.map((x) => (
               <Link key={x.href} href={x.href} className={x.on ? 'is-on' : ''} onClick={() => setOpen(false)}><Icon id={x.icon} />{t(x.label)}</Link>
             ))}

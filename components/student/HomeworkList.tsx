@@ -53,7 +53,13 @@ export default function HomeworkList({ homework, words, passOk = false }: { home
   const done = list.filter((h) => h.status !== 'assigned');
   const patch = (id: string, p: Partial<StudentHomework>) => setList((l) => l.map((h) => (h.id === id ? { ...h, ...p } : h)));
 
-  if (!list.length) return null;
+  // порожньо: усе одно показуємо блок, щоб пункт меню «Домашка» вів сюди, а не нікуди
+  if (!list.length) return (
+    <section className="t-card s-hw" id="homework">
+      <h2><Icon id="e-board" />{t({ uk: 'Домашка', ru: 'Домашка', en: 'Homework' })}</h2>
+      <p className="t-muted">{t({ uk: 'Поки немає. Коли вчитель задасть, вона з’явиться тут.', ru: 'Пока нет. Когда учитель задаст, она появится здесь.', en: 'Nothing yet. When your teacher sets homework, it will appear here.' })}</p>
+    </section>
+  );
 
   return (
     <section className="t-card s-hw" id="homework">
