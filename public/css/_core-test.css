@@ -1,0 +1,1536 @@
+/* Ядро стилів: тільки те, що потрібне на всіх сторінках. Стилі окремих розділів лежать у public/css (генерує scripts/css-split/run.sh з повного styles/site.css). Правити styles/site.css, потім запускати run.sh. */
+/* Шрифт заголовків: Unbounded (OFL, є українські літери), локально в public/fonts */
+@font-face { font-family: 'Unbounded'; src: url('/fonts/unbounded-700.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Unbounded'; src: url('/fonts/unbounded-900.woff2') format('woff2'); font-weight: 800 900; font-style: normal; font-display: swap; }
+/* General Sans (ITF Free Font License, Fontshare) локально: без чужого сервера, що блокує показ сторінки */
+@font-face { font-family: 'General Sans'; src: url('/fonts/gs-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('/fonts/gs-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('/fonts/gs-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('/fonts/gs-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+/* Instrument Serif (OFL) локально в public/fonts: курсив у заголовках без стрибка верстки */
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-italic-ext.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+*, ::before, ::after { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x:  ; --tw-pan-y:  ; --tw-pinch-zoom:  ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position:  ; --tw-gradient-via-position:  ; --tw-gradient-to-position:  ; --tw-ordinal:  ; --tw-slashed-zero:  ; --tw-numeric-figure:  ; --tw-numeric-spacing:  ; --tw-numeric-fraction:  ; --tw-ring-inset:  ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur:  ; --tw-brightness:  ; --tw-contrast:  ; --tw-grayscale:  ; --tw-hue-rotate:  ; --tw-invert:  ; --tw-saturate:  ; --tw-sepia:  ; --tw-drop-shadow:  ; --tw-backdrop-blur:  ; --tw-backdrop-brightness:  ; --tw-backdrop-contrast:  ; --tw-backdrop-grayscale:  ; --tw-backdrop-hue-rotate:  ; --tw-backdrop-invert:  ; --tw-backdrop-opacity:  ; --tw-backdrop-saturate:  ; --tw-backdrop-sepia:  ; --tw-contain-size:  ; --tw-contain-layout:  ; --tw-contain-paint:  ; --tw-contain-style:  ; }
+::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x:  ; --tw-pan-y:  ; --tw-pinch-zoom:  ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position:  ; --tw-gradient-via-position:  ; --tw-gradient-to-position:  ; --tw-ordinal:  ; --tw-slashed-zero:  ; --tw-numeric-figure:  ; --tw-numeric-spacing:  ; --tw-numeric-fraction:  ; --tw-ring-inset:  ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur:  ; --tw-brightness:  ; --tw-contrast:  ; --tw-grayscale:  ; --tw-hue-rotate:  ; --tw-invert:  ; --tw-saturate:  ; --tw-sepia:  ; --tw-drop-shadow:  ; --tw-backdrop-blur:  ; --tw-backdrop-brightness:  ; --tw-backdrop-contrast:  ; --tw-backdrop-grayscale:  ; --tw-backdrop-hue-rotate:  ; --tw-backdrop-invert:  ; --tw-backdrop-opacity:  ; --tw-backdrop-saturate:  ; --tw-backdrop-sepia:  ; --tw-contain-size:  ; --tw-contain-layout:  ; --tw-contain-paint:  ; --tw-contain-style:  ; }
+/* ! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com *//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  -o-tab-size: 4;
+     tab-size: 4; /* 3 */
+  font-family: Nunito, system-ui, sans-serif; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::-moz-placeholder, textarea::-moz-placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.container { width: 100%; }
+@media (min-width: 640px) {
+ .container { max-width: 640px; } }
+@media (min-width: 768px) {
+ .container { max-width: 768px; } }
+@media (min-width: 1024px) {
+ .container { max-width: 1024px; } }
+@media (min-width: 1280px) {
+ .container { max-width: 1280px; } }
+@media (min-width: 1536px) {
+ .container { max-width: 1536px; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+.visible { visibility: visible; }
+.static { position: static; }
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.sticky { position: sticky; }
+.top-0 { top: 0px; }
+.z-40 { z-index: 40; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mt-16 { margin-top: 4rem; }
+.mt-5 { margin-top: 1.25rem; }
+.block { display: block; }
+.inline { display: inline; }
+.flex { display: flex; }
+.table { display: table; }
+.\!grid { display: grid !important; }
+.grid { display: grid; }
+.hidden { display: none; }
+.h-36 { height: 9rem; }
+.h-56 { height: 14rem; }
+.h-6 { height: 1.5rem; }
+.h-60 { height: 15rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.w-8 { width: 2rem; }
+.w-9 { width: 2.25rem; }
+.w-full { width: 100%; }
+.max-w-6xl { max-width: 72rem; }
+.grow { flex-grow: 1; }
+.transform { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.resize { resize: both; }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-8 { gap: 2rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.5rem * var(--tw-space-y-reverse)); }
+.divide-y > :not([hidden]) ~ :not([hidden]) { --tw-divide-y-reverse: 0; border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse))); border-bottom-width: calc(1px * var(--tw-divide-y-reverse)); }
+.divide-lavender-100 > :not([hidden]) ~ :not([hidden]) { --tw-divide-opacity: 1; border-color: rgb(233 225 255 / var(--tw-divide-opacity, 1)); }
+.overflow-hidden { overflow: hidden; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+.rounded-xl { border-radius: 0.75rem; }
+.border { border-width: 1px; }
+.border-b { border-bottom-width: 1px; }
+.border-t { border-top-width: 1px; }
+.border-lavender-100 { --tw-border-opacity: 1; border-color: rgb(233 225 255 / var(--tw-border-opacity, 1)); }
+.border-lavender-200 { --tw-border-opacity: 1; border-color: rgb(214 199 255 / var(--tw-border-opacity, 1)); }
+.bg-cream\/85 { background-color: rgb(255 248 231 / 0.85); }
+.bg-lavender-50 { --tw-bg-opacity: 1; background-color: rgb(243 239 255 / var(--tw-bg-opacity, 1)); }
+.bg-lavender-50\/60 { background-color: rgb(243 239 255 / 0.6); }
+.bg-mint\/30 { background-color: rgb(168 230 207 / 0.3); }
+.bg-peach\/30 { background-color: rgb(255 184 140 / 0.3); }
+.bg-white { --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); }
+.bg-white\/50 { background-color: rgb(255 255 255 / 0.5); }
+.p-0 { padding: 0px; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.font-display { font-family: Fredoka, Nunito, sans-serif; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-6xl { font-size: 3.75rem; line-height: 1; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.uppercase { text-transform: uppercase; }
+.italic { font-style: italic; }
+.leading-relaxed { line-height: 1.625; }
+.tracking-wider { letter-spacing: 0.05em; }
+.text-lavender-500 { --tw-text-opacity: 1; color: rgb(124 99 194 / var(--tw-text-opacity, 1)); }
+.text-lavender-600 { --tw-text-opacity: 1; color: rgb(95 71 163 / var(--tw-text-opacity, 1)); }
+.text-lavender-700 { --tw-text-opacity: 1; color: rgb(73 54 128 / var(--tw-text-opacity, 1)); }
+.text-white { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); }
+.ring { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.ring-2 { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+.ring-lavender-300 { --tw-ring-opacity: 1; --tw-ring-color: rgb(177 156 217 / var(--tw-ring-opacity, 1)); }
+.blur { --tw-blur: blur(8px); filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); }
+.\!filter { filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow) !important; }
+.filter { filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); }
+.backdrop-blur-md { --tw-backdrop-blur: blur(12px); backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); }
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+
+/* ===========================================================
+   MURLY — Krackerz-inspired design system
+   Для подготовки к НМТ з англійської
+   =========================================================== */:root{
+  /* Base */
+  --mu-paper: #F4EFE3;        /* kremовий паперовий фон */
+  --mu-paper-dark: #E8E0CC;   /* під пунктир/dots */
+  --mu-ink: #1A1A1A;           /* чорний */
+  --mu-ink-soft: #3F3A33;
+  --mu-ink-muted: #78716C;
+
+  /* Brand accents */
+  --mu-lime: #DCE9B5;          /* електричний лайм — primary action */
+  --mu-lime-ink: #0A1800;
+  --mu-tomato: #D83A1E;        /* томатно-червоний — секції */
+  --mu-tomato-dark: #B02A14;
+  --mu-mustard: #F2B544;       /* гірчичний — акцент */
+  --mu-sky: #B9DBE9;           /* небо для варіацій */
+
+  --mu-radius: 18px;
+  --mu-radius-lg: 28px;
+  --mu-radius-pill: 999px;
+
+  --mu-shadow-stamp: 0 3px 0 var(--mu-ink);
+  --mu-shadow-stamp-lg: 0 5px 0 var(--mu-ink);
+}*{ box-sizing: border-box; }*::before{ box-sizing: border-box; }*::after{ box-sizing: border-box; }html{
+  margin: 0;
+  padding: 0;
+  background: var(--mu-paper);
+  color: var(--mu-ink);
+  font-family: 'General Sans', 'Nunito', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}body{
+  margin: 0;
+  padding: 0;
+  background: var(--mu-paper);
+  color: var(--mu-ink);
+  font-family: 'General Sans', 'Nunito', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle dot pattern background */body{
+  background-image: radial-gradient(circle, rgba(26,26,26,.1) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+}h1{
+  font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin: 0 0 .4em;
+}h2{
+  font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin: 0 0 .4em;
+}h3{
+  font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin: 0 0 .4em;
+}h4{
+  font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin: 0 0 .4em;
+}em{
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}.mu-ital{
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}a{ color: inherit; text-decoration: none; }
+
+/* ---- Layout ---- */.mu-container{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===========================================================
+   NAV
+   =========================================================== */.mu-nav{
+  position: sticky;
+  top: 20px;
+  z-index: 40;
+  margin: 20px auto 0;
+  max-width: 1200px;
+  padding: 0 24px;
+  pointer-events: none;
+}.mu-nav__inner{
+  pointer-events: auto;
+  background: var(--mu-paper);
+  border: 2px solid var(--mu-ink);
+  border-radius: var(--mu-radius-pill);
+  padding: 10px 10px 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--mu-shadow-stamp);
+}.mu-logo{
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: 'Nippo', 'Unbounded', 'Boldonse', 'Arial Black', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0;
+  color: var(--mu-ink);
+  text-transform: uppercase;
+}.mu-logo__dot{
+  display: inline-block;
+  width: 24px; height: 24px;
+  background: var(--mu-tomato);
+  border-radius: 50%;
+  margin: 0 1px;
+  position: relative;
+  top: 2px;
+}.mu-nav__links{
+  display: flex;
+  gap: 24px;
+  font-weight: 600;
+}.mu-nav__links a{ font-size: 15px; }.mu-nav__links a:hover{ color: var(--mu-tomato); }
+
+/* ===========================================================
+   BUTTONS — pill with hard shadow
+   =========================================================== */.mu-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: 2px solid var(--mu-ink);
+  border-radius: var(--mu-radius-pill);
+  font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .1s;
+  text-decoration: none;
+  box-shadow: var(--mu-shadow-stamp);
+  background: var(--mu-paper);
+  color: var(--mu-ink);
+}.mu-btn:hover{ transform: translate(-1px, -1px); box-shadow: 0 4px 0 var(--mu-ink); }.mu-btn:active{ transform: translate(1px, 1px); box-shadow: 0 1px 0 var(--mu-ink); }.mu-btn--lime{ background: var(--mu-lime); }.mu-btn--mustard{ background: var(--mu-mustard); }.mu-btn--lg{ padding: 16px 28px; font-size: 17px; }.mu-btn__arrow{
+  display: inline-grid;
+  place-items: center;
+  width: 24px; height: 24px;
+  background: var(--mu-tomato);
+  color: #FFF;
+  border-radius: 50%;
+  font-size: 12px;
+  flex-shrink: 0;
+}.mu-btn--lime .mu-btn__arrow{ background: var(--mu-ink); color: var(--mu-lime); }.mu-btn--mustard .mu-btn__arrow{ background: var(--mu-ink); color: var(--mu-lime); }
+
+/* ===========================================================
+   HERO
+   =========================================================== */.mu-hero__badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--mu-ink);
+  color: var(--mu-lime);
+  padding: 10px 20px 10px 14px;
+  border-radius: var(--mu-radius-pill);
+  font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 32px;
+  position: relative;
+}.mu-hero__badge::before{
+  content: '';
+  width: 28px; height: 28px;
+  background: var(--mu-lime);
+  border-radius: 50%;
+  background-image: radial-gradient(circle at 30% 30%, #FFF 2px, transparent 3px),
+                    radial-gradient(circle at 65% 55%, var(--mu-ink) 2px, transparent 3px);
+  display: inline-block;
+}.mu-hero__mascot{
+  display: inline-block;
+  width: clamp(80px, 10vw, 140px);
+  margin: 0 10px -14px;
+  vertical-align: middle;
+}
+
+/* ===========================================================
+   SCALLOP divider — як край печива
+   =========================================================== */
+
+/* ===========================================================
+   POLAROID row
+   =========================================================== */.mu-polaroid__visual--mustard{ background: var(--mu-mustard); color: var(--mu-ink); }.mu-polaroid__visual--sky{ background: var(--mu-sky); color: var(--mu-ink); }.mu-polaroid__visual--lime{ background: var(--mu-lime); color: var(--mu-ink); }.mu-polaroid__visual--ink{ background: var(--mu-ink); color: var(--mu-lime); }
+
+/* ===========================================================
+   SECTION HEAD — WITH STAMPY LABEL
+   =========================================================== */.mu-section__eyebrow--lime{ background: var(--mu-lime); color: var(--mu-ink); }.mu-section__lead{ font-size: 18px; color: var(--mu-ink-soft); max-width: 560px; margin: 0 auto; }.mu-section--tomato .mu-section__lead{ color: rgba(255,255,255,.9); }
+
+/* ===========================================================
+   PILL TAG rotated — "sticker"
+   =========================================================== */.mu-sticker{
+  display: inline-block;
+  background: var(--mu-tomato);
+  color: var(--mu-paper);
+  padding: 10px 18px;
+  border-radius: var(--mu-radius-pill);
+  font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  box-shadow: var(--mu-shadow-stamp);
+  position: absolute;
+}
+
+/* ===========================================================
+   FEATURE CARDS
+   =========================================================== */.mu-card--ink .mu-card__icon{ background: var(--mu-lime); color: var(--mu-ink); }
+
+/* ===========================================================
+   PATH / STEPS — tilted stickers
+   =========================================================== */
+
+/* ===========================================================
+   PRICING
+   =========================================================== */
+
+/* ===========================================================
+   HUGE display block ("DESIGN SCHOOL TAUGHT CRAFT. NOT CASH"-style)
+   =========================================================== */.mu-shout{
+  text-align: center;
+  padding: 60px 0;
+}.mu-shout__text{
+  font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif;
+  font-size: clamp(32px, 6vw, 78px);
+  line-height: 1;
+  text-transform: uppercase;
+  position: relative;
+  display: inline;
+}.mu-shout__stamp{
+  display: inline-block;
+  background: var(--mu-ink);
+  color: var(--mu-lime);
+  padding: 6px 20px;
+  border-radius: 14px;
+  transform: rotate(-3deg);
+  margin-left: 10px;
+  box-shadow: var(--mu-shadow-stamp);
+}
+
+/* ===========================================================
+   FOOTER
+   =========================================================== */.mu-footer{
+  padding: 60px 0 32px;
+  color: var(--mu-ink-soft);
+  font-size: 14px;
+  background: var(--mu-ink);
+  color: var(--mu-paper);
+}.mu-footer .mu-logo{ color: var(--mu-paper); margin-bottom: 16px; }.mu-footer__grid{
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+@media (max-width: 820px){.mu-footer__grid{ grid-template-columns: 1fr 1fr; }}.mu-footer h4{
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+  color: var(--mu-lime);
+  font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif;
+}.mu-footer ul{ list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }.mu-footer a{ color: var(--mu-paper); opacity: .8; }.mu-footer a:hover{ opacity: 1; color: var(--mu-lime); }.mu-footer__bottom{
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 20px;
+  text-align: center;
+  opacity: .6;
+}
+
+/* ===========================================================
+   ICONS (line set, stroke 1.7, same as SVOY)
+   =========================================================== */.mu-ic{ width: 1em; height: 1em; display: block; }.mu-card__icon .mu-ic{ width: 30px; height: 30px; stroke-width: 2; }.mu-polaroid__visual .mu-ic{ width: 46%; height: 46%; stroke-width: 1.8; }.mu-btn__arrow .mu-ic{ width: 14px; height: 14px; stroke-width: 2.4; }
+
+/* ---- Hand-drawn icons in place ---- */.mu-hero__badge::before{ display: none; }.mu-ic--badge{ width: 26px; height: 26px; color: var(--mu-lime); }.mu-section__eyebrow .mu-ic{ width: 18px; height: 18px; display: inline-block; vertical-align: -3px; margin-right: 6px; }.mu-shout__stamp .mu-ic{ width: 18px; height: 18px; display: inline-block; vertical-align: -3px; margin-right: 6px; width: .8em; height: .8em; vertical-align: -.05em; }.mu-price__name .mu-ic{ width: 26px; height: 26px; }.mu-footer ul a{ display: inline-flex; align-items: center; gap: 8px; }.mu-footer ul .mu-ic{ width: 18px; height: 18px; color: var(--mu-lime); }.mu-ic--sleep{ width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: 8px; color: var(--mu-lime); }.mu-step__ic .mu-ic{ width: 30px; height: 30px; }
+
+/* ===========================================================
+   STICKERS: наші іконки на кольорових плямах (assets/stickers.js)
+   =========================================================== */[data-stickers]{ position: relative; overflow-x: clip; }[data-stickers] > .mu-container{ position: relative; z-index: 1; }
+@keyframes mu-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+/* ---- Next.js port additions ---- */.mu-nav__cta{ display: flex; align-items: center; gap: 14px; }.mu-nav__login{ font-weight: 600; font-size: 15px; }.mu-nav__login:hover{ color: var(--mu-tomato); }
+/* бургер-меню для телефонів і планшетів */.mu-burger{ display: none; width: 44px; height: 44px; border: 2px solid var(--mu-ink); border-radius: 50%; background: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; }.mu-burger span{ width: 18px; height: 2px; background: var(--mu-ink); border-radius: 2px; transition: transform .2s, opacity .2s; }.mu-nav.is-open .mu-burger span:nth-child(1){ transform: translateY(6px) rotate(45deg); }.mu-nav.is-open .mu-burger span:nth-child(2){ opacity: 0; }.mu-nav.is-open .mu-burger span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }.mu-menu{ pointer-events: auto; margin-top: 8px; display: grid; gap: 2px; padding: 10px; background: var(--mu-paper); border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); box-shadow: var(--mu-shadow-stamp-lg); }.mu-menu a{ padding: 12px 14px; border-radius: 12px; font-weight: 700; font-size: 17px; }.mu-menu a:hover{ background: var(--mu-lime); }.mu-menu a:focus-visible{ background: var(--mu-lime); }.mu-menu__login{ border-top: 1px solid var(--mu-paper-dark); }
+@media (max-width: 1080px){.mu-nav__links{ display: none; }.mu-nav__desk{ display: none; }.mu-burger{ display: inline-flex; }}
+@media (min-width: 1081px){.mu-menu{ display: none; }}
+@media (max-width: 480px){.mu-nav{ padding: 0 12px; top: 10px; margin-top: 10px; }.mu-nav__inner{ padding: 6px 6px 6px 16px; gap: 10px; }.mu-nav__cta{ gap: 8px; }.mu-nav__cta .mu-btn{ padding: 10px 14px; font-size: 13px; }.mu-logo{ font-size: 22px; }.mu-logo__dot{ width: 20px; height: 20px; }}
+
+/* ---- Quiz ---- */.q-option:hover:not(:disabled){ transform: translate(-1px,-1px); box-shadow: 0 4px 0 var(--mu-ink); background: var(--mu-paper-dark); }.q-option.sel{ background: var(--mu-sky); }.q-option.right{ background: var(--mu-lime); border-color: var(--mu-ink); }.q-option.wrong{ background: var(--mu-tomato); color: #FFF; }.q-feedback.right{ color: #166534; }.q-feedback.wrong{ color: var(--mu-tomato); }.q-ai.on{ display: block; }
+
+  /* Done screen */.q-done__mascot{
+    width: 140px;
+    height: 140px;
+    -o-object-fit: contain;
+       object-fit: contain;
+    margin: 0 auto 20px;
+    display: block;
+  }.q-wrap .mu-ic{ width: 1em; height: 1em; display: inline-block; vertical-align: -.15em; }.q-hearts .mu-ic{ width: 22px; height: 22px; color: var(--mu-tomato); }.q-hint .mu-ic{ width: 18px; height: 18px; }.q-ai b .mu-ic{ width: 16px; height: 16px; margin-right: 6px; }.q-done__chip .mu-ic{ width: 20px; height: 20px; color: var(--mu-tomato); }.q-wrap .mu-btn .mu-ic{ width: 20px; height: 20px; }.q-wrap .mu-btn__arrow .mu-ic{ width: 14px; height: 14px; }.q-passage summary .mu-ic{ width: 20px; height: 20px; color: var(--mu-tomato); }.q-passage__title{ font-size: 20px; margin: 10px 0 4px; }
+
+/* ---- Inner pages ---- */.mu-split{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 820px){.mu-split{ grid-template-columns: 1fr; }}.mu-list{ list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }.mu-list li{ display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }.mu-list li::before{ content: ''; flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px; background: var(--mu-tomato);
+  -webkit-mask: url(/ikonky/c-paw.svg) center / contain no-repeat; mask: url(/ikonky/c-paw.svg) center / contain no-repeat; }.mu-card--ink .mu-list li::before{ background: var(--mu-lime); }.mu-status{ display: inline-block; font-family: 'Unbounded', 'Boldonse', 'Arial Black', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding: 5px 12px; border: 2px solid var(--mu-ink); border-radius: 999px; margin-bottom: 14px; }.mu-status--live{ background: var(--mu-lime); }.mu-status--soon{ background: var(--mu-paper); }.mu-card--soon{ background: #FBF8F1; }.mu-card--soon .mu-card__icon{ background: var(--mu-paper-dark); color: var(--mu-ink); }
+
+/* ===== Ігровий движок (g-*) ===== */.g-chips{ display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }.g-chip{ padding: 10px 18px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-pill); background: #fff; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: var(--mu-shadow-stamp); transition: transform .15s; }.g-chip:hover{ transform: translateY(-2px); }.g-chip.is-on{ background: var(--mu-ink); color: var(--mu-lime); }.g-template{ display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px 16px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius); background: #fff; cursor: pointer; box-shadow: var(--mu-shadow-stamp); transition: transform .15s, background .15s; }.g-template:hover{ transform: translateY(-2px); }.g-template .mu-ic{ width: 40px; height: 40px; flex: none; }.g-template.is-on{ background: var(--mu-lime); }.g-stage{ background: #fff; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); box-shadow: var(--mu-shadow-stamp-lg); padding: 28px; min-height: 380px; display: flex; flex-direction: column; }.g-question{ font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif; font-size: clamp(30px, 5vw, 52px); text-align: center; line-height: 1.1; margin: 8px 0; }.g-options{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }.g-option.is-right{ background: var(--mu-lime); }.g-option.is-wrong{ background: var(--mu-tomato); color: #fff; }.g-tile.is-sel{ background: var(--mu-mustard); transform: translateY(-2px); }.g-tile.is-done{ background: var(--mu-lime); opacity: .5; cursor: default; box-shadow: none; }.g-tile.is-wrong{ background: var(--mu-tomato); color: #fff; animation: g-shake .4s; }
+@keyframes g-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (max-width: 560px){.g-options{ grid-template-columns: 1fr; }}
+
+/* ===== Таблиця дієслів (v-*) ===== */.v-table__bar{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }.v-search .mu-ic{ width: 22px; height: 22px; }.v-table__wrap{ border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); overflow: auto; background: #fff; box-shadow: var(--mu-shadow-stamp-lg); max-height: 640px; }.v-table table{ width: 100%; border-collapse: collapse; font-size: 16px; }.v-table th{ position: sticky; top: 0; background: var(--mu-ink); color: var(--mu-lime); text-align: left; padding: 14px 18px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }.v-table td{ padding: 12px 18px; border-top: 1px solid var(--mu-paper-dark); }.v-table tbody tr:nth-child(even){ background: var(--mu-paper); }.v-table tbody tr:hover{ background: #F7FBD9; }
+
+/* ===== Повна таблиця дієслів за алфавітом (va-*) ===== */.va-bar{ position: sticky; top: 104px; z-index: 20; background: var(--mu-paper); padding: 12px 0; display: grid; gap: 12px; }.va-all .mu-ic{ width: 20px; height: 20px; }
+@media (max-width: 760px){.va-bar{ top: 92px; }}
+
+/* ===== Граматика (gr-*) ===== */.gr-h .mu-ic{ width: 34px; height: 34px; }.gr--lime{ --gr: var(--mu-lime); }.gr--mustard{ --gr: var(--mu-mustard); }.gr--tomato{ --gr: #F6B5A6; }.gr-markers .g-chip{ cursor: default; }.gr-card__ic .mu-ic{ width: 28px; height: 28px; }
+
+/* ===== Кабінет вчителя (t-*) ===== */.t-side__link .mu-ic{ width: 24px; height: 24px; }.t-side__link:hover{ background: #fff; border-color: var(--mu-ink); }.t-side__link.is-on{ background: var(--mu-lime); border-color: var(--mu-ink); box-shadow: var(--mu-shadow-stamp); }.t-side__sep{ height: 2px; background: var(--mu-paper-dark); margin: 8px 0; }.t-demo{ display: flex; gap: 10px; align-items: center; padding: 10px 14px; margin-bottom: 20px; border: 2px dashed var(--mu-ink-muted); border-radius: 14px; font-size: 14px; color: var(--mu-ink-soft); }.t-demo .mu-ic{ width: 20px; height: 20px; flex: none; }.t-card{ background: #fff; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); box-shadow: var(--mu-shadow-stamp-lg); padding: 22px 24px; display: grid; gap: 10px; }.t-card h2 .mu-ic{ width: 26px; height: 26px; }.t-muted{ margin: 0; color: var(--mu-ink-muted); font-size: 15px; }.t-welcome a:not(.mu-btn){ color: var(--mu-tomato); font-weight: 700; }.t-link-btn{ color: var(--mu-tomato); font-weight: 700; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }.t-btn-sm{ padding: 8px 14px !important; font-size: 13px !important; display: inline-flex; align-items: center; gap: 6px; }.t-btn-sm .mu-ic{ width: 18px; height: 18px; }.t-icon-btn{ width: 32px; height: 32px; display: grid; place-items: center; border: 2px solid var(--mu-ink); border-radius: 50%; background: #fff; cursor: pointer; font-size: 14px; font-weight: 700; flex: none; }.t-icon-btn:hover{ background: var(--mu-paper); }.t-lesson.is-cancelled{ opacity: .5; }.t-dot--lime{ --c: var(--mu-lime); }.t-student--lime{ --c: var(--mu-lime); }.t-dot--mustard{ --c: var(--mu-mustard); }.t-student--mustard{ --c: var(--mu-mustard); }.t-dot--sky{ --c: var(--mu-sky); }.t-student--sky{ --c: var(--mu-sky); }.t-dot--tomato{ --c: #F6B5A6; }.t-student--tomato{ --c: #F6B5A6; }.t-dot--lilac{ --c: #CDB8F2; }.t-student--lilac{ --c: #CDB8F2; }.t-dot--mint{ --c: #A9E4C8; }.t-student--mint{ --c: #A9E4C8; }.t-neg{ color: var(--mu-tomato-dark); }.t-pos{ color: #2F7A1F; font-weight: 700; }
+/* iOS/iPadOS Safari: поле дати має власну мінімальну ширину й налазить на сусідні */input[type="datetime-local"]{ min-width: 0; max-width: 100%; box-sizing: border-box; }input[type="date"]{ min-width: 0; max-width: 100%; box-sizing: border-box; }input[type="time"]{ min-width: 0; max-width: 100%; box-sizing: border-box; }input[type="datetime-local"]::-webkit-date-and-time-value{ text-align: left; }input[type="date"]::-webkit-date-and-time-value{ text-align: left; }input[type="time"]::-webkit-date-and-time-value{ text-align: left; }.t-student__meta .mu-ic{ width: 18px; height: 18px; }.t-tab .mu-ic{ width: 20px; height: 20px; }.t-tab.is-on{ background: var(--mu-ink); color: var(--mu-lime); }.t-words{ display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }.t-word{ position: relative; display: grid; gap: 2px; padding: 12px 44px 12px 14px; border: 2px solid var(--mu-ink); border-radius: 14px; background: var(--mu-paper); }.t-word b{ font-size: 17px; }.t-word i{ font-size: 14px; color: var(--mu-ink-muted); }.t-word .t-icon-btn{ padding: 0; position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; font-size: 12px; }.t-note .t-icon-btn{ padding: 0; position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; font-size: 12px; }
+@media (max-width: 900px){.t-side__sep{ display: none; }}
+
+/* ===== Запрошення і кабінет учня ===== */.s-nav{ display: flex; gap: 8px; padding: 10px 28px; overflow-x: auto; border-bottom: 2px solid var(--mu-ink); background: var(--mu-paper); scrollbar-width: none; }.s-nav a{ flex: none; padding: 6px 14px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-pill); font-weight: 700; font-size: 14px; background: #fff; white-space: nowrap; }.s-nav a:hover{ background: var(--mu-lime); }
+@media (max-width: 720px){.s-nav{ padding: 8px 16px; }}.s-main{ max-width: 960px; margin: 0 auto; padding: 28px 20px 60px; }.s-next{ background: var(--mu-sky); }.s-next--empty{ background: #fff; }.s-next__row{ display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }.s-next__day{ font-weight: 700; }.s-next__day::first-letter{ text-transform: uppercase; }.s-next__time{ font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif; font-size: 40px; line-height: 1.1; }.s-next__time span{ font-family: 'General Sans', sans-serif; font-size: 16px; font-weight: 600; color: var(--mu-ink-soft); }.s-next .mu-btn .mu-ic{ width: 22px; height: 22px; margin-right: 8px; }.s-later{ border-top: 2px dashed var(--mu-ink); margin-top: 8px; padding-top: 4px; }.s-later .t-row span{ display: inline-block; }.s-later .t-row span::first-letter{ text-transform: uppercase; }.auth-page{ min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 40px 20px; text-align: center; }.auth-page h1{ font-size: clamp(30px, 5vw, 52px); margin: 16px 0 0; }.auth-page h1 em{ color: var(--mu-tomato); }.auth-page p{ color: var(--mu-ink-soft); margin: 0 0 12px; }
+
+/* ===== Домашка ===== */.t-hw.is-done{ background: #FFF8E6; }.s-hw__fb{ padding: 12px 14px; border-left: 4px solid var(--mu-sky); background: var(--mu-paper); border-radius: 0 12px 12px 0; border-left-color: var(--mu-lime); }.s-hw__fb small{ font-weight: 700; color: var(--mu-ink-muted); text-transform: uppercase; font-size: 12px; letter-spacing: .05em; }.s-hw__fb p{ margin: 4px 0 0; white-space: pre-wrap; }.s-hw{ background: #FFF8E6; }.s-hw__item{ border: 2px solid var(--mu-ink); border-radius: var(--mu-radius); background: #fff; overflow: hidden; }.s-hw__item.is-assigned{ box-shadow: var(--mu-shadow-stamp); }.s-hw__head{ width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: none; border: 0; font: inherit; cursor: pointer; text-align: left; }.s-hw__title{ display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }.s-hw__title .mu-ic{ width: 24px; height: 24px; flex: none; }.s-hw__right{ display: flex; align-items: center; gap: 10px; flex: none; }.s-hw__body{ display: grid; gap: 12px; padding: 0 16px 16px; }.s-hw__body .g-stage{ box-shadow: none; min-height: 300px; }
+
+/* ===== Вправи (ex-*) ===== */.ex{ display: grid; gap: 18px; }.ex-input.is-right{ background: var(--mu-lime); }.ex-input.is-wrong{ background: #FBD3C9; border-color: var(--mu-tomato); }.ex-choice.is-on{ background: var(--mu-sky); }.ex-choice.is-on.is-right{ background: var(--mu-lime); }.ex-choice.is-on.is-wrong{ background: #FBD3C9; border-color: var(--mu-tomato); text-decoration: line-through; }.ex-choice.is-correct{ box-shadow: 0 0 0 3px var(--mu-lime); }.ex-ov:hover{ background: var(--mu-lime); }.ex-ov.is-on{ background: var(--mu-lime); }
+
+/* ===== Кабінети на телефоні: нижнє меню ===== */
+@media (max-width: 900px){.t-side__link .mu-ic{ width: 24px; height: 24px; }.t-side__link.is-on{ box-shadow: none; border: 0; }.t-side__sep{ display: none; }}.t-mobile-only{ display: none; }
+@media (max-width: 900px){.t-mobile-only{ display: grid; }}
+@media (max-width: 480px){.va-bar{ top: 74px; }}
+
+/* ===== Уроки: перегляд (ls-*) ===== */.ls{ display: grid; gap: 22px; max-width: 860px; margin: 0 auto; }.ls-speak__t .mu-ic{ width: 26px; height: 26px; }.ls-ex__label .mu-ic{ width: 18px; height: 18px; }.le-view:fullscreen .ls{ max-width: 1100px; }.s-lesson{ padding: 4px 0; }
+
+/* ===== Уроки: конструктор (le-*) ===== */.le{ display: grid; gap: 14px; }.le-color.is-on{ box-shadow: 0 0 0 3px var(--mu-paper), 0 0 0 5px var(--mu-ink); }.le-block__type .mu-ic{ width: 22px; height: 22px; }.le-block__tools .t-icon-btn:disabled{ opacity: .3; cursor: default; }.le-add__item .mu-ic{ width: 20px; height: 20px; }.ls-watch .mu-ic{ width: 22px; height: 22px; flex: none; }.ls-pdf__bar .mu-ic{ width: 22px; height: 22px; }.ls-note .mu-ic{ width: 22px; height: 22px; flex: none; }
+
+/* ===== Аудіювання (ap-*) ===== */.ap__head .mu-ic{ width: 28px; height: 28px; }.ap__controls .mu-btn .mu-ic{ width: 22px; height: 22px; margin-right: 6px; }.ap__text p.is-now{ background: var(--mu-lime); }.ex-scale__opt.is-on.s0{ background: #F6B5A6; }.ex-scale__opt.is-on.s1{ background: #FBD3C9; }.ex-scale__opt.is-on.s2{ background: var(--mu-paper-dark); }.ex-scale__opt.is-on.s3{ background: #E6F7A8; }.ex-scale__opt.is-on.s4{ background: var(--mu-lime); }.vr__btn .mu-ic{ width: 18px; height: 18px; }
+@keyframes vr-blink { 50% { opacity: .2; } }
+
+/* Режим «слайди» */.sl{ display: flex; flex-direction: column; gap: 14px; background: var(--mu-paper); border: 2px solid var(--mu-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--mu-ink); padding: 16px; min-height: 72vh; }.sl.is-full{ position: fixed; inset: 0; z-index: 1000; border: 0; border-radius: 0; box-shadow: none; height: 100vh; padding: 18px 28px; }.sl .ls-text p{ font-size: clamp(17px, 1.6vw, 24px); }.sl .ex-task{ font-size: clamp(17px, 1.6vw, 24px); }.sl .ls-speak ul{ font-size: clamp(17px, 1.6vw, 24px); }.sl .ls-tip{ font-size: clamp(17px, 1.6vw, 24px); }.sl .ls-note{ display: none; }.sl__dots button.is-on{ background: var(--mu-ink); }
+@keyframes slIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px){.sl{ padding: 12px; min-height: 80vh; }}
+
+/* Вибір слів для словника */.le-selbtn{ text-transform: none; position: fixed; transform: translate(-50%, calc(-100% - 8px)); z-index: 1100; white-space: nowrap; }.wp__item.is-on{ opacity: 1; background: #fff; box-shadow: 3px 3px 0 var(--mu-ink); }
+
+/* Світи: «Моя кімната» */.rw-title .mu-ic{ width: 40px; height: 40px; }.rw-say .mu-ic{ width: 22px; height: 22px; }.rw-sw.is-on{ box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--mu-ink); }.rw-sw:hover{ transform: scale(1.12); }.rw-foot.ok{ fill: var(--mu-lime); fill-opacity: .55; stroke: var(--mu-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }.rw-foot.sel{ fill: var(--mu-lime); fill-opacity: .55; stroke: var(--mu-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }.rw-foot.bad{ fill: #E5533D; fill-opacity: .45; stroke: #E5533D; stroke-width: 1.5; }.rw-price .rw-coin{ width: 14px; height: 14px; }
+@keyframes rwHop { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-14px) scale(1.04, .97); } 70% { transform: translateY(0) scale(.97, 1.04); } 100% { transform: none; } }
+@keyframes rwBreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.035); } }
+@keyframes rwPop { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rwConfetti { from { transform: translate(-50%, 0) rotate(0); opacity: 1; } to { transform: translate(calc(-50% + cos(var(--a)) * 260px), calc(sin(var(--a)) * 200px + 120px)) rotate(540deg); opacity: 0; } }
+@keyframes rwFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Світи: «My home» 3D */.hm{ display: grid; gap: 12px; -moz-user-select: none; user-select: none; -webkit-user-select: none; }.hm:fullscreen{ background: var(--mu-paper); padding: 16px; overflow: auto; align-content: start; }.hm:fullscreen .hm-stage{ height: 70vh; }.hm-badge{ font-size: 14px; padding: 4px 10px; border: 2px solid var(--mu-ink); border-radius: 99px; background: var(--mu-lime); font-family: inherit; vertical-align: middle; }.hm-label.is-sel{ background: var(--mu-lime); font-size: 14px; z-index: 2; }.hm-credits{ font-size: 13px; margin-top: 10px; }
+@keyframes hmPulse { 50% { opacity: .5; } }
+
+/* Murly Town */.hm-en{ text-transform: none !important; }
+
+/* Монетки */.t-coins__head .rw-coin{ width: 40px; height: 40px; }.s-coins{ display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: #FFF6D6; }.s-coins .s-coins__big{ width: 56px; height: 56px; border-width: 3px; }.s-coins small{ display: block; opacity: .7; }.s-coins b{ font-size: 34px; font-variant-numeric: tabular-nums; }.s-coins p{ margin: 2px 0 0; font-size: 14px; max-width: 460px; }.s-coins .mu-btn{ margin-left: auto; }.hm-start__hero.is-on{ background: var(--mu-lime); box-shadow: 4px 4px 0 var(--mu-ink); transform: translate(-2px, -2px); }.hm-save.saved{ background: #E4F6D6; }.hm-save.error{ background: #FADBD6; }.hm-earn__steps .is-done{ background: var(--mu-lime); }.hm-earn__steps .is-now{ background: #F5C842; }.hm-earn__opt.is-ok{ background: #CFF2C2; }.hm-earn__opt.is-bad{ background: #FAD0C9; }.hm-earn__type input.is-ok{ background: #CFF2C2; }.hm-earn__type input.is-bad{ background: #FAD0C9; }
+
+/* Murly Town на весь екран */.hm-full .rw-shop .g-chips{ flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 2px; }.hm-full .hm-help{ display: none; }
+
+/* Murly Town: план будинку */
+
+/* ===========================================================
+   NAV 2: «Меню» з усіма розділами (мега-меню), головна «Хто ти?»
+   =========================================================== */.mu-nav__links a.is-on{ color: var(--mu-tomato); }.mu-menu-btn{ display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 6px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-pill); background: #fff; cursor: pointer; font-weight: 700; font-size: 15px; color: var(--mu-ink); }.mu-menu-btn:hover{ background: var(--mu-lime); }.mu-menu-btn .mu-burger{ display: inline-flex; width: 30px; height: 30px; border: 0; background: transparent; }.mu-nav.is-open .mu-menu-btn{ background: var(--mu-ink); color: var(--mu-lime); }.mu-nav.is-open .mu-menu-btn .mu-burger span{ background: var(--mu-lime); }.mu-noscroll{ overflow: hidden; }.mu-mega{ pointer-events: auto; margin-top: 10px; max-height: calc(100vh - 120px); overflow-y: auto; padding: 18px; background: var(--mu-paper); border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); box-shadow: var(--mu-shadow-stamp-lg); }.mu-mega__top{ display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }.mu-mega__grid{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }.mu-mega__col h3{ font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mu-ink-soft); margin: 0 0 8px 6px; font-family: 'General Sans', system-ui, sans-serif; font-weight: 700; }.mu-mega__item{ display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; text-decoration: none; color: var(--mu-ink); }.mu-mega__item:hover{ background: var(--mu-lime); }.mu-mega__item:focus-visible{ background: var(--mu-lime); }.mu-mega__item b{ display: block; font-size: 16px; line-height: 1.2; }.mu-mega__item small{ display: block; font-size: 13px; color: var(--mu-ink-soft); line-height: 1.3; margin-top: 2px; }.mu-mega__item.is-soon{ opacity: .55; }.mu-mega__ic{ flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--mu-ink); color: var(--mu-lime); font-size: 20px; }.mu-mega__auth{ display: none; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--mu-paper-dark); }
+@media (max-width: 1080px){.mu-mega__top{ display: flex; }.mu-mega__auth{ display: flex; }.mu-mega__grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }.mu-menu-btn{ padding: 0 6px; }.mu-menu-btn__txt{ display: none; }}
+@media (max-width: 600px){.mu-mega__grid{ grid-template-columns: 1fr; }.mu-mega{ padding: 12px; }}.mu-btn--ink .mu-btn__arrow{ background: var(--mu-lime); color: var(--mu-ink); }.mu-hero--home .mu-hero__title{ margin-bottom: 20px; }.mu-roles{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }.mu-role--sky{ background: var(--mu-sky); }.mu-role__cta{ display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 6px; }.mu-role__alt{ font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }.mu-role__alt:hover{ color: var(--mu-tomato); }
+@media (max-width: 900px){.mu-roles{ grid-template-columns: 1fr; }}.mu-join-wrap{ scroll-margin-top: 110px; margin-top: 26px; }.mu-cards--4{ grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }.mu-cards--4 .mu-card{ padding: 22px; }.mu-cards--4 .mu-card__title{ font-size: 21px; }
+@media (max-width: 1100px){.mu-cards--4{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+@media (max-width: 600px){.mu-cards--4{ grid-template-columns: 1fr; }}.mu-card--link{ display: block; text-decoration: none; color: inherit; }.mu-band{ display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 22px 26px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); background: var(--mu-ink); color: #fff; text-decoration: none; box-shadow: var(--mu-shadow-stamp-lg); }.mu-band__ic{ display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--mu-lime); color: var(--mu-ink); font-size: 28px; flex-shrink: 0; }.mu-band__txt{ flex: 1; min-width: 220px; }.mu-band__txt b{ display: block; font-size: 24px; font-family: 'Unbounded', 'Boldonse', 'Arial Black', sans-serif; font-weight: 400; }.mu-band__txt small{ display: block; font-size: 16px; color: rgba(255,255,255,.8); margin-top: 4px; }.mu-band .mu-btn{ color: var(--mu-ink); }
+
+/* Перемикач мови УКР / РУС / ENG */.mu-lang{ display: inline-flex; padding: 3px; gap: 2px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-pill); background: #fff; }.mu-lang button{ border: 0; background: transparent; padding: 6px 9px; border-radius: var(--mu-radius-pill); font-weight: 800; font-size: 12.5px; letter-spacing: .03em; cursor: pointer; color: var(--mu-ink); }.mu-lang button:hover{ background: var(--mu-paper-dark); }.mu-lang button.is-on{ background: var(--mu-ink); color: var(--mu-lime); }.mu-lang button:focus-visible{ outline: 3px solid var(--mu-tomato); outline-offset: 1px; }
+@media (max-width: 1240px) and (min-width: 1081px){.mu-nav__links{ gap: 16px; }.mu-nav__login{ display: none; }}
+
+/* Вхід і реєстрація: дві колонки на весь екран */
+
+/* Сторінка готового уроку /lessons/[id] */.lp-card.gr--lime{ background: var(--mu-lime); }.lp-card.gr--mustard{ background: var(--mu-mustard); }.lp-card.gr--sky{ background: var(--mu-sky); }.lp-card.gr--tomato{ background: #F7C9BC; }.lp-switch button.is-on{ background: var(--mu-ink); color: var(--mu-lime); }.lp-actions .mu-btn{ justify-content: center; }
+/* Друк A4: тільки сам урок */
+@media print{.mu-nav{ display: none !important; }.mu-footer{ display: none !important; }body{ background: #fff; }}
+
+/* ===== Тарифи v2 ===== */.pr-switches{ display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0 auto 44px; }.pr-save{ margin-left: 6px; font-size: 11px; background: var(--mu-tomato); color: #FFF; border-radius: var(--mu-radius-pill); padding: 2px 8px; }.pr-rule{ display: flex; gap: 14px; align-items: center; max-width: 760px; margin: 40px auto 0; padding: 16px 20px; background: var(--mu-paper); border: 2px dashed var(--mu-ink); border-radius: var(--mu-radius-lg); }.pr-rule p{ margin: 0; line-height: 1.45; }.pr-rule__ic{ width: 44px; height: 44px; flex-shrink: 0; }.pr-mini-group{ margin-top: 28px; }.pr-mini-title{ display: flex; align-items: center; gap: 8px; font-size: 18px; margin: 0 0 14px; }.pr-mini-title .mu-ic{ width: 24px; height: 24px; }.pr-mini{ display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }.pr-mini__card{ display: flex; flex-direction: column; gap: 6px; background: var(--mu-paper); border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); padding: 18px; box-shadow: var(--mu-shadow-stamp); }.pr-mini__card.is-bundle{ background: var(--mu-lime); }.pr-mini__card b{ line-height: 1.3; }.pr-mini__card small{ color: var(--mu-ink-muted); line-height: 1.4; flex: 1; }.pr-mini__ic .mu-ic{ width: 34px; height: 34px; }.pr-mini__foot{ display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }.pr-mini__price{ font-family: 'Unbounded', 'Boldonse', 'Arial Black', 'Nippo', sans-serif; font-size: 22px; }.pr-mini__soon{ font-size: 12px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-pill); padding: 3px 10px; }
+
+/* ===== Котики Murly (public/kotyky.svg, components/Kit.tsx) ===== */.kit{ display: block; width: 100%; height: auto; color: var(--mu-ink); overflow: visible; filter: drop-shadow(0 4px 4px rgba(26,26,26,.14)); }.mu-page-hero .mu-container{ position: relative; }.kit-home--l{ left: 0; transform: rotate(-7deg); }.mu-role__kit{ position: absolute; right: 8px; top: -40px; width: 112px; transform: rotate(5deg); pointer-events: none; }.nf{ padding: 40px 0 70px; }.nf__head{ display: flex; gap: 28px; align-items: center; margin-bottom: 22px; }.nf__kit{ width: 190px; flex: none; }.nf__code{ font-family: 'Unbounded', 'Boldonse', 'Arial Black', sans-serif; font-size: 18px; color: var(--mu-tomato); margin: 0 0 6px; letter-spacing: .1em; }.nf h1{ font-size: clamp(30px, 4.6vw, 54px); margin: 0 0 12px; line-height: 1.02; }.nf .mu-section__lead{ margin: 0; text-align: left; }.nf__tip{ margin: 16px 0 22px; padding: 12px 16px; border: 2px dashed var(--mu-ink); border-radius: 16px; background: #fff; }.nf__links{ display: flex; flex-wrap: wrap; gap: 10px; }.runner{ position: relative; border: 2px solid var(--mu-ink); border-radius: 22px; overflow: hidden; box-shadow: var(--mu-shadow-stamp-lg); background: #F4EFE3; touch-action: manipulation; -webkit-user-select: none; -moz-user-select: none; user-select: none; }.runner canvas{ display: block; width: 100%; height: auto; aspect-ratio: 720 / 220; cursor: pointer; }.runner__msg{ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgba(244,239,227,.72); border: 0; cursor: pointer; font: inherit; color: var(--mu-ink); text-align: center; padding: 12px; }.runner__msg b{ font-family: 'Unbounded', 'Boldonse', 'Arial Black', sans-serif; font-size: clamp(18px, 3vw, 28px); }.runner__go{ margin-top: 6px; background: var(--mu-ink); color: var(--mu-lime); padding: 6px 14px; border-radius: 99px; font-weight: 700; font-size: 14px; }
+@media (max-width: 700px){.nf__head{ flex-direction: column; text-align: center; }.nf .mu-section__lead{ text-align: center; }.nf__kit{ width: 140px; }}
+@media (max-width: 900px){.kit-home--l{ display: none; }.mu-role__kit{ width: 90px; top: -30px; }}.pr-mini__old{ font-size: 14px; color: var(--mu-ink-muted); margin-right: 8px; font-family: inherit; }
+
+/* ===== Бонус: дієслова за 30 днів ===== */.vp__day.is-review{ background: var(--mu-lime); }.vp__day.is-on{ background: var(--mu-ink); color: var(--mu-lime); }
+
+/* ===== Пробний НМТ: оголошення (Task 1) ===== */
+/* block: як корпоративне оголошення з кольоровими плашками */.pst--block .pst__band{ display: flex; align-items: center; gap: 3cqw; background: var(--mu-tomato); color: #fff; padding: 4cqw 5cqw; font-size: 5.4cqw; }.pst--block .pst__logo{ display: grid; place-items: center; width: 13cqw; height: 13cqw; border-radius: 50%; background: var(--mu-mustard, #F4C430); color: var(--mu-ink); }.pst--block .pst__logo .pst__ic{ width: 8cqw; height: 8cqw; }.pst--block .pst__photo{ position: relative; flex: 1; background: repeating-linear-gradient(135deg, #5d5d5d 0 6px, #6a6a6a 6px 12px); display: grid; place-items: center; color: #fff; }.pst--block .pst__hero{ width: 34cqw; height: 34cqw; }.pst--block .pst__ic--a{ position: absolute; left: 8cqw; top: 8cqw; color: var(--mu-lime); }.pst--block .pst__ic--b{ position: absolute; right: 8cqw; bottom: 8cqw; color: var(--pb); }.pst--block .pst__split{ display: grid; grid-template-columns: 1.15fr 1fr; }.pst--block .pst__split p{ background: var(--mu-tomato); color: #fff; padding: 4cqw; font-size: 4.8cqw; }.pst--block .pst__split div{ background: var(--mu-mustard, #F4C430); padding: 4cqw; display: flex; flex-direction: column; gap: 2cqw; justify-content: center; }.pst--block .pst__split h3{ font-size: 7cqw; }
+/* warm: світле тло, іконки по кутах, текст у плашці */.pst--warm{ justify-content: center; align-items: center; }.pst--warm .pst__deco{ position: absolute; width: 24cqw; height: 24cqw; color: var(--pa); }.pst--warm .pst__deco--0{ left: -3cqw; top: -2cqw; width: 30cqw; height: 30cqw; }.pst--warm .pst__deco--1{ right: 2cqw; top: 3cqw; transform: rotate(12deg); }.pst--warm .pst__deco--2{ left: 3cqw; bottom: 3cqw; transform: rotate(-10deg); }.pst--warm .pst__deco--3{ right: 4cqw; bottom: 5cqw; }.pst--warm .pst__mid{ position: relative; text-align: center; padding: 0 9cqw; display: flex; flex-direction: column; gap: 3cqw; align-items: center; }.pst--warm h3{ font-size: 13cqw; color: var(--pa); }.pst--warm .pst__box{ background: #F9D88B; border-radius: 4cqw; padding: 4cqw; }
+/* event: великий заголовок стовпчиком */.pst--event{ padding: 6%; gap: 10px; }.pst--event h3{ font-size: 15cqw; display: flex; flex-direction: column; }.pst--event h3 span:nth-child(2){ color: #fff; -webkit-text-stroke: .5cqw var(--mu-ink); }.pst--event .pst__icons{ display: flex; gap: 3cqw; }
+/* notice: папірець на дошці з відривними язичками */.pst--notice{ background: #C9A67A; padding: 7% 6% 0; }.pst--notice .pst__paper{ position: relative; flex: 1; background: #FFFDF7; box-shadow: 0 1cqw 2cqw rgba(0,0,0,.2); padding: 7cqw 5cqw 0; display: flex; flex-direction: column; gap: 3cqw; transform: rotate(-1.5deg); }.pst--notice .pst__tape{ position: absolute; top: -2.5cqw; left: 50%; width: 22cqw; height: 6cqw; transform: translateX(-50%) rotate(3deg); background: rgba(208, 248, 52, .75); }.pst--notice h3{ font-size: 10cqw; color: var(--pa); }.pst--notice .pst__row{ display: flex; gap: 3cqw; align-items: flex-start; }.pst--notice .pst__row .pst__ic{ flex: none; width: 15cqw; height: 15cqw; }.pst--notice .pst__tabs{ display: flex; margin: auto -5cqw 0; border-top: .4cqw dashed #999; }.pst--notice .pst__tabs span{ flex: 1; writing-mode: vertical-rl; font-size: 3.2cqw; padding: 2cqw 0; border-left: .4cqw dashed #bbb; text-align: center; }
+/* fun: фестивальний плакат */.pst--fun{ padding: 6%; gap: 8px; text-align: center; align-items: center; background: repeating-conic-gradient(from 0deg at 50% 38%, var(--pb) 0 10deg, #fff 10deg 20deg); }.pst--fun h3{ font-size: 13cqw; background: var(--mu-ink); color: var(--mu-lime); padding: 2cqw 4cqw; transform: rotate(-3deg); }.pst--fun .pst__burst{ width: 40cqw; height: 40cqw; border-radius: 50%; background: var(--mu-lime); border: .6cqw solid var(--mu-ink); display: grid; place-items: center; }.pst--fun .pst__hero{ width: 26cqw; height: 26cqw; }.pst--fun p{ background: #fff; border: .5cqw solid var(--mu-ink); border-radius: 3cqw; padding: 3cqw; }.pst--fun .pst__icons{ display: flex; gap: 3cqw; }
+
+/* ===== Пробний НМТ: інтерфейс ===== */.mk-bar{ position: sticky; top: 72px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 10px 14px; background: var(--mu-paper); border: 2px solid var(--mu-ink); border-radius: 18px; box-shadow: var(--mu-shadow-stamp); }.mk-bar__time{ display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }.mk-bar__time .mu-ic{ width: 20px; height: 20px; }.mk-bar .mu-btn{ margin-left: auto; }.mk-mode-note{ color: var(--mu-ink-soft); margin: 10px 4px 0; font-size: 14px; }.mk-task{ margin-top: 40px; }.mk-task__head{ display: flex; align-items: center; gap: 12px; }.mk-title{ margin: 0 0 10px; }.mk-opts{ list-style: none; padding: 12px 16px; margin: 0 0 12px; background: #fff; border: 2px solid var(--mu-ink); border-radius: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }.mk-opts b{ display: inline-block; min-width: 22px; color: var(--mu-tomato); }.mk-opts--inline{ grid-template-columns: 1fr; border-width: 1.5px; }.mk-posters{ display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }.mk-poster{ position: relative; display: flex; flex-direction: column; gap: 8px; }.mk-poster__n{ position: absolute; z-index: 2; left: -8px; top: -8px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--mu-ink); color: var(--mu-lime); font-weight: 800; }.mk-read{ display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }.mk-qs{ display: flex; flex-direction: column; gap: 14px; }.mk-people{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }.mk-row{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }.mk-num{ min-width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--mu-ink); color: #fff; font-weight: 800; font-size: 14px; }.mk-opt{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 28px; height: 32px; padding: 0 7px; border: 2px solid var(--mu-ink); border-radius: 10px; background: #fff; cursor: pointer; font: 600 15px 'General Sans', system-ui, sans-serif; color: var(--mu-ink); }.mk-opt b{ font-weight: 800; }.mk-opt span{ font-weight: 500; }.mk-opt:hover{ background: var(--mu-paper); }.mk-opt.is-on{ background: var(--mu-ink); color: var(--mu-lime); }.mk-opt.is-right{ background: #BDE5C4; border-color: #2E7D3A; color: #14361B; }.mk-opt.is-wrong{ background: #F7B7AE; border-color: #B3261E; color: #5A120E; text-decoration: line-through; }.mk-why-btn .mu-ic{ width: 18px; height: 18px; }.mk-gap.is-on{ background: var(--mu-sky); }.mk-gap.is-right{ background: #BDE5C4; }.mk-gap.is-wrong{ background: #F7B7AE; }
+@media (max-width: 900px){.mk-read{ grid-template-columns: 1fr; }.mk-opts{ grid-template-columns: 1fr; }.mk-bar{ top: 64px; }}
+/* Пробний НМТ: по одному завданню (v2) */.mk-top__time .mu-ic{ width: 20px; height: 20px; }.mk-nav__n.is-on{ background: var(--mu-sky); }.mk-nav__n.is-right{ background: #BDE5C4; }.mk-nav__n.is-wrong{ background: #F7B7AE; }.mk-li:hover{ border-color: var(--mu-ink); }.mk-li.is-on{ border-color: var(--mu-ink); background: var(--mu-sky); }.mk-li.is-on b{ background: var(--mu-ink); color: var(--mu-lime); }.mk-li.is-right{ border-color: #2E7D3A; background: #BDE5C4; color: #14361B; }.mk-li.is-wrong{ border-color: #B3261E; background: #F7B7AE; color: #5A120E; text-decoration: line-through; }.mk-steps .mu-btn[disabled]{ opacity: .4; cursor: default; }
+
+/* Довгі оголошення: трохи менший шрифт, щоб текст не обрізався */.pst--long.pst--event h3{ font-size: 11.5cqw; }.pst--long.pst--warm h3{ font-size: 10.5cqw; }.pst--long.pst--fun h3{ font-size: 10.5cqw; }.pst--long.pst--block .pst__split p{ font-size: 4.2cqw; }.pst--long.pst--block .pst__split h3{ font-size: 6cqw; }
+/* Виправлення: на телефоні й планшеті перемикач мови ховається в меню, інакше кнопка «Меню» виїжджає за екран */
+@media (max-width: 1080px){.mu-lang.mu-nav__desk{ display: none; }}
+@media (max-width: 380px){.mu-nav__cta .mu-btn{ padding: 9px 10px; font-size: 12px; }.mu-logo{ font-size: 20px; }}
+
+/* Уроки: мем з котиком і гра всередині уроку */.ls-game__t .mu-ic{ width: 24px; height: 24px; }
+/* Логотип: котик-наклейка з язичком замість червоної точки */.mu-logo__cat{ width: 2.2em; height: 2.2em; margin: -0.6em -0.32em -0.45em; flex: none; filter: drop-shadow(0 2px 2px rgba(26,26,26,.15)); }.mu-footer .mu-logo__cat{ color: var(--mu-ink); }
+
+/* Юридичні сторінки: оферта, конфіденційність, повернення коштів */.legal{ padding-top: 24px; }.mu-footer__legal{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; font-size: 13px; margin: 0 0 16px; }
+/* Мої пробні НМТ */.mk-mine__score.is-top{ background: var(--mu-lime); }.mk-mine__score.is-ok{ background: var(--mu-sky); }.mk-mine__score.is-low{ background: #FFB4A2; }
+
+/* Свої ігри вчителя */
+
+/* Підказки перекладу і прикладів у словнику учня */.t-sug__item:hover{ background: var(--mu-lime); }.t-sug__item.is-on{ background: var(--mu-lime); }
+
+/* Профіль: нік і аватар */.u-prof__head .mu-btn{ margin-left: auto; }.u-prof__kit .kit{ width: 118%; height: 118%; margin: 6% 0 0 -9%; }.u-prof__kit.is-on{ outline: 4px solid var(--mu-tomato); outline-offset: 2px; }.u-prof__bg.is-on{ outline: 3px solid var(--mu-ink); outline-offset: 2px; }
+
+/* Страшні історії */.sr__opt.is-on{ background: var(--mu-sky); }.sr__opt.is-right{ background: var(--mu-lime); }.sr__opt.is-wrong{ background: #F6B5A3; text-decoration: line-through; }
+
+/* Скоромовки */.tw--1{ background: #F7FBD9; }.tw--2{ background: #EAF4F8; }.tw--3{ background: #FCEBE6; }
+
+/* Слова списком */
+
+/* Обкладинка профілю */.u-prof__pbg.is-on{ outline: 3px solid var(--mu-tomato); outline-offset: 2px; }.u-bg--lime{ background: #DCE9B5; }.u-bg--sky{ background: #B9DBE9; }.u-bg--mustard{ background: #F2B544; }.u-bg--pink{ background: #F6B5C9; }.u-bg--lavender{ background: #C9B8F2; }.u-bg--mint{ background: #A8E6CF; }.u-bg--dots{ background: #FFF4E3 radial-gradient(circle, rgba(216,58,30,.35) 3px, transparent 3.5px) 0 0 / 22px 22px; }.u-bg--stripes{ background: repeating-linear-gradient(135deg, #DCE9B5 0 18px, #F4EFE3 18px 36px); }.u-bg--checks{ background: #fff conic-gradient(#B9DBE9 25%, #fff 0 50%, #B9DBE9 0 75%, #fff 0) 0 0 / 36px 36px; }.u-bg--sunset{ background: linear-gradient(135deg, #F2B544, #F6B5C9 55%, #C9B8F2); }.u-bg--ocean{ background: linear-gradient(160deg, #B9DBE9, #7FB8D6 60%, #A8E6CF); }.u-bg--night{ background: #2C2950 radial-gradient(circle, rgba(255,255,255,.8) 1.2px, transparent 1.6px) 0 0 / 28px 28px; }
+
+/* Учні: змінити / видалити */.t-student__acts .mu-btn .mu-ic{ width: 16px; height: 16px; }.t-student__acts .mu-btn svg{ width: 16px; height: 16px; }.t-hero__edit{ align-self: center; }.t-hero__edit svg{ width: 16px; height: 16px; }
+
+/* Журнал уроків */
+
+/* Розклад списком / зі скріну */.t-imp__row.is-bad{ border-color: var(--mu-tomato); }
+
+/* Статус уроку */.t-lesson.is-missed{ opacity: .75; }.t-words-days{ display: grid; gap: 16px; }.t-words-day{ font-size: 16px; margin: 0 0 8px; }
+
+/* Розклад сіткою */.wg-l.is-done{ box-shadow: inset 0 0 0 3px #2E8B57; }.wg-l.is-missed{ background: repeating-linear-gradient(135deg, #F6B5A6 0 6px, #fff 6px 12px); }.wg-l.is-cancelled{ opacity: .45; }.wg-sw.is-done{ box-shadow: inset 0 0 0 2px #2E8B57; }.wg-sw.is-missed{ background: repeating-linear-gradient(135deg, #F6B5A6 0 3px, #fff 3px 6px); }.wg-sw.is-cancelled{ opacity: .45; }.wg-call .mu-btn svg{ width: 20px; height: 20px; }
+
+/* Тренажери граматики (100 завдань) */.dr{ max-width: 860px; margin: 0 auto; scroll-margin-top: 90px; }.dr-tabs{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }.dr-tab{ display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius); background: #fff; cursor: pointer; text-align: center; font: inherit; min-height: 44px; }.dr-tab small{ font-size: 12px; color: var(--mu-ink-muted); line-height: 1.25; }.dr-tab.is-on{ background: var(--mu-lime); box-shadow: var(--mu-shadow-stamp); }.dr-tab:focus-visible{ outline: 3px solid var(--mu-ink); outline-offset: 2px; }.dr-type input:focus-visible{ outline: 3px solid var(--mu-ink); outline-offset: 2px; }.dr-stage{ min-height: 420px; }.dr-bar{ height: 8px; border: 2px solid var(--mu-ink); border-radius: 99px; overflow: hidden; margin-bottom: 10px; background: var(--mu-paper); }.dr-bar span{ display: block; height: 100%; background: var(--mu-lime); transition: width .25s; }.dr-q{ text-align: center; }.dr-options--long{ grid-template-columns: 1fr; }.dr-options--long .g-option{ font-size: 17px; text-align: left; }.dr-type{ display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }.dr-type input{ font: inherit; font-size: 20px; padding: 12px 16px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius); min-width: min(320px, 100%); background: #fff; }.dr-type input.is-right{ background: var(--mu-lime); }.dr-type input.is-wrong{ background: #F6B5A6; }.dr-why{ margin-top: 16px; padding: 14px 16px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius); background: var(--mu-paper); }.dr-why.is-ok > b{ color: #2f6b00; }.dr-why.is-bad > b{ color: #b3321b; }.dr-why p{ display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 0; line-height: 1.5; }.dr-why p .mu-ic{ flex: none; width: 22px; height: 22px; }.dr-why .g-next{ margin-top: 12px; }.dr-done{ text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }.dr-done__btns{ display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }.dr-mist{ width: 100%; text-align: left; margin-top: 18px; }.dr-mist h3{ font-size: 18px; margin-bottom: 8px; }.dr-mist__row{ padding: 10px 0; border-top: 1px dashed var(--mu-ink-muted); display: grid; gap: 4px; }.dr-mist__q{ font-weight: 700; }.dr-mist__why{ color: var(--mu-ink-muted); font-size: 15px; }.dr-trap__title{ display: block; margin-bottom: 4px; }.dr-extra p{ margin: 0 0 8px; }.dr-table-wrap{ overflow-x: auto; }.dr-table{ border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }.dr-table td{ border: 1px solid var(--mu-ink); padding: 6px 10px; background: #fff; }.dr-table tr:first-child td{ font-weight: 700; }
+@media (max-width: 700px){.dr-tabs{ grid-template-columns: repeat(3, 1fr); }.dr-type input{ font-size: 18px; }}
+@media (prefers-reduced-motion: reduce){.dr-bar span{ transition: none; }}
+
+/* Тренажер, частина 2 (таблиця, історії, читання, порядок, переклад, розмова) */.dp-top .dr-bar{ margin: 0; }.dp-part h3 .mu-ic{ width: 24px; height: 24px; }.dp-part > .t-muted{ margin: 0 0 14px; }.dp .is-right{ background: var(--mu-lime); }.dp .is-wrong{ background: #F6B5A6; }.dp-word.is-open{ background: var(--mu-lime); }.dp-why .mu-ic{ flex: none; width: 20px; height: 20px; }.dp-card.is-sel{ background: #fff3a6; box-shadow: var(--mu-shadow-stamp); }
+/* блок «extra» у тренажері: світла картка замість темної плашки */.dr-extra{ background: #fff; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); padding: 20px 24px; color: var(--mu-ink); font-size: 17px; line-height: 1.55; }.dr-extra p{ margin: 0 0 8px; max-width: 72ch; }.dr-extra ul{ margin: 0 0 10px; padding-left: 22px; }.dr-extra li{ margin: 2px 0; }.dr-extra .dr-table td{ color: var(--mu-ink); }.dr-extra .dr-table tr:first-child td{ font-weight: 400; }.dr-extra .dr-table tr td:first-child{ font-weight: 700; }.dr-extra .dr-table th{ text-align: left; padding: 6px 10px; border: 1px solid var(--mu-ink); background: var(--mu-lime); font-size: 14px; }.dr-extra .dr-table tbody tr:nth-child(even) td{ background: var(--mu-paper); }
+/* компактний словник: більше слів на екрані, менші кнопки */.t-words{ grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }.t-word{ padding: 8px 34px 8px 12px; border-radius: 12px; gap: 0; }.t-word b{ font-size: 15px; }.t-word span{ font-size: 14px; }.t-word i{ font-size: 13px; }.t-word .t-icon-btn{ padding: 0; top: 6px; right: 6px; width: 22px; height: 22px; font-size: 10px; border-width: 1.5px; }.t-note .t-icon-btn{ padding: 0; top: 6px; right: 6px; width: 22px; height: 22px; font-size: 10px; border-width: 1.5px; }.t-icon-btn{ width: 28px; height: 28px; font-size: 12px; }
+/* вхід учня за номером і PIN */.pin-login{ display: grid; gap: 14px; max-width: 420px; }.pin-login h2{ margin: 0; }.pin-login label{ display: grid; gap: 6px; font-weight: 700; }.pin-login input{ font: inherit; font-size: 18px; padding: 12px 14px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius); background: #fff; }.pin-login__alt{ margin-top: 18px; }
+/* вкладки розділу (Читання, Граматика) */.sec-tab .mu-ic{ width: 18px; height: 18px; }.sec-tab.is-on{ background: var(--mu-lime); box-shadow: var(--mu-shadow-stamp); }
+/* Режим уроку */.t-lesson-btn.is-on{ background: var(--mu-lime); box-shadow: var(--mu-shadow-stamp); }
+/* Швидке додавання слів */.qw-fab .mu-ic{ width: 20px; height: 20px; }
+/* меню «Вчитися самому»: навичка → рівні (як у British Council) */.mu-mega__col--skills{ grid-column: span 2; }.sk-menu{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }.sk-menu__list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }.sk-menu__skill{ width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 12px; background: transparent; font: inherit; font-weight: 700; font-size: 16px; color: var(--mu-ink); cursor: pointer; text-align: left; min-height: 44px; }.sk-menu__skill .mu-ic{ width: 22px; height: 22px; }.sk-menu__skill.is-on{ background: var(--mu-lime); }.sk-menu__skill:hover{ background: var(--mu-lime); }.sk-menu__skill:focus-visible{ outline: 3px solid var(--mu-ink); outline-offset: 1px; }.sk-menu__arrow{ margin-left: auto; font-size: 20px; line-height: 1; }.sk-menu__levels{ display: grid; align-content: start; gap: 2px; padding: 8px 12px; border-radius: 14px; background: var(--mu-paper); }.sk-menu__levels a{ display: block; padding: 8px 6px; border-radius: 10px; color: var(--mu-ink); text-decoration: none; font-weight: 700; }.sk-menu__levels a:hover{ background: #fff; text-decoration: underline; }.sk-menu__levels a:focus-visible{ background: #fff; text-decoration: underline; }.sk-menu__all{ font-size: 15px; }.sk-menu__hub{ margin-top: 6px; font-size: 14px; color: var(--mu-ink-soft) !important; }
+@media (max-width: 900px){.mu-mega__col--skills{ grid-column: 1 / -1; }}
+/* сторінки /learn */.t-doc .mu-ic{ width: 18px; height: 18px; flex: none; }.s-jump{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }.s-jump .mu-ic{ width: 18px; height: 18px; }#homework{ scroll-margin-top: 90px; }#words{ scroll-margin-top: 90px; }#materials{ scroll-margin-top: 90px; }.t-top__user .mu-lang{ font-size: 12px; }
+@media (max-width: 700px){.t-top__user .mu-lang button{ padding: 4px 6px; }}
+/* ===========================================================
+   CALM: спокійна палітра. Кремовий фон, чорний текст, білі картки.
+   Лайм лише для головних кнопок і правильних відповідей.
+   =========================================================== */:root{
+  --mu-card: #FFFDF8;
+  --mu-sky: #E9E4D8;        /* був блакитний: тепер теплий сірий */
+  --mu-mustard: #F1E6C8;    /* був гірчичний: тепер пісочний */
+}
+/* великі червоні секції: темні */
+/* кольорові картки і плитки: білі */.mu-role--sky{ background: var(--mu-card); }.u-bg--lime{ background: var(--mu-card); }.u-bg--sky{ background: var(--mu-card); }.u-bg--mustard{ background: var(--mu-card); }.mu-polaroid__visual--mustard{ background: var(--mu-card); }.mu-polaroid__visual--sky{ background: var(--mu-card); }.mu-polaroid__visual--lime{ background: var(--mu-card); }.lp-card.gr--lime{ background: var(--mu-card); }.lp-card.gr--mustard{ background: var(--mu-card); }.lp-card.gr--sky{ background: var(--mu-card); }.lp-card.gr--tomato{ background: var(--mu-card); }.s-next{ background: var(--mu-card); }.gr--lime{ --gr: var(--mu-card); }.gr--mustard{ --gr: var(--mu-card); }.gr--tomato{ --gr: var(--mu-card); }.gr--pink{ --gr: var(--mu-card); }
+/* іконки на картках: чорне коло з лаймом, як єдиний акцент */
+/* мітки секцій: чорні */.mu-section__eyebrow--lime{ background: var(--mu-lime); color: var(--mu-ink); }
+/* легші тіні */
+
+/* Ігри: заголовки груп */
+/* Мій прогрес (кабінет учня) */.s-prog{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }.s-prog__item{ display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius); background: var(--mu-card); }.s-prog__item b{ font-family: 'Unbounded', 'Arial Black', sans-serif; font-size: 24px; line-height: 1.1; }.s-prog__item span{ color: var(--mu-ink-muted); font-size: 14px; }.s-prog__bar{ display: block; height: 6px; margin-top: 8px; border-radius: 99px; background: var(--mu-paper-dark); overflow: hidden; }.s-prog__bar i{ display: block; height: 100%; background: var(--mu-lime); border-right: 2px solid var(--mu-ink); }
+@media (max-width: 560px){.s-prog{ grid-template-columns: 1fr 1fr 1fr; gap: 8px; }.s-prog__item{ padding: 10px; }.s-prog__item b{ font-size: 18px; }.s-prog__item span{ font-size: 12px; }}
+/* без кислотного: результат вправи на білій картці */.t-word .t-icon-btn .mu-ic{ width: 14px; height: 14px; }.t-word .t-icon-btn:hover{ background: var(--mu-lime); }
+/* Перевірка домашок */
+/* Статистика учня (кабінет вчителя) */
+/* Групи */.t-group__members .g-chip{ text-decoration: none; color: var(--mu-ink); display: inline-flex; align-items: center; gap: 6px; }
+/* Дошка (Excalidraw) */.bd-st.is-ok{ background: var(--mu-lime); }.bd-st.is-offline{ background: #FBD3C9; }.bd-sel{ font: inherit; font-size: 14px; padding: 7px 10px; border: 2px solid var(--mu-ink); border-radius: 99px; background: #fff; max-width: 320px; }.bd-canvas .excalidraw{ --color-primary: #1A1A1A; --color-primary-darker: #000; --color-primary-darkest: #000; --color-primary-light: #DCE9B5; }
+/* Дошка: панель матеріалів і повний екран */.is-embed .mu-nav{ display: none !important; }.is-embed .mu-footer{ display: none !important; }.is-embed .mu-stk{ display: none !important; }.is-embed body{ padding-top: 0; }
+/* Мобільна версія: шапки без переповнення */.mu-nav__cta .mu-btn{ white-space: nowrap; }
+@media (max-width: 420px){.mu-nav__cta .mu-btn{ padding: 8px 10px; font-size: 11px; }}
+/* Дошка на телефоні: компактна панель, більше місця для полотна */
+@media (max-width: 760px){.bd-bar .mu-btn{ padding: 6px 10px; font-size: 12px; }}
+@media (max-width: 640px){
+  /* фільтри уроків і вкладки: один рядок з прокруткою замість стовпчика чипів */.le-filters .g-chips{ flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }.le-filters .g-chips::-webkit-scrollbar{ display: none; }.le-filters .g-chip{ flex: none; white-space: nowrap; }.le-filters .g-chips{ margin-bottom: 6px; }}
+/* Сторінка для батьків */.pr-page h1 small{ font-size: 18px; }.pr-hw{ border-bottom: 1px solid var(--mu-paper-dark); padding: 4px 0; }.pr-fb{ margin: 2px 0 6px; padding: 8px 12px; border-left: 3px solid var(--mu-lime); background: var(--mu-paper); font-size: 14px; }.t-parent{ display: inline-flex; align-items: center; gap: 6px; align-self: center; }.t-parent svg{ width: 16px; height: 16px; }.t-parent__url{ font: inherit; font-size: 12px; width: 220px; padding: 4px 8px; border: 1.5px solid var(--mu-ink); border-radius: 8px; }
+/* Урок: відео + дошка */.lr{ display: grid; grid-template-columns: var(--lr-w, 38%) minmax(0, 1fr); gap: 10px; }.lr.is-novideo{ grid-template-columns: 220px minmax(0, 1fr); }
+@media (max-width: 900px){.lr{ grid-template-columns: 1fr; }.lr.is-novideo{ grid-template-columns: 1fr; }}
+/* Командна гра */.tg{ display: grid; gap: 14px; }.tg-card:hover:not(:disabled){ background: var(--mu-lime); transform: translateY(-2px); }.tg-card.is-open{ background: var(--mu-paper-dark); box-shadow: none; color: var(--mu-ink-muted); cursor: default; }.tg-card.is-open small{ font-size: 18px; }
+/* Слова на сьогодні */.s-rev__top{ display: flex; align-items: center; gap: 10px; }.s-rev__top .s-prog__bar{ flex: 1; margin: 0; }.s-rev__word{ display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Unbounded', 'Arial Black', sans-serif; font-size: clamp(26px, 5vw, 40px); margin: 14px 0; }.s-rev__opts{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }.s-rev__opt{ font: inherit; font-size: 17px; padding: 14px; border: 2px solid var(--mu-ink); border-radius: 14px; background: #fff; cursor: pointer; }.s-rev__opt:hover:not(:disabled){ background: var(--mu-paper); }.s-rev__opt.is-right{ background: var(--mu-lime); }.s-rev__opt.is-wrong{ background: #FBD3C9; }
+@media (max-width: 520px){.s-rev__opts{ grid-template-columns: 1fr; }}
+/* Підводний квест */.sq{ max-width: 1100px; margin: 0 auto; padding: 12px; display: grid; gap: 10px; }
+@keyframes sq-pop { 50% { transform: scale(1.12); } }
+/* Хаб квесту */.qh-ic{ width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--mu-ink); color: var(--mu-lime); }.qh-ic .mu-ic{ width: 30px; height: 30px; }
+/* квест: взяті предмети летять у сумку і зникають */
+@keyframes sq-take { 0% { transform: scale(1); opacity: 1; } 35% { transform: translateY(-30px) scale(1.25); opacity: 1; } 100% { transform: translateY(-160px) scale(.2); opacity: 0; } }
+@keyframes sq-hint { 0%, 100% { filter: drop-shadow(0 0 0 #FFD54A); } 50% { filter: drop-shadow(0 0 14px #FFD54A) brightness(1.15); } }
+/* Аудіосеріали */.sp-text p.is-now{ background: var(--mu-lime); }.sp-opt.is-on{ background: var(--mu-sky); }.sp-opt.is-right{ background: var(--mu-lime); }.sp-opt.is-wrong{ background: #FBD3C9; }
+/* Плеєр доріжки (як у British Council) */.tp{ display: grid; gap: 10px; }.tp-text p.is-now{ background: var(--mu-lime); }
+
+/* Пошук по сайту */.mu-nav__search{ display: grid; place-items: center; width: 42px; height: 42px; border: 2px solid var(--mu-ink); border-radius: 50%; color: var(--mu-ink); background: var(--mu-card); flex: none; }.mu-nav__search:hover{ background: var(--mu-lime); }.mu-nav__search .mu-ic{ width: 20px; height: 20px; }.ss{ display: grid; gap: 14px; max-width: 860px; }.ss-box{ display: flex; align-items: center; gap: 10px; padding: 0 18px; border: 2px solid var(--mu-ink); border-radius: 99px; background: var(--mu-card); box-shadow: 0 4px 0 var(--mu-ink); }.ss-box .mu-ic{ width: 22px; height: 22px; flex: none; }.ss-box input{ flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 16px 0; font: inherit; font-size: 18px; color: var(--mu-ink); }.ss-filters{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }.ss-filters select{ padding: 8px 12px; border: 2px solid var(--mu-ink); border-radius: 12px; background: var(--mu-card); font: inherit; color: var(--mu-ink); }.ss-count{ margin-left: auto; font-weight: 700; }.ss-tips{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }.ss-empty{ font-size: 18px; }.ss-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }.ss-it{ display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 2px solid var(--mu-ink); border-radius: 18px; background: var(--mu-card); color: var(--mu-ink); text-decoration: none; transition: transform .15s; }.ss-it:hover{ transform: translateY(-2px); background: var(--mu-lime); }.ss-ic{ width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--mu-ink); background: var(--mu-paper); }.ss-ic .mu-ic{ width: 22px; height: 22px; }.ss-txt{ display: grid; flex: 1; min-width: 0; }.ss-txt b{ font-size: 17px; }.ss-txt small{ color: var(--mu-ink-muted); }.ss-go{ font-weight: 800; }
+
+/* Murly Town: менше кнопок, меню, підказки, «Show me» */.hm-menu-btn.is-on{ background: var(--mu-ink); color: var(--mu-lime); }
+@keyframes hm-hint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (max-width: 760px){.hm-full .rw-tools .mu-btn--lime{ display: none; }}
+/* Нижнє меню кабінету на телефоні: один ряд, гортається вбік, усі пункти доступні (і ігри теж) */
+@media (pointer: coarse){.t-word .t-icon-btn{ width: 36px; height: 36px; font-size: 14px; }.t-note .t-icon-btn{ width: 36px; height: 36px; font-size: 14px; }.t-icon-btn{ width: 40px; height: 40px; }}
+
+/* Учень без учителя: вибір шляху і план на сьогодні */.ss-track:hover{ background: var(--mu-lime); transform: translateY(-2px); }.ss-track.is-on{ background: var(--mu-lime); transform: translateY(-2px); }.pr-steps{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }.pr-step{ display: flex; gap: 14px; padding: 20px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg, 22px); background: var(--mu-card, #fff); box-shadow: 4px 4px 0 var(--mu-ink); }.pr-step__n{ display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--mu-lime); border: 2px solid var(--mu-ink); font-weight: 800; font-size: 18px; }.pr-step b{ font-size: 18px; }.pr-step p{ margin: 6px 0 0; line-height: 1.45; color: var(--mu-ink-soft, #555); }
+
+/* Шапка: усе вміщається (кнопка «Меню» більше не вилазить), пошук відкривається в самій шапці */.mu-nav__inner{ min-width: 0; gap: 14px; }.mu-nav__links{ gap: 20px; flex-shrink: 1; min-width: 0; }.mu-nav__links a{ white-space: nowrap; }.mu-nav__cta{ gap: 10px; flex-shrink: 0; }button.mu-nav__search{ cursor: pointer; font: inherit; padding: 0; }
+@media (max-width: 1320px){.mu-menu-btn__txt{ display: none; }.mu-menu-btn{ padding: 0 6px; }.mu-nav__links{ gap: 16px; }}.mu-nav.is-search .mu-nav__links{ display: none; }.mu-nav.is-search .mu-nav__cta{ flex: 1; justify-content: flex-end; }.mu-nav.is-search .mu-lang{ display: none; }.nsr{ position: relative; flex: 1; max-width: 640px; }.nsr__form{ display: flex; align-items: center; height: 44px; border: 2px solid var(--mu-ink); border-radius: 99px; background: #fff; overflow: hidden; }.nsr__form input{ flex: 1; min-width: 0; height: 100%; padding: 0 16px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--mu-ink); }.nsr__form input::-webkit-search-cancel-button{ display: none; }.nsr__btn{ display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 16px; border: 0; border-left: 2px solid var(--mu-ink); background: var(--mu-lime); font: inherit; font-weight: 800; color: var(--mu-ink); cursor: pointer; }.nsr__btn .mu-ic{ width: 18px; height: 18px; }.nsr__x{ width: 40px; height: 100%; border: 0; border-left: 2px solid var(--mu-ink); background: #fff; font-size: 22px; line-height: 1; cursor: pointer; color: var(--mu-ink); }.nsr__drop{ position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 60; display: grid; padding: 8px; background: #fff; border: 2px solid var(--mu-ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--mu-ink); max-height: min(70vh, 480px); overflow-y: auto; }.nsr__it{ display: grid; padding: 7px 12px; border-radius: 12px; color: var(--mu-ink); text-decoration: none; }.nsr__it b{ font-size: 15px; }.nsr__it small{ color: var(--mu-ink-muted); font-size: 13px; }.nsr__it:hover{ background: var(--mu-lime); }.nsr__it.is-on{ background: var(--mu-lime); }.nsr__none{ margin: 8px 12px; color: var(--mu-ink-muted); }.nsr__all{ margin-top: 4px; padding: 9px 12px; border-top: 2px dashed #E6E0D2; font-weight: 800; color: var(--mu-ink); text-decoration: none; }.nsr__all:hover{ color: var(--mu-tomato); }
+@media (max-width: 760px){.mu-nav.is-search .mu-logo{ display: none; }.mu-nav.is-search .mu-nav__cta > .mu-btn{ display: none; }.mu-nav.is-search .mu-menu-btn{ display: none; }.mu-nav.is-search .cl-userButtonBox{ display: none; }.mu-nav.is-search .cl-rootBox{ display: none; }.nsr__btn span{ display: none; }}
+
+/* ===== Телефон і планшет: виправлення після перевірки ===== */.mu-nav__cab-s{ display: none; }
+/* телефон: шапка вміщається, «Меню» завжди видно */
+@media (max-width: 520px){.mu-nav__cab-l{ display: none; }.mu-nav__cab-s{ display: inline; }.mu-nav .cl-rootBox{ display: none; }.mu-nav .cl-userButtonBox{ display: none; }.mu-nav__inner{ gap: 8px; padding: 6px 6px 6px 14px; }.mu-nav__cta{ gap: 6px; }.mu-nav__cta .mu-nav__cab{ padding: 9px 12px; font-size: 12px; }.mu-logo{ font-size: 20px; }.mu-nav__search{ width: 40px; height: 40px; }}
+/* пошук відкрито на планшеті й телефоні: поле займає всю шапку */
+@media (max-width: 1080px){.mu-nav.is-search .mu-nav__cta > .mu-btn{ display: none; }.mu-nav.is-search .cl-rootBox{ display: none; }.mu-nav.is-search .cl-userButtonBox{ display: none; }.mu-nav.is-search .mu-menu-btn{ display: none; }}
+@media (max-width: 520px){.mu-nav.is-search .mu-logo{ display: none; }}
+/* кнопка «+ Лексика» не закриває нижнє меню кабінету */
+/* нижнє меню кабінету: видно, що його можна гортати */
+/* Murly Town на телефоні й планшеті: завдання на всю ширину, текст не ламається по слову */
+@media (max-width: 1000px){.hm-full .hm-showme{ padding: 6px 10px; font-size: 12px; }}
+/* квест на телефоні: компактна смужка завдання */
+@media (max-width: 600px){.sq-bar > .mu-btn{ padding: 6px 10px; font-size: 12px; }}
+/* слова серії: два стовпчики на телефоні */
+
+/* Слово в словник: кнопка під виділеним словом і маленьке вікно */.wp-pill{ position: fixed; z-index: 90; width: 150px; padding: 8px 12px; border: 2px solid var(--mu-ink); border-radius: 99px; background: var(--mu-lime); font: inherit; font-weight: 800; font-size: 14px; color: var(--mu-ink); box-shadow: 3px 3px 0 var(--mu-ink); cursor: pointer; animation: sq-pop .25s; }.wp-box{ position: fixed; z-index: 91; width: 300px; display: grid; gap: 10px; padding: 14px; background: #fff; border: 2px solid var(--mu-ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--mu-ink); }.wp-word{ font-size: 20px; }.wp-f{ display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: var(--mu-ink-muted); }.wp-f input{ padding: 8px 10px; border: 2px solid var(--mu-ink); border-radius: 12px; font: inherit; font-size: 15px; color: var(--mu-ink); background: #fff; }.wp-f select{ padding: 8px 10px; border: 2px solid var(--mu-ink); border-radius: 12px; font: inherit; font-size: 15px; color: var(--mu-ink); background: #fff; }.wp-ex{ color: var(--mu-ink-muted); font-style: italic; line-height: 1.35; }.wp-btns{ display: flex; align-items: center; gap: 10px; }
+/* «Що було на уроці»: файл можна просто перетягнути на форму */
+
+/* Тренажер граматики: режим «тест, перевірка в кінці» */.dr-mode{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }.dt{ display: grid; gap: 14px; }.dt-it.is-ok{ border-color: #2F7D32; background: #F2FAEE; }.dt-it.is-bad{ border-color: #C0392B; background: #FDF1EF; }.dt-opts .g-chip.is-right{ background: #CFEFC7; border-color: #2F7D32; }.dt-score.is-good{ background: #F2FAEE; }
+
+/* Граматика: блоки тем і смішна сценка */.gr-jump .g-chip{ display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }.gr-jump .g-chip small{ color: var(--mu-ink-muted); font-weight: 700; }.gr-jump .mu-ic{ width: 18px; height: 18px; }.gr-fun__head .mu-ic{ width: 26px; height: 26px; }.gr-fun__point .mu-ic{ flex: none; width: 20px; height: 20px; margin-top: 2px; }
+
+/* Домашка: задати ще іншим, батькам у Telegram, кнопка Telegram у картці учня */.t-danger .t-link-btn + .t-link-btn{ margin-left: 16px; }
+
+/* ===== Speaking-активності: слайди, каталог, показ, PDF ===== */.art{ display: block; width: 100%; height: 100%; }.act-hero__art{ position: absolute; right: 4%; top: 18%; display: flex; gap: 10px; pointer-events: none; }.act-hero__art .art{ width: 84px; height: 84px; }
+@media (max-width: 900px){.act-hero__art{ display: none; }}.act-card__art .art{ width: 88px; height: 88px; transition: transform .25s ease; }.act-card:hover .act-card__art .art:first-child{ transform: rotate(-6deg) scale(1.05); }.act-card:hover .act-card__art .art:nth-child(2){ transform: rotate(6deg) scale(1.05); }.act--lime{ --act: #DCE9B5; }.sl--lime{ --act: #DCE9B5; }.act--sky{ --act: #B9DBE9; }.sl--sky{ --act: #B9DBE9; }.act--mustard{ --act: #F6DA92; }.sl--mustard{ --act: #F6DA92; }.act--tomato{ --act: #F7C9BC; }.sl--tomato{ --act: #F7C9BC; }.act--lilac{ --act: #DDD5F3; }.sl--lilac{ --act: #DDD5F3; }
+
+/* слайд 16:9, розміри від ширини слайда */.sl-cards--2{ grid-template-columns: repeat(2, 1fr); }.sl-cards--3{ grid-template-columns: repeat(3, 1fr); }.sl-cards--4{ grid-template-columns: repeat(4, 1fr); }.sl-cards--2 .sl-card__art{ width: 7.6cqw !important; height: 7.6cqw !important; }
+/* обкладинка */.sl-cover__art .art{ position: absolute; width: 22cqw; height: 22cqw; }.sl-cover__art--1 .art{ width: 30cqw; height: 30cqw; left: 6%; top: 8%; }.sl-cover__art .sl-float--0{ left: 0; top: 0; }.sl-cover__art .sl-float--1{ right: 0; top: 30%; }.sl-cover__art--2 .sl-float--1{ right: 2%; top: 38%; }
+/* питання */
+/* фрази */.sl-groups--2{ grid-template-columns: repeat(2, 1fr); }.sl-groups--3{ grid-template-columns: repeat(3, 1fr); }
+/* вибір */.sl-options--2{ grid-template-columns: repeat(2, 1fr); }.sl-options--3{ grid-template-columns: repeat(3, 1fr); }.sl-options--4{ grid-template-columns: repeat(4, 1fr); }
+
+/* анімації: картинки «дихають», картки виїжджають по черзі під час показу */
+@keyframes sl-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6%) rotate(2deg); } }
+@keyframes sl-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* показ на весь екран */
+
+/* друк і PDF: кожен слайд на окремій альбомній сторінці A4 */
+@media print{
+  @page { size: A4 landscape; margin: 0; }body:has(.act-print) .mu-nav{ display: none !important; }body:has(.act-print) .mu-footer{ display: none !important; }body:has(.act-print) .wp-pill{ display: none !important; }body:has(.act-print) .act-body .mu-container{ padding: 0 !important; margin: 0 !important; max-width: none !important; }}
+
+/* Активності: фото-фон, аркуш поверх фото, фірмова плашка Murly */
+/* обкладинка: фото на весь слайд, текст на аркуші, наліпки поверх фото */.asl.has-photo .sl-cover__art .art{ filter: drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.25)); }
+/* плашка Murly в кутку кожного слайда */.act-card__art.has-photo .art{ width: 72px; height: 72px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+
+/* Активності: інтерактив (картки-секрети, фото, шкала, «навмання», таймер) */.sl-card.has-secret:not(.is-open) .sl-secret{ background: repeating-linear-gradient(-45deg, var(--act), var(--act) .6cqw, #fff .6cqw, #fff 1.2cqw); text-align: center; letter-spacing: .1em; }.act-stage .sl-card.is-open{ animation: sl-flip .45s ease both; background: #FFFBEA; }.act-stage .sl-option.is-open{ animation: sl-flip .45s ease both; background: #FFFBEA; }
+@keyframes sl-flip { 0% { transform: rotateY(0); } 50% { transform: rotateY(90deg) scale(.96); } 100% { transform: rotateY(0); } }
+/* фото «що на картинці» */
+/* шкала */.sl-scale__dot.is-on{ background: var(--act); transform: scale(1.35); }
+/* панель показу */.act-stage__nav .act-stage__tool.is-on{ background: var(--mu-lime); color: var(--mu-ink); border-color: var(--mu-lime); font-variant-numeric: tabular-nums; }.act-stage__nav .act-stage__tool.is-end{ background: #D83A1E; border-color: #D83A1E; color: #fff; animation: sl-pulse 1s ease infinite; }
+@keyframes sl-pulse { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce){.act-stage .sl-card.is-open{ animation: none !important; }.act-stage .sl-option.is-open{ animation: none !important; }}
+
+/* Автопідгонка: вміст слайда зменшується, щоб нічого не налазило */
+/* картки не стискаються: якщо не влазить, зменшується весь слайд (автопідгонка) */.act-pages .g-chip:disabled{ opacity: .4; cursor: default; }
+/* каталог activities: більше повітря, сторінки знизу по центру */.act-pages .g-chip{ min-width: 46px; justify-content: center; }
+
+/* Плашка «Перший місяць безкоштовно» */.mu-hero__free{margin-top:32px;margin-bottom:8px}.mu-hero__free .mu-free{margin-bottom:0}
+@media (max-width:640px){.mu-free .mu-btn{width:100%;justify-content:center}}
+
+/* Пробний місяць, запросити колегу, відгук */.t-trial.is-end{background:var(--mu-mustard)}
+
+/* ===== Англійська з малюком ===== */.bb-tab.is-on{background:var(--mu-ink);color:#fff}.bb-goal{font-size:1.15rem;line-height:1.5;max-width:760px;margin:0 0 28px}.bb-story__pick.is-on{background:var(--mu-lime)}.bb-story__art .art{width:96px;height:96px}.bb-card .art{width:80%;height:auto;aspect-ratio:1}.bb-cell .art{width:100%;height:100%}
+
+/* Знижка за рік на картках тарифів */.mu-price__more .mu-ic{width:16px;height:16px}
+
+/* ===== Детальна сторінка тарифу ===== */.pl-who .mu-ic{width:24px;height:24px;flex:0 0 auto}.pl-feature__ic .mu-ic{width:30px;height:30px}.pl-other .mu-ic{width:28px;height:28px}
+
+/* Чек-лист першого тижня вчителя */.t-onb__act .t-link-btn{font-weight:700;color:var(--mu-ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* Хто ти: 4 картки */.mu-role--sky{background:var(--mu-sky)}.mu-role--lilac{background:#E6DEF8}.wl{display:grid;justify-items:center;gap:14px;padding:72px 20px 96px;text-align:center}.wl h1{margin:0;font-size:clamp(34px,5vw,56px)}
+
+/* Футер: більше колонок, бренд на всю першу смугу на середніх екранах */.mu-footer__grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px 28px}.mu-footer__grid > div:first-child{grid-column:1/-1;max-width:520px}
+@media (min-width:1280px){.mu-footer__grid{grid-template-columns:1.6fr repeat(6,1fr)}.mu-footer__grid > div:first-child{grid-column:auto}}.ft-more{margin-top:48px;display:grid;gap:8px;justify-items:center;text-align:center}.ft-more p{margin:0;line-height:1.8}.ft-more a{font-weight:700;color:var(--mu-ink)}.mu-roles{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+@media (min-width:1200px){.mu-roles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ===== Блог ===== */.bl-card__art .art{width:56px;height:56px}.bl-list--small .bl-card__art .art{width:34px;height:34px}.bl-post__art .art{width:72px;height:72px}
+/* Поради малюкам: заголовок видно, текст розкривається */
+
+/* Перенести / видалити заняття або серію */.st-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.st-box{display:grid;gap:12px;padding:14px 16px;border:2px dashed var(--mu-paper-dark);border-radius:16px;background:#fff;width:100%}.st-fields{display:flex;flex-wrap:wrap;gap:12px}.st-fields label{display:grid;gap:4px;font-size:14px;font-weight:600}.st-fields input{padding:8px 10px;border:2px solid var(--mu-ink);border-radius:12px;font:inherit}.st-scope{display:grid;gap:6px}.st-scope label{display:flex;gap:8px;align-items:center;cursor:pointer}.st-del{color:var(--mu-tomato-dark)}.wg-l.is-charged{opacity:.85}.t-lesson.is-charged{opacity:.85}
+/* Поля для перекладу й відкритих відповідей: компактні, ростуть разом з текстом */
+/* Заметки учня до домашки */.s-note__open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--mu-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.s-note__open .mu-ic{width:18px;height:18px}.s-note{display:grid;gap:8px;margin-top:16px;padding:14px 16px;background:var(--mu-paper);border-radius:16px}.s-note label{font-weight:700}.s-note textarea{width:100%;padding:10px 12px;border:2px solid var(--mu-ink);border-radius:12px;font:inherit;resize:vertical;background:#fff}.s-note__bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Навчання (тур) ===== */.tour{position:fixed;inset:0;z-index:500}
+/* Меню учня: іконки й поточний розділ */.s-nav{align-items:center}.s-nav a{display:inline-flex;align-items:center;gap:7px}.s-nav a .mu-ic{width:18px;height:18px}.s-nav__help .mu-ic{width:18px;height:18px}.s-nav a.is-on{background:var(--mu-ink);color:#fff}.s-nav__help{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:6px 12px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+/* Картка учня: вкладки одразу під шапкою і прилипають при прокрутці */.t-more-btn.is-on{background:var(--mu-ink);color:#fff}
+/* Ручна перевірка вчителем: ✓ / ✕ біля відповіді */.ex-judge__ok.is-on{background:#2E9E5B;border-color:#2E9E5B;color:#fff}.ex-judge__no.is-on{background:var(--mu-tomato);border-color:var(--mu-tomato);color:#fff}
+/* ✓/✕ в одну строку сразу после ответа */
+/* Словник списком: слово | переклад | приклад */.vl-act .t-icon-btn{width:30px;height:30px;padding:0;font-size:12px}.vl-act .t-icon-btn svg{width:16px;height:16px}
+/* Уроки за іграми */.gl-card__px{position:absolute;right:14px;bottom:0;width:96px;height:48px;background:
+ linear-gradient(#5cbf3a 0 0) 0 0/16px 8px no-repeat,linear-gradient(#5cbf3a 0 0) 16px 0/16px 8px no-repeat,linear-gradient(#5cbf3a 0 0) 32px 0/16px 8px no-repeat,
+ repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 16px,rgba(0,0,0,.08) 16px 32px);border:2px solid var(--mu-ink);border-bottom:0}.gl-card__body .t-muted{margin:0}.gl-card.is-soon .gl-card__top{filter:saturate(.6)}
+/* XP і рівні */
+@keyframes xpfloat{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}15%{opacity:1;transform:translate(-50%,-80%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-260%)}}
+@keyframes xppxl{to{transform:translate(var(--dx),var(--dy)) rotate(180deg);opacity:0}}
+@keyframes xplvl{0%{transform:translate(-50%,-50%) scale(0)}12%{transform:translate(-50%,-50%) scale(1.15)}22%,80%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(0);opacity:0}}
+/* Обкладинки уроків */.le-card.has-cover{padding-top:0;overflow:hidden}.le-card__cover{display:block;margin:0 -22px 12px;aspect-ratio:16/9;overflow:hidden;border-bottom:2px solid var(--mu-ink)}.le-card__cover img{width:100%;height:100%;-o-object-fit:cover;object-fit:cover;display:block;transition:transform .4s}.le-card:hover .le-card__cover img{transform:scale(1.05)}.le-card__has{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px;font-weight:800;font-size:13px}.le-card__has span{display:inline-flex;align-items:center;gap:4px}.le-card__has svg{width:16px;height:16px}
+/* Урок-гра в загальних списках */.gl-pixcover{position:relative;background:linear-gradient(#7ec8ff 0 62%,#5cbf3a 62% 70%,#8a5a35 70%) !important}.gl-pixcover i{position:absolute;bottom:30%;width:14%;aspect-ratio:1;border:2px solid #1d1d2b;box-shadow:inset -4px -4px 0 rgba(0,0,0,.2),inset 4px 4px 0 rgba(255,255,255,.35)}.gl-pixcover i:nth-child(1){left:10%;background:#9c6a42}.gl-pixcover i:nth-child(2){left:24%;background:#b5884f}.gl-pixcover i:nth-child(3){left:24%;bottom:calc(30% + 14% * 1.6);background:#d9f4ff}.gl-pixcover i:nth-child(4){right:14%;background:#8d8d8d}.gl-pixcover b{position:absolute;right:10px;top:10px;background:#7cff4f;border:3px solid #1d1d2b;padding:2px 10px;font-weight:900;letter-spacing:1px;box-shadow:3px 3px 0 #1d1d2b}.le-tag--game{background:#7cff4f}
+/* Картка уроку в каталозі */.lc{display:flex;flex-direction:column;gap:10px;padding:18px;background:#fff;border:2px solid var(--mu-ink);border-radius:22px;color:var(--mu-ink);text-decoration:none;transition:transform .15s,box-shadow .15s;min-width:0}.lc:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--mu-ink)}.lc__fav.is-on svg{fill:#ff5a7a;stroke:#c2183f}.lc__fav:hover{border-color:var(--mu-ink)}.lc:hover .lc__pic img{transform:scale(1.05)}.lc__pic .mu-ic{width:48px;height:48px}.lc{min-width:0}.lc:hover .lc__go{transform:translate(-1px,-1px)}.lc__pic.gl-pixcover{border-radius:16px}
+/* Нотатки про учня */.t-dossier__bday.is-soon{background:#ffe3f6}
+/* підказка під заголовком сторінки */
+/* фото на картках уроків за іграми */
+
+/* ===========================================================
+   Блакитний акцент (як на saturday.com.ua) і бігучий рядок Murly
+   =========================================================== */:root{
+  --mu-blue: #7FB4D2;
+  --mu-blue-soft: #DCEBF3;
+  --mu-blue-ink: #0A1A22;
+}.mu-btn--blue{ background: var(--mu-blue); color: var(--mu-blue-ink); }.mu-btn--blue:hover{ background: #6FA8C9; }.mu-mq--blue{ background: var(--mu-blue); color: var(--mu-blue-ink); border-color: var(--mu-ink); }
+@keyframes mu-mq { to { transform: translateX(-50%); } }
+/* короткі пункти замість абзаців */
+
+/* ===========================================================
+   ПАЛІТРА «ЛАВАНДА І БЛАКИТЬ» (листопад 2026)
+   Фон ніжно-лавандовий, чорнило темно-синє, головні кнопки барвінкові,
+   другі кнопки ніжно-рожеві. Правильні відповіді лишаються зеленими.
+   =========================================================== */:root{
+  --mu-paper: #EEF0FA;
+  --mu-paper-dark: #DDE2F4;
+  --mu-ink: #1B2140;
+  --mu-ink-soft: #3A4166;
+  --mu-ink-muted: #6A7091;
+  --mu-card: #FFFFFF;
+  --mu-lime: #AFC3F0;          /* був фісташковий: тепер барвінковий, головний акцент */
+  --mu-lime-ink: #1B2A55;
+  --mu-sky: #E2E8FA;
+  --mu-mustard: #FBE3EC;       /* ніжно-рожевий для карток-варіацій */
+  --mu-blue: #AFC3F0;
+  --mu-blue-soft: #E2E8FA;
+  --mu-blue-ink: #1B2A55;
+  --mu-pink: #F4C0D1;
+  --mu-pink-ink: #4B1528;
+  --mu-violet: #534AB7;
+  --mu-ok: #CDEBC0;            /* правильна відповідь */
+}
+/* виділене слово в заголовках: фіолетове замість томатного */.auth-page h1 em{ color: var(--mu-violet); }
+/* мітки над розділами: темні, як у варіанті */.mu-section__eyebrow--lime{ background: var(--mu-lime); color: var(--mu-lime-ink); }
+/* друга кнопка: ніжно-рожева */.mu-btn--blue{ background: var(--mu-pink); color: var(--mu-pink-ink); }.mu-btn--blue:hover{ background: #EFB0C4; }.mu-btn--lime{ color: var(--mu-lime-ink); }.mu-btn--lime:hover{ background: #9FB6EA; }
+/* бігучий рядок: барвінкова смужка */
+/* правильні відповіді: зелені, щоб не плутати з кнопками */.q-option.right{ background: var(--mu-ok); }.g-option.is-right{ background: var(--mu-ok); }.g-tile.is-done{ background: var(--mu-ok); }.ex-input.is-right{ background: var(--mu-ok); }.ex-choice.is-on.is-right{ background: var(--mu-ok); }.hm-earn__steps .is-done{ background: var(--mu-ok); }.mk-opt.is-right{ background: var(--mu-ok); }.ex-choice.is-correct{ box-shadow: 0 0 0 3px var(--mu-ok); }.u-bg--lime{ background: var(--mu-lime); }.u-bg--stripes{ background: repeating-linear-gradient(135deg, var(--mu-lime) 0 18px, var(--mu-paper) 18px 36px); }.act--lime{ --act: #C9D6F5; }.sl--lime{ --act: #C9D6F5; }
+/* плашка cookies */.mu-cookie{ position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; background: var(--mu-ink); color: #FFFFFF; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: 0 6px 24px rgba(27, 33, 64, .25); max-width: calc(100vw - 24px); animation: mu-cookie-in .4s ease-out; }.mu-cookie__ic{ width: 34px; height: 34px; flex: none; }.mu-cookie span{ white-space: nowrap; }.mu-cookie button{ font: inherit; font-weight: 700; border-radius: 999px; padding: 7px 14px; cursor: pointer; }.mu-cookie__no{ background: transparent; color: rgba(255,255,255,.7); border: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600 !important; padding: 7px 6px !important; }.mu-cookie__yes{ background: var(--mu-lime); color: var(--mu-lime-ink); border: 1.5px solid var(--mu-lime); }.mu-cookie button:focus-visible{ outline: 2px solid var(--mu-lime); outline-offset: 2px; }
+@keyframes mu-cookie-in { from { transform: translate(-50%, 30px); opacity: 0; } }
+@media (max-width: 520px){.mu-cookie{ font-size: 13px; gap: 6px; }.mu-cookie span{ white-space: normal; }.mu-cookie button{ padding: 6px 10px; }}
+@media (prefers-reduced-motion: reduce){.mu-cookie{ animation: none; }}
+/* текстове посилання замість другої кнопки */.mu-textlink{ align-self: center; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; color: var(--mu-ink); padding: 8px 4px; }.mu-textlink:hover{ color: var(--mu-violet); }
+/* рукописна позначка біля заголовка (ідея з superr.ai) */.mu-scribble{ position: absolute; right: 12%; top: 0px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 26px; color: var(--mu-violet); transform: rotate(-8deg); pointer-events: none; }.mu-scribble::after{ content: ""; position: absolute; left: -26px; bottom: -18px; width: 30px; height: 22px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; border-radius: 0 0 0 18px; transform: rotate(20deg); }
+@media (max-width: 900px){.mu-scribble{ display: none; }}
+/* котики в героях тихенько гойдаються */
+@keyframes mu-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+/* стрілка в кнопці трохи їде при наведенні */.mu-btn__arrow{ transition: transform .2s ease; }.mu-btn:hover .mu-btn__arrow{ transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce){.mu-btn:hover .mu-btn__arrow{ transform: none; }}
+/* Акцент замість томатного: фіолетовий. Помилки лишаються червоними. */:root{ --mu-tomato: #534AB7; --mu-tomato-dark: #B42318; --mu-bad: #E0533A; }.q-option.wrong{ background: var(--mu-bad); color: #FFFFFF; }.g-option.is-wrong{ background: var(--mu-bad); color: #FFFFFF; }.g-tile.is-wrong{ background: var(--mu-bad); color: #FFFFFF; }.q-feedback.wrong{ color: var(--mu-tomato-dark); }.ex-choice.is-on.is-wrong{ border-color: var(--mu-bad); }.t-imp__row.is-bad{ border-color: var(--mu-bad); }
+/* описи в картках ігор: не довше трьох рядків */
+/* завантаження Murly */.mu-loader{ min-height: 50vh; display: grid; place-items: center; place-content: center; gap: 10px; position: relative; }.mu-loader__ring{ width: 96px; height: 96px; grid-area: 1 / 1; transform: rotate(-90deg); }.mu-loader__ring circle{ fill: none; stroke: var(--mu-lime); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 70 100; animation: mu-draw 1.4s ease-in-out infinite; }.mu-loader__paw{ grid-area: 1 / 1; width: 38px; height: 38px; color: var(--mu-ink); animation: mu-bob 1.4s ease-in-out infinite; }.mu-loader__txt{ font-family: 'Unbounded', 'Arial Black', sans-serif; font-weight: 700; letter-spacing: .3em; font-size: 12px; text-transform: uppercase; color: var(--mu-ink-muted); }
+@keyframes mu-draw { 0% { stroke-dashoffset: 100; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce){.mu-loader__ring circle{ animation: none; }.mu-loader__paw{ animation: none; }}
+/* серце «в обране» підстрибує */.lc__fav.is-on svg{ animation: mu-pop .35s ease-out; }
+@keyframes mu-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+/* живий котик Murly: м'які плавні рухи */.mcat--wave .mcat__arm{ animation: mcat-wave .45s ease-in-out 5 alternate; }.mcat--pencil .mcat__pencil{ opacity: 1; }.mcat--pencil .mcat__arm{ transform: rotate(-24deg); animation: mcat-write .3s ease-in-out infinite alternate; }.mcat--jump .mcat__all{ animation: mcat-jump .7s var(--spring) 3; }.mcat--jump .mcat__shadow{ animation: mcat-shadowjump .7s var(--spring) 3; }.mcat--jump .mcat__fx--stars{ opacity: 1; animation: mcat-twinkle .5s ease-in-out infinite alternate; transform-origin: 110px 50px; }.mcat--love .mcat__fx--heart{ opacity: 1; animation: mcat-float 1.4s ease-out infinite; }.mcat--love .mcat__head{ animation: mcat-sway 1.4s ease-in-out infinite; }.mcat--sleep .mcat__fx--z{ opacity: 1; animation: mcat-float 1.8s ease-out infinite; }.mcat--sleep .mcat__head{ transform: rotate(8deg) translateY(5px); animation: none; transition: transform .6s ease; }.mcat--sleep .mcat__body{ animation-duration: 5s; }
+@keyframes mcat-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
+@keyframes mcat-headbob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
+@keyframes mcat-shadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.03); } }
+@keyframes mcat-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.08); } }
+@keyframes mcat-tail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes mcat-ear { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-9deg); } 94% { transform: rotate(3deg); } }
+@keyframes mcat-wave { from { transform: rotate(0); } to { transform: rotate(-48deg); } }
+@keyframes mcat-write { from { transform: rotate(-28deg); } to { transform: rotate(-18deg) translateY(2px); } }
+@keyframes mcat-jump { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.06, .92); } 45% { transform: translateY(-26px) scale(.96, 1.05); } 75% { transform: translateY(0) scale(1.04, .96); } }
+@keyframes mcat-shadowjump { 0%, 100% { transform: scaleX(1); opacity: .12; } 45% { transform: scaleX(.7); opacity: .06; } }
+@keyframes mcat-twinkle { from { transform: scale(.85) rotate(-6deg); } to { transform: scale(1.1) rotate(6deg); } }
+@keyframes mcat-float { from { transform: translateY(8px) scale(.8); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-18px) scale(1.05); opacity: 0; } }
+@keyframes mcat-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes mcat-say { from { transform: translate(-50%, 8px) scale(.85); opacity: 0; } }
+@media (prefers-reduced-motion: reduce){.mcat--love .mcat__fx--heart{ opacity: 1; }.mcat--sleep .mcat__fx--z{ opacity: 1; }.mcat--jump .mcat__fx--stars{ opacity: 1; }}
+/* на головній живий котик праворуч замість наліпки */.kit-home.mcat{ position: absolute; right: 0; bottom: -10px; transform: none; pointer-events: auto; animation: none; }
+@media (max-width: 1180px){.kit-home.mcat{ width: 150px; }}
+/* два котики в героях: не заходять на заголовок */.kit-home.mcat{ right: -70px; bottom: -34px; width: clamp(140px, 14vw, 200px); }.kit-home.mcat.mcat--left{ left: -70px; right: auto; }.kit-home.mcat--left{ left: -70px; right: auto; }.mcat--left .mcat__all{ animation-delay: -1.3s; }.mcat--left .mcat__body{ animation-delay: -1.8s; }.mcat--left .mcat__shadow{ animation-delay: -1.8s; }
+@media (max-width: 1360px){.kit-home.mcat--left{ left: -20px; }}
+@media (max-width: 1180px){.kit-home.mcat--left{ left: 0; }}
+@media (max-width: 900px){.kit-home.mcat--left{ display: none; }}
+/* наліпка в шапках сторінок: правіше, щоб не заходила на заголовок */
+/* телефон: нічого не вилазить за край */
+@media (max-width: 480px){.mu-btn--lg{ padding: 13px 20px; font-size: 15px; max-width: 100%; }.pr-switches > *{ max-width: 100%; }.pr-switches button{ font-size: 13px; padding-left: 10px; padding-right: 10px; }.pr-switches a{ font-size: 13px; padding-left: 10px; padding-right: 10px; }.g-chip{ font-size: 13px; }main img{ max-width: 100%; }main svg{ max-width: 100%; }}
+/* кабінет на телефоні */
+@media (max-width: 480px){.t-top__user .mu-lang{ transform: scale(.85); transform-origin: right center; }.t-head__actions .mu-btn{ font-size: 12px; padding: 10px 14px; white-space: normal; max-width: 100%; }.t-page .t-head .mu-btn{ font-size: 12px; padding: 10px 14px; white-space: normal; max-width: 100%; }}
+
+/* ===== Більше повітря (листопад 2026) ===== */
+/* перший екран головної на всю висоту, бігучий рядок унизу екрана */.mu-hero--home{ min-height: calc(100svh - 148px); display: flex; flex-direction: column; padding: 40px 0 0; }.mu-hero--home .mu-hero__inner{ flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 40px; }.mu-hero--home .kit-home.mcat{ bottom: 0; }
+/* мітки над розділами прибрали: заголовок говорить сам за себе */
+/* розділи й картки дихають */.mu-roles{ gap: 32px; }.mu-join-wrap{ margin-top: 56px; }
+@media (max-width: 760px){.mu-roles{ gap: 20px; }.mu-hero--home{ min-height: calc(100svh - 52px); }}.s-pass{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--mu-sky); }.s-pass .mu-textlink{ padding: 2px 0; font-size: 14px; }
+
+/* ===== Тест на рівень ===== */.lt-opt:hover{background:var(--mu-paper)}.lt-opt.is-ok{background:var(--mu-ok)}.lt-pic.is-ok{background:var(--mu-ok)}.lt-opt.is-bad{background:#FADBD4;border-color:var(--mu-bad)}.lt-pic.is-bad{background:#FADBD4;border-color:var(--mu-bad)}
+
+/* ===== Гра з наліпками «Make a room» ===== */.sr-chip:hover{background:var(--mu-paper)}
+
+/* ===== Пісні ===== */.sr-chip.is-ok{background:var(--mu-ok)}.sr-chip.is-bad{background:#FADBD4;border-color:var(--mu-bad)}.sr-chip:disabled{cursor:default}.sg-gap__in.is-ok{border-color:#3d9a4f;background:var(--mu-ok)}.sg-gap__in.is-bad{border-color:var(--mu-bad);background:#FADBD4}.sg-add:hover{background:var(--mu-paper)}.sg-add.is-ok{background:var(--mu-ok);border-color:transparent;cursor:default}.mu-cta-box .mcat.mu-cta-cat{position:relative;inset:auto;display:block;width:120px;height:auto;margin:0 auto 8px;transform:none}
+
+/* ===== Магазин і документи для друку ===== */a.pr-mini__card{color:inherit;text-decoration:none}.pv-lang a.on{background:#d9f36b}
+@media print{
+  @page{size:A4;margin:14mm}body *{visibility:hidden}}
+/* Веселіший вигляд друкованих чек-листів (стиль Krackerz: товсті обводки, тіні-плашки, лайм) */
+
+/* SEO: рядок «безкоштовно» і крос-сел на безкоштовних сторінках, блоки сторінки продукту, «Що таке Murly» на головній */.mu-seonote__free .mu-ic{width:16px;height:16px}.mu-what .mu-card{padding:20px}.mu-what .mu-card__title{margin-bottom:6px}.mu-what .mu-card__more{display:inline-block;margin-top:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Калькулятор НМТ і плакат дієслів ===== */.nc-table tr.is-on td{background:var(--mu-paper);font-weight:700}
+/* Заголовки сторінок: на десктопі в один рядок і для укр/рус (довші слова) */
+
+/* Сезонна прикраса: сніг, листя, сердечка (components/SeasonalDecor.tsx) */.mu-decor{ position: fixed; inset: 0; z-index: 45; pointer-events: none; }.mu-decor-btn{ position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 46; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--mu-ink); background: rgba(255,255,255,.9); color: var(--mu-ink); cursor: pointer; box-shadow: 0 3px 12px rgba(27,33,64,.12); transition: transform .15s; }.mu-decor-btn:hover{ transform: translateY(-2px); }.mu-decor-btn:focus-visible{ outline: 3px solid var(--mu-blue); outline-offset: 2px; }body:has(.qw-fab) .mu-decor-btn{ bottom: 84px; }
+@media (max-width: 900px){body:has(.t-side) .mu-decor-btn{ bottom: 84px; }}
+@media print{.mu-decor{ display: none; }.mu-decor-btn{ display: none; }}
+/* Котик-підбадьорювач */.mu-buddy{ position: fixed; right: 62px; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 47; display: flex; align-items: flex-end; gap: 6px; cursor: pointer; transform: translateY(130%); transition: transform .5s cubic-bezier(.3,1.4,.5,1); pointer-events: none; }.mu-buddy.is-on{ transform: translateY(0); pointer-events: auto; }.mu-buddy img{ width: 96px; height: 96px; -o-object-fit: contain; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(27,33,64,.18)); }.mu-buddy__say{ max-width: 230px; margin-bottom: 58px; padding: 10px 14px; background: #fff; color: var(--mu-ink); border: 1.5px solid var(--mu-ink); border-radius: 18px 18px 4px 18px; font-size: 15px; font-weight: 600; line-height: 1.35; box-shadow: 0 6px 20px rgba(27,33,64,.12); }body:has(.qw-fab) .mu-buddy{ bottom: 74px; }
+@media (max-width: 900px){body:has(.t-side) .mu-buddy{ bottom: 74px; }.mu-buddy img{ width: 76px; height: 76px; }.mu-buddy__say{ max-width: 190px; font-size: 14px; margin-bottom: 44px; }}
+@media (prefers-reduced-motion: reduce){.mu-buddy{ transition: none; }}
+@media print{.mu-buddy{ display: none; }}
+
+/* Розклад: пастельні теми, примітка, тривалість, копія */.wg--pink{ --wg-bg: #FFF8FA; --wg-head: #FBE6EE; --wg-line: #F5DCE6; --wg-today: #FDEEF3; --wg-pill: #F4C0D1; }.wg--blue{ --wg-bg: #F7FBFF; --wg-head: #E2EEFB; --wg-line: #D9E7F6; --wg-today: #EAF3FD; --wg-pill: #AFCDF0; }.wg--green{ --wg-bg: #FAFDF6; --wg-head: #E8F5DA; --wg-line: #DDEDCB; --wg-today: #F0F8E6; --wg-pill: #C6E6A4; }.wg--yellow{ --wg-bg: #FFFDF4; --wg-head: #FBF3D2; --wg-line: #F2E8C2; --wg-today: #FDF7DF; --wg-pill: #F6E08F; }.wg--peach{ --wg-bg: #FFFAF6; --wg-head: #FCE8DA; --wg-line: #F4DDCD; --wg-today: #FDF0E6; --wg-pill: #F8C7A6; }.wg--mint{ --wg-bg: #F6FDFA; --wg-head: #DDF4EB; --wg-line: #CDEBDF; --wg-today: #E9F8F2; --wg-pill: #A9E4C8; }.wg-swatch.is-on{ box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--mu-ink); }
+/* Плашка «Murly безкоштовний для нових користувачів» над футером */.mu-freenote{ display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 28px 0 22px; padding: 16px 20px; background: #fff; border: 1.5px solid var(--mu-ink); border-radius: 20px; box-shadow: 0 6px 22px rgba(27,33,64,.07); }.mu-freenote p{ flex: 1 1 320px; margin: 0; font-size: 16px; line-height: 1.45; }.mu-freenote__ic{ width: 26px; height: 26px; flex: none; color: var(--mu-ink); }
+/* Палітра кольорів учня */.t-dot--blush{ --c: #FBDDE6; }.t-student--blush{ --c: #FBDDE6; }.t-dot--rose{ --c: #F6C3D5; }.t-student--rose{ --c: #F6C3D5; }.t-dot--pink{ --c: #F2A9C2; }.t-student--pink{ --c: #F2A9C2; }.t-dot--mauve{ --c: #E7C9E8; }.t-student--mauve{ --c: #E7C9E8; }.t-dot--peach{ --c: #FDD5B8; }.t-student--peach{ --c: #FDD5B8; }.t-dot--sand{ --c: #EEDFC9; }.t-student--sand{ --c: #EEDFC9; }.t-dot--butter{ --c: #FBEBB2; }.t-student--butter{ --c: #FBEBB2; }.t-dot--lemon{ --c: #F5F0A8; }.t-student--lemon{ --c: #F5F0A8; }.t-dot--pistachio{ --c: #D7EDB4; }.t-student--pistachio{ --c: #D7EDB4; }.t-dot--sage{ --c: #C9DEC6; }.t-student--sage{ --c: #C9DEC6; }.t-dot--aqua{ --c: #BCE7EA; }.t-student--aqua{ --c: #BCE7EA; }.t-dot--baby{ --c: #C6DDF8; }.t-student--baby{ --c: #C6DDF8; }.t-dot--lavender{ --c: #DED2F8; }.t-student--lavender{ --c: #DED2F8; }.t-dot--grey{ --c: #DFE1EA; }.t-student--grey{ --c: #DFE1EA; }.sc-color.is-on{ box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--mu-ink); }
+/* Сторінка «Про Murly» */
+/* Сезонний одяг котиків на головній */
+@keyframes mcat-steam { 0%, 100% { opacity: .2; transform: translateY(2px); } 50% { opacity: .9; transform: translateY(-3px); } }
+@keyframes mcat-leaf { 0%, 100% { rotate: -6deg; } 50% { rotate: 8deg; } }
+/* Таблиця неправильних дієслів для друку */
+@media print{
+  @page { size: A4; margin: 12mm; }body *{ visibility: hidden; }.mu-decor{ display: none !important; }.mu-decor-btn{ display: none !important; }.mu-buddy{ display: none !important; }.mu-cookie{ display: none !important; }}
+
+/* Плакат: три колонки не вилазять за аркуш */
+/* Плакат: перемикачі формату й мови, режим «3 сторінки» */
+/* Таблиця дієслів: панель зліва, масштаб */
+@media (min-width: 1000px){.va{ display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start; }}
+/* компактний */.va--z1 .va-row{ padding: 4px 16px; gap: 8px; }.va--z1 .va-word{ font-size: 14px; padding: 2px 6px; margin: -2px -6px; }.va--z1 .v-uk{ font-size: 13.5px; }.va--z1 .va-letter{ font-size: 20px; padding: 8px 16px 2px; }.va--z1 .va-all{ width: 28px; height: 28px; }.va--z1 .va-all .mu-ic{ width: 15px; height: 15px; }
+/* щільний: дві колонки */.va--z2 .va-row{ padding: 2px 10px; gap: 6px; grid-template-columns: 1fr 1.15fr 1.15fr 1.5fr 26px; }.va--z2 .va-word{ font-size: 12.5px; padding: 1px 4px; margin: -1px -4px; }.va--z2 .va-word__ic{ display: none; }.va--z2 .v-uk{ font-size: 12px; }.va--z2 .va-letter{ font-size: 16px; padding: 6px 10px 2px; }.va--z2 .va-all{ width: 22px; height: 22px; box-shadow: none; }.va--z2 .va-all .mu-ic{ width: 12px; height: 12px; }.va--z2 .va-row--head{ display: none; }
+
+/* Таблиця дієслів: одна колонка, не розтягнута на весь екран */.va--z2 .va-row{ grid-template-columns: 1fr 1.2fr 1.2fr 1.8fr 26px; }
+/* Картки: довгі слова в заголовках не вилазять за рамку, більше повітря */.ab-card .mu-card__title{ font-size: clamp(18px, 1.5vw, 22px); line-height: 1.2; }
+/* Казки: список і читалка */.bk-dot.is-done{ background: var(--mu-blue-soft, #E2E8FA); }.bk-dot.is-on{ background: var(--mu-ink); }.g-chip.is-ok{ background: #BFE5CB; }.g-chip.is-bad{ background: #F6C3D5; }
+/* Звіт для батьків */.pr-big{ font-size: 20px; font-weight: 800; margin: 4px 0 6px; }.pr-pay.is-debt{ border-color: #E07A86; }.pr-more{ margin-top: 8px; }.pr-more summary{ cursor: pointer; font-weight: 700; margin-bottom: 6px; }.t-parent__note{ display: block; max-width: 320px; line-height: 1.4; }textarea.t-parent__url{ width: 300px; font: inherit; font-size: 13px; }
+@keyframes srPop{0%{transform:scale(.3) translateY(10px);opacity:0}60%{opacity:1}100%{transform:none}}
+/* Нижнє меню кабінету: підписи не налазять одне на одне (довгі назви в два рядки) */
+
+/* ===== Граматична книга Murly ===== */.gb-cover--blue{ background: #DCEBF8; }.gb-unit.is-soon{ opacity: .55; box-shadow: none; border-style: dashed; }.gb-unit.is-soon em{ background: #EEF0FA; }
+@media print{body:has(.gb-spread) .mu-nav{ display: none !important; }body:has(.gb-spread) .mu-footer{ display: none !important; }}
+
+/* Вгадай слово (кульки замість шибениці) */
+@keyframes g-pop { from { transform: scale(1.3); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Напиши слово, Слово на слух, Пари на час */.g-listen .mu-ic{ width: 22px; height: 22px; }.g-spell__in.is-right{ background: #CDEFD8; }.g-spell__in.is-wrong{ background: #F3D4DA; }.g-listen-big .mu-ic{ width: 46px; height: 46px; }.g-memo__card.is-up{ background: #fff; transform: rotateY(0); }.g-memo__card.is-done{ background: #CDEFD8; box-shadow: none; transform: translateY(3px); opacity: .75; }
+
+/* пробний урок */
+
+/* розклад: панель заняття зручна на телефоні й планшеті */
+@media (max-width: 1024px){.wg-pop .mu-btn{ min-height: 40px; }.wg-pop .g-chip{ min-height: 40px; }}
+/* Дошка: своя панель інструментів (як у Miro) */.bd-tb:hover{ background: var(--mu-paper-dark); }.bd-tb.on{ background: var(--mu-lime); font-weight: 700; }.bd-sw.on{ box-shadow: 0 0 0 2.5px var(--mu-ink); }.bd-w.on{ border-color: var(--mu-ink); }
+/* коли малюємо, бокова панель стилю Excalidraw не заважає */.bd.no-props .excalidraw .App-menu__left{ display: none !important; }
+/* Дошка на планшеті: жести не прокручують сторінку, кнопки під палець */
+/* ---------- Murly Island ---------- */.il-canvas{ position: absolute; inset: 0; }.il-canvas canvas{ display: block; width: 100%; height: 100%; }.il-load{ position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #1A1A1A; }.il-hud{ position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; z-index: 5; }.il-hud--r{ left: auto; right: 12px; }.il-chip{ font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border: 2.5px solid #1A1A1A; border-radius: 99px; background: #fff; color: #1A1A1A; cursor: pointer; box-shadow: 0 3px 0 #1A1A1A; text-decoration: none; }.il-chip:active{ transform: translateY(2px); box-shadow: 0 1px 0 #1A1A1A; }.il-chip--y{ background: #FFE08A; }.il-coins{ display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 800; padding: 6px 16px; border: 2.5px solid #1A1A1A; border-radius: 99px; background: #FFE08A; box-shadow: 0 3px 0 #1A1A1A; }.il-coin{ display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFF3B0, #FFC53D 55%, #D99A00); border: 2px solid #8A5A00; vertical-align: -3px; }.il-task{ position: absolute; top: 64px; left: 50%; transform: translateX(-50%); max-width: min(640px, 92vw); background: #fff; border: 2.5px solid #1A1A1A; border-radius: 16px; padding: 10px 14px; font-size: 15px; box-shadow: 0 4px 0 #1A1A1A; z-index: 4; }.il-mini{ font: inherit; font-size: 13px; font-weight: 700; margin-left: 6px; padding: 4px 10px; border: 2px solid #1A1A1A; border-radius: 99px; background: #DCE9B5; cursor: pointer; }.il-act{ position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%); font: inherit; font-size: 17px; font-weight: 800; padding: 12px 22px; border: 3px solid #1A1A1A; border-radius: 99px; background: #FFC53D; box-shadow: 0 4px 0 #1A1A1A; cursor: pointer; z-index: 4; animation: il-bob 1.2s ease-in-out infinite; }.il-act kbd{ font: inherit; font-size: 12px; margin-left: 6px; padding: 1px 7px; border: 2px solid #1A1A1A; border-radius: 6px; background: #fff; }
+@keyframes il-bob { 50% { transform: translate(-50%, -4px); } }.il-toast{ position: absolute; top: 120px; left: 50%; transform: translateX(-50%); padding: 10px 18px; font-weight: 800; font-size: 16px; border: 2.5px solid #1A1A1A; border-radius: 99px; background: #BDE5C4; z-index: 6; box-shadow: 0 3px 0 #1A1A1A; max-width: 90vw; text-align: center; }.il-toast.is-bad{ background: #F7B7AE; }.il-joy{ position: absolute; left: 24px; bottom: 24px; width: 130px; height: 130px; border-radius: 50%; background: rgba(255,255,255,.35); border: 3px solid rgba(26,26,26,.5); display: none; place-items: center; z-index: 4; touch-action: none; }.il-joy span{ width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 3px solid #1A1A1A; pointer-events: none; }.il-btns{ position: absolute; right: 24px; bottom: 30px; display: none; flex-direction: column; gap: 12px; z-index: 4; }.il-btns button{ font: inherit; font-weight: 800; font-size: 16px; width: 88px; height: 88px; border-radius: 50%; border: 3px solid #1A1A1A; background: #fff; box-shadow: 0 4px 0 #1A1A1A; touch-action: none; }.il-btns button.is-y{ background: #FFC53D; }
+@media (pointer: coarse){.il-joy{ display: grid; }.il-btns{ display: flex; }.il-act{ bottom: 170px; }.il-act kbd{ display: none; }}.il-modal{ position: absolute; inset: 0; background: rgba(26,26,26,.35); display: grid; place-items: center; z-index: 10; padding: 16px; }.il-card{ position: relative; width: min(680px, 100%); max-height: 88vh; overflow-y: auto; background: #FFFDF6; border: 3px solid #1A1A1A; border-radius: 24px; padding: 22px 24px 24px; box-shadow: 0 6px 0 #1A1A1A; -webkit-user-select: text; -moz-user-select: text; user-select: text; }.il-card h2{ margin: 0 0 10px; font-size: 26px; }.il-x{ position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid #1A1A1A; background: #fff; font-size: 16px; cursor: pointer; }.il-list{ margin: 8px 0 14px; padding-left: 20px; line-height: 1.6; }.il-note{ color: #55606E; font-size: 14px; }.il-who{ margin: 4px 0 2px; font-weight: 700; color: #55606E; }.il-say{ font-size: 19px; font-weight: 700; background: #fff; border: 2px solid #1A1A1A; border-radius: 16px; padding: 12px 14px; margin: 0 0 10px; }.il-sub{ margin: 12px 0 6px; font-weight: 800; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; color: #55606E; }.il-grid{ display: flex; flex-wrap: wrap; gap: 8px; }.il-pick{ font: inherit; font-size: 15px; font-weight: 700; padding: 9px 14px; border: 2.5px solid #1A1A1A; border-radius: 14px; background: #fff; cursor: pointer; }.il-pick.on{ background: #BDE5C4; }.il-go{ display: block; margin-top: 16px; font: inherit; font-size: 18px; font-weight: 800; padding: 12px 26px; border: 3px solid #1A1A1A; border-radius: 99px; background: #FFC53D; box-shadow: 0 4px 0 #1A1A1A; cursor: pointer; }.il-go:disabled{ opacity: .5; }.il-fruit{ display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }.il-fruit div{ display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 2px solid #1A1A1A; border-radius: 14px; background: #fff; }.il-fruit span{ flex: 1; font-weight: 700; }.il-fruit button{ width: 34px; height: 34px; border-radius: 50%; border: 2px solid #1A1A1A; background: #DCE9B5; font-size: 18px; font-weight: 800; cursor: pointer; }.il-fruit b{ min-width: 18px; text-align: center; font-size: 18px; }.il-tabs{ display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }.il-tabs button{ font: inherit; font-weight: 800; padding: 8px 16px; border: 2.5px solid #1A1A1A; border-radius: 99px; background: #fff; cursor: pointer; }.il-tabs button.on{ background: #1A1A1A; color: #fff; }.il-shop{ display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 8px; }.il-item{ display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; border: 2.5px solid #1A1A1A; border-radius: 16px; background: #fff; text-align: center; }.il-item.on{ background: #E8F6D8; }.il-item i{ width: 46px; height: 46px; border-radius: 50%; border: 2px solid #1A1A1A; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #1A1A1A; }.il-item span{ font-weight: 700; font-size: 14px; }.il-item button{ font: inherit; font-size: 13px; font-weight: 800; padding: 6px 12px; border: 2px solid #1A1A1A; border-radius: 99px; background: #fff; cursor: pointer; }.il-item button.buy{ background: #FFE08A; }
+/* довга відповідь у пропуску (перевірка домашки): на всю ширину, повністю */.il-item i.il-coin{ width: 16px; height: 16px; border: 2px solid #8A5A00; border-radius: 50%; display: inline-block; vertical-align: -3px; }.il-coins i.il-coin{ width: 16px; height: 16px; border: 2px solid #8A5A00; border-radius: 50%; display: inline-block; vertical-align: -3px; }
+/* SEO-пояснення під уроком / розділом граматики */.il.is-touch .il-joy{ display: grid; }.il.is-touch .il-btns{ display: flex; }.il.is-touch .il-act{ bottom: 170px; }.il.is-touch .il-act kbd{ display: none; }.il-btns button.is-on{ background: #BDE5C4; }.il-btns{ max-height: calc(100vh - 140px); }.il-btns button{ width: 72px; height: 72px; font-size: 14px; }.il-stars{ display: inline-flex; align-items: center; gap: 6px; cursor: default; }.il-star{ display: inline-block; width: 16px; height: 16px; background: #FFC53D; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }.il-mini-map{ position: absolute; top: 64px; right: 12px; width: 150px; height: 150px; border-radius: 50%; border: 3px solid #1A1A1A; box-shadow: 0 3px 0 #1A1A1A; z-index: 4; cursor: pointer; background: #58B9E8; }.il-grid--col{ flex-direction: column; align-items: stretch; }.il-pick.bad{ background: #F7B7AE; }.il-jobs{ display: grid; gap: 8px; }.il-jobs div{ display: grid; grid-template-columns: 140px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border: 2px solid #1A1A1A; border-radius: 14px; background: #fff; }
+@media (max-width: 640px){.il-mini-map{ width: 96px; height: 96px; top: 60px; }.il-hud--r{ top: auto; bottom: auto; }.il-jobs div{ grid-template-columns: 1fr; }.il-hud{ gap: 5px; }.il-chip{ padding: 6px 10px; font-size: 12px; }.il-joy{ width: 120px; height: 120px; left: 16px; bottom: 16px; }.il-btns{ right: 14px; bottom: 16px; gap: 8px; }.il-btns button{ width: 62px; height: 62px; font-size: 12px; }}
+/* Вхід однією кнопкою на запам'ятованому пристрої */.remember-card__go{ font-size: 18px; padding: 12px 28px; }
+/* Домашка: картинки, файли, вибір слів */.hw-attach .t-muted{ font-size: 13px; }.hw-pick__head .t-muted{ font-size: 13px; margin-right: auto; }.hw-pick__list label.on{ border-color: var(--mu-ink); background: var(--mu-lime); }
+/* Murly Island: місії, дім, нові роботи */.il-today{ position: absolute; top: 64px; left: 12px; z-index: 4; display: grid; gap: 4px; padding: 8px 12px; background: rgba(255,253,246,.92); border: 2.5px solid #1A1A1A; border-radius: 14px; font-size: 13px; font-weight: 700; cursor: pointer; max-width: 260px; }.il-today div{ display: flex; justify-content: space-between; gap: 10px; }.il-today div.on{ color: #30A46C; text-decoration: line-through; }
+@media (max-width: 720px){.il-today{ display: none; }}.il-bar{ display: block; height: 10px; border: 2px solid #1A1A1A; border-radius: 99px; background: #fff; overflow: hidden; min-width: 80px; }.il-bar i{ display: block; height: 100%; background: #30A46C; }.il-badges{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }.il-badges div{ display: grid; gap: 4px; padding: 10px; border: 2px solid #1A1A1A; border-radius: 14px; background: #fff; font-size: 13px; opacity: .7; }.il-badges div.on{ opacity: 1; background: #FFF3C4; }.il-badges div > i{ width: 22px; height: 22px; }.il-badges span{ color: #55606E; }.il-cake{ display: flex; flex-direction: column-reverse; align-items: center; min-height: 96px; justify-content: flex-start; margin: 8px 0; position: relative; }.il-cake span{ height: 26px; border: 2.5px solid #1A1A1A; border-radius: 10px; margin-top: -2px; }.il-cake em{ font-style: normal; font-weight: 800; font-size: 13px; color: #E5484D; margin-bottom: 4px; }.il-dot{ display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #1A1A1A; margin-right: 6px; vertical-align: -2px; }.il-catch{ display: flex; align-items: center; gap: 12px; padding: 12px; margin-top: 10px; border: 2.5px solid #1A1A1A; border-radius: 16px; background: #E8F6FF; font-size: 18px; }.il-catch em{ font-style: normal; color: #E5484D; font-weight: 800; }.il-fish{ display: inline-block; width: 46px; height: 24px; border: 2.5px solid #1A1A1A; border-radius: 50% 40% 40% 50%; position: relative; flex: none; }.il-fish::after{ content: ''; position: absolute; right: -12px; top: 2px; border-left: 12px solid #1A1A1A; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }.il-album{ display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }.il-album div{ display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; border: 2px solid #1A1A1A; border-radius: 12px; background: #fff; font-size: 13px; font-weight: 700; }.il-thumb{ width: 64px; height: 64px; -o-object-fit: contain; object-fit: contain; }.il-tray{ position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 6; width: min(820px, 94vw); background: #FFFDF6; border: 3px solid #1A1A1A; border-radius: 20px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; box-shadow: 0 4px 0 #1A1A1A; }.il-tray-t{ font-size: 14px; font-weight: 700; color: #55606E; width: 100%; }.il-tray-row{ display: flex; gap: 8px; overflow-x: auto; width: 100%; padding-bottom: 4px; }.il-tray-it{ flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 92px; font: inherit; font-size: 12px; font-weight: 700; padding: 6px; border: 2px solid #1A1A1A; border-radius: 12px; background: #fff; cursor: pointer; }.il-tray-it img{ width: 56px; height: 56px; -o-object-fit: contain; object-fit: contain; }.il.is-touch .il-tray{ bottom: 170px; }.il-tasks{ position: absolute; top: 64px; left: 50%; transform: translateX(-50%); width: min(640px, 92vw); display: grid; gap: 6px; z-index: 5; }.il-tasks .il-task{ position: static; transform: none; max-width: none; }.il-ice{ display: flex; flex-direction: column; align-items: center; min-height: 110px; justify-content: flex-end; margin: 8px 0; }.il-ice span{ width: 46px; height: 40px; border-radius: 50%; border: 2.5px solid #1A1A1A; margin-bottom: -12px; position: relative; }.il-ice i.cone{ width: 0; height: 0; border-left: 26px solid transparent; border-right: 26px solid transparent; border-top: 56px solid #E8B46A; margin-top: 8px; }.il-ice i.cup{ width: 56px; height: 36px; background: #F76AA8; border: 2.5px solid #1A1A1A; border-radius: 0 0 14px 14px; margin-top: 8px; }.il-ice em{ font-style: normal; font-weight: 800; font-size: 13px; color: #E5484D; margin-top: 6px; }.il-note-paper{ background: #FFF8D6; border: 2px solid #1A1A1A; border-radius: 6px; padding: 14px 16px; font-size: 18px; font-weight: 700; transform: rotate(-1deg); box-shadow: 3px 3px 0 #1A1A1A; margin: 6px 0 12px; }.il-side{ position: absolute; top: 60px; right: 12px; bottom: 12px; width: min(440px, 94vw); overflow-y: auto; z-index: 10; background: #FFFDF6; border: 3px solid #1A1A1A; border-radius: 22px; padding: 18px 18px 20px; box-shadow: 0 5px 0 #1A1A1A; }.il-side h2{ margin: 0 0 6px; font-size: 24px; }.il-shop--side{ grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }.il-swatches{ display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }.il-swatches button{ width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid #1A1A1A; cursor: pointer; }.il-swatches button.on{ outline: 3px solid #FFC53D; outline-offset: 2px; }.il-item img.il-thumb{ width: 84px; height: 84px; -o-object-fit: contain; object-fit: contain; }.il-thumb-wait{ width: 84px !important; height: 84px !important; border-radius: 16px !important; border: 2px dashed #C9C2B2 !important; background: #F6F1E6; }.il-me{ margin: 4px 0 8px auto; max-width: 85%; text-align: right; background: #DCE9B5; border: 2px solid #1A1A1A; border-radius: 16px 16px 4px 16px; padding: 8px 12px; font-weight: 700; }.il-profs{ display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }.il-profs div{ display: grid; gap: 4px; padding: 10px 12px; border: 2px solid #1A1A1A; border-radius: 14px; background: #fff; font-size: 13px; }.il-profs div.on{ background: #FFF3C4; }.il-profs b{ font-size: 16px; }.il-profs button{ font: inherit; font-weight: 800; padding: 6px 12px; border: 2px solid #1A1A1A; border-radius: 99px; background: #FFC53D; cursor: pointer; justify-self: start; }.il-profs button:disabled{ background: #BDE5C4; }.il-lv{ font-weight: 800; color: #7C66DC; }
+@media (max-width: 640px){.il-side{ top: auto; height: 58vh; left: 6px; right: 6px; width: auto; }}.s-island{ display: grid; gap: 8px; }.s-island__head{ display: grid; }.s-island__head b{ font-size: 20px; }.s-island p{ margin: 0; }.s-island__stats{ display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }.s-island__stats li{ padding: 6px 10px; border: 1.5px solid var(--mu-ink); border-radius: 12px; background: #fff; font-size: 14px; }.s-island .mu-btn{ justify-self: start; }.il-needs{ position: absolute; left: 12px; bottom: 16px; z-index: 4; background: rgba(255,253,246,.94); border: 2.5px solid #1A1A1A; border-radius: 14px; padding: 8px 10px; display: grid; gap: 4px; width: 170px; font-size: 12px; font-weight: 800; }.il-needs > b{ font-size: 14px; }.il-needs div{ display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 6px; }.il-needs i{ display: block; height: 9px; border: 2px solid #1A1A1A; border-radius: 99px; background: #fff; overflow: hidden; }.il-needs em{ display: block; height: 100%; transition: width .6s; }.il.is-touch .il-needs{ bottom: auto; top: 112px; left: 12px; width: 140px; }.il-caption{ position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 5; max-width: min(620px, 70vw); background: #fff; border: 2.5px solid #1A1A1A; border-radius: 16px; padding: 8px 12px; font-weight: 700; font-size: 15px; box-shadow: 0 3px 0 #1A1A1A; }.il.is-touch .il-caption{ bottom: 180px; }.il-acting{ display: inline-block; width: 14px; height: 14px; margin-left: 8px; border: 3px solid #FFC53D; border-top-color: transparent; border-radius: 50%; animation: ilspin 0.8s linear infinite; vertical-align: -2px; }
+@keyframes ilspin { to { transform: rotate(360deg); } }.il-food{ width: 46px; height: 46px; border-radius: 50% !important; }.il-dish{ display: inline-block; width: 54px; height: 32px; border-radius: 50% / 40% !important; border: 2.5px solid #1A1A1A; box-shadow: inset 0 -8px 0 rgba(255,255,255,.6); }.il-snacks{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 2px dashed #C9C2B2; font-size: 13px; font-weight: 700; }.il-snacks button{ font: inherit; padding: 5px 10px; border: 2px solid #1A1A1A; border-radius: 99px; background: #FFF3C4; cursor: pointer; }.il-snacks .il-coin{ width: 14px; height: 14px; vertical-align: -2px; }.il-hearts{ display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }.il-hearts i{ width: 22px; height: 20px; background: #D5D9DE; clip-path: path('M11 19 C-6 8 3 -3 11 4 C19 -3 28 8 11 19Z'); }.il-hearts i.on{ background: #E5484D; }.il-name{ display: grid; gap: 4px; font-weight: 800; font-size: 13px; margin-bottom: 8px; }.il-name input{ font: inherit; font-size: 16px; padding: 8px 12px; border: 2.5px solid #1A1A1A; border-radius: 12px; }
+@media (max-width: 720px){.il-hud--r .il-chip{ padding: 6px 10px; font-size: 12px; }}.il-tabs--sm button{ padding: 5px 11px; font-size: 13px; }.il-plots{ display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }.il-plots > div{ display: grid; gap: 6px; align-content: start; padding: 10px; border: 2px solid #1A1A1A; border-radius: 14px; background: #F4EBDD; }.il-plots .il-pick{ padding: 5px 9px; font-size: 13px; }.il-book{ font-size: 17px; line-height: 1.55; font-weight: 600; transform: none; }.il-tasks--low{ top: auto; bottom: 90px; }.il.is-touch .il-tasks--low{ bottom: 240px; }.il-chatlog{ position: absolute; right: 12px; bottom: 16px; z-index: 4; width: min(300px, 60vw); display: grid; gap: 3px; padding: 8px 10px; background: rgba(255,253,246,.92); border: 2.5px solid #1A1A1A; border-radius: 14px; font-size: 13px; }.il-chatlog .me{ color: #7C66DC; }.il-chatlog--in{ position: static; width: auto; }.il.is-touch .il-chatlog{ bottom: auto; top: 230px; }.il-player{ display: grid; gap: 6px; padding: 10px 12px; border: 2px solid #1A1A1A; border-radius: 14px; background: #fff; margin-bottom: 8px; }.il-dot-on{ display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #C9C2B2; margin-right: 6px; border: 1.5px solid #1A1A1A; vertical-align: 0; }.il-dot-on.on{ background: #30A46C; }.il-badge-f{ margin-left: 6px; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: #FFE0EA; border: 1.5px solid #1A1A1A; }.il-chatbox{ display: grid; gap: 4px; max-height: 240px; overflow-y: auto; padding: 10px; border: 2px solid #1A1A1A; border-radius: 14px; background: #fff; font-size: 14px; margin-bottom: 8px; }.il-chatbox .me{ color: #7C66DC; }.il-report{ font: inherit; font-size: 11px; margin-left: 6px; padding: 1px 6px; border: 1px solid #C9C2B2; border-radius: 99px; background: #fff; color: #55606E; cursor: pointer; }.il-chatform{ display: flex; gap: 8px; align-items: center; }.il-chatform input{ flex: 1; font: inherit; font-size: 16px; padding: 10px 12px; border: 2.5px solid #1A1A1A; border-radius: 14px; }.il-chatform .il-go{ margin-top: 0; }.il-chaterr{ color: #E5484D; font-weight: 700; font-size: 14px; }.il-pan{ display: grid; place-items: center; min-height: 90px; margin: 6px 0 10px; border-radius: 50%; background: radial-gradient(circle, #55606E 0 55%, #2B2B2B 56% 62%, transparent 63%); }.il-pan-in{ display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: 70%; color: #fff; font-weight: 700; font-size: 13px; text-align: center; }.il-pan-in em{ font-style: normal; background: #FFC53D; color: #1A1A1A; border-radius: 99px; padding: 2px 8px; }.il-shop--sm{ grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }.il-item--btn{ cursor: pointer; font: inherit; }.il-item--btn .il-thumb{ width: 56px !important; height: 56px !important; }.il-recipes{ display: grid; gap: 3px; font-size: 13px; color: #55606E; }.il-qty{ display: flex; align-items: center; gap: 8px; }.il-qty button{ width: 30px; height: 30px; border-radius: 50%; border: 2px solid #1A1A1A; background: #DCE9B5; font-size: 18px; font-weight: 800; cursor: pointer; padding: 0; }.il-receipt{ display: grid; gap: 4px; padding: 12px 14px; background: #fff; border: 2px dashed #1A1A1A; border-radius: 10px; font-family: ui-monospace, monospace; font-size: 14px; }.il-receipt div{ display: flex; justify-content: space-between; }.il-receipt .tot{ border-top: 2px solid #1A1A1A; padding-top: 4px; font-weight: 800; }.il-held{ position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; background: #FFF3C4; border: 2.5px solid #1A1A1A; border-radius: 14px; font-size: 14px; box-shadow: 0 3px 0 #1A1A1A; }.il-basket{ font-weight: 800; margin-left: 6px; }.il.is-touch .il-held{ bottom: 230px; }.il-save{ font: inherit; font-size: 11px !important; padding: 3px 8px !important; border: 1.5px dashed #1A1A1A !important; border-radius: 99px; background: #fff !important; cursor: pointer; }.il-goal{ display: inline-flex; align-items: center; gap: 6px; }.il-goalbar{ display: inline-block; width: 60px; height: 8px; border: 1.5px solid #1A1A1A; border-radius: 99px; overflow: hidden; background: #fff; }.il-goalbar em{ display: block; height: 100%; background: #30A46C; }
+/* Murly Island: кімнати в домі */.il-layouts{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 6px 0 14px; }.il-layout{ display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border: 2px solid #1A1A1A; border-radius: 16px; background: #FFFDF6; font: 600 14px/1.25 inherit; cursor: pointer; text-align: center; }.il-layout.on{ background: #E6F6DF; box-shadow: 0 3px 0 #1A1A1A; }.il-layout:disabled{ opacity: .5; cursor: not-allowed; }.il-layout small{ font-weight: 500; font-size: 12px; color: #6B6B6B; }.il-plan{ display: grid; width: 74px; height: 56px; border: 3px solid #8B5E34; border-radius: 6px; background: #8B5E34; gap: 3px; }.il-plan i{ background: #F3E7D3; border-radius: 2px; }.il-plan--0{ grid-template: 1fr / 1fr; }.il-plan--1{ grid-template: 1fr / 1fr 1fr; }.il-plan--2{ grid-template: 1fr 1fr / 1fr; }.il-plan--3{ grid-template: 1fr 1fr / 1fr 1fr; }.il-plan--3 i:nth-child(3){ grid-column: 1 / 3; }.il-plan--4{ grid-template: 1fr 1fr / 1fr 1fr; }.il-roomrow{ display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px dashed #D9CFBF; }.il-roomrow .il-chips{ display: flex; flex-wrap: wrap; gap: 6px; }
+/* Murly Island: меню як у Sims */.il-dock{ position: absolute; right: 12px; bottom: 14px; z-index: 7; display: flex; align-items: flex-end; gap: 6px; padding: 8px; background: rgba(255,253,246,.96); border: 2.5px solid #1A1A1A; border-radius: 22px; box-shadow: 0 4px 0 #1A1A1A; }.il-dk{ position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 62px; padding: 6px 2px 5px; border: 0; border-radius: 14px; background: transparent; color: #1A1A1A; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }.il-dk:hover{ background: #F3EAD6; }.il-dk.on{ background: #FFE08A; }.il-dk--go{ background: #FFE08A; border: 2px solid #1A1A1A; }.il-dk--go:hover{ background: #FFD45C; }.il-ico{ width: 26px; height: 26px; flex: none; }.il-dk-sep{ align-self: stretch; width: 2px; margin: 4px 2px; background: #E3D7BF; border-radius: 2px; }.il-dk .il-dot-on{ position: absolute; top: 5px; left: 12px; margin: 0; }.il-badge{ position: absolute; top: 2px; right: 8px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 99px; background: #E5484D; color: #fff; font-size: 11px; font-style: normal; font-weight: 800; line-height: 18px; text-align: center; }.il-pop .il-badge{ position: static; margin-left: auto; }.il-pop{ position: absolute; right: 0; bottom: calc(100% + 10px); display: grid; gap: 2px; min-width: 230px; padding: 8px; background: #FFFDF6; border: 2.5px solid #1A1A1A; border-radius: 18px; box-shadow: 0 4px 0 #1A1A1A; }.il-pop button{ display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 12px; background: transparent; font: inherit; font-size: 15px; font-weight: 700; color: #1A1A1A; text-align: left; cursor: pointer; }.il-pop button:hover{ background: #F3EAD6; }.il-pop .il-ico{ width: 22px; height: 22px; }.il-menu-veil{ position: absolute; inset: 0; z-index: 6; }.il-mini-map{ top: 12px; }.il-tray{ right: auto; }
+@media (max-width: 1200px){.il-tray{ left: 12px; transform: none; width: min(640px, calc(100vw - 480px)); bottom: 120px; }}.il.is-touch .il-dock{ top: 10px; bottom: auto; right: 10px; padding: 5px; gap: 2px; border-radius: 18px; }.il.is-touch .il-dk{ width: 48px; font-size: 10px; padding: 4px 1px; }.il.is-touch .il-ico{ width: 22px; height: 22px; }.il.is-touch .il-pop{ bottom: auto; top: calc(100% + 8px); }.il.is-touch .il-mini-map{ top: 84px; }
+@media (pointer: coarse){.il-dock{ top: 10px; bottom: auto; right: 10px; }.il-pop{ bottom: auto; top: calc(100% + 8px); }.il-mini-map{ top: 84px; }}
+@media (max-width: 640px){.il-dk span{ display: none; }.il-dk{ width: 40px; }.il-mini-map{ top: 70px; }}.il-item button.il-place{ background: #FFE08A; border-color: #1A1A1A; animation: il-pulse 1.2s ease-in-out infinite; }
+@keyframes il-pulse { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce){.il-item button.il-place{ animation: none; }}
+/* Murly Island: перші кроки */.il-guide{ position: absolute; top: 64px; left: 12px; z-index: 5; width: 270px; display: grid; gap: 4px; padding: 10px 12px; background: #FFF6D0; border: 2.5px solid #1A1A1A; border-radius: 16px; box-shadow: 0 3px 0 #1A1A1A; font-size: 13px; }.il-guide b{ font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #8A6A10; }.il-guide span{ font-size: 15px; font-weight: 800; line-height: 1.25; }.il-guide small{ font-size: 12.5px; color: #4A4A4A; line-height: 1.35; }.il-guide div{ display: flex; gap: 6px; margin-top: 4px; }.il-mini--ghost{ background: transparent; }.il-today--low{ top: 218px; }
+@media (max-width: 720px){.il-guide{ width: 220px; top: 58px; }}.il.is-touch .il-guide{ top: 64px; }.il:has(.il-guide).is-touch .il-needs{ top: 232px; }.il-howto{ display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 10px 0 14px; }.il-howto div{ display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto auto; -moz-column-gap: 10px; column-gap: 10px; align-items: center; padding: 12px; background: #FFFDF6; border: 2px solid #1A1A1A; border-radius: 16px; }.il-howto .il-ico{ grid-row: span 2; width: 30px; height: 30px; }.il-howto b{ font-size: 15px; }.il-howto span{ font-size: 13.5px; line-height: 1.35; color: #3A3A3A; }.il-more{ margin: 4px 0 12px; }.il-more summary{ cursor: pointer; font-weight: 800; padding: 6px 0; }.il-body{ display: grid; gap: 6px; margin: 6px 0 10px; }.il-body .il-chips{ display: flex; flex-wrap: wrap; gap: 6px; }.il-body .il-chip{ font-size: 13px; padding: 6px 11px; }.il-menu{ margin: 4px 0 6px; }.il-sub--job{ margin-top: 16px; padding-top: 12px; border-top: 2px dashed #E3D7BF; }.il-shopbtns{ display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }.il-shopbtns .il-go{ flex: 1 1 160px; margin: 0; }.il-go--pink{ background: #FFB3D1; }.il-go--mint{ background: #A8EBCB; }.il-order{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:60;width:min(520px,92vw);background:#fffdf6;border:2px solid var(--mu-ink);border-radius:18px;box-shadow:5px 5px 0 var(--mu-ink);padding:16px 18px}.il-order__q{margin:0 0 6px;font-size:17px}.il-order__h{margin:0 0 10px;font-size:14px;color:var(--mu-ink-muted)}.il-order__opts{display:grid;gap:8px}.il-order__opts button{font:inherit;font-size:16px;text-align:left;padding:10px 14px;border:2px solid var(--mu-ink);border-radius:12px;background:#fff;cursor:pointer}.il-order__opts button:hover{background:#f3eefc}.il-order__opts button.is-bad{background:#ffe3e3;border-color:#c2183f;text-decoration:line-through}.il-order__tip{margin:10px 0 0;font-weight:700;color:#b54708}.il-order__x{margin-top:10px;font:inherit;font-size:14px;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--mu-ink-muted)}
+@media (max-width: 1080px){.mu-nav__login{ display: inline-flex; align-items: center; padding: 8px 12px; border: 2px solid var(--mu-ink); border-radius: 12px; font-size: 14px; white-space: nowrap; }}
+@media (max-width: 1240px) and (min-width: 1081px){.mu-nav__login{ display: none; }}
+@media (max-width: 380px){.mu-nav__login{ padding: 6px 8px; font-size: 13px; }}.mu-mega__auth.mu-mega__auth--top{ display: none; margin: 0 0 14px; padding-top: 0; border-top: 0; }
+@media (max-width: 1080px){.mu-mega__auth.mu-mega__auth--top{ display: flex; gap: 10px; flex-wrap: wrap; }}
+/* мем у перегляді уроку не розпирає сторінку на телефоні */.t-card.le-view{ min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+/* наліпки: стрічка вибору прокручується всередині, сторінка не роз'їжджається на телефоні */
+
+/* перший екран нового вчителя: один великий крок */.t-first__go{font-size:19px;padding:14px 28px}
+
+/* мануал «Почему Murly» */.gd-card .mu-btn{align-self:flex-start}
+
+/* Вхід у кабінет: помітна кнопка в шапці (28.11) */.mu-nav__login svg{ width: 18px; height: 18px; display: none; }
+@media (max-width: 1240px) and (min-width: 1081px){.mu-nav__login{ display: inline-flex; }}
+@media (max-width: 1080px){.mu-nav__login{ background: var(--mu-lime); color: var(--mu-lime-ink); font-weight: 700; gap: 6px; box-shadow: 0 3px 0 var(--mu-ink); padding: 8px 14px; border-radius: 999px; }.mu-nav__login svg{ display: inline-block; }}
+@media (max-width: 380px){.mu-nav__login svg{ display: none; }}
+/* урок на телефоні: сітка не ширша за екран (довгі заголовки, select з довгими варіантами) */.ls{ grid-template-columns: minmax(0, 1fr); }.ls > *{ min-width: 0; }.ex{ grid-template-columns: minmax(0, 1fr); }
+
+/* Письмові завдання: велике поле, лічильник слів, фото зошита */.ex-attach .t-muted{font-size:14px}
+/* відповідь учня зі списку: у вчителя показуємо повністю, без обрізання */
+/* посилання на урок у тексті домашки */
+
+/* ---------- /teach: сторінка під рекламу для вчителів ---------- */.tl{max-width:1180px;margin:0 auto;padding:0 20px 40px}.tl h1{font-family:'Unbounded','Boldonse','Arial Black',sans-serif;font-weight:700;letter-spacing:-.01em;color:#1B2140}.tl h2{font-family:'Unbounded','Boldonse','Arial Black',sans-serif;font-weight:700;letter-spacing:-.01em;color:#1B2140}.tl h3{font-family:'Unbounded','Boldonse','Arial Black',sans-serif;font-weight:700;letter-spacing:-.01em;color:#1B2140}.tl-free{display:inline-flex;align-items:center;gap:8px;background:#FFE08A;border:2px solid #1B2140;border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;box-shadow:0 3px 0 #1B2140}.tl-free svg{width:18px;height:18px}.tl-lead{font-size:19px;line-height:1.5;color:#3F3A33;max-width:560px}.tl-nums{display:flex;flex-wrap:wrap;gap:22px;list-style:none;padding:0;margin:22px 0 0}.tl-nums li{display:grid}.tl-nums b{font-family:'Unbounded',sans-serif;font-size:26px;color:#1B2140}.tl-nums span{font-size:14px;color:#78716C}
+@media (max-width:860px){.tl-lead{font-size:17px}.tl-top .mu-lang{display:none}}
+/* демо-учень */
+/* ---------- Кросворд ---------- */.g-cw__cell.is-word{ background: #EEF0FA; }.g-cw__cell.is-cur{ background: #FFE08A; }.g-cw__cell.is-bad{ background: #F5C6D6; }.g-cw__cell.is-good{ background: #BDE5C4; }.g-cw__clues li.is-on button{ background: #FFE08A; }
+@media print{body *{ visibility: hidden; }}.g-chip small{ opacity: .6; margin-left: 4px; }
+
+/* шапка не росте, коли підвантажується кнопка «Почати» / «Мій кабінет» (CLS) */
+@media (min-width: 1081px){.mu-nav__cta{ min-height: 52px; }}
+
+/* острів: бажання як у Sims, історії, словничок */.il-chip .il-ico{ display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 3px; }.il-wishes{ position: absolute; left: 12px; bottom: 132px; z-index: 4; display: grid; gap: 6px; width: 230px; }.il-wish{ display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 8px; padding: 5px 9px 5px 5px; text-align: left; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2; color: #1A1A1A; background: #fff; border: 2.5px solid #1A1A1A; border-radius: 22px 22px 22px 6px; box-shadow: 0 3px 0 #1A1A1A; cursor: pointer; animation: il-wish-in .45s ease-out both; }.il-wish:active{ transform: translateY(2px); box-shadow: 0 1px 0 #1A1A1A; }.il-wish img{ width: 40px; height: 40px; border-radius: 50%; background: #EAF6FF; -o-object-fit: contain; object-fit: contain; }.il-wish .il-wish-w{ width: 40px; height: 40px; border-radius: 50%; background: #EAF6FF; -o-object-fit: contain; object-fit: contain; }.il-wish em{ display: flex; align-items: center; gap: 2px; font-style: normal; font-weight: 900; font-size: 12px; }.il-wish em .il-coin{ width: 13px; height: 13px; }.il-wish-w{ display: grid; place-items: center; font-style: normal; font-size: 9.5px; font-weight: 900; text-align: center; line-height: 1.05; padding: 2px; overflow: hidden; color: #1D4F91; }.il-wish--story{ grid-template-columns: 1fr; gap: 1px; padding: 7px 11px; background: #FFF6D0; border-radius: 16px; }.il-wish--story b{ font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: #8A6A10; }
+@keyframes il-wish-in { from { opacity: 0; transform: translateY(8px) scale(.9); } to { opacity: 1; transform: none; } }
+@media (max-width: 720px){.il-wishes{ bottom: 118px; width: 200px; }.il-wishes .il-wish:nth-child(n+3){ display: none; }}.il-wlist{ display: grid; gap: 8px; }.il-slist{ display: grid; gap: 8px; }.il-wcard{ display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; padding: 10px; background: #fff; border: 2px solid #1A1A1A; border-radius: 16px; }.il-wcard > img{ width: 64px; height: 64px; border-radius: 14px; background: #EAF6FF; -o-object-fit: contain; object-fit: contain; font-size: 12px; }.il-wcard > .il-wish-w{ width: 64px; height: 64px; border-radius: 14px; background: #EAF6FF; -o-object-fit: contain; object-fit: contain; font-size: 12px; }.il-wcard > div:nth-child(2){ display: grid; gap: 3px; }.il-wcard small{ color: #4A4A4A; font-size: 12.5px; }.il-wword{ justify-self: start; padding: 2px 9px; border-radius: 99px; background: #E8F7EC; border: 1.5px solid #1A1A1A; font-weight: 800; font-size: 12.5px; }.il-wword i{ font-style: normal; font-weight: 600; color: #4A4A4A; margin-left: 4px; }.il-wbtn{ grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }.il-wbtn > span{ display: flex; gap: 3px; align-items: center; font-weight: 900; margin-right: auto; }.il-story{ display: grid; gap: 4px; padding: 10px 12px; background: #fff; border: 2px solid #1A1A1A; border-radius: 16px; }.il-story p{ margin: 0; font-size: 13px; color: #4A4A4A; }.il-story small{ font-size: 12px; color: #55606E; display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }.il-story .il-mini{ justify-self: start; margin-top: 4px; }.il-story.on{ background: #FFF6D0; }.il-story.fin{ background: #F3FBF5; }.il-story b{ display: flex; gap: 6px; align-items: center; }.il-story b .il-star{ width: 18px; height: 18px; }.il-story ol{ margin: 4px 0; padding-left: 22px; display: grid; gap: 4px; font-weight: 700; font-size: 14px; }.il-story li.done{ color: #30A46C; text-decoration: line-through; }.il-story li.now{ color: #1A1A1A; }.il-story li:not(.done):not(.now){ color: #8A8A8A; }.il-story li small{ display: block; font-weight: 500; color: #4A4A4A; }.il-words{ display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }.il-wordc{ display: grid; justify-items: center; gap: 2px; padding: 8px 6px; font: inherit; background: #fff; border: 2px solid #1A1A1A; border-radius: 14px; cursor: pointer; }.il-wordc img{ width: 54px; height: 54px; -o-object-fit: contain; object-fit: contain; }.il-wordc > i{ width: 54px; height: 54px; -o-object-fit: contain; object-fit: contain; display: none; }.il-wordc b{ font-size: 13.5px; }.il-wordc small{ font-size: 11.5px; color: #55606E; }.il.is-touch .il-wishes{ bottom: auto; top: 222px; width: auto; display: flex; }.il:has(.il-guide).is-touch .il-wishes{ top: 342px; }.il.is-touch .il-wish{ grid-template-columns: 40px; padding: 3px; border-radius: 50%; }.il.is-touch .il-wish span{ display: none; }.il.is-touch .il-wish em{ display: none; }.il.is-touch .il-wishes .il-wish:nth-child(n+3){ display: grid; }.il.is-touch .il-wish--story{ display: none; }.il-chip--ico{ display: inline-flex; align-items: center; white-space: nowrap; }.il-wordc--no{ opacity: .55; background: #F4F1E8; cursor: default; }.il-wordc--no > span{ width: 54px; height: 54px; display: grid; place-items: center; font-size: 30px; font-weight: 900; color: #9AA3AE; }.il-rare{ display: flex; gap: 2px; }.il-rare .il-star{ width: 13px; height: 13px; }.il-sub small{ font-weight: 600; color: #55606E; }.il-rbook{ display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }.il-rcard{ display: grid; gap: 6px; padding: 8px 10px; background: #fff; border: 2px solid #1A1A1A; border-radius: 14px; }.il-rcard.ok{ background: #F3FBF5; }.il-rcard small{ font-size: 12px; color: #55606E; }.il-rcard .il-mini{ justify-self: start; }.il-rtop{ display: flex; gap: 8px; align-items: center; font-size: 14px; }.il-rtop img{ width: 44px; height: 44px; -o-object-fit: contain; object-fit: contain; border-radius: 10px; }.il-rtop .il-food{ width: 44px; height: 44px; -o-object-fit: contain; object-fit: contain; border-radius: 10px; }.il-ring{ display: flex; flex-wrap: wrap; gap: 4px; }.il-ring span{ display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px 2px 3px; border-radius: 99px; font-size: 12px; font-weight: 700; border: 1.5px solid #1A1A1A; }.il-ring span.y{ background: #DFF5E6; }.il-ring span.n{ background: #FFE1E1; }.il-ring img{ width: 20px; height: 20px; -o-object-fit: contain; object-fit: contain; }.il-teatable{ display: flex; gap: 8px; flex-wrap: wrap; padding: 10px; background: #F7E9D7; border: 2px solid #1A1A1A; border-radius: 16px; }.il-teatable span{ display: grid; place-items: center; width: 86px; height: 86px; border-radius: 50%; background: #fff; border: 2px dashed #C68A4A; font-size: 26px; font-weight: 900; color: #C68A4A; }.il-teatable span.on{ border-style: solid; border-color: #30A46C; font-size: 12px; color: #1A1A1A; }.il-teatable img{ width: 54px; height: 54px; -o-object-fit: contain; object-fit: contain; }.il-teagrid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }.il-teagrid button{ display: grid; justify-items: center; gap: 2px; padding: 8px; background: #fff; border: 2px solid #1A1A1A; border-radius: 14px; cursor: pointer; font: inherit; box-shadow: 0 3px 0 #1A1A1A; min-height: 92px; }.il-teagrid button:active{ transform: translateY(2px); box-shadow: 0 1px 0 #1A1A1A; }.il-teagrid button.on{ background: #DFF5E6; }.il-teagrid img{ width: 64px; height: 64px; -o-object-fit: contain; object-fit: contain; }.il-teagrid b{ font-size: 13px; }
+@media (max-width: 520px){.il-teagrid{ grid-template-columns: repeat(2, 1fr); }}
+
+/* кабінет: простий блок «як підключити учня» */.t-steps > li.is-done{ background: #F3FBF5; }.t-lesson-note{ display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; padding: 10px 14px; border: 2px solid #1A1A1A; border-radius: 14px; background: #FFF6D0; font-weight: 600; }
+
+/* пробний НМТ: панель вчителя */.mk-tbar__row .icon{ width: 18px; height: 18px; }
+
+/* Пульт вчителя: ключі пробних НМТ */
+/* Матеріали вчителя: одна сторінка-плитки замість шести пунктів меню */.t-mat__item .mu-ic{ width: 34px; height: 34px; flex: none; }
+/* Згорнуті додаткові поля форм і списки */
+@keyframes t-fresh { 0% { outline-color: var(--mu-lime); } 50% { outline-color: transparent; } 100% { outline-color: var(--mu-lime); } }
+/* Єдине «Кому / До коли» для домашки */
+/* Кабінет учня: усе другорядне під «Ще» */.s-more > summary{ cursor: pointer; list-style: none; }.s-more > summary::-webkit-details-marker{ display: none; }.s-more > summary h2{ display: inline-flex; margin: 0; font-size: 19px; }.s-more > summary::after{ content: ' ▾'; font-weight: 700; }.s-more[open] > summary::after{ content: ' ▴'; }.s-more__body{ display: grid; gap: 16px; margin-top: 14px; }.s-more__body > .mu-btn{ justify-self: start; }
+/* Один вхід: перемикач «За номером / Пошта» */.login-tabs__sw{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border: 2px solid var(--mu-ink); border-radius: 999px; background: #fff; margin-bottom: 8px; }.login-tabs__sw button{ border: 0; border-radius: 999px; padding: 10px 12px; font: inherit; font-weight: 700; background: transparent; cursor: pointer; }.login-tabs__sw button.is-on{ background: var(--mu-ink); color: var(--mu-lime); }.login-tabs__hint{ margin: 0 0 12px; font-size: 14px; color: var(--mu-ink-soft); }.t-student__last .mu-ic{ width: 18px; height: 18px; flex: none; margin-top: 1px; }
+/* Картка учня не вилазить за свою колонку, текст останнього уроку переноситься */
+/* «Як підключити»: хрестик згортає блок в один рядок */.t-access--shut .mu-ic{ width: 22px; height: 22px; }
+/* Режим уроку: спливаюче вікно внизу замість плашки */
+@keyframes t-pop-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Компактний вибір мови в шапці на телефоні й планшеті */.mu-lang-sel{display:none;position:relative;align-items:center;justify-content:center;height:40px;min-width:48px;padding:0 10px;border:2px solid var(--mu-ink);border-radius:var(--mu-radius-pill);background:#fff;font-weight:800;font-size:13px;letter-spacing:.03em;color:var(--mu-ink)}.mu-lang-sel select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+@media (max-width:1080px){.mu-lang-sel.mu-nav__mob{display:inline-flex}}.mu-nav.is-search .mu-lang-sel{display:none}.sg-chips .g-chip{white-space:nowrap;flex:0 0 auto;cursor:pointer}.mu-footer__social{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0 0 12px;font-weight:700}.mu-footer__social a{text-decoration:underline;text-underline-offset:3px}
+
+/* QR на онлайн-тренажер у друкованому матеріалі */
+/* Онлайн-тренажер */.sheet-item.is-ok{border-color:#2f8f4e;background:#f1fbf3}.sheet-item.is-bad{border-color:#c8553d;background:#fff5f2}.sheet-check label.is-on{background:#f1fbf3;border-color:#2f8f4e}
+
+/* Запис на пробний урок: сторінка вчителя /t/[slug] */.tp-photo--empty .mu-ic{ width: 60px; height: 60px; }.tp-facts .mu-ic{ width: 22px; height: 22px; flex: none; }.tp-day.is-on{ background: var(--mu-ink); color: var(--mu-lime); }.tp-day.is-on small{ color: var(--mu-lime); }.tp-time.is-on{ background: var(--mu-lime); box-shadow: var(--mu-shadow-stamp); }.tp-shorts{ display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }.tp-short{ aspect-ratio: 9 / 16; border: 2px solid var(--mu-ink); border-radius: 18px; overflow: hidden; background: var(--mu-ink); }.tp-short iframe{ width: 100%; height: 100%; border: 0; display: block; }
+
+/* Кабінет: заявки й сторінка для запису */.rq-when .mu-ic{ width: 18px; height: 18px; }.rq-chips .g-chip{ padding: 8px 14px; font-size: 14px; }
+
+/* Стрічка коротких уроків /shorts і каталог /teachers */.sf-filters .g-chip{ flex: none; padding: 8px 14px; font-size: 14px; }.sf-who__ph .mu-ic{ width: 26px; height: 26px; }.sf-book{ padding: 9px 16px !important; font-size: 13px !important; }.tl-ph .mu-ic{ width: 40px; height: 40px; }
+
+/* Маршрут по темах і звіти після уроку */.rt-lvl.is-on{ background: var(--mu-lime); box-shadow: var(--mu-shadow-stamp); }.rt-item.is-learning .rt-dot{ background: linear-gradient(90deg, var(--mu-mustard, #F5C542) 50%, #fff 50%); }
+
+/* Тест-уроки на рівень */.pl-card > .mu-ic{ width: 44px; height: 44px; }.pl-step.is-done{ background: var(--mu-paper); }.pl-step.is-on{ background: var(--mu-ink); color: var(--mu-lime); }.pl-intro .mu-ic{ width: 22px; height: 22px; flex: none; }.pl-note .mu-ic{ width: 22px; height: 22px; flex: none; }.pl-play .mu-ic{ width: 18px; height: 18px; }.pl-opt.is-ok{ background: var(--mu-lime); }.pl-mark.is-on{ background: var(--mu-ink); color: var(--mu-lime); }.pl-nav .t-muted{ margin-right: auto; }
+
+/* Підсумок пробного уроку /result/[token] */.rs-scale .is-past{ background: rgba(23,24,28,.25); color: var(--mu-ink); }.rs-scale .is-now{ background: var(--mu-ink); color: var(--mu-lime); }.rs-card h2 .mu-ic{ width: 24px; height: 24px; }.rs-ph .mu-ic{ width: 40px; height: 40px; }
+
+/* ===== Чат учитель–учень ===== */.ch-box__head .mu-ic{ width: 22px; height: 22px; }.ch-send .mu-btn{ flex: none; }.ch-tab.is-on{ background: var(--mu-lime); }.ch-person:hover{ background: #fff; border-color: var(--mu-ink); }.ch-person.is-on{ background: var(--mu-lime); border-color: var(--mu-ink); }.s-nav a .t-side__badge{ margin-left: 2px; min-width: 20px; height: 20px; font-size: 11px; background: var(--mu-tomato); }
+
+/* ===== Застосунок на телефоні ===== */.app-card__on .mu-ic{ width: 20px; height: 20px; flex: none; margin-top: 2px; }
+
+/* ===== Мʼяка стіна: реєстрація для вправ ===== */.sw-modal{ position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(27, 33, 64, .45); backdrop-filter: blur(3px); }.sw-card{ width: min(440px, 100%); background: #fff; border: 2px solid var(--mu-ink); border-radius: 26px; box-shadow: var(--mu-shadow-stamp); padding: 26px 24px 20px; text-align: center; }.sw-ic{ width: 64px; height: 64px; border-radius: 16px; border: 2px solid var(--mu-ink); margin: 0 auto 10px; display: block; }.sw-card h2{ margin: 0 0 8px; font-size: 24px; }.sw-card p{ margin: 0 0 14px; }.sw-list{ list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; text-align: left; }.sw-list li{ display: flex; align-items: center; gap: 10px; font-weight: 600; }.sw-list .mu-ic{ width: 22px; height: 22px; flex: none; }.sw-row{ display: grid; gap: 8px; }.sw-row .mu-btn{ justify-content: center; }.sw-later{ display: inline-block; margin-top: 12px; background: none; border: 0; font: inherit; cursor: pointer; }.sw-toast{ position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 900; width: min(560px, calc(100% - 24px)); background: #fff; border: 2px solid var(--mu-ink); border-radius: 20px; box-shadow: var(--mu-shadow-stamp); padding: 14px 16px; }.sw-toast p{ margin: 0 0 10px; }.sw-toast__row{ display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }.sw-toast .sw-later{ margin: 0; }
+@media (max-width: 900px){body:has(.t-side) .sw-toast{ bottom: 84px; }}.shop-pay .mu-textlink{ background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }.shop-paybox .mu-btn{ justify-self: start; }
+
+/* картка міні-продукту під безкоштовним матеріалом */.shop-promo__txt .t-muted{ font-size: 14px; line-height: 1.4; }.is-embed .shop-promo{ display: none; }
+
+/* словник учня на уроці */.ld-btn{ position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--mu-ink); background: var(--mu-paper); font: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--mu-shadow-stamp); }.ld-btn svg{ width: 20px; height: 20px; }.ld-panel{ position: fixed; top: 0; right: 0; bottom: 0; z-index: 80; width: min(380px, 100vw); background: var(--mu-paper); border-left: 2px solid var(--mu-ink); display: flex; flex-direction: column; gap: 12px; padding: 16px; overflow-y: auto; box-shadow: -8px 0 24px rgba(30, 32, 70, .12); }.ld-head{ display: flex; align-items: center; justify-content: space-between; }.ld-head h2{ margin: 0; font-size: 20px; }.ld-row{ display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }.ld-row select{ flex: 1; min-width: 140px; }.ld-form{ display: flex; flex-direction: column; gap: 8px; }.ld-form input{ padding: 10px 12px; border: 2px solid var(--mu-ink); border-radius: 12px; font: inherit; background: #fff; }.ld-row select{ padding: 10px 12px; border: 2px solid var(--mu-ink); border-radius: 12px; font: inherit; background: #fff; }.ld-form .mu-btn small{ opacity: .6; font-size: 11px; margin-left: 6px; }.ld-list h3{ font-size: 14px; margin: 8px 0 4px; }.ld-list ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }.ld-list li{ display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(120, 110, 220, .06); }.ld-list li > span{ flex: 1; min-width: 0; overflow-wrap: anywhere; }.is-embed .ld-btn{ display: none; }.is-embed .ld-panel{ display: none; }
+@media print{.ld-btn{ display: none; }.ld-panel{ display: none; }}
+@media (max-width: 900px){.ld-btn{ bottom: calc(84px + env(safe-area-inset-bottom)); padding: 8px 12px; }}
+/* на іграх і в повноекранних сценах кнопка заважає */.il-hud ~ .ld-btn{ display: none; }body:has(.il-joy) .ld-btn{ display: none; }body:has(.act-stage__nav) .ld-btn{ display: none; }
+/* звіт після уроку: слова дня і кому надіслати */.rp-words .g-chip{ cursor: default; }.rp-wl .g-chip{ cursor: default; }
+/* план після тесту на рівень */.s-hw__pick{ margin: 4px 0 12px; }.s-hw__pick p{ margin: 0 0 8px; }
+/* план уроку: «що сьогодні» */.ag-row__tools .is-on{ background: var(--mu-ink, #222); color: #fff; }.ag-tick.is-on{ background: #2F7A1F; color: #fff; }.ag-student h2 .t-muted{ font-size: 15px; font-weight: 600; }
+/* магазин і «Подякувати» */
+/* словник для друку / PDF */
+@media print{.mu-decor{ display: none !important; }.mu-decor-btn{ display: none !important; }.wp-pill{ display: none !important; }.wp-box{ display: none !important; }.ld-btn{ display: none !important; }.ld-panel{ display: none !important; }}.wd-print{ display: inline-flex; gap: 6px; align-items: center; }
+/* матеріали для друку: блоки не рвуться між сторінками, «Що далі» */
+/* Перевірка зручності, грудень 2026: телефони 360-430 px */
+@media (max-width:430px){.mu-nav__inner{gap:6px;padding:6px 6px 6px 12px}.mu-nav__cta{gap:5px}.mu-nav__cta .mu-btn{padding:8px 11px;font-size:12px}.mu-lang-sel{min-width:40px;height:38px;padding:0 8px;font-size:12px}.mu-menu-btn{height:40px}}
+@media (max-width:400px){.mu-lang-sel.mu-nav__mob{display:none}}
+/* рядки фільтрів з прокруткою починаються з першого чипа, а не з середини */
+@media (max-width:640px){.le-filters .g-chips{justify-content:flex-start}}
+/* відкрите меню: сніг і котик-підказка не лізуть поверх пунктів */body:has(.mu-nav.is-open) .mu-decor{display:none}body:has(.mu-nav.is-open) .mu-buddy{display:none}
+/* плашка cookies на телефоні: текст в один-два рядки, кнопки поруч */
+@media (max-width:480px){.mu-cookie{border-radius:22px;width:calc(100vw - 24px)}.mu-cookie span{white-space:normal;flex:1;line-height:1.25;font-size:13px}}
+/* домашка учня на телефоні: довга назва на всю ширину, бали й статус окремим рядком під нею */
+@media (max-width:560px){.s-hw__head{flex-wrap:wrap;gap:6px}.s-hw__title{flex:1 1 100%;min-width:0;font-size:16px}.s-hw__right{margin-left:34px}}
+/* чат на телефоні: вікно не ширше за екран, поле вводу не ховається під значком рівня */body:has(.ch-send) .mu-buddy{display:none}
+/* «Ще: прогрес, монетки, налаштування» в кабінеті учня: картки не ширші за екран */.s-more{grid-template-columns:minmax(0,1fr);min-width:0}.s-more__body{grid-template-columns:minmax(0,1fr);min-width:0}.s-more__body>.t-card{grid-template-columns:minmax(0,1fr);min-width:0}.s-hw__todo{margin-left:10px;padding:3px 10px;letter-spacing:0;word-spacing:.25em;border-radius:99px;background:var(--mu-ink);color:#fff;font-size:13px;font-weight:700;vertical-align:middle;white-space:nowrap}
+/* зимовий челендж /challenge */.wc-day.is-done{background:#EAF7EE}
+@media (max-width:480px){.wc-acts .g-chip{font-size:13px;padding-inline:12px}}
+
+/* обкладинки-картинки історій (кіт Біскіт) */
+
+/* ===========================================================
+   ЧИСТОВИК v3 (грудень 2026)
+   Два шрифти: Unbounded тільки для заголовків, General Sans для всього іншого.
+   Три розміри заголовків, текст 17px, кнопки звичайними літерами,
+   одна головна кнопка + текстове посилання. Відступи: 8, 16, 24, 48, 96.
+   =========================================================== */:root{
+  --f-head: 'Unbounded', system-ui, sans-serif;
+  --f-body: 'General Sans', system-ui, sans-serif;
+  --mu-font-display: var(--f-head);
+  --mu-font-body: var(--f-body);
+  --h1: clamp(36px, 4.6vw, 64px);
+  --h2: clamp(28px, 3vw, 40px);
+  --h3: 22px;
+  --gap-sec: 96px;
+}html{ font-family: var(--f-body); font-size: 17px; line-height: 1.55; }body{ font-family: var(--f-body); font-size: 17px; line-height: 1.55; }h1{ font-family: var(--f-head); }h2{ font-family: var(--f-head); }h3{ font-family: var(--f-head); }h4{ font-family: var(--f-head); }
+/* курсив із засічками прибрали: виділене слово просто кольором */em{ font-family: inherit; }.mu-ital{ font-family: inherit; }h1 em{ font-style: normal; }h2 em{ font-style: normal; }h3 em{ font-style: normal; }.mu-ital{ font-style: normal; }.mu-scribble{ display: none; }.mu-logo{ font-family: var(--f-head); font-weight: 800; letter-spacing: -.02em; }
+
+/* розміри заголовків */.wl h1{ font-size: var(--h2); line-height: 1.12; letter-spacing: -.01em; }.mu-cards--4 .mu-card__title{ font-size: var(--h3); line-height: 1.2; }.mu-section__lead{ font-size: 19px; line-height: 1.5; }
+
+/* кнопки: звичайні літери, однакова висота */.mu-btn{
+  font-family: var(--f-body); font-weight: 600; font-size: 16px; letter-spacing: 0;
+  text-transform: none; min-height: 48px; padding: 10px 22px; line-height: 1.2;
+}.mu-nav__cta .mu-btn{ min-height: 40px; }.mu-loader__txt{ font-family: var(--f-body); letter-spacing: .04em; text-transform: none; font-size: 14px; }
+
+/* меню: мова одним перемикачем, менше елементів у рядку */.mu-lang.mu-nav__desk{ display: none; }.mu-lang-sel.mu-nav__mob{ display: inline-flex; }
+@media (max-width: 400px){.mu-lang-sel.mu-nav__mob{ display: none; }}.mu-nav__links a{ font-size: 16px; font-weight: 600; }
+
+/* сніг тільки на першому екрані головної, під текстом */.mu-decor--hero{ position: absolute; top: 0; left: 0; right: 0; bottom: auto; width: 100% !important; height: 100vh; z-index: 0; }
+
+/* футер: 4 колонки */
+@media (min-width: 900px){.mu-footer__grid{ grid-template-columns: 1.4fr 1fr 1fr 1fr !important; }.mu-footer__grid > div:first-child{ grid-column: auto !important; }}.mu-footer__h4b{ margin-top: 24px; }.mu-footer .mu-lang--footer{ margin-top: 16px; }
+
+/* ---------- Головна v3 ---------- */.hp-more .mu-ic{ width: 18px; height: 18px; transition: transform .2s; }
+@media (max-width: 960px){:root{ --gap-sec: 64px; }}
+@media (max-width: 520px){.hp-hero__cta .mu-btn{ width: 100%; }}
+
+/* ---------- Кабінет вчителя v3: 4 пункти + «Ще», заготовки, кнопка в картці ---------- */.t-navmore.is-open{ display: grid; gap: 4px; margin-left: 18px; padding-left: 10px; border-left: 2px solid var(--mu-paper-dark); }.t-navmore.is-in{ display: grid; gap: 4px; margin-left: 18px; padding-left: 10px; border-left: 2px solid var(--mu-paper-dark); }
+@media (max-width: 900px){.t-navmore.is-in{ display: none; }.t-navmore.is-open{ display: grid; position: fixed; right: 8px; left: auto; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; min-width: 230px; margin: 0; padding: 8px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(27, 33, 64, .2); }.t-navmore.is-open .t-side__link{ flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 12px; font-size: 15px; text-align: left; white-space: nowrap; }.t-navmore.is-open .t-side__link .t-side__badge{ position: static; margin-left: auto; }}
+/* кнопка «Почати урок» усередині картки учня */
+/* заготовки, поки кабінет вантажиться */
+@keyframes t-skel { to { background-position: -200% 0; } }
+
+/* ---------- Кабінет учня v3: головні розділи + «Ще» ---------- */.s-navw{ position: relative; }.s-nav__more{ flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-pill); font: inherit; font-weight: 700; font-size: 14px; background: #fff; color: var(--mu-ink); cursor: pointer; white-space: nowrap; }.s-nav__more .mu-ic{ width: 18px; height: 18px; }.s-nav__more.is-on{ background: var(--mu-ink); color: #fff; }.s-nav__more[aria-expanded="true"]{ background: var(--mu-ink); color: #fff; }.s-navmenu{ position: absolute; z-index: 30; top: calc(100% + 6px); left: 28px; display: grid; gap: 4px; min-width: 220px; padding: 8px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(27, 33, 64, .18); }.s-navmenu a{ display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-weight: 600; color: var(--mu-ink); }.s-navmenu a:hover{ background: var(--mu-sky); }.s-navmenu a.is-on{ background: var(--mu-sky); }.s-navmenu .mu-ic{ width: 20px; height: 20px; }
+@media (max-width: 720px){.s-navmenu{ left: 16px; right: 16px; }}
+/* головна на телефоні: плитки по дві */
+/* наліпки: ряд кімнат гортається, а не розтягує сторінку на телефоні */
+
+/* ---------- Картка учня: 3 групи замість 9 вкладок ---------- */.t-seg__btn .mu-ic{ width: 20px; height: 20px; }.t-seg__btn.is-on{ background: var(--mu-ink); color: #fff; }.t-tabs--sub .t-tab.is-on{ background: var(--mu-lime); }
+/* заголовки сторінок кабінету спокійніші */
+
+/* ---------- Кабінет учня: три зони «Зараз · Слова · Мій світ» ---------- */.s-zone{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 40px 0 4px; }.t-head + .s-zone{ margin-top: 8px; }.s-zone__ic{ width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--mu-sky); }.s-zone__ic .mu-ic{ width: 22px; height: 22px; }.s-zone__ic svg{ width: 22px; height: 22px; }.s-zone b{ font-family: var(--f-head); font-weight: 700; font-size: 22px; line-height: 1.2; }.s-zone small{ color: var(--mu-ink-muted); font-size: 15px; }.s-world{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }.s-world > *{ margin: 0 !important; height: 100%; }
+@media (max-width: 720px){.s-world{ grid-template-columns: 1fr; }.s-zone{ margin-top: 32px; }}
+/* розклад компактний: година 36px, блок уроку вміщує ім'я і час */
+/* розклад: доба 0-24 у вікні на ~14 годин, дні тижня лишаються вгорі при прокрутці */
+
+/* код учня: другий спосіб входу (номер і PIN) */
+
+/* ---------- Вхід: спершу «Хто входить?», далі одна форма ---------- */.login-pick__btn .mu-ic{ flex: none; width: 40px; height: 40px; }
+
+/* ---------- Учні одним списком (переїзд) ---------- */
+
+/* ---------- Учителю на телефоні: додати Murly на екран ---------- */
+
+/* ---------- Кабінет учня: словник і домашка одразу під уроком ---------- */.s-quick{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }.s-quick__tile{ display: flex; align-items: center; gap: 12px; padding: 16px 18px; border: 2px solid var(--mu-ink); border-radius: 20px; background: #fff; color: var(--mu-ink); text-decoration: none; box-shadow: 0 3px 0 var(--mu-ink); transition: transform .12s, box-shadow .12s; }.s-quick__tile:hover{ transform: translateY(-1px); box-shadow: 0 4px 0 var(--mu-ink); }.s-quick__tile:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--mu-ink); }.s-quick__tile:focus-visible{ outline: 3px solid var(--mu-violet, #5A5FCF); outline-offset: 3px; }.s-quick__tile--words{ background: var(--mu-lime); }.s-quick__tile .mu-ic{ flex: none; width: 34px; height: 34px; }.s-quick__tile span{ display: grid; gap: 2px; min-width: 0; }.s-quick__tile b{ font-size: 18px; }.s-quick__tile small{ font-size: 14px; color: var(--mu-ink-soft, #4A5070); }#words{ scroll-margin-top: 90px; }#homework{ scroll-margin-top: 90px; }
+@media (max-width: 420px){.s-quick__tile{ padding: 14px; gap: 10px; }.s-quick__tile b{ font-size: 16px; }}
+
+/* Коментар учню до домашки: велике поле, росте разом з текстом */
+
+/* ===== Стрічка /feed: як Reels, один пост на екран ===== */.fd-card--photo .fd-media > img{ -o-object-fit: contain; object-fit: contain; background: #111; }.fd-card--embed.is-x .fd-media::after{ display: none; }.fd-card--none .fd-media::after{ background: linear-gradient(transparent, rgba(0,0,0,.18)); }.fd-card--seek .fd-media::after{ background: linear-gradient(transparent, rgba(0,0,0,.18)); }.fd-tabs button.is-on{ background: #fff; color: var(--mu-ink); }.fd-act .mu-ic{ width: 26px; height: 26px; }.fd-act.is-on{ color: #ff6b8b; }.fd-card--seek .fd-act{ background: rgba(0,0,0,.6); }.fd-card--none .fd-act{ background: rgba(0,0,0,.6); }.fd-card--seek .fd-info{ right: 0; }.fd-ava--x .mu-ic{ width: 26px; height: 26px; }.fd-cap.is-open{ -webkit-line-clamp: unset; max-height: 40vh; overflow-y: auto; }.fd-seg button.is-on{ background: var(--mu-ink); color: #fff; }.fd-chips button.is-on{ background: var(--mu-ink); color: #fff; }
+
+/* ===== Шпаргалки з котиками /cheatsheets ===== */
+
+.hover\:bg-cream\/40:hover { background-color: rgb(255 248 231 / 0.4); }
+
+.hover\:bg-mint\/50:hover { background-color: rgb(168 230 207 / 0.5); }
+
+.hover\:bg-peach\/50:hover { background-color: rgb(255 184 140 / 0.5); }
+
+.hover\:text-lavender-500:hover { --tw-text-opacity: 1; color: rgb(124 99 194 / var(--tw-text-opacity, 1)); }
+
+.focus\:border-lavender-400:focus { --tw-border-opacity: 1; border-color: rgb(154 130 209 / var(--tw-border-opacity, 1)); }
+
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+
+.group:hover .group-hover\:scale-105 { --tw-scale-x: 1.05; --tw-scale-y: 1.05; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+
+@media (min-width: 640px) {
+ .sm\:inline { display: inline; }
+ .sm\:table-cell { display: table-cell; } }
+
+@media (min-width: 768px) {
+ .md\:col-span-1 { grid-column: span 1 / span 1; }
+ .md\:flex { display: flex; }
+ .md\:table-cell { display: table-cell; }
+ .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
