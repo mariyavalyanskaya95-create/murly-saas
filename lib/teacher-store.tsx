@@ -5,6 +5,7 @@
 import { billedUnits } from './billing';
 import type { Plan } from './lesson';
 import type { Lang } from './i18n';
+import { track } from './track';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 export type StudentProfile = { birthday?: string; job?: string; likes?: string; dislikes?: string; goals?: string; family?: string; works?: string; avoid?: string; extra?: string };
@@ -158,6 +159,7 @@ function useStore(userId: string) {
       dataRef.current = { ...dataRef.current, students: [...dataRef.current.students, row] };
       update((d) => ({ ...d, students: [...d.students, row] }));
       sync('addStudent', row);
+      if (!isDemo(row)) { track('add_student'); track('first_student', {}, true); }
       return row.id;
     },
     updateStudent: (id: string, patch: Partial<Student>) => {
@@ -180,6 +182,7 @@ function useStore(userId: string) {
 
     // Заняття; repeatWeeks > 1 створює щотижневу серію
     addLessons: (l: Omit<Lesson, 'id' | 'status'> & { status?: LessonStatus }, repeatWeeks = 1) => {
+      track('first_lesson', {}, true);
       const base = new Date(l.start);
       const rows: Lesson[] = Array.from({ length: Math.max(1, repeatWeeks) }, (_, k) => {
         const dt = new Date(base); dt.setDate(dt.getDate() + 7 * k);
@@ -279,6 +282,7 @@ function useStore(userId: string) {
       const row: Homework = { ...h, id: uid(), status: 'assigned', createdAt: now() };
       update((d) => ({ ...d, homework: [row, ...d.homework] }));
       sync('addHomework', row);
+      track('add_homework'); track('first_homework', {}, true);
     },
     updateHomework: (id: string, patch: Partial<Homework>) => {
       update((d) => ({ ...d, homework: d.homework.map((x) => (x.id === id ? { ...x, ...patch } : x)) }));
@@ -322,6 +326,8 @@ function useStore(userId: string) {
         return { ok: true };
       } catch { return { ok: false, error: 'error' }; }
     },
+    // дочекатися, поки всі зміни дійдуть до бази (напр. перед setLogin нових учнів)
+    flush: () => queue.current,
     saveSettings: (s: Settings) => { update((d) => ({ ...d, settings: s })); sync('saveSettings', s); },
   }), [update, sync]);
 
