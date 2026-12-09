@@ -13,6 +13,17 @@ import { lessonSections, type Block } from '@/lib/lesson';
 import { uniqLessons } from '@/lib/lesson-dedupe';
 import { demoId, demoRows } from '@/lib/demo-student';
 import { getLang } from '@/lib/i18n-server';
+
+// Термін домашки показуємо в часовому поясі учня (учні з різних країн), інакше за Києвом
+async function stTz(studentId: string): Promise<string> {
+  const r = await db.query(`students?id=eq.${encodeURIComponent(studentId)}&select=tz`).catch(() => []);
+  const tz = String(r[0]?.tz || '');
+  try { if (tz) { new Intl.DateTimeFormat('en', { timeZone: tz }); return tz; } } catch { /* невідомий пояс */ }
+  return 'Europe/Kyiv';
+}
+function dueText(due: string, l: string, tz: string): string {
+  return new Date(due).toLocaleString(l === 'en' ? 'en-GB' : l === 'ru' ? 'ru-RU' : 'uk-UA', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: tz });
+}
 export const dynamic = 'force-dynamic';
 
 // Через ~10 хв після призначення чи перенесення заняття бот пише учневі (див. /api/cron/lesson-notify).
@@ -252,15 +263,16 @@ export async function POST(req: Request) {
           delete p.itemsText;
         }
         await db.insert('homework', [toDb.homework(p, t)]);
+        const tz = await stTz(String(p.studentId));
         const title = String(p.title || ''); const due = p.due ? String(p.due) : '';
-        await notifyStudent(String(p.studentId), (l) => `${L(l, { uk: 'Нова домашка', ru: 'Новая домашка', en: 'New homework' })}: <b>${esc(title)}</b>${due ? `\n${L(l, { uk: 'Здати до', ru: 'Сдать до', en: 'Due' })} ${new Date(due).toLocaleString(l === 'en' ? 'en-GB' : l === 'ru' ? 'ru-RU' : 'uk-UA', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' })}` : ''}`,
+        await notifyStudent(String(p.studentId), (l) => `${L(l, { uk: 'Нова домашка', ru: 'Новая домашка', en: 'New homework' })}: <b>${esc(title)}</b>${due ? `\n${L(l, { uk: 'Здати до', ru: 'Сдать до', en: 'Due' })} ${dueText(due, l, tz)}` : ''}`,
           (l) => ({ text: L(l, { uk: 'Відкрити домашку', ru: 'Открыть домашку', en: 'Open homework' }), url: `${SITE}/student#homework` }));
         // батькам дитини, якщо вчитель поставив галочку
         if (p.toParent) {
           const st = await db.query(`students?id=eq.${encodeURIComponent(String(p.studentId))}&teacher_id=eq.${encodeURIComponent(t)}&select=name`).catch(() => []);
           if (st[0]) {
             const nm = esc(String(st[0].name || ''));
-            await notifyParent(String(p.studentId), (l) => `${L(l, { uk: `Учитель задав ${nm} нову домашку`, ru: `Учитель задал ${nm} новую домашку`, en: `The teacher gave ${nm} new homework` })}: <b>${esc(title)}</b>${due ? `\n${L(l, { uk: 'Здати до', ru: 'Сдать до', en: 'Due' })} ${new Date(due).toLocaleString(l === 'en' ? 'en-GB' : l === 'ru' ? 'ru-RU' : 'uk-UA', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' })}` : ''}${p.instructions ? `\n\n${esc(String(p.instructions).slice(0, 600))}` : ''}`);
+            await notifyParent(String(p.studentId), (l) => `${L(l, { uk: `Учитель задав ${nm} нову домашку`, ru: `Учитель задал ${nm} новую домашку`, en: `The teacher gave ${nm} new homework` })}: <b>${esc(title)}</b>${due ? `\n${L(l, { uk: 'Здати до', ru: 'Сдать до', en: 'Due' })} ${dueText(due, l, tz)}` : ''}${p.instructions ? `\n\n${esc(String(p.instructions).slice(0, 600))}` : ''}`);
           }
         }
         break;
@@ -270,7 +282,8 @@ export async function POST(req: Request) {
         const due = p.due ? new Date(String(p.due)).toISOString() : null;
         await db.update('homework', t, id, { due, status: 'assigned' });
         const r = await db.query(`homework?id=eq.${encodeURIComponent(id)}&teacher_id=eq.${encodeURIComponent(t)}&select=student_id,title`).catch(() => []);
-        if (r[0]) await notifyStudent(String(r[0].student_id), (l) => `${L(l, { uk: 'Учитель дав ще один шанс', ru: 'Учитель дал ещё один шанс', en: 'Your teacher gave you another chance' })}: <b>${esc(String(r[0].title || ''))}</b>${due ? `\n${L(l, { uk: 'Здати до', ru: 'Сдать до', en: 'Due' })} ${new Date(due).toLocaleString(l === 'en' ? 'en-GB' : l === 'ru' ? 'ru-RU' : 'uk-UA', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' })}` : ''}`,
+        const tz = r[0] ? await stTz(String(r[0].student_id)) : 'Europe/Kyiv';
+        if (r[0]) await notifyStudent(String(r[0].student_id), (l) => `${L(l, { uk: 'Учитель дав ще один шанс', ru: 'Учитель дал ещё один шанс', en: 'Your teacher gave you another chance' })}: <b>${esc(String(r[0].title || ''))}</b>${due ? `\n${L(l, { uk: 'Здати до', ru: 'Сдать до', en: 'Due' })} ${dueText(due, l, tz)}` : ''}`,
           (l) => ({ text: L(l, { uk: 'Відкрити домашку', ru: 'Открыть домашку', en: 'Open homework' }), url: `${SITE}/student#homework` }));
         break;
       }
