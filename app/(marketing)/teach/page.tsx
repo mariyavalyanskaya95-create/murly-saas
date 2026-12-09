@@ -61,6 +61,7 @@ const FEATURES: { img: string; w: number; h: number; tag: T; title: T; text: T; 
     pts: [
       { uk: 'Розклад з посиланням на Zoom або Meet', ru: 'Расписание со ссылкой на Zoom или Meet', en: 'Schedule with a Zoom or Meet link' },
       { uk: 'Оплати без таблиць', ru: 'Оплаты без таблиц', en: 'Payments without spreadsheets' },
+      { uk: 'Переїзд з іншої платформи за 5 хвилин: учні одним списком', ru: 'Переезд с другой платформы за 5 минут: ученики одним списком', en: 'Move from another platform in 5 minutes: add students as one list' },
       { uk: 'Telegram-бот для вас, учнів і батьків', ru: 'Telegram-бот для вас, учеников и родителей', en: 'A Telegram bot for you, students and parents' },
     ],
   },
