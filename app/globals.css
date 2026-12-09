@@ -6219,3 +6219,35 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .login-pick__google:hover { background: var(--mu-sky, #EEF0FA); }
 .login-pick__google:focus-visible { outline: 3px solid var(--mu-violet, #5A5FCF); outline-offset: 3px; }
 .login-pick__google:disabled { opacity: .7; cursor: wait; }
+
+/* ---------- Учні одним списком (переїзд) ---------- */
+.t-import__box { margin-top: 18px; border-top: 1.5px dashed var(--mu-paper-dark, #D9DDEE); padding-top: 14px; }
+.t-import__box > summary { cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.t-import { display: grid; gap: 12px; margin-top: 12px; }
+.t-import textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 2px solid var(--mu-ink); border-radius: 14px; background: #fff; resize: vertical; }
+.t-import__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 260px; overflow: auto; }
+.t-import__list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--mu-sky, #EEF0FA); font-size: 15px; }
+.t-import__list li span { color: var(--mu-ink-soft, #4A5070); font-size: 14px; }
+.t-import__done { display: grid; gap: 8px; margin-top: 12px; }
+
+/* ---------- Учителю на телефоні: додати Murly на екран ---------- */
+.inst-nudge { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 16px; background: var(--mu-sky, #EEF0FA); }
+.inst-nudge img { flex: none; border-radius: 12px; }
+.inst-nudge__body { flex: 1; min-width: 0; display: grid; gap: 2px; font-size: 14px; line-height: 1.35; }
+.inst-nudge__body b { font-size: 15px; }
+.inst-nudge__x { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; font-size: 16px; cursor: pointer; color: var(--mu-ink); }
+.inst-nudge__x:hover { background: rgba(27,33,64,.08); }
+
+/* ---------- Кабінет учня: словник і домашка одразу під уроком ---------- */
+.s-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.s-quick__tile { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border: 2px solid var(--mu-ink); border-radius: 20px; background: #fff; color: var(--mu-ink); text-decoration: none; box-shadow: 0 3px 0 var(--mu-ink); transition: transform .12s, box-shadow .12s; }
+.s-quick__tile:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--mu-ink); }
+.s-quick__tile:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mu-ink); }
+.s-quick__tile:focus-visible { outline: 3px solid var(--mu-violet, #5A5FCF); outline-offset: 3px; }
+.s-quick__tile--words { background: var(--mu-lime); }
+.s-quick__tile .mu-ic { flex: none; width: 34px; height: 34px; }
+.s-quick__tile span { display: grid; gap: 2px; min-width: 0; }
+.s-quick__tile b { font-size: 18px; }
+.s-quick__tile small { font-size: 14px; color: var(--mu-ink-soft, #4A5070); }
+#words, #homework { scroll-margin-top: 90px; }
+@media (max-width: 420px) { .s-quick__tile { padding: 14px; gap: 10px; } .s-quick__tile b { font-size: 16px; } }

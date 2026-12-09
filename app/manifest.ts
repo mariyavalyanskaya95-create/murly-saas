@@ -21,6 +21,8 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: 'Мій кабінет', url: '/dashboard', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+      { name: 'Розклад', url: '/teacher/schedule', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+      { name: 'Учні', url: '/teacher/students', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
     ],
   };
 }
