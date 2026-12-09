@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import WordPick from '@/components/WordPick';
 import LessonDict from '@/components/LessonDict';
 import SeasonalDecor from '@/components/SeasonalDecor';
+import SegCss from '@/components/SegCss';
 import { ClerkProvider } from '@clerk/nextjs';
 import { ruRU, ukUA } from '@clerk/localizations';
 import LangProvider from '@/components/LangProvider';
@@ -95,16 +96,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <html lang={lang} suppressHydrationWarning>
         <head>
-          <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-          <link
-            rel="stylesheet"
-            href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"
-          />
-          <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-          {/* два шрифти: Unbounded для заголовків (локально), General Sans для тексту */}
+          {/* шрифти локально: Unbounded для заголовків, General Sans для тексту */}
           <link rel="preload" href="/fonts/unbounded-700.woff2" as="font" type="font/woff2" crossOrigin="" />
           {/* сторінка відкрита вікном на дошці: ховаємо меню й футер */}
-          <script dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');` }} />
+          {/* GTM (GA4, Clarity) вантажимо після показу сторінки: через 1,5 с після load або одразу при першій дії. Події до цього чекають у dataLayer */}
+          <script dangerouslySetInnerHTML={{ __html: `(function(w,d,l,i){w[l]=w[l]||[];var done=0;function go(){if(done)return;done=1;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.removeEventListener(e,go)})};['scroll','pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true})});if(d.readyState==='complete')setTimeout(go,1500);else w.addEventListener('load',function(){setTimeout(go,1500)});})(window,document,'dataLayer','${GTM}');` }} />
           {/* перша UTM-мітка відвідувача (90 днів), щоб знати, звідки прийшов новий вчитель */}
           <script dangerouslySetInnerHTML={{ __html: `try{var q=new URLSearchParams(location.search);if(q.get('utm_source')&&document.cookie.indexOf('murly_src=')<0){var v={s:q.get('utm_source'),m:q.get('utm_medium'),c:q.get('utm_campaign'),x:q.get('utm_content'),p:location.pathname,t:new Date().toISOString().slice(0,10)};document.cookie='murly_src='+encodeURIComponent(JSON.stringify(v))+';path=/;max-age=7776000;samesite=lax'}}catch(e){}` }} />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
@@ -115,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <script src="https://js-de.sentry-cdn.com/ab16a8689135769db5b55f83469560fd.min.js" crossOrigin="anonymous" async />
           <script dangerouslySetInnerHTML={{ __html: "try{if(window.self!==window.top)document.documentElement.classList.add('is-embed')}catch(e){document.documentElement.classList.add('is-embed')}" }} />
         </head>
-        <body><noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript><LangProvider lang={lang}>{children}<WordPick /><LessonDict /><SoftWall /><CookieBar /><SeasonalDecor /><SignupPing /></LangProvider></body>
+        <body><noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript><SegCss /><LangProvider lang={lang}>{children}<WordPick /><LessonDict /><SoftWall /><CookieBar /><SeasonalDecor /><SignupPing /></LangProvider></body>
       </html>
     </ClerkProvider>
   );
