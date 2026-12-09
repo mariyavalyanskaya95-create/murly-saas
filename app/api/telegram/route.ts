@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server';
 import { db, dbReady } from '@/lib/db';
 import { linksOf, menuAnswer, notLinked, pickChild, teacherAnswer, teacherOf, uniqKids } from '@/lib/tg-menu';
 import { adhocPick, adhocSave, adhocUndo, attendAsk, attendPick, attendSave, attendUndo, buttonAction, feedbackMarker, hwAskFeedback, hwCheck, hwView, payFromText, reviewList, customMarker, parseAmount, payAskCustom, payPickAmount, payPickStudent, paySave, payUndo, replyKeyboard } from '@/lib/tg-bot-ui';
+import { newPickStudent, newSave, newStudentName, parseTime, schedAsk, schedAskTime, schedCancel, schedCancelUndo, schedDays, schedHours, schedMove, schedMoveUndo, schedPick, scheduleButtons, timeMarker } from '@/lib/tg-schedule';
 import { L, LANG_ASK, LANG_KEYBOARD, parsePayload, setupBotProfile, tgApi, setupWebhook, teacherLink, tgReady, tgSend, webhookSecret } from '@/lib/telegram';
 
 export const dynamic = 'force-dynamic';
@@ -47,12 +48,38 @@ export async function POST(req: Request) {
   const cq = u?.callback_query;
   // кнопки меню: оплата, успішність, монетки, заняття, домашка
   // кнопки вчителя
-  if (cq && /^t[paoulxrnzh]:/.test(cq.data || '')) {
+  if (cq && /^t[paoulxrnzhsw]:/.test(cq.data || '')) {
     const chat = cq.message?.chat?.id;
     await tgApi('answerCallbackQuery', { callback_query_id: cq.id });
     const teacher = chat && dbReady() ? await teacherOf(chat) : null;
     if (!chat || !teacher) return NextResponse.json({ ok: true });
-    const [kind, a, b] = (cq.data || '').split(':');
+    const [kind, a, b, c, d] = (cq.data || '').split(':');
+    const edit = (text: string) => tgApi('editMessageText', { chat_id: chat, message_id: cq.message?.message_id, text, parse_mode: 'HTML' });
+    const lg = teacher.lang;
+    // розклад: змінити заняття
+    if (kind === 'ts') {
+      const T = teacher.id;
+      if (a === '0') { const r = await schedPick(lg, T); await html(chat, r.text, r.reply_markup); }
+      else if (!b) { const r = await schedAsk(lg, T, a); await html(chat, r.text, r.reply_markup); }
+      else if (b === 'm') { const r = await schedDays(lg, T, `ts:${a}`, L(lg, { uk: '⏰ <b>Перенести заняття</b>', ru: '⏰ <b>Перенести занятие</b>', en: '⏰ <b>Reschedule</b>' })); await html(chat, r.text, r.reply_markup); }
+      else if (b === 'd' && /^\d{8}$/.test(c || '')) { const r = await schedHours(lg, T, `ts:${a}`, c); await html(chat, r.text, r.reply_markup); }
+      else if (b === 't' && /^\d{8}$/.test(c || '') && /^\d{4}$/.test(d || '')) { const r = await schedMove(lg, T, a, c, d); await html(chat, r.text, r.reply_markup); }
+      else if (b === 'o' && /^\d{8}$/.test(c || '')) { const r = schedAskTime(lg, 's', a, c); await html(chat, r.text, r.reply_markup); }
+      else if (b === 'x') { const r = await schedCancel(lg, T, a); await html(chat, r.text, r.reply_markup); }
+      else if (b === 'r') await edit(await schedCancelUndo(lg, T, a));
+      else if (b === 'u' && c) await edit(await schedMoveUndo(lg, T, a, c));
+      return NextResponse.json({ ok: true });
+    }
+    // розклад: нове заняття
+    if (kind === 'tw') {
+      const T = teacher.id;
+      if (a === '0') { const r = await newPickStudent(lg, T); await html(chat, r.text, r.reply_markup); }
+      else if (!b) { const s = await newStudentName(T, a); if (s) { const r = await schedDays(lg, T, `tw:${a}`, `➕ <b>${s.name.replace(/[<>&]/g, '')}</b>`); await html(chat, r.text, r.reply_markup); } }
+      else if (b === 'd' && /^\d{8}$/.test(c || '')) { const r = await schedHours(lg, T, `tw:${a}`, c); await html(chat, r.text, r.reply_markup); }
+      else if (b === 't' && /^\d{8}$/.test(c || '') && /^\d{4}$/.test(d || '')) { const r = await newSave(lg, T, a, c, d); await html(chat, r.text, r.reply_markup); }
+      else if (b === 'o' && /^\d{8}$/.test(c || '')) { const r = schedAskTime(lg, 'w', a, c); await html(chat, r.text, r.reply_markup); }
+      return NextResponse.json({ ok: true });
+    }
     if (kind === 'tp') { const r = await payPickAmount(teacher.lang, teacher.id, a); await html(chat, r.text, r.reply_markup); }
     if (kind === 'ta') { const n = parseAmount(b); if (n) { const r = await paySave(teacher.lang, teacher.id, a, n); await html(chat, r.text, r.reply_markup); } }
     if (kind === 'to') { const r = await payAskCustom(teacher.lang, teacher.id, a); if (r) await html(chat, r.text, r.reply_markup); }
@@ -134,6 +161,20 @@ export async function POST(req: Request) {
     const teacher = await teacherOf(chat);
     if (teacher) { await tgSend(chat, await hwCheck(teacher.lang, teacher.id, fb, text.trim().slice(0, 2000))); return NextResponse.json({ ok: true }); }
   }
+  // відповідь часом на «Інший час» (перенести або нове заняття)
+  const tm = timeMarker(u?.message?.reply_to_message?.text || '');
+  if (tm && dbReady()) {
+    const teacher = await teacherOf(chat);
+    if (teacher) {
+      const hhmm = parseTime(text);
+      if (!hhmm) await tgSend(chat, L(teacher.lang, { uk: 'Не зрозуміла час. Напиши, наприклад, 6:30 або 21:15.', ru: 'Не поняла время. Напиши, например, 6:30 или 21:15.', en: 'I didn’t get the time. Write e.g. 6:30 or 21:15.' }));
+      else {
+        const r = tm.kind === 's' ? await schedMove(teacher.lang, teacher.id, tm.id8, tm.ymd, hhmm) : await newSave(teacher.lang, teacher.id, tm.id8, tm.ymd, hhmm);
+        await html(chat, r.text, r.reply_markup);
+      }
+      return NextResponse.json({ ok: true });
+    }
+  }
   // відповідь сумою на «Інша сума»
   const marker = customMarker(u?.message?.reply_to_message?.text || '');
   if (marker && dbReady()) {
@@ -155,7 +196,7 @@ export async function POST(req: Request) {
         if (act === 'addpay') { const r = await payPickStudent(teacher.lang, teacher.id); await html(chat, r.text, r.reply_markup); }
         else if (act === 'attend') { const r = await attendPick(teacher.lang, teacher.id); await html(chat, r.text, r.reply_markup); }
         else if (act === 'review') { const r = await reviewList(teacher.lang, teacher.id); await html(chat, r.text, r.reply_markup); }
-        else { const t2 = await teacherAnswer(act === 'debts' ? 'pay' : act, teacher.lang, teacher.id); if (t2) await html(chat, t2); }
+        else { const t2 = await teacherAnswer(act === 'debts' ? 'pay' : act, teacher.lang, teacher.id); if (t2) await html(chat, t2, act === 'today' ? scheduleButtons(teacher.lang) : undefined); }
       }
       return NextResponse.json({ ok: true });
     }
