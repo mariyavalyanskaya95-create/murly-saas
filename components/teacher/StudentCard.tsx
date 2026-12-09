@@ -1025,7 +1025,7 @@ export function HomeworkItem({ hwId, showStudent }: { hwId: string; showStudent?
       {h.note && <div className="t-hw__answer t-hw__note"><small>{t({ uk: 'Заметки й питання учня', ru: 'Заметки и вопросы ученика', en: 'Student notes and questions' })}</small><p style={{ whiteSpace: 'pre-line' }}>{h.note}</p></div>}
       {h.status !== 'assigned' && (
         <form className="t-note-form" onSubmit={(e) => { e.preventDefault(); updateHomework(h.id, { feedback: fb.trim() || undefined, status: 'checked' }); }}>
-          <textarea rows={2} value={fb} onChange={(e) => setFb(e.target.value)} placeholder={t({ uk: 'Коментар для учня: що вийшло, над чим попрацювати', ru: 'Комментарий для ученика: что получилось, над чем поработать', en: 'Comment for the student: what went well, what to work on' })} />
+          <textarea className="t-hw__fb" rows={8} value={fb} onChange={(e) => setFb(e.target.value)} placeholder={t({ uk: 'Коментар для учня: що вийшло, над чим попрацювати', ru: 'Комментарий для ученика: что получилось, над чем поработать', en: 'Comment for the student: what went well, what to work on' })} />
           <button className="mu-btn mu-btn--lime t-btn-sm" type="submit">{h.status === 'checked' ? t({ uk: 'Оновити коментар', ru: 'Обновить комментарий', en: 'Update comment' }) : t({ uk: 'Перевірено', ru: 'Проверено', en: 'Mark as checked' })}</button>
         </form>
       )}
