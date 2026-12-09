@@ -7,7 +7,7 @@ import { sendWeekly } from '@/lib/weekly';
 import { sendMonthly } from '@/lib/monthly';
 import { welcomeEmails } from '@/lib/welcome-mail';
 import { helloTeachers } from '@/lib/hello-mail';
-import { nudgeTeachers } from '@/lib/nudge-mail';
+import { nudgeTeachers, seriesTeachers } from '@/lib/nudge-mail';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,6 +22,7 @@ export async function GET(req: Request) {
   if (dbReady()) await helloTeachers().catch((e) => console.error(e));
   if (dbReady()) await welcomeEmails().catch((e) => console.error(e));
   if (dbReady()) await nudgeTeachers().catch((e) => console.error(e));
+  if (dbReady()) await seriesTeachers().catch((e) => console.error(e));
   if (!tgReady() || !dbReady()) return NextResponse.json({ skipped: true });
 
   await payReminders().catch((e) => console.error(e));
