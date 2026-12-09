@@ -6145,11 +6145,11 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .s-nav__more { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-pill); font: inherit; font-weight: 700; font-size: 14px; background: #fff; color: var(--mu-ink); cursor: pointer; white-space: nowrap; }
 .s-nav__more .mu-ic { width: 18px; height: 18px; }
 .s-nav__more.is-on, .s-nav__more[aria-expanded="true"] { background: var(--mu-ink); color: #fff; }
-.s-more { position: absolute; z-index: 30; top: calc(100% + 6px); left: 28px; display: grid; gap: 4px; min-width: 220px; padding: 8px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(27, 33, 64, .18); }
-.s-more a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-weight: 600; color: var(--mu-ink); }
-.s-more a:hover, .s-more a.is-on { background: var(--mu-sky); }
-.s-more .mu-ic { width: 20px; height: 20px; }
-@media (max-width: 720px) { .s-more { left: 16px; right: 16px; } }
+.s-navmenu { position: absolute; z-index: 30; top: calc(100% + 6px); left: 28px; display: grid; gap: 4px; min-width: 220px; padding: 8px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(27, 33, 64, .18); }
+.s-navmenu a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-weight: 600; color: var(--mu-ink); }
+.s-navmenu a:hover, .s-navmenu a.is-on { background: var(--mu-sky); }
+.s-navmenu .mu-ic { width: 20px; height: 20px; }
+@media (max-width: 720px) { .s-navmenu { left: 16px; right: 16px; } }
 /* головна на телефоні: плитки по дві */
 @media (max-width: 520px) {
   .hp-tiles { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -6192,3 +6192,30 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .wg .wg-head, .wg .wg-corner { position: sticky; top: 0; z-index: 4; }
 .wg-hours { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
 @media (max-width: 720px) { .wg .wg-scroll { max-height: 70vh; } }
+
+/* код учня: другий спосіб входу (номер і PIN) */
+.mu-join__alt { margin: 10px 0 0; font-size: 15px; }
+.mu-join__alt a { color: var(--mu-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Вхід: спершу «Хто входить?», далі одна форма ---------- */
+.login-pick { display: grid; gap: 12px; }
+.login-pick h2, .login-pick__h { margin: 0 0 6px; font-size: clamp(26px, 3vw, 36px); }
+.login-pick__btn { display: flex; align-items: center; gap: 16px; width: 100%; padding: 18px 20px; border: 2px solid var(--mu-ink); border-radius: 20px; background: #fff; font: inherit; color: var(--mu-ink); text-align: left; cursor: pointer; box-shadow: 0 3px 0 var(--mu-ink); transition: transform .12s, box-shadow .12s; }
+.login-pick__btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--mu-ink); }
+.login-pick__btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mu-ink); }
+.login-pick__btn:focus-visible { outline: 3px solid var(--mu-violet, #5A5FCF); outline-offset: 3px; }
+.login-pick__btn--st { background: var(--mu-lime); }
+.login-pick__btn .mu-ic { flex: none; width: 40px; height: 40px; }
+.login-pick__btn span { display: grid; gap: 2px; }
+.login-pick__btn b { font-size: 20px; }
+.login-pick__btn small { font-size: 15px; color: var(--mu-ink-soft, #4A5070); }
+.login-pick__form { display: grid; gap: 12px; }
+.login-pick__back, .login-pick__other { justify-self: start; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--mu-ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.login-pick__back { text-decoration: none; }
+@media (max-width: 900px) { .auth-split__lead { display: none; } }
+.login-pick__or { display: flex; align-items: center; gap: 12px; margin: 4px 0; font-size: 14px; color: var(--mu-ink-soft, #4A5070); }
+.login-pick__or::before, .login-pick__or::after { content: ''; flex: 1; height: 1.5px; background: var(--mu-paper-dark, #D9DDEE); }
+.login-pick__google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 52px; border: 2px solid var(--mu-ink); border-radius: 999px; background: #fff; font: inherit; font-size: 16px; font-weight: 700; color: var(--mu-ink); cursor: pointer; }
+.login-pick__google:hover { background: var(--mu-sky, #EEF0FA); }
+.login-pick__google:focus-visible { outline: 3px solid var(--mu-violet, #5A5FCF); outline-offset: 3px; }
+.login-pick__google:disabled { opacity: .7; cursor: wait; }
