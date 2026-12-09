@@ -4,16 +4,13 @@ import Link from 'next/link';
 import Kit from '@/components/Kit';
 import Icon from '@/components/Icon';
 import { useT } from '@/components/LangProvider';
+import { track } from '@/lib/track';
 
 // Якщо на сторінці щось зламалось: замість білого екрана котик і кнопка «Спробувати ще раз»
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const t = useT();
   useEffect(() => {
-    try {
-      const w = window as unknown as { gtag?: (...a: unknown[]) => void; clarity?: (...a: unknown[]) => void };
-      w.gtag?.('event', 'page_error', { page: location.pathname, digest: error.digest || '' });
-      w.clarity?.('event', 'page_error');
-    } catch {}
+    track('page_error', { page: location.pathname, digest: error.digest || '' });
   }, [error]);
   return (
     <main className="mu-container nf">
