@@ -9,7 +9,9 @@ export function track(name: string, params: Record<string, string | number> = {}
   }
   try {
     const w = window as unknown as W;
-    w.gtag?.('event', name, params);
+    // GA4 стоїть через GTM, власного gtag на сторінці немає: команди йдуть у dataLayer, тег Google їх читає
+    if (!w.gtag) { w.dataLayer = w.dataLayer || []; w.gtag = function gtag() { w.dataLayer!.push(arguments); }; } // eslint-disable-line prefer-rest-params
+    w.gtag('event', name, params);
     (w.dataLayer = w.dataLayer || []).push({ event: `murly_${name}`, ...params });
     w.clarity?.('event', name);
   } catch { /* */ }
