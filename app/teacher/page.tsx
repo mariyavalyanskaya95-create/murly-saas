@@ -7,6 +7,7 @@ import { LessonForm, StudentForm } from '@/components/teacher/forms';
 import { balanceOf, balanceText, fmtMoney, localeOf, plural, sameDay, useTeacher , isBilled, isDemo } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
 import Onboarding from '@/components/teacher/Onboarding';
+import InstallNudge from '@/components/teacher/InstallNudge';
 import TSkeleton from '@/components/teacher/Skeleton';
 import { birthdayInfo } from '@/components/teacher/StudentDossier';
 
@@ -52,6 +53,8 @@ export default function TeacherToday() {
           <button className="mu-btn mu-btn--lime" onClick={() => setOpen(open === 'lesson' ? null : 'lesson')}>{t({ uk: '+ Заняття', ru: '+ Занятие', en: '+ Lesson' })}</button>
         </div>
       </div>
+
+      <InstallNudge />
 
       {open === 'student' && <div className="t-card"><h2>{t({ uk: 'Новий учень', ru: 'Новый ученик', en: 'New student' })}</h2><StudentForm onDone={() => setOpen(null)} /></div>}
       {open === 'lesson' && <div className="t-card"><h2>{t({ uk: 'Нове заняття', ru: 'Новое занятие', en: 'New lesson' })}</h2><LessonForm onDone={() => setOpen(null)} /></div>}
