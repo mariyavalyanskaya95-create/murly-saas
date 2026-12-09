@@ -1,7 +1,8 @@
 'use client';
 import TSkeleton from '@/components/teacher/Skeleton';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import StudentImport from '@/components/teacher/StudentImport';
 import Icon from '@/components/Icon';
 import Avatar from '@/components/Avatar';
 import { StudentForm } from '@/components/teacher/forms';
@@ -18,6 +19,9 @@ export default function StudentsPage() {
   const t = useT();
   const { data, ready } = useTeacher();
   const [open, setOpen] = useState(false);
+  const [many, setMany] = useState(false);
+  // ?import=1: одразу відкрити перенесення списком (посилання з листів і сторінки /teach)
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('import')) { setOpen(true); setMany(true); } }, []);
   const [q, setQ] = useState('');
   if (!ready) return <TSkeleton cards={3} />;
 
@@ -36,7 +40,12 @@ export default function StudentsPage() {
         </div>
       </div>
 
-      {open && <div className="t-card"><h2>{t({ uk: 'Новий учень', ru: 'Новый ученик', en: 'New student' })}</h2><StudentForm onDone={() => setOpen(false)} /></div>}
+      {open && <div className="t-card"><h2>{t({ uk: 'Новий учень', ru: 'Новый ученик', en: 'New student' })}</h2><StudentForm onDone={() => setOpen(false)} />
+        <details className="t-import__box" open={many}>
+          <summary>{t({ uk: 'Учнів багато? Додай одним списком (з Edvibe, ProgressMe чи таблиці)', ru: 'Учеников много? Добавь одним списком (из Edvibe, ProgressMe или таблицы)', en: 'Many students? Add them as one list (from Edvibe, ProgressMe or a spreadsheet)' })}</summary>
+          <StudentImport onDone={() => setOpen(false)} />
+        </details>
+      </div>}
 
       {data.students.length > 3 && (
         <label className="v-search" style={{ marginBottom: 16 }}>
