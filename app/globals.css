@@ -6251,3 +6251,6 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .s-quick__tile small { font-size: 14px; color: var(--mu-ink-soft, #4A5070); }
 #words, #homework { scroll-margin-top: 90px; }
 @media (max-width: 420px) { .s-quick__tile { padding: 14px; gap: 10px; } .s-quick__tile b { font-size: 16px; } }
+
+/* Коментар учню до домашки: велике поле, росте разом з текстом */
+.t-note-form textarea.t-hw__fb { width: 100%; justify-self: stretch; min-height: 220px; max-height: 70vh; resize: vertical; font-size: 16px; line-height: 1.5; field-sizing: content; }
