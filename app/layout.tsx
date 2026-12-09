@@ -96,6 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <html lang={lang} suppressHydrationWarning>
         <head>
+          <link rel="preconnect" href="https://images.unsplash.com" />
           {/* шрифти локально: Unbounded для заголовків, General Sans для тексту */}
           <link rel="preload" href="/fonts/unbounded-700.woff2" as="font" type="font/woff2" crossOrigin="" />
           {/* сторінка відкрита вікном на дошці: ховаємо меню й футер */}
