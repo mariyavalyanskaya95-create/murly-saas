@@ -17,6 +17,7 @@ import { speakEn } from '@/lib/speak';
 import VocabList from '../VocabList';
 import XpCard from '../xp/XpCard';
 import { gainXp } from '@/lib/xp-client';
+import { track } from '@/lib/track';
 
 const LOCALE: Record<Lang, string> = { uk: 'uk-UA', ru: 'ru-RU', en: 'en-GB' };
 
@@ -28,8 +29,11 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
   const lang = t.lang;
   const [idx, setIdx] = useState(0);
   const [live, setLive] = useState<Record<string, Enrollment['words']>>({});
+  // воронка: учень дійшов до кабінету (перший раз і з учителем чи сам)
+  useEffect(() => { track('first_student_visit', { with_teacher: enrollments.length ? 1 : 0 }, true); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const e0 = enrollments[idx];
   const e = live[e0.studentId] ? { ...e0, words: live[e0.studentId] } : e0;
+  const hwOpen = e.homework.filter((h) => h.status === 'assigned').length;
   // слова, які вчитель додає на уроці, з’являються без перезавантаження
   useEffect(() => {
     const id = e0.studentId;
@@ -101,6 +105,16 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
           </div>
         )}
       </section>
+
+      {/* швидкий доступ: словник і домашка одразу під уроком, щоб не шукати внизу */}
+      <div className="s-quick">
+        <a href="#words" className="s-quick__tile s-quick__tile--words" onClick={(ev) => { ev.preventDefault(); document.getElementById('words')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
+          <Icon id="e-abc" /><span><b>{t({ uk: 'Мій словник', ru: 'Мой словарь', en: 'My dictionary' })}</b><small>{t({ uk: `${e.words.length} слів`, ru: `${e.words.length} слов`, en: `${e.words.length} words` })}</small></span>
+        </a>
+        <a href="#homework" className="s-quick__tile" onClick={(ev) => { const el = document.getElementById('homework'); if (el) { ev.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }}>
+          <Icon id="e-pencil" /><span><b>{t({ uk: 'Домашка', ru: 'Домашка', en: 'Homework' })}</b><small>{hwOpen ? t({ uk: `чекає: ${hwOpen}`, ru: `ждёт: ${hwOpen}`, en: `to do: ${hwOpen}` }) : t({ uk: 'усе зроблено', ru: 'всё сделано', en: 'all done' })}</small></span>
+        </a>
+      </div>
 
       <StudentAgenda />
 
