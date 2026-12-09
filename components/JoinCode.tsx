@@ -25,6 +25,7 @@ export default function JoinCode() {
         <button className="mu-btn mu-btn--lime" type="submit">{t({ uk: 'Приєднатися', ru: 'Присоединиться', en: 'Join' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></button>
       </div>
       {bad && <p id="mu-join-err" className="mu-join__err" role="alert">{t({ uk: 'Перевір код: його дає вчитель, у ньому 8 літер і цифр.', ru: 'Проверь код: его даёт учитель, в нём 8 букв и цифр.', en: 'Check the code: your teacher gives it to you, it has 8 letters and numbers.' })}</p>}
+      <p className="mu-join__alt"><a href="/sign-in?by=phone">{t({ uk: 'Учитель дав номер і PIN? Увійти тут', ru: 'Учитель дал номер и PIN? Войти здесь', en: 'Got a phone number and PIN? Log in here' })}</a></p>
     </form>
   );
 }

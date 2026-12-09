@@ -32,7 +32,7 @@ export default function RememberedLogin() {
     } catch { setErr(t({ uk: 'Не вдалося увійти. Введи номер і PIN нижче.', ru: 'Не удалось войти. Введи номер и PIN ниже.', en: 'Could not log in. Use your phone and PIN below.' })); }
     setBusy(false);
   };
-  const forget = async () => { await fetch('/api/device-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'forget' }) }).catch(() => null); setName(''); void clerk; };
+  const forget = async () => { await fetch('/api/device-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'forget' }) }).catch(() => null); setName(''); window.dispatchEvent(new Event('murly:forget-me')); void clerk; };
 
   return (
     <div className="remember-card">

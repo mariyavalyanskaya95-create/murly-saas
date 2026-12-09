@@ -62,7 +62,6 @@ export default function PinLogin() {
   return (
     <form className="pin-login" onSubmit={submit}>
       <h2>{t({ uk: 'Вхід для учня', ru: 'Вход для ученика', en: 'Student login' })}</h2>
-      <p className="t-muted">{t({ uk: 'Введи свій номер телефону і PIN, який дав учитель.', ru: 'Введи свой номер телефона и PIN, который дал учитель.', en: 'Enter your phone number and the PIN from your teacher.' })}</p>
       <label>{t({ uk: 'Номер телефону', ru: 'Номер телефона', en: 'Phone number' })}
         <input type="tel" inputMode="tel" autoComplete="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+380 67 123 45 67" />
       </label>
