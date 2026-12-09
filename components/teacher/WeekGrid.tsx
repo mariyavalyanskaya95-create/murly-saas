@@ -183,6 +183,7 @@ export default function WeekGrid({ days, theme = 'lavender' }: { days: Date[]; t
                 {(['done', 'missed', 'charged', 'cancelled', 'planned'] as LessonStatus[]).filter((x) => x !== picked.status).map((x) => (
                   <button key={x} type="button" className={`mu-btn t-btn-sm ${x === 'done' ? 'mu-btn--lime' : ''}`} onClick={() => setLessonStatus(picked.id, x)}>{label[x]}</button>
                 ))}
+                {pickedSt && picked.status === 'done' && <Link href={`/teacher/students/${pickedSt.id}?tab=route&report=1`} className="mu-btn mu-btn--lime t-btn-sm">{t({ uk: 'Звіт учню', ru: 'Отчёт ученику', en: 'Report to student' })}</Link>}
                 {pickedSt && <Link href={`/teacher/students/${pickedSt.id}`} className="mu-btn t-btn-sm">{t({ uk: 'Картка учня', ru: 'Карточка ученика', en: 'Student card' })}</Link>}
               </div>
             </>

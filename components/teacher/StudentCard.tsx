@@ -1,4 +1,5 @@
 'use client';
+import { track } from '@/lib/track';
 import { WhenPicker, WhoPicker } from './AssignPicker';
 import StudentColor from './StudentColor';
 import LinkText from '../LinkText';
@@ -1189,7 +1190,7 @@ function AccessCard({ id, fresh }: { id: string; fresh?: boolean }) {
   const toggleShut = (v: boolean) => { setShut(v); try { localStorage.setItem(shutKey, v ? '1' : '0'); } catch { /* */ } };
   if (mode !== 'cloud') return null;
   const url = typeof window !== 'undefined' ? `${window.location.origin}/login` : 'https://murly.com.ua/login';
-  const copy = async (key: string, text: string) => { try { await navigator.clipboard.writeText(text); } catch { window.prompt('', text); } setCopied(key); window.setTimeout(() => setCopied(''), 2500); };
+  const copy = async (key: string, text: string) => { track('invite_copied', { kind: key }); track('first_invite', {}, true); try { await navigator.clipboard.writeText(text); } catch { window.prompt('', text); } setCopied(key); window.setTimeout(() => setCopied(''), 2500); };
   const save = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setErr('');
     const r = await setLogin(id, phone, s.loginPin && !edit ? s.loginPin : pin); setBusy(false);

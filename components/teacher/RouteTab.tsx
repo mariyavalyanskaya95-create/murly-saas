@@ -62,6 +62,8 @@ function ReportForm({ id, topics, level, onSaved }: { id: string; topics: RouteT
   const t = useT();
   const [open, setOpen] = useState(false);
   const [day, setDay] = useState(today());
+  // ?report=1 (з розкладу після «Проведено»): форма звіту відкрита одразу
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('report')) { setOpen(true); window.setTimeout(() => document.querySelector('.rp-form')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 300); } }, []);
   const [picked, setPicked] = useState<string[]>([]);
   const [q, setQ] = useState('');
   const [words, setWords] = useState('');
