@@ -21,7 +21,7 @@ export default function PrintVerbs({ searchParams }: { searchParams: { top?: str
   const all = localizeVerbs(VERBS_AZ, t.lang);
   const list = top ? all.filter((v) => v.top) : all;
   return (
-    <main className="pv-page vp-page">
+    <div className="pv-page vp-page mk-inner">
       <div className="vp-bar no-print">
         <Link href="/irregular-verbs" className="mu-textlink">← {t({ uk: 'До таблиці з озвучкою', ru: 'К таблице с озвучкой', en: 'Back to the table with audio' })}</Link>
         <span className="vp-bar__opts">
@@ -44,6 +44,6 @@ export default function PrintVerbs({ searchParams }: { searchParams: { top?: str
         </tbody>
       </table>
       <p className="vp-foot">{t({ uk: 'Жирним виділено найуживаніші дієслова. Озвучка, ігри й групи для запам’ятовування: murly.com.ua/irregular-verbs', ru: 'Жирным выделены самые употребительные глаголы. Озвучка, игры и группы для запоминания: murly.com.ua/irregular-verbs', en: 'Bold rows are the most common verbs. Audio, games and memory groups: murly.com.ua/irregular-verbs' })}</p>
-    </main>
+    </div>
   );
 }
