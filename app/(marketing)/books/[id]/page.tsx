@@ -9,7 +9,7 @@ import BookReader from '@/components/reading/BookReader';
 import { tr } from '@/lib/i18n-server';
 import { BOOKS, bookById } from '@/lib/books';
 import { booksOf, heroOf } from '@/lib/heroes';
-import { MarkRead } from '@/components/heroes/ReadMarks';
+import { MarkRead, RememberLast } from '@/components/heroes/ReadMarks';
 
 export function generateStaticParams() { return BOOKS.map((b) => ({ id: b.id })); }
 
@@ -51,6 +51,7 @@ export default function BookPage({ params }: { params: { id: string } }) {
           {b.base && <p className="bk-alt"><Link href={`/books/${b.base}`}>← {t({ uk: 'Простіша версія для A1-A2', ru: 'Более простая версия для A1-A2', en: 'Easier A1-A2 version' })}</Link></p>}
           <BookReader b={b} />
           <MarkRead id={b.id} />
+          <RememberLast id={b.id} title={b.title} img={b.img || hero?.img} color={hero?.color || b.color} series={hero ? t(hero.name) : undefined} part={hero ? si + 1 : undefined} total={hero ? series.length : undefined} next={next ? { id: next.id, title: next.title } : null} />
           <p className="bk-next">
             {next
               ? <Link href={`/books/${next.id}`} className="mu-btn">{hero ? t({ uk: 'Наступна частина', ru: 'Следующая часть', en: 'Next part' }) : t({ uk: 'Наступна казка', ru: 'Следующая сказка', en: 'Next tale' })}: {next.title}</Link>
