@@ -5,7 +5,7 @@ import type { Book } from './books';
 export const HERO_BOOKS: Book[] = [
   // ===== Лінивець Мо =====
   {
-    id: 'mo-1', img: '/books/hero-mo.svg', title: 'Mo 1: Mo is late for school',
+    id: 'mo-1', img: '/books/mo-1.webp', title: 'Mo 1: Mo is late for school',
     titleT: { uk: 'Мо, частина 1: Мо запізнюється до школи', ru: 'Мо, часть 1: Мо опаздывает в школу', en: 'Mo, part 1: Mo is late for school' },
     level: 'A1', age: '6-9', kit: 'st-cat-sleep', color: '#CDEBC0',
     about: { uk: 'Лінивець Мо дуже любить спати. Сьогодні перший день у школі, а будильник уже дзвонить. Чи встигне Мо?', ru: 'Ленивец Мо очень любит спать. Сегодня первый день в школе, а будильник уже звонит. Успеет ли Мо?', en: 'Mo the sloth loves to sleep. Today is his first day at school, and the alarm is ringing. Will Mo be on time?' },
@@ -27,7 +27,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['What time do you get up?', 'What do you eat for breakfast?', 'Are you fast or slow in the morning?'],
   },
   {
-    id: 'mo-2', img: '/books/hero-mo.svg', title: 'Mo 2: The birthday party',
+    id: 'mo-2', img: '/books/mo-2.webp', title: 'Mo 2: The birthday party',
     titleT: { uk: 'Мо, частина 2: День народження', ru: 'Мо, часть 2: День рождения', en: 'Mo, part 2: The birthday party' },
     level: 'A1', age: '6-9', kit: 'st-cat-sleep', color: '#CDEBC0',
     about: { uk: 'Мо запрошують на день народження до мавпочки Лулу. Він довго вибирає подарунок і дуже повільно йде. Що буде зі святом?', ru: 'Мо приглашают на день рождения к обезьянке Лулу. Он долго выбирает подарок и очень медленно идёт. Что будет с праздником?', en: 'Mo is invited to Lulu the monkey’s birthday. He chooses a present for a long time and walks very slowly. What happens to the party?' },
@@ -49,7 +49,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['When is your birthday?', 'What is the best present for you?', 'What do you do at a birthday party?'],
   },
   {
-    id: 'mo-3', img: '/books/hero-mo.svg', title: 'Mo 3: The big race',
+    id: 'mo-3', img: '/books/mo-3.webp', title: 'Mo 3: The big race',
     titleT: { uk: 'Мо, частина 3: Великі перегони', ru: 'Мо, часть 3: Большая гонка', en: 'Mo, part 3: The big race' },
     level: 'A1', age: '6-9', kit: 'st-cat-sleep', color: '#CDEBC0',
     about: { uk: 'У лісі великі перегони, і всі сміються: Мо ж найповільніший! Але повільний не завжди означає останній.', ru: 'В лесу большая гонка, и все смеются: Мо же самый медленный! Но медленный не всегда значит последний.', en: 'There is a big race in the forest and everyone laughs: Mo is the slowest! But slow does not always mean last.' },
@@ -73,7 +73,7 @@ export const HERO_BOOKS: Book[] = [
 
   // ===== Пеппер =====
   {
-    id: 'pepper-1', img: '/books/hero-pepper.svg', title: 'Pepper 1: The missing sandwiches',
+    id: 'pepper-1', img: '/books/pepper-1.webp', title: 'Pepper 1: The missing sandwiches',
     titleT: { uk: 'Пеппер, частина 1: Зниклі сендвічі', ru: 'Пеппер, часть 1: Пропавшие сэндвичи', en: 'Pepper, part 1: The missing sandwiches' },
     level: 'A2', age: '11-15', kit: 'st-cat-box', color: '#F4C0D1',
     about: { uk: 'У школі на березі моря щодня зникають сендвічі. Собака-детектив Пеппер і її друг Лео шукають злодія. Спробуй розгадати раніше за них!', ru: 'В школе на берегу моря каждый день пропадают сэндвичи. Собака-детектив Пеппер и её друг Лео ищут вора. Попробуй разгадать раньше них!', en: 'Sandwiches disappear every day at a school by the sea. Pepper the detective dog and her friend Leo look for the thief. Can you solve it first?' },
@@ -95,7 +95,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Which clue helped you guess first?', 'What animals steal food where you live?', 'Would you like a detective dog? Why?'],
   },
   {
-    id: 'pepper-2', img: '/books/hero-pepper.svg', title: 'Pepper 2: The ghost in the library',
+    id: 'pepper-2', img: '/books/pepper-2.webp', title: 'Pepper 2: The ghost in the library',
     titleT: { uk: 'Пеппер, частина 2: Привид у бібліотеці', ru: 'Пеппер, часть 2: Призрак в библиотеке', en: 'Pepper, part 2: The ghost in the library' },
     level: 'A2-B1', age: '11-15', kit: 'st-cat-box', color: '#F4C0D1',
     about: { uk: 'Вночі в міській бібліотеці хтось ходить, гуде і пересуває книжки. Бібліотекарка налякана. Пеппер не вірить у привидів, але вирішує перевірити.', ru: 'Ночью в городской библиотеке кто-то ходит, гудит и двигает книги. Библиотекарь напугана. Пеппер не верит в призраков, но решает проверить.', en: 'At night someone walks, hums and moves books in the town library. The librarian is scared. Pepper doesn’t believe in ghosts, but she decides to check.' },
@@ -117,7 +117,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Do you believe in ghosts?', 'What strange noises do you hear at home at night?', 'What name would you give to a robot?'],
   },
   {
-    id: 'pepper-3', img: '/books/hero-pepper.svg', title: 'Pepper 3: The bike that disappeared',
+    id: 'pepper-3', img: '/books/pepper-3.webp', title: 'Pepper 3: The bike that disappeared',
     titleT: { uk: 'Пеппер, частина 3: Велосипед, що зник', ru: 'Пеппер, часть 3: Велосипед, который исчез', en: 'Pepper, part 3: The bike that disappeared' },
     level: 'A2-B1', age: '11-15', kit: 'st-cat-box', color: '#F4C0D1',
     about: { uk: 'У Лео зник новенький велосипед. Він уже готовий звинуватити сусідського хлопця. Але Пеппер знаходить блискітки, рожевий шолом і правду, на яку ніхто не чекав.', ru: 'У Лео пропал новенький велосипед. Он уже готов обвинить соседского мальчика. Но Пеппер находит блёстки, розовый шлем и правду, которой никто не ждал.', en: 'Leo’s new bike has disappeared. He is ready to blame the boy next door. But Pepper finds glitter, a pink helmet and a truth nobody expected.' },
@@ -141,7 +141,7 @@ export const HERO_BOOKS: Book[] = [
 
   // ===== Бабуся Джиджі =====
   {
-    id: 'gigi-1', img: '/books/hero-gigi.svg', title: 'Grandma Gigi 1: Gigi goes viral',
+    id: 'gigi-1', img: '/books/gigi-1.webp', title: 'Grandma Gigi 1: Gigi goes viral',
     titleT: { uk: 'Бабуся Джиджі, частина 1: Джиджі стає зіркою', ru: 'Бабушка Джиджи, часть 1: Джиджи становится звездой', en: 'Grandma Gigi, part 1: Gigi goes viral' },
     level: 'A2-B1', age: '13-99', kit: 'st-cat-box', color: '#B9DBE9',
     about: { uk: 'Бабусі Джиджі 74, і вона щойно отримала свій перший смартфон. Онук просить не викладати нічого без нього. Звісно, вона одразу щось викладає.', ru: 'Бабушке Джиджи 74, и она только что получила свой первый смартфон. Внук просит ничего не выкладывать без него. Конечно, она сразу что-то выкладывает.', en: 'Grandma Gigi is 74 and has just got her first smartphone. Her grandson asks her not to post anything without him. Of course, she posts something right away.' },
@@ -163,7 +163,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Should older people use social media? Why?', 'What would you do if your video went viral?', 'What can grandparents teach young people?'],
   },
   {
-    id: 'gigi-2', img: '/books/hero-gigi.svg', title: 'Grandma Gigi 2: Gigi on a skateboard',
+    id: 'gigi-2', img: '/books/gigi-2.webp', title: 'Grandma Gigi 2: Gigi on a skateboard',
     titleT: { uk: 'Бабуся Джиджі, частина 2: Джиджі на скейті', ru: 'Бабушка Джиджи, часть 2: Джиджи на скейте', en: 'Grandma Gigi, part 2: Gigi on a skateboard' },
     level: 'A2-B1', age: '13-99', kit: 'st-cat-box', color: '#B9DBE9',
     about: { uk: 'Підписники просять Джиджі про новий трюк. Вона вирішує навчитися кататися на скейті за тиждень. Лікар проти, онук у паніці, а Джиджі вже купила шолом.', ru: 'Подписчики просят Джиджи о новом трюке. Она решает научиться кататься на скейте за неделю. Врач против, внук в панике, а Джиджи уже купила шлем.', en: 'Her followers want a new trick. Gigi decides to learn to skateboard in one week. Her doctor says no, her grandson panics, and Gigi has already bought a helmet.' },
@@ -185,7 +185,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Is anyone ever too old to learn something new?', 'What sport would you like to learn?', 'Who is the most patient teacher you know?'],
   },
   {
-    id: 'gigi-3', img: '/books/hero-gigi.svg', title: 'Grandma Gigi 3: Gigi at the festival',
+    id: 'gigi-3', img: '/books/gigi-3.webp', title: 'Grandma Gigi 3: Gigi at the festival',
     titleT: { uk: 'Бабуся Джиджі, частина 3: Джиджі на фестивалі', ru: 'Бабушка Джиджи, часть 3: Джиджи на фестивале', en: 'Grandma Gigi, part 3: Gigi at the festival' },
     level: 'B1', age: '13-99', kit: 'st-cat-box', color: '#B9DBE9',
     about: { uk: 'Джиджі запрошують на великий музичний фестиваль. Намет, дощ, натовп і зовсім не той виступ, на який вона розраховувала.', ru: 'Джиджи приглашают на большой музыкальный фестиваль. Палатка, дождь, толпа и совсем не то выступление, на которое она рассчитывала.', en: 'Gigi is invited to a big music festival. A tent, rain, crowds and a very different performance from the one she expected.' },
@@ -208,7 +208,7 @@ export const HERO_BOOKS: Book[] = [
   },
   // ===== Мо, нові частини =====
   {
-    id: 'mo-4', img: '/books/hero-mo.svg', title: 'Mo 4: Mo at the sea',
+    id: 'mo-4', img: '/books/mo-4.webp', title: 'Mo 4: Mo at the sea',
     titleT: { uk: 'Мо, частина 4: Мо на морі', ru: 'Мо, часть 4: Мо на море', en: 'Mo, part 4: Mo at the sea' },
     level: 'A1', age: '6-9', kit: 'st-cat-sleep', color: '#CDEBC0',
     about: { uk: 'Друзі везуть Мо на море. На піску він найповільніший, як завжди. Але у воді на всіх чекає великий сюрприз.', ru: 'Друзья везут Мо на море. На песке он самый медленный, как всегда. Но в воде всех ждёт большой сюрприз.', en: 'Mo’s friends take him to the sea. On the sand he is the slowest, as always. But in the water there is a big surprise.' },
@@ -230,7 +230,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Can you swim?', 'What do you like to do at the sea?', 'What are you very good at?'],
   },
   {
-    id: 'mo-5', img: '/books/hero-mo.svg', title: 'Mo 5: Mo the babysitter',
+    id: 'mo-5', img: '/books/mo-5.webp', title: 'Mo 5: Mo the babysitter',
     titleT: { uk: 'Мо, частина 5: Мо-нянька', ru: 'Мо, часть 5: Мо-нянька', en: 'Mo, part 5: Mo the babysitter' },
     level: 'A1', age: '6-9', kit: 'st-cat-sleep', color: '#CDEBC0',
     about: { uk: 'Лулу просить Мо посидіти з її маленьким братиком Зумом. Зум найшвидша мавпочка в лісі і ніколи не спить. Що зробить найповільніший нянь у світі?', ru: 'Лулу просит Мо посидеть с её маленьким братиком Зумом. Зум самая быстрая обезьянка в лесу и никогда не спит. Что сделает самая медленная няня в мире?', en: 'Lulu asks Mo to look after her little brother Zoom. Zoom is the fastest monkey in the forest and he never sleeps. What can the slowest babysitter in the world do?' },
@@ -252,7 +252,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Do you have a brother or a sister?', 'What games do you play with small children?', 'What helps you to sleep?'],
   },
   {
-    id: 'mo-6', img: '/books/hero-mo.svg', title: 'Mo 6: Mo is early',
+    id: 'mo-6', img: '/books/mo-6.webp', title: 'Mo 6: Mo is early',
     titleT: { uk: 'Мо, частина 6: Мо не запізнився', ru: 'Мо, часть 6: Мо не опоздал', en: 'Mo, part 6: Mo is early' },
     level: 'A1', age: '6-9', kit: 'st-cat-sleep', color: '#CDEBC0',
     about: { uk: 'Мо дуже хоче хоч раз прийти вчасно на новорічне свято. Тому він починає готуватися… влітку. Що з цього вийде?', ru: 'Мо очень хочет хоть раз прийти вовремя на новогодний праздник. Поэтому он начинает готовиться… летом. Что из этого выйдет?', en: 'Mo really wants to be on time for the New Year party for once. So he starts getting ready… in summer. What happens?' },
@@ -276,7 +276,7 @@ export const HERO_BOOKS: Book[] = [
 
   // ===== Пеппер, нові справи =====
   {
-    id: 'pepper-4', img: '/books/hero-pepper.svg', title: 'Pepper 4: The wedding cake mystery',
+    id: 'pepper-4', img: '/books/pepper-4.webp', title: 'Pepper 4: The wedding cake mystery',
     titleT: { uk: 'Пеппер, частина 4: Загадка весільного торта', ru: 'Пеппер, часть 4: Загадка свадебного торта', en: 'Pepper, part 4: The wedding cake mystery' },
     level: 'A2-B1', age: '11-15', kit: 'st-cat-box', color: '#F4C0D1',
     about: { uk: 'На весіллі тітки Лео хтось відкусив верхівку торта за годину до свята. Гостей сорок, підозрюваних сорок. Пеппер має лише свій ніс і крихти крему.', ru: 'На свадьбе тёти Лео кто-то откусил верхушку торта за час до праздника. Гостей сорок, подозреваемых сорок. У Пеппер есть только её нос и крошки крема.', en: 'At Leo’s aunt’s wedding someone has eaten the top of the cake an hour before the party. Forty guests, forty suspects. Pepper has only her nose and some crumbs of cream.' },
@@ -298,7 +298,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['What do you do when you are nervous?', 'Have you ever been to a wedding? What was it like?', 'Which clue told you it was a person?'],
   },
   {
-    id: 'pepper-5', img: '/books/hero-pepper.svg', title: 'Pepper 5: The secret notes',
+    id: 'pepper-5', img: '/books/pepper-5.webp', title: 'Pepper 5: The secret notes',
     titleT: { uk: 'Пеппер, частина 5: Таємні записки', ru: 'Пеппер, часть 5: Тайные записки', en: 'Pepper, part 5: The secret notes' },
     level: 'A2-B1', age: '11-15', kit: 'st-cat-box', color: '#F4C0D1',
     about: { uk: 'Хтось залишає Лео записки фіолетовою ручкою: «Ти смішний», «Гарний малюнок». Лео червоніє і не знає, хто це. Пеппер береться за найделікатнішу справу у своєму житті.', ru: 'Кто-то оставляет Лео записки фиолетовой ручкой: «Ты смешной», «Классный рисунок». Лео краснеет и не знает, кто это. Пеппер берётся за самое деликатное дело в своей жизни.', en: 'Someone leaves Leo notes in purple pen: “You are funny”, “Nice drawing”. Leo goes red and has no idea who it is. Pepper takes the most delicate case of her life.' },
@@ -320,7 +320,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Would you write a secret note to someone? Why or why not?', 'What is a nice thing you can say to a classmate?', 'Why did Pepper wait outside?'],
   },
   {
-    id: 'pepper-6', img: '/books/hero-pepper.svg', title: 'Pepper 6: Lights out on Sea Road',
+    id: 'pepper-6', img: '/books/pepper-6.webp', title: 'Pepper 6: Lights out on Sea Road',
     titleT: { uk: 'Пеппер, частина 6: Темрява на Морській вулиці', ru: 'Пеппер, часть 6: Темнота на Морской улице', en: 'Pepper, part 6: Lights out on Sea Road' },
     level: 'B1', age: '11-15', kit: 'st-cat-box', color: '#F4C0D1',
     about: { uk: 'Перед Новим роком на одній вулиці щовечора гасне все світло, рівно о 8:03. Сусіди звинувачують одне одного. Пеппер знаходить мішуру, пір’я і злодія, що любить усе блискуче.', ru: 'Перед Новым годом на одной улице каждый вечер гаснет весь свет, ровно в 8:03. Соседи обвиняют друг друга. Пеппер находит мишуру, перья и вора, который любит всё блестящее.', en: 'Before New Year all the lights on one street go out every evening at exactly 8:03. The neighbours blame each other. Pepper finds tinsel, feathers and a thief who loves everything shiny.' },
@@ -344,7 +344,7 @@ export const HERO_BOOKS: Book[] = [
 
   // ===== Джиджі, нові частини =====
   {
-    id: 'gigi-4', img: '/books/hero-gigi.svg', title: 'Grandma Gigi 4: Gigi goes surfing',
+    id: 'gigi-4', img: '/books/gigi-4.webp', title: 'Grandma Gigi 4: Gigi goes surfing',
     titleT: { uk: 'Бабуся Джиджі, частина 4: Джиджі на серфі', ru: 'Бабушка Джиджи, часть 4: Джиджи на сёрфе', en: 'Grandma Gigi, part 4: Gigi goes surfing' },
     level: 'B1', age: '13-99', kit: 'st-cat-box', color: '#B9DBE9',
     about: { uk: 'Джиджі пообіцяла спробувати серфінг, і вона завжди тримає слово. Холодне море, гідрокостюм не того розміру і інструктор, який бачив усе, крім Джиджі.', ru: 'Джиджи обещала попробовать сёрфинг, а она всегда держит слово. Холодное море, гидрокостюм не того размера и инструктор, который видел всё, кроме Джиджи.', en: 'Gigi promised to try surfing, and she always keeps her word. A cold sea, a wetsuit in the wrong size and an instructor who has seen everything, except Gigi.' },
@@ -366,7 +366,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['What would you try even if you might fail 22 times?', 'What sport would you like to try in the sea?', 'Why do you think people loved the video?'],
   },
   {
-    id: 'gigi-5', img: '/books/hero-gigi.svg', title: 'Grandma Gigi 5: Gigi’s dating app',
+    id: 'gigi-5', img: '/books/gigi-5.webp', title: 'Grandma Gigi 5: Gigi’s dating app',
     titleT: { uk: 'Бабуся Джиджі, частина 5: Джиджі шукає кохання', ru: 'Бабушка Джиджи, часть 5: Джиджи ищет любовь', en: 'Grandma Gigi, part 5: Gigi’s dating app' },
     level: 'B1', age: '15-99', kit: 'st-cat-box', color: '#B9DBE9',
     about: { uk: 'Джиджі встановлює застосунок для знайомств. Том у жаху, підписники в захваті. Три побачення, одна катастрофа і людина, яку вона бачила щодня біля паркану.', ru: 'Джиджи устанавливает приложение для знакомств. Том в ужасе, подписчики в восторге. Три свидания, одна катастрофа и человек, которого она видела каждый день у забора.', en: 'Gigi downloads a dating app. Tom is horrified, her followers are delighted. Three dates, one disaster and a man she saw every day over the garden fence.' },
@@ -388,7 +388,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Is it a good idea to meet people online? Why?', 'What makes a good first date?', 'Why do you think Gigi deleted the app?'],
   },
   {
-    id: 'gigi-6', img: '/books/hero-gigi.svg', title: 'Grandma Gigi 6: Gigi’s cooking show',
+    id: 'gigi-6', img: '/books/gigi-6.webp', title: 'Grandma Gigi 6: Gigi’s cooking show',
     titleT: { uk: 'Бабуся Джиджі, частина 6: Кулінарне шоу Джиджі', ru: 'Бабушка Джиджи, часть 6: Кулинарное шоу Джиджи', en: 'Grandma Gigi, part 6: Gigi’s cooking show' },
     level: 'B1', age: '13-99', kit: 'st-cat-box', color: '#B9DBE9',
     about: { uk: 'Підписники просять Джиджі показати свій знаменитий рецепт млинців у прямому ефірі. Що може піти не так? Димова сигналізація, пожежники і найкращі млинці в їхньому житті.', ru: 'Подписчики просят Джиджи показать свой знаменитый рецепт блинов в прямом эфире. Что может пойти не так? Дымовая сигнализация, пожарные и лучшие блины в их жизни.', en: 'Her followers ask Gigi to show her famous pancake recipe live. What could go wrong? A smoke alarm, firefighters and the best pancakes of their lives.' },
@@ -412,7 +412,7 @@ export const HERO_BOOKS: Book[] = [
 
   // ===== Бісквітик, нові частини =====
   {
-    id: 'biscuit-8', title: 'Biscuit 8: The new neighbour',
+    id: 'biscuit-8', img: '/books/biscuit-8.webp', title: 'Biscuit 8: The new neighbour',
     titleT: { uk: 'Бісквітик, частина 8: Новий сусід', ru: 'Бисквитик, часть 8: Новый сосед', en: 'Biscuit, part 8: The new neighbour' },
     level: 'A1-A2', age: '6-99', kit: 'st-cat-shock', color: '#FFE08A',
     about: { uk: 'У сусідній будинок в’їжджає цуценя на ім’я Ракета. Воно гавкає, бігає і, найгірше, хоче дружити. Бісквітик готує план.', ru: 'В соседний дом въезжает щенок по имени Ракета. Он лает, бегает и, хуже всего, хочет дружить. Бисквитик готовит план.', en: 'A puppy called Rocket moves in next door. He barks, he runs and, worst of all, he wants to be friends. Biscuit makes a plan.' },
@@ -434,7 +434,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Do cats and dogs make good friends?', 'Who are your neighbours?', 'Has someone surprised you by helping you?'],
   },
   {
-    id: 'biscuit-9', title: 'Biscuit 9: Biscuit meets Grandma Gigi',
+    id: 'biscuit-9', img: '/books/biscuit-9.webp', title: 'Biscuit 9: Biscuit meets Grandma Gigi',
     titleT: { uk: 'Бісквітик, частина 9: Бісквітик і бабуся Джиджі', ru: 'Бисквитик, часть 9: Бисквитик и бабушка Джиджи', en: 'Biscuit, part 9: Biscuit meets Grandma Gigi' },
     level: 'A2', age: '6-99', kit: 'st-cat-cool', color: '#FFE08A',
     about: { uk: 'Емма їде у відпустку і залишає Бісквітика у бабусі Джиджі. Скейт, джаз, танці з мітлою. Хто кого виховає за тиждень?', ru: 'Эмма уезжает в отпуск и оставляет Бисквитика у бабушки Джиджи. Скейт, джаз, танцы с метлой. Кто кого воспитает за неделю?', en: 'Emma goes on holiday and leaves Biscuit with Grandma Gigi. Skateboards, jazz, dancing with a broom. Who will change whom in one week?' },
@@ -456,7 +456,7 @@ export const HERO_BOOKS: Book[] = [
     talk: ['Who looks after your pet when you are away?', 'Should we always follow the rules for pets?', 'What music do you think cats like?'],
   },
   {
-    id: 'biscuit-10', title: 'Biscuit 10: The first snow',
+    id: 'biscuit-10', img: '/books/biscuit-10.webp', title: 'Biscuit 10: The first snow',
     titleT: { uk: 'Бісквітик, частина 10: Перший сніг', ru: 'Бисквитик, часть 10: Первый снег', en: 'Biscuit, part 10: The first snow' },
     level: 'A1-A2', age: '6-99', kit: 'st-cat-nightcap', color: '#FFE08A',
     about: { uk: 'Бісквітик уперше бачить сніг. Він холодний, мокрий і дуже підозрілий. А ще у дворі з’явився великий білий незнайомець з морквою замість носа.', ru: 'Бисквитик впервые видит снег. Он холодный, мокрый и очень подозрительный. А ещё во дворе появился большой белый незнакомец с морковкой вместо носа.', en: 'Biscuit sees snow for the first time. It is cold, wet and very suspicious. And there is a big white stranger in the garden with a carrot for a nose.' },
