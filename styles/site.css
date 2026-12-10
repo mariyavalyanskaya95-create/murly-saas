@@ -6490,7 +6490,7 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .fd-pick__badge { justify-self: start; padding: 5px 12px; border-radius: 999px; background: var(--mu-lime); color: var(--mu-lime-ink); font-size: 13px; font-weight: 800; }
 .fd-pick__title { font-size: 22px; line-height: 1.2; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
 .fd-card--pick .fd-cap { -webkit-line-clamp: 3; cursor: default; }
-.fd-card--pick .fd-media > img[src^="https"] { object-fit: cover; }
+.fd-card--pick .fd-media > img[src^="https"], .fd-card--pick .fd-media > img[src^="/books/"] { object-fit: cover; }
 
 /* ===== Меню «Усі матеріали»: на телефоні групи згортаються, є пошук ===== */
 .mu-mega__head { all: unset; display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; cursor: default; }
