@@ -2,6 +2,7 @@
 // Текст наш, без чужих ілюстрацій і без версій студій. Кожне слово клікабельне: переклад з BOOK_DICT, озвучка, «+ у словник».
 import type { T } from '@/lib/i18n';
 import { HERO_BOOKS } from './books-heroes';
+import { HERO_BOOKS_2 } from './books-heroes-2';
 export type Book = { id: string; title: string; titleT: T; level: string; age: string; kit: string; color: string; about: T; pages: string[]; words: string[]; questions: { q: string; options: string[]; answer: number }[]; talk: string[]; base?: string; harder?: string; img?: string };
 export const BOOKS: Book[] = [
 {
@@ -1932,5 +1933,5 @@ export const BOOKS: Book[] = [
  }
 ];
 // нові герої (лінивець Мо, Пеппер, бабуся Джиджі) у кінці списку
-BOOKS.push(...HERO_BOOKS);
+BOOKS.push(...HERO_BOOKS, ...HERO_BOOKS_2);
 export const bookById = (id: string) => BOOKS.find((b) => b.id === id);

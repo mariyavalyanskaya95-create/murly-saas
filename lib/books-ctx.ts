@@ -90,6 +90,65 @@ export const BOOK_CTX: Record<string, Rule[]> = {
   well: [{ re: /(^|[“"]|[.!?]\s)«well»[,.…]/i, uk: 'ну (на початку фрази)', ru: 'ну (в начале фразы)' }],
 };
 
+// Правила для історій героїв, частина 2 (Мо 7-9, Пеппер 7-9, Джиджі 7-9, Бісквітик 11-13, Пенні, Болт)
+const MORE: Record<string, Rule[]> = {
+  match: [{ re: /football «match»|the «match» starts|after the «match»/i, uk: 'матч', ru: 'матч' }],
+  show: [{ re: /talent «show»|cat «show»|at a «show»/i, uk: 'шоу (talent show = шоу талантів)', ru: 'шоу (talent show = шоу талантов)' }],
+  left: [
+    { re: /turned «left»/i, uk: 'ліворуч, наліво', ru: 'налево' },
+    { re: /was «left»/i, uk: 'залишився (be left = лишитися)', ru: 'остался (be left = остаться)' },
+  ],
+  right: [
+    { re: /turned «right»/i, uk: 'праворуч, направо', ru: 'направо' },
+    { re: /the «right» moment/i, uk: 'потрібний, слушний', ru: 'нужный, подходящий' },
+  ],
+  turned: [
+    { re: /«turned» (left|right)/i, uk: 'повернув', ru: 'повернул' },
+    { re: /«turned» (red|blue|pink|green)|«turned» \w+ again/i, uk: 'стали (turn red = почервоніти)', ru: 'стали (turn red = покраснеть)' },
+    { re: /heads «turned»/i, uk: 'обернулися', ru: 'обернулись' },
+    { re: /«turned» to/i, uk: 'повернувся (до)', ru: 'повернулся (к)' },
+  ],
+  top: [{ re: /on «top»/i, uk: 'зверху (on top of = на)', ru: 'сверху (on top of = на)' }],
+  record: [{ re: /the «record» is/i, uk: 'рекорд', ru: 'рекорд' }],
+  watch: [{ re: /(her|his|my) «watch»/i, uk: 'годинник (на руці)', ru: 'часы (наручные)' }],
+  hard: [
+    { re: /raining.{0,20}«hard»/i, uk: 'сильно', ru: 'сильно' },
+    { re: /trying very «hard»/i, uk: 'дуже (try hard = дуже старатися)', ru: 'очень (try hard = очень стараться)' },
+  ],
+  still: [{ re: /(very|stand|sat|sit) «still»/i, uk: 'нерухомо', ru: 'неподвижно' }],
+  part: [{ re: /main «part»/i, uk: 'роль (main part = головна роль)', ru: 'роль (main part = главная роль)' }],
+  play: [{ re: /school «play»/i, uk: 'вистава', ru: 'спектакль' }],
+  second: [{ re: /for a «second»/i, uk: 'секунда', ru: 'секунда' }],
+  back: [
+    { re: /the «back» (fence|row)/i, uk: 'задній', ru: 'задний' },
+    { re: /skeleton[’']s «back»/i, uk: 'спина', ru: 'спина' },
+  ],
+  head: [{ re: /«head» (teacher|judge)/i, uk: 'головний (head teacher = директор школи)', ru: 'главный (head teacher = директор школы)' }],
+  line: [{ re: /in the «line»/i, uk: 'черга', ru: 'очередь' }],
+  home: [{ re: /a «home» robot/i, uk: 'домашній', ru: 'домашний' }],
+  glasses: [{ re: /(her|his) «glasses»/i, uk: 'окуляри', ru: 'очки' }],
+  alarm: [{ re: /an «alarm» started/i, uk: 'тривога, сигнал', ru: 'тревога, сигнал' }],
+  player: [
+    { re: /one «player»|«player» name/i, uk: 'гравець', ru: 'игрок' },
+    { re: /keyboard «player»/i, uk: 'музикант (keyboard player = клавішник)', ru: 'музыкант (keyboard player = клавишник)' },
+  ],
+  steady: [{ re: /ready, «steady»/i, uk: 'увага (ready, steady, go = на старт, увага, руш)', ru: 'внимание (ready, steady, go = на старт, внимание, марш)' }],
+  got: [
+    { re: /«got» to the/i, uk: 'дійшли, потрапили', ru: 'дошли, попали' },
+    { re: /«got» (three|a gold|ten)/i, uk: 'отримав, набрав', ru: 'получил, набрал' },
+    { re: /[’']ve «got»/i, uk: 'маю (have got = мати)', ru: 'есть (have got = иметь)' },
+  ],
+  went: [
+    { re: /light «went» on/i, uk: 'увімкнулося (go on)', ru: 'включился (go on)' },
+    { re: /light «went» out/i, uk: 'згасло (go out)', ru: 'погас (go out)' },
+    { re: /«went» red/i, uk: 'почервонів (go red)', ru: 'покраснел (go red)' },
+    { re: /tail «went» very/i, uk: 'став (go big = стати великим)', ru: 'стал (go big = стать большим)' },
+    { re: /photo «went» on/i, uk: 'потрапило, повісили', ru: 'попало, повесили' },
+  ],
+  gets: [{ re: /«gets» out/i, uk: 'виходить, вилазить', ru: 'выходит, вылезает' }],
+};
+for (const [k, v] of Object.entries(MORE)) BOOK_CTX[k] = [...v, ...(BOOK_CTX[k] || [])];
+
 // шматок тексту навколо слова з позначкою «слово»
 export function ctxOf(text: string, at: number, w: string): string {
   return text.slice(Math.max(0, at - 40), at) + '«' + w + '»' + text.slice(at + w.length, at + w.length + 40);
