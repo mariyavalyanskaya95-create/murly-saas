@@ -6088,10 +6088,6 @@ export const BOOK_DICT: Record<string, [string, string]> = {
 "домовилася",
 "договорилась"
 ],
-"arthur": [
-"Артур (ім’я)",
-"Артур (имя)"
-],
 "aunt": [
 "тітка",
 "тётя"
@@ -6140,10 +6136,6 @@ export const BOOK_DICT: Record<string, [string, string]> = {
 "кістки",
 "кости"
 ],
-"boris": [
-"Борис (кличка)",
-"Борис (кличка)"
-],
 "bow": [
 "бант (bow tie = метелик)",
 "бант (bow tie = бабочка)"
@@ -6171,10 +6163,6 @@ export const BOOK_DICT: Record<string, [string, string]> = {
 "brooms": [
 "мітли",
 "мётлы"
-],
-"bruno": [
-"Бруно (ім’я)",
-"Бруно (имя)"
 ],
 "bushes": [
 "кущі",
@@ -6804,14 +6792,6 @@ export const BOOK_DICT: Record<string, [string, string]> = {
 "записки",
 "записки"
 ],
-"okafor": [
-"Окафор (прізвище)",
-"Окафор (фамилия)"
-],
-"okafor's": [
-"Окафора",
-"Окафора"
-],
 "oldest": [
 "найстарший",
 "самый старший"
@@ -7071,10 +7051,6 @@ export const BOOK_DICT: Record<string, [string, string]> = {
 "snowman": [
 "сніговик",
 "снеговик"
-],
-"sofia": [
-"Софія (ім’я)",
-"София (имя)"
 ],
 "sold": [
 "продавав (sell)",
@@ -7351,5 +7327,29 @@ export const BOOK_DICT: Record<string, [string, string]> = {
 "zoom": [
 "Зум (ім’я)",
 "Зум (имя)"
+],
+"albert": [
+"Альберт (ім’я)",
+"Альберт (имя)"
+],
+"poppy": [
+"Поппі (ім’я)",
+"Поппи (имя)"
+],
+"duke": [
+"Дюк (кличка)",
+"Дюк (кличка)"
+],
+"brad": [
+"Бред (ім’я)",
+"Брэд (имя)"
+],
+"webb": [
+"Вебб (прізвище)",
+"Вебб (фамилия)"
+],
+"webb's": [
+"Вебба",
+"Вебба"
 ],
 };
