@@ -89,7 +89,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
   return (
     <>
       <SiteNav />
-      <main className="mu-container lp-wrap">{SEO[params.id] && <p className="lp-seo-intro">{(() => { const l = getLang(); const x = SEO[params.id].intro; return l === 'ru' ? x.ru : l === 'en' ? x.en : x.uk; })()}</p>}<LessonPublic plan={plan} isTeacher={teacher} signedIn={!!userId} />{(() => { const l = getLang(); const g = guideFor(`lesson:${params.id}`, l); return g ? <SeoGuide g={g} lang={l} /> : null; })()}</main>
+      <div className="mu-container lp-wrap mk-inner">{SEO[params.id] && <p className="lp-seo-intro">{(() => { const l = getLang(); const x = SEO[params.id].intro; return l === 'ru' ? x.ru : l === 'en' ? x.en : x.uk; })()}</p>}<LessonPublic plan={plan} isTeacher={teacher} signedIn={!!userId} />{(() => { const l = getLang(); const g = guideFor(`lesson:${params.id}`, l); return g ? <SeoGuide g={g} lang={l} /> : null; })()}</div>
       <SiteFooter />
       <Stickers />
     </>
