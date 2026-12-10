@@ -37,6 +37,7 @@ export default function MockListPage() {
       </section>
       <section className="mu-section" style={{ paddingTop: 8 }}>
         <div className="mu-container mk-vars">
+          <h2 className="sr-only">{t({ uk: 'Варіанти тестів', ru: 'Варианты тестов', en: 'Test versions' })}</h2>
           {MOCKS.map((m) => (
             <Link key={m.id} href={`/nmt/mock/${m.id}`} className="mk-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <span className="mk-task__tag">{m.level}</span>{' '}<span className={`mk-free ${FREE.includes(m.id) || !PAID_ENABLED ? 'is-free' : ''}`}>{FREE.includes(m.id) ? t({ uk: 'Безкоштовно', ru: 'Бесплатно', en: 'Free' }) : PAID_ENABLED ? t({ uk: 'Повний пакет', ru: 'Полный пакет', en: 'Full pack' }) : t({ uk: 'Зараз безкоштовно', ru: 'Сейчас бесплатно', en: 'Free for now' })}</span>
@@ -46,7 +47,7 @@ export default function MockListPage() {
             </Link>
           ))}
           {Array.from({ length: SOON }, (_, i) => (
-            <div key={i} className="mk-card" style={{ opacity: 0.6 }}>
+            <div key={i} className="mk-card mk-card--soon">
               <span className="mk-task__tag">{t({ uk: 'Скоро', ru: 'Скоро', en: 'Soon' })}</span>
               <h3 style={{ margin: '10px 0 6px' }}>{t({ uk: `Варіант ${MOCKS.length + i + 1}`, ru: `Вариант ${MOCKS.length + i + 1}`, en: `Test ${MOCKS.length + i + 1}` })}</h3>
               <p className="muted">{t({ uk: 'Готуємо нові тексти й оголошення', ru: 'Готовим новые тексты и объявления', en: 'New texts and notices are on the way' })}</p>
