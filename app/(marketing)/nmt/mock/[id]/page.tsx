@@ -31,12 +31,12 @@ export default async function MockPage({ params }: { params: { id: string } }) {
   return (
     <>
       <SiteNav />
-      <main className="mu-container" style={{ padding: '28px 0 60px' }}>
+      <div className="mu-container mk-inner" style={{ padding: '28px 0 60px' }}>
         <p className="muted" style={{ margin: '0 0 6px' }}><Link href="/nmt/mock">{t({ uk: 'Пробний НМТ', ru: 'Пробный НМТ', en: 'Mock NMT' })}</Link> / {t({ uk: `Варіант ${v.id}`, ru: `Вариант ${v.id}`, en: `Test ${v.id}` })}</p>
         <h1 style={{ margin: '0 0 16px', fontSize: 'clamp(28px, 4vw, 44px)' }}>{t({ uk: `Пробний НМТ з англійської, варіант ${v.id}`, ru: `Пробный НМТ по английскому, вариант ${v.id}`, en: `NMT English mock test ${v.id}` })}</h1>
         {teacher && <p style={{ margin: '0 0 14px' }}><MockPultButton id={v.id} /></p>}
         <MockTest v={localizeMock(v, t.lang)} />
-      </main>
+      </div>
       <SiteFooter />
     </>
   );
