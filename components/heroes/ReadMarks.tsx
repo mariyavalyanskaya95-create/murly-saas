@@ -44,3 +44,13 @@ export function ReadCards() {
   }, []);
   return null;
 }
+
+// Остання відкрита історія: з неї головна пропонує «Продовжити читати»
+export type LastRead = { id: string; title: string; img?: string; color: string; series?: string; part?: number; total?: number; next?: { id: string; title: string } | null };
+export function RememberLast(props: LastRead) {
+  useEffect(() => {
+    try { localStorage.setItem('murly:last', JSON.stringify({ ...props, at: Date.now() })); } catch { /* */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.id]);
+  return null;
+}
