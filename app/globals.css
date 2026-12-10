@@ -1167,3 +1167,5 @@
 /* ===== Стрічка /feed: як Reels, один пост на екран ===== */.fd-card--photo .fd-media > img{ object-fit: contain; background: #111; }.fd-card--embed.is-x .fd-media::after{ display: none; }.fd-card--none .fd-media::after{ background: linear-gradient(transparent, rgba(0,0,0,.18)); }.fd-card--seek .fd-media::after{ background: linear-gradient(transparent, rgba(0,0,0,.18)); }.fd-tabs button.is-on{ background: #fff; color: var(--mu-ink); }.fd-act .mu-ic{ width: 26px; height: 26px; }.fd-act.is-on{ color: #ff6b8b; }.fd-card--seek .fd-act{ background: rgba(0,0,0,.6); }.fd-card--none .fd-act{ background: rgba(0,0,0,.6); }.fd-menu button:hover{ background: var(--mu-paper); }.fd-card--seek .fd-info{ right: 0; }.fd-ava--x .mu-ic{ width: 26px; height: 26px; }.fd-cap.is-open{ -webkit-line-clamp: unset; max-height: 40vh; overflow-y: auto; }.fd-pick button:hover{ background: var(--mu-lime); }.fd-seg button.is-on{ background: var(--mu-ink); color: #fff; }.fd-chips button.is-on{ background: var(--mu-ink); color: #fff; }
 
 /* ===== Шпаргалки з котиками /cheatsheets ===== */
+
+/* ===== Герої /heroes: збірки історій ===== */
