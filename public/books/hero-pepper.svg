@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <rect width="960" height="640" fill="#FBE3EC"/>
+  <path d="M0 470 C 240 440 480 500 720 470 S 900 450 960 460 L960 640 L0 640Z" fill="#F4C0D1"/>
+  <g fill="none" stroke="#1B2140" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- сліди лап -->
+    <g fill="#E79BB6" stroke="none" opacity=".7">
+      <circle cx="120" cy="560" r="14"/><circle cx="104" cy="538" r="6"/><circle cx="120" cy="532" r="6"/><circle cx="136" cy="538" r="6"/>
+      <circle cx="200" cy="520" r="14"/><circle cx="184" cy="498" r="6"/><circle cx="200" cy="492" r="6"/><circle cx="216" cy="498" r="6"/>
+    </g>
+    <!-- тіло -->
+    <path d="M330 460 C 320 380 380 330 470 335 C 560 340 600 390 590 470 Z" fill="#A9774E"/>
+    <path d="M360 470 v 60 M420 475 v 58 M520 475 v 58 M570 470 v 60" stroke-width="22" stroke="#A9774E"/>
+    <path d="M590 400 c 40 -20 60 -60 50 -90" stroke="#A9774E" stroke-width="18"/>
+    <!-- голова -->
+    <path d="M360 300 C 350 210 420 170 480 175 C 550 180 600 230 590 300 C 585 350 545 380 480 380 C 410 380 365 350 360 300Z" fill="#A9774E"/>
+    <!-- вуха -->
+    <path d="M375 230 C 320 230 300 300 320 350 C 350 340 370 300 380 260Z" fill="#6E4A2E"/>
+    <path d="M580 230 C 635 230 655 300 635 350 C 605 340 585 300 575 260Z" fill="#6E4A2E"/>
+    <!-- мордочка -->
+    <ellipse cx="480" cy="320" rx="70" ry="50" fill="#E8CDB0" stroke-width="5"/>
+    <ellipse cx="480" cy="300" rx="34" ry="24" fill="#1B2140"/>
+    <ellipse cx="470" cy="292" rx="9" ry="5" fill="#fff" stroke="none"/>
+    <path d="M480 325 v 18 M455 345 q 25 18 50 0" stroke-width="6"/>
+    <circle cx="430" cy="255" r="10" fill="#1B2140" stroke="none"/>
+    <circle cx="530" cy="255" r="10" fill="#1B2140" stroke="none"/>
+    <!-- капелюх детектива -->
+    <path d="M385 200 C 400 130 560 130 575 200 Z" fill="#C9B79C"/>
+    <path d="M370 205 C 420 190 540 190 590 205" stroke-width="9"/>
+    <path d="M420 170 l 20 -30 M540 170 l -20 -30" stroke-width="5"/>
+    <path d="M410 182 h 140" stroke-width="5" stroke-dasharray="10 10"/>
+    <!-- лупа -->
+    <circle cx="700" cy="300" r="62" fill="#EAF6FB" fill-opacity=".85" stroke-width="10"/>
+    <path d="M745 345 l 70 75" stroke-width="20" stroke="#6E4A2E"/>
+    <path d="M675 270 q 15 -15 35 -12" stroke="#fff" stroke-width="7"/>
+    <!-- нашийник -->
+    <path d="M405 370 q 75 35 150 0" stroke="#D83A1E" stroke-width="14"/>
+    <circle cx="480" cy="395" r="12" fill="#F2B544"/>
+  </g>
+</svg>

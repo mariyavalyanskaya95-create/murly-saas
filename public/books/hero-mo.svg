@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <rect width="960" height="640" fill="#E3F3DA"/>
+  <circle cx="780" cy="130" r="60" fill="#FFF3B0"/>
+  <path d="M0 520 C 200 480 360 560 520 520 S 820 470 960 520 L960 640 L0 640Z" fill="#CDEBC0"/>
+  <g fill="none" stroke="#1B2140" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- гілка -->
+    <path d="M60 150 C 260 130 520 170 900 135" stroke-width="16" stroke="#7A5A3A"/>
+    <path d="M300 148 C 320 110 350 95 380 90" stroke="#7A5A3A" stroke-width="9"/>
+    <path d="M380 90 c 20 -20 50 -10 50 10 c -20 15 -40 10 -50 -10z" fill="#9BD27E" stroke="#1B2140" stroke-width="5"/>
+    <path d="M640 150 c 10 30 40 40 60 30 c -10 -25 -35 -40 -60 -30z" fill="#9BD27E" stroke="#1B2140" stroke-width="5"/>
+    <!-- руки -->
+    <path d="M410 165 C 400 230 410 280 430 330" fill="none" stroke="#B08A68" stroke-width="40"/>
+    <path d="M560 165 C 575 230 560 280 540 330" fill="none" stroke="#B08A68" stroke-width="40"/>
+    <path d="M395 150 l 8 22 M410 146 l 6 24 M425 148 l 2 24" stroke-width="5"/>
+    <path d="M545 148 l -2 24 M560 146 l -6 24 M575 150 l -8 22" stroke-width="5"/>
+    <!-- тіло -->
+    <ellipse cx="485" cy="410" rx="120" ry="135" fill="#B08A68"/>
+    <ellipse cx="485" cy="440" rx="70" ry="85" fill="#D9BC9C" stroke-width="5"/>
+    <!-- голова -->
+    <circle cx="485" cy="290" r="95" fill="#B08A68"/>
+    <ellipse cx="485" cy="300" rx="78" ry="62" fill="#F1DFC8" stroke-width="5"/>
+    <!-- плями очей -->
+    <path d="M425 280 c 15 -20 45 -15 52 5 c 2 20 -30 30 -52 20 c -8 -6 -6 -16 0 -25z" fill="#5C4330" stroke="none"/>
+    <path d="M545 280 c -15 -20 -45 -15 -52 5 c -2 20 30 30 52 20 c 8 -6 6 -16 0 -25z" fill="#5C4330" stroke="none"/>
+    <path d="M442 293 q 12 -10 24 0" stroke="#fff" stroke-width="6"/>
+    <path d="M504 293 q 12 -10 24 0" stroke="#fff" stroke-width="6"/>
+    <ellipse cx="485" cy="318" rx="14" ry="10" fill="#1B2140"/>
+    <path d="M455 338 q 30 22 60 0" stroke-width="6"/>
+    <ellipse cx="438" cy="330" rx="12" ry="7" fill="#F4A6A6" stroke="none" opacity=".8"/>
+    <ellipse cx="532" cy="330" rx="12" ry="7" fill="#F4A6A6" stroke="none" opacity=".8"/>
+    <!-- ноги -->
+    <path d="M420 520 c -10 30 -5 50 15 60 M550 520 c 10 30 5 50 -15 60" stroke="#1B2140" stroke-width="7"/>
+    <!-- Zzz -->
+    <path d="M640 260 h 34 l -34 34 h 34 M690 210 h 24 l -24 24 h 24" stroke-width="6"/>
+  </g>
+</svg>
