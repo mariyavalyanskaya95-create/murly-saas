@@ -144,7 +144,7 @@ export default function Feed({ initial, start }: { initial: FeedPost[]; start?: 
 
 // підбірка Murly для порожньої стрічки: свої матеріали
 const PICKS = [
-  { id: 'pick-heroes', href: '/heroes', img: '/books/hero-mo.svg', bg: '#CDEBC0',
+  { id: 'pick-heroes', href: '/heroes', img: '/books/mo-4.webp', bg: '#CDEBC0',
     title: { uk: 'Історії з героями', ru: 'Истории с героями', en: 'Stories with characters' },
     text: { uk: 'Лінивець Мо, собака-детектив Пеппер і бабуся Джиджі. Читай по частинах, кожне слово перекладається одним дотиком.', ru: 'Ленивец Мо, собака-детектив Пеппер и бабушка Джиджи. Читай по частям, каждое слово переводится одним касанием.', en: 'Mo the sloth, Pepper the detective dog and Grandma Gigi. Read part by part, tap any word to translate it.' },
     cta: { uk: 'Читати', ru: 'Читать', en: 'Read' } },
