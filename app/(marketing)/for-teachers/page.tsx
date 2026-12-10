@@ -79,6 +79,7 @@ export default function ForTeachersPage() {
 
       <section className="mu-section" style={{ paddingTop: 24 }}>
         <div className="mu-container">
+          <h2 className="sr-only">{t({ uk: 'Що є в кабінеті вчителя', ru: 'Что есть в кабинете учителя', en: 'What the teacher dashboard has' })}</h2>
           <div className="mu-cards">
             {GROUPS.map((g) => (
               <div key={g.id} id={g.id} className="mu-card" style={{ scrollMarginTop: 110 }}>
