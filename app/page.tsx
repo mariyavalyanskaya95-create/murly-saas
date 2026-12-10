@@ -9,6 +9,7 @@ import { tr } from '@/lib/i18n-server';
 import type { T } from '@/lib/i18n';
 import Kit from '@/components/Kit';
 import Tour from '@/components/Tour';
+import HomeContinue from '@/components/home/HomeContinue';
 import { SITE_TOUR } from '@/lib/tours';
 
 export function generateMetadata(): Metadata {
@@ -72,7 +73,7 @@ const NUMS: { n: string; label: T }[] = [
 export default function HomePage() {
   const t = tr();
   return (
-    <>
+    <main id="main" className="mk-main">
       <SiteNav />
 
       {/* 1. Перший екран: одна обіцянка, одна кнопка, справжній кабінет */}
@@ -99,6 +100,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomeContinue />
 
       {/* 2. Хто ти */}
       <section className="hp-sec" id="who">
@@ -177,6 +180,6 @@ export default function HomePage() {
       {/* навчання по сайту лише за посиланням у футері, без вікна на першому екрані */}
       <Tour id="site" steps={SITE_TOUR} auto={false} />
       <SiteFooter note={false} />
-    </>
+    </main>
   );
 }
