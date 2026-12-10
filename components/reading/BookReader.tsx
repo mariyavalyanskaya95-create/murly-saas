@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Book } from '@/lib/books';
 import { BOOK_DICT } from '@/lib/books-dict';
+import { ctxSense } from '@/lib/books-ctx';
 import { say, stopSpeak } from '@/lib/speak';
 import { useT } from '@/components/LangProvider';
 import Kit from '@/components/Kit';
@@ -26,7 +27,7 @@ export default function BookReader({ b }: { b: Book }) {
   const t = useT();
   const ru = t.lang === 'ru';
   const [page, setPage] = useState(0);
-  const [pop, setPop] = useState<{ w: string; ex: string; x: number; y: number } | null>(null);
+  const [pop, setPop] = useState<{ w: string; ex: string; at: number; x: number; y: number } | null>(null);
   const [me, setMe] = useState<Who | null>(null);
   const [sid, setSid] = useState('');
   const [state, setState] = useState<'' | 'saving' | 'ok' | 'dup' | 'err'>('');
@@ -65,15 +66,16 @@ export default function BookReader({ b }: { b: Book }) {
 
   const open = (w: string, at: number, el: HTMLElement) => {
     const r = el.getBoundingClientRect(); const host = el.closest('.bk-page')!.getBoundingClientRect();
-    setState(''); setPop({ w, ex: sentenceOf(b.pages[page], at), x: r.left - host.left + r.width / 2, y: r.bottom - host.top + 8 });
+    setState(''); setPop({ w, at, ex: sentenceOf(b.pages[page], at), x: r.left - host.left + r.width / 2, y: r.bottom - host.top + 8 });
     say(w);
   };
-  const tr = (w: string) => { const d = BOOK_DICT[key(w)]; return d ? (ru ? d[1] : d[0]) : ''; };
+  // переклад з урахуванням контексту: can of tuna = бляшанка, а не «могти»
+  const tr = (w: string, at?: number) => { const c = at === undefined ? null : ctxSense(w, b.pages[page] || '', at); const d = c || BOOK_DICT[key(w)]; return d ? (ru ? d[1] : d[0]) : ''; };
   const save = async () => {
     if (!pop || !sid) return;
     setState('saving');
     try { localStorage.setItem(LAST, sid); } catch { /* */ }
-    const r = await fetch('/api/word-pick', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ studentId: sid, en: pop.w.toLowerCase(), uk: tr(pop.w), example: pop.ex }) }).catch(() => null);
+    const r = await fetch('/api/word-pick', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ studentId: sid, en: pop.w.toLowerCase(), uk: tr(pop.w, pop.at), example: pop.ex }) }).catch(() => null);
     const j = r && r.ok ? await r.json().catch(() => ({})) : null;
     setState(!j ? 'err' : j.dup ? 'dup' : 'ok');
     if (j) setSaved((s) => [...s, key(pop.w)]);
@@ -101,7 +103,7 @@ export default function BookReader({ b }: { b: Book }) {
           {pop && (
             <div ref={box} className="bk-pop" role="dialog" style={{ left: `clamp(8px, ${pop.x - 130}px, calc(100% - 268px))`, top: pop.y }}>
               <div className="bk-pop__head"><b>{pop.w}</b><button type="button" className="bk-pop__say" onClick={() => say(pop.w)} aria-label={t({ uk: 'Послухати', ru: 'Послушать', en: 'Listen' })}>&#9835;</button></div>
-              <p className="bk-pop__tr">{tr(pop.w) || '…'}</p>
+              <p className="bk-pop__tr">{tr(pop.w, pop.at) || '…'}</p>
               {me?.role === 'guest' || !me ? (
                 <p className="bk-pop__hint"><Link href="/sign-up">{t({ uk: 'Увійди', ru: 'Войди', en: 'Sign in' })}</Link>, {t({ uk: 'щоб зберігати слова у свій словник.', ru: 'чтобы сохранять слова в свой словарь.', en: 'to save words to your dictionary.' })}</p>
               ) : me.students?.length ? (
