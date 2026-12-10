@@ -7,6 +7,7 @@ import SiteFooter from '@/components/SiteFooter';
 import Kit from '@/components/Kit';
 import { tr } from '@/lib/i18n-server';
 import { BOOKS } from '@/lib/books';
+import { HEROES, heroOf } from '@/lib/heroes';
 
 export function generateMetadata(): Metadata {
   const t = tr();
@@ -28,14 +29,21 @@ export default function BooksPage() {
       <section className="mu-page-hero" style={{ paddingBottom: 12 }}>
         <div className="mu-container">
           <Kit id="il-cat-read" className="kit-hero" />
-          <h1>{t({ uk: 'Казки та історії', ru: 'Сказки и истории', en: 'Stories' })} <em>{t({ uk: 'англійською.', ru: 'на английском.', en: 'in English.' })}</em></h1>
+          <h1>{t({ uk: 'Казки', ru: 'Сказки', en: 'Fairy tales' })} <em>{t({ uk: 'англійською.', ru: 'на английском.', en: 'in English.' })}</em></h1>
           <p className="bk-lead">{t({ uk: 'Натисни на будь-яке слово: побачиш переклад і почуєш вимову.', ru: 'Нажми на любое слово: увидишь перевод и услышишь произношение.', en: 'Tap any word to see the translation and hear it.' })}</p>
         </div>
       </section>
+      <section className="mu-section" style={{ paddingTop: 8, paddingBottom: 0 }}>
+        <div className="mu-container">
+          <Link href="/heroes" className="hr-banner">
+            <span className="hr-banner__imgs">{HEROES.map((h) => <img key={h.id} src={h.img} alt="" width={96} height={64} loading="lazy" style={{ ['--hr' as string]: h.color }} />)}</span>
+            <span className="hr-banner__txt"><b>{t({ uk: 'Історії з героями', ru: 'Истории с героями', en: 'Stories with characters' })}</b><span>{t({ uk: 'Кіт Бісквітик, лінивець Мо, собака-детектив Пеппер і бабуся Джиджі: цілі збірки історій', ru: 'Кот Бисквитик, ленивец Мо, собака-детектив Пеппер и бабушка Джиджи: целые сборники историй', en: 'Biscuit the cat, Mo the sloth, Pepper the detective dog and Grandma Gigi: whole collections' })} →</span></span>
+          </Link>
+        </div>
+      </section>
       {[
-        { key: 'c', title: t({ uk: 'Кіт Бісквітик · смішні історії A1-A2', ru: 'Кот Бисквитик · смешные истории A1-A2', en: 'Biscuit the cat · funny stories A1-A2' }), lead: t({ uk: 'Рудий кіт Бісквітик любить поїсти і щоразу щось утне, поки хазяйки немає вдома. Читайте по черзі: частина 1, 2, 3...', ru: 'Рыжий кот Бисквитик любит поесть и каждый раз что-то вытворяет, пока хозяйки нет дома. Читайте по порядку: часть 1, 2, 3...', en: 'Biscuit is a big orange cat who loves food and gets into trouble whenever his owner is out. Read them in order: part 1, 2, 3...' }), list: BOOKS.filter((b) => b.id.startsWith('biscuit-')) },
-        { key: 'a', title: t({ uk: 'Казки для початківців · A1-A2', ru: 'Сказки для начинающих · A1-A2', en: 'Fairy tales for beginners · A1-A2' }), lead: '', list: BOOKS.filter((b) => !b.level.startsWith('B') && !b.id.startsWith('biscuit-')) },
-        { key: 'b', title: t({ uk: 'Казки для впевнених · B1-B2', ru: 'Сказки для уверенных · B1-B2', en: 'Fairy tales for confident readers · B1-B2' }), lead: '', list: BOOKS.filter((b) => b.level.startsWith('B')) },
+        { key: 'a', title: t({ uk: 'Казки для початківців · A1-A2', ru: 'Сказки для начинающих · A1-A2', en: 'Fairy tales for beginners · A1-A2' }), lead: '', list: BOOKS.filter((b) => !heroOf(b.id) && !b.level.startsWith('B')) },
+        { key: 'b', title: t({ uk: 'Казки для впевнених · B1-B2', ru: 'Сказки для уверенных · B1-B2', en: 'Fairy tales for confident readers · B1-B2' }), lead: '', list: BOOKS.filter((b) => !heroOf(b.id) && b.level.startsWith('B')) },
       ].map((g) => (
         <section key={g.key} className="mu-section" style={{ paddingTop: 8 }}>
           <div className="mu-container">
