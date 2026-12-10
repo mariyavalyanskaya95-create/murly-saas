@@ -1,6 +1,7 @@
 // Вкладки розділу: схожі сторінки зібрані в одну групу, щоб учень сам обирав підвкладку, а не шукав по меню
 import Link from 'next/link';
 import Icon from './Icon';
+import SecTabsRow from './SecTabsRow';
 import { tr } from '@/lib/i18n-server';
 import type { T } from '@/lib/i18n';
 
@@ -39,11 +40,13 @@ export default function SectionTabs({ group, active }: { group: keyof typeof GRO
     <nav className="sec-tabs" aria-label={t(g.title)}>
       <div className="mu-container sec-tabs__in">
         <span className="sec-tabs__title">{t(g.title)}</span>
-        {g.tabs.map((x) => (
-          <Link key={x.href} href={x.href} className={`sec-tab ${active === x.href ? 'is-on' : ''}`} aria-current={active === x.href ? 'page' : undefined}>
-            <Icon id={x.icon} />{t(x.label)}
-          </Link>
-        ))}
+        <SecTabsRow>
+          {g.tabs.map((x) => (
+            <Link key={x.href} href={x.href} className={`sec-tab ${active === x.href ? 'is-on' : ''}`} aria-current={active === x.href ? 'page' : undefined}>
+              <Icon id={x.icon} />{t(x.label)}
+            </Link>
+          ))}
+        </SecTabsRow>
       </div>
     </nav>
   );

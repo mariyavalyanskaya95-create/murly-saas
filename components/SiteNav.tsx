@@ -75,9 +75,16 @@ export default function SiteNav() {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState(false);
+  // на телефоні групи меню згортаються, а пошук фільтрує пункти
+  const [groups, setGroups] = useState<number[]>([0]);
+  const [q, setQ] = useState('');
   const closeSearch = useCallback(() => setSearch(false), []);
   const path = usePathname();
   useEffect(() => { setOpen(false); setSearch(false); }, [path]);
+  useEffect(() => { if (!open) setQ(''); }, [open]);
+  const needle = q.trim().toLowerCase();
+  const hit = (it: (typeof MENU)[number]['items'][number]) => !needle || [it.label, it.text].some((x) => Object.values(x).some((v) => String(v).toLowerCase().includes(needle)));
+  const toggle = (i: number) => setGroups((g) => (g.includes(i) ? g.filter((x) => x !== i) : [...g, i]));
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
@@ -131,18 +138,28 @@ export default function SiteNav() {
             <LangSwitch />
             {TOP.map((l) => <Link key={l.href} href={l.href} className="g-chip" onClick={() => setOpen(false)}>{t(l.label)}</Link>)}
           </div>
-          <div className="mu-mega__grid">
-            {MENU.map((g) => (
-              <div key={g.title.uk} className="mu-mega__col">
-                <h3>{t(g.title)}</h3>
-                {g.items.map((it) => (
-                  <Link key={it.label.uk} href={it.href} className={`mu-mega__item ${it.soon ? 'is-soon' : ''}`} onClick={() => setOpen(false)}>
-                    <span className="mu-mega__ic"><Icon id={it.icon} /></span>
-                    <span><b>{t(it.label)}</b><small>{t(it.text)}</small></span>
-                  </Link>
-                ))}
-              </div>
-            ))}
+          <label className="mu-mega__find">
+            <Icon id="d-seo" />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t({ uk: 'Знайти в меню: пісні, НМТ, ігри', ru: 'Найти в меню: песни, НМТ, игры', en: 'Find in menu: songs, NMT, games' })} aria-label={t({ uk: 'Знайти в меню', ru: 'Найти в меню', en: 'Find in menu' })} />
+          </label>
+          <div className={`mu-mega__grid ${needle ? 'is-find' : ''}`}>
+            {MENU.map((g, gi) => {
+              const items = g.items.filter(hit);
+              if (needle && !items.length) return null;
+              const on = needle || groups.includes(gi);
+              return (
+                <div key={g.title.uk} className={`mu-mega__col ${on ? 'is-open' : ''}`}>
+                  <h3><button type="button" className="mu-mega__head" aria-expanded={Boolean(on)} onClick={() => toggle(gi)}>{t(g.title)}<span className="mu-mega__n">{items.length}</span><span className="mu-mega__chev" aria-hidden="true" /></button></h3>
+                  {items.map((it) => (
+                    <Link key={it.label.uk} href={it.href} className={`mu-mega__item ${it.soon ? 'is-soon' : ''}`} onClick={() => setOpen(false)}>
+                      <span className="mu-mega__ic"><Icon id={it.icon} /></span>
+                      <span><b>{t(it.label)}</b><small>{t(it.text)}</small></span>
+                    </Link>
+                  ))}
+                </div>
+              );
+            })}
+            {needle && !MENU.some((g) => g.items.some(hit)) && <p className="mu-mega__none">{t({ uk: 'Нічого не знайшли. Спробуй інше слово або пошук по сайту.', ru: 'Ничего не нашли. Попробуй другое слово или поиск по сайту.', en: 'Nothing found. Try another word or the site search.' })}</p>}
           </div>
         </div>
       )}
