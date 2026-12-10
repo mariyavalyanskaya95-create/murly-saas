@@ -1,6 +1,7 @@
 // Книжки для читання з дітьми: власні прості перекази класичних казок (суспільне надбання), рівні A1-A2.
 // Текст наш, без чужих ілюстрацій і без версій студій. Кожне слово клікабельне: переклад з BOOK_DICT, озвучка, «+ у словник».
 import type { T } from '@/lib/i18n';
+import { HERO_BOOKS } from './books-heroes';
 export type Book = { id: string; title: string; titleT: T; level: string; age: string; kit: string; color: string; about: T; pages: string[]; words: string[]; questions: { q: string; options: string[]; answer: number }[]; talk: string[]; base?: string; harder?: string; img?: string };
 export const BOOKS: Book[] = [
 {
@@ -1930,4 +1931,6 @@ export const BOOKS: Book[] = [
   ]
  }
 ];
+// нові герої (лінивець Мо, Пеппер, бабуся Джиджі) у кінці списку
+BOOKS.push(...HERO_BOOKS);
 export const bookById = (id: string) => BOOKS.find((b) => b.id === id);
