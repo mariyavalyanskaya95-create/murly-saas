@@ -111,11 +111,28 @@ export default function Feed({ initial, start }: { initial: FeedPost[]; start?: 
         {posts.map((p) => (
           <Card key={p.id} p={p} on={p.id === active} muted={muted} setMuted={setMuted} me={me} onDelete={onDelete} />
         ))}
+        {/* поки постів мало, стрічка не порожня: підбірка Murly */}
+        {!tab && posts.filter((p) => !p.id.startsWith('yt-')).length < 4 && PICKS.map((x) => (
+          <article key={x.id} className="fd-card fd-card--pick" data-id={x.id}>
+            <div className="fd-media" style={{ background: x.bg }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={x.img} alt="" loading="lazy" decoding="async" />
+            </div>
+            <div className="fd-info">
+              <span className="fd-pick__badge">{t({ uk: 'Murly радить', ru: 'Murly советует', en: 'Murly picks' })}</span>
+              <b className="fd-pick__title">{t(x.title)}</b>
+              <p className="fd-cap is-open">{t(x.text)}</p>
+              <Link href={x.href} className="mu-btn mu-btn--lime fd-cta">{t(x.cta)}</Link>
+            </div>
+          </article>
+        ))}
         <section className="fd-end" data-id="__end">
           <Icon id="c-cat-sleep" className="fd-end__cat" />
-          <b>{posts.length ? t({ uk: 'Ти все подивився', ru: 'Ты всё посмотрел', en: "You're all caught up" }) : t({ uk: 'Тут поки порожньо', ru: 'Здесь пока пусто', en: 'Nothing here yet' })}</b>
-          <p>{t({ uk: 'Розкажи про себе першим: вчитель може показати урок, учень написати, кого шукає.', ru: 'Расскажи о себе первым: учитель может показать урок, ученик написать, кого ищет.', en: 'Be first: teachers show a lesson, students say who they are looking for.' })}</p>
-          <button type="button" className="mu-btn mu-btn--lime" onClick={() => setCompose(true)}>{t({ uk: 'Додати пост', ru: 'Добавить пост', en: 'Add a post' })}</button>
+          <b>{posts.length > 3 ? t({ uk: 'Ти все подивився', ru: 'Ты всё посмотрел', en: "You're all caught up" }) : t({ uk: 'Тут поки тихо', ru: 'Здесь пока тихо', en: 'It’s quiet here for now' })}</b>
+          <p>{me?.teacher
+            ? t({ uk: 'Покажи себе першим: коротке відео з уроку приводить учнів краще за будь-який текст.', ru: 'Покажи себя первым: короткое видео с урока приводит учеников лучше любого текста.', en: 'Be first: a short lesson clip brings students better than any text.' })
+            : t({ uk: 'Будь першим: вчитель може показати урок, учень або батьки написати, кого шукають.', ru: 'Будь первым: учитель может показать урок, ученик или родители написать, кого ищут.', en: 'Be first: teachers show a lesson, students or parents say who they are looking for.' })}</p>
+          <button type="button" className="mu-btn mu-btn--lime" onClick={() => setCompose(true)}>{me?.teacher ? t({ uk: 'Додати відео', ru: 'Добавить видео', en: 'Add a video' }) : t({ uk: 'Додати пост', ru: 'Добавить пост', en: 'Add a post' })}</button>
           <Link href="/teachers" className="fd-end__link">{t({ uk: 'Усі вчителі списком', ru: 'Все учителя списком', en: 'All teachers as a list' })}</Link>
         </section>
       </div>
@@ -124,6 +141,22 @@ export default function Feed({ initial, start }: { initial: FeedPost[]; start?: 
     </div>
   );
 }
+
+// підбірка Murly для порожньої стрічки: свої матеріали
+const PICKS = [
+  { id: 'pick-heroes', href: '/heroes', img: '/books/hero-mo.svg', bg: '#CDEBC0',
+    title: { uk: 'Історії з героями', ru: 'Истории с героями', en: 'Stories with characters' },
+    text: { uk: 'Лінивець Мо, собака-детектив Пеппер і бабуся Джиджі. Читай по частинах, кожне слово перекладається одним дотиком.', ru: 'Ленивец Мо, собака-детектив Пеппер и бабушка Джиджи. Читай по частям, каждое слово переводится одним касанием.', en: 'Mo the sloth, Pepper the detective dog and Grandma Gigi. Read part by part, tap any word to translate it.' },
+    cta: { uk: 'Читати', ru: 'Читать', en: 'Read' } },
+  { id: 'pick-cheats', href: '/cheatsheets', img: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=720&h=1080&q=70', bg: '#111',
+    title: { uk: '12 часів англійської з котами', ru: '12 времён английского с котами', en: '12 English tenses with cats' },
+    text: { uk: 'Шпаргалки, які запам’ятовуються з першого разу. Для дітей і дорослих.', ru: 'Шпаргалки, которые запоминаются с первого раза. Для детей и взрослых.', en: 'Cheat sheets that stick the first time. For kids and adults.' },
+    cta: { uk: 'Дивитися', ru: 'Смотреть', en: 'Open' } },
+  { id: 'pick-lessons', href: '/lessons', img: '/teach/lesson.webp', bg: '#EEF0FA',
+    title: { uk: 'Вчителям: готові уроки', ru: 'Учителям: готовые уроки', en: 'For teachers: ready lessons' },
+    text: { uk: 'Уроки на 60 хвилин з іграми й домашкою. Відкрий, проведи і задай учню в один клік.', ru: 'Уроки на 60 минут с играми и домашкой. Открой, проведи и задай ученику в один клик.', en: '60-minute lessons with games and homework. Open, teach and assign in one click.' },
+    cta: { uk: 'Обрати урок', ru: 'Выбрать урок', en: 'Pick a lesson' } },
+];
 
 function Card({ p, on, muted, setMuted, me, onDelete }: { p: FeedPost; on: boolean; muted: boolean; setMuted: (m: boolean) => void; me: Me; onDelete: (id: string) => void }) {
   const t = useT();
