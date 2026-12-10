@@ -25,13 +25,13 @@ export default async function SheetPage({ params, searchParams }: { params: { do
   return (
     <>
       <SiteNav />
-      <main className="mu-section sheet-page">
+      <div className="mu-section sheet-page mk-inner">
         <div className="mu-container sheet-wrap">
           <p className="sheet-kicker">{lang === 'ru' ? 'Тренажёр к материалу' : 'Тренажер до матеріалу'}</p>
           <h1>{doc.title[lang]}</h1>
           <SheetTrainer doc={doc.id} lang={lang} token={searchParams.t || ''} parts={shown} full={acc.full} productId={product?.id} />
         </div>
-      </main>
+      </div>
       <SiteFooter />
     </>
   );
