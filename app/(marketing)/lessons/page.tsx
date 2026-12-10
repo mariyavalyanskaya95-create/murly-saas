@@ -53,7 +53,7 @@ export default function LessonsPage() {
         </div>
       </section>
       <section className="mu-section" style={{ paddingTop: 0 }}>
-        <div className="mu-container"><PracticeList items={localizeLesson(LESSONS, t.lang)} base="/lessons" skills={['Vocabulary', 'Grammar', 'Reading', 'Listening', 'Speaking', 'Writing', 'НМТ']} mocks /></div>
+        <div className="mu-container"><h2 className="sr-only">{t({ uk: 'Бібліотека уроків', ru: 'Библиотека уроков', en: 'Lesson library' })}</h2><PracticeList items={localizeLesson(LESSONS, t.lang)} base="/lessons" skills={['Vocabulary', 'Grammar', 'Reading', 'Listening', 'Speaking', 'Writing', 'НМТ']} mocks /></div>
       </section>
       <SiteFooter />
       <Stickers />
