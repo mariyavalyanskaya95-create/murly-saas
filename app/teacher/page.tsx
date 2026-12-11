@@ -7,6 +7,7 @@ import { LessonForm, StudentForm } from '@/components/teacher/forms';
 import { balanceOf, balanceText, fmtMoney, localeOf, plural, sameDay, useTeacher , isBilled, isDemo } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
 import Onboarding from '@/components/teacher/Onboarding';
+import JoinLinkCard from '@/components/teacher/JoinLinkCard';
 import InstallNudge from '@/components/teacher/InstallNudge';
 import TSkeleton from '@/components/teacher/Skeleton';
 import { birthdayInfo } from '@/components/teacher/StudentDossier';
@@ -61,14 +62,17 @@ export default function TeacherToday() {
 
       {realCount === 0 && open !== 'student' && (
         <section className="t-card t-first">
-          <h2>{t({ uk: 'Почніть з одного учня', ru: 'Начните с одного ученика', en: 'Start with one student' })}</h2>
-          <p>{t({ uk: 'Це займе хвилину: потрібне лише ім’я. Учень одразу отримає свій кабінет з домашкою, словником та іграми, а у вас з’являться розклад, оплати й статистика.', ru: 'Это займёт минуту: нужно только имя. Ученик сразу получит свой кабинет с домашкой, словарём и играми, а у вас появятся расписание, оплаты и статистика.', en: 'It takes a minute: you only need a name. Your student gets their own space with homework, words and games, and you get a schedule, payments and progress.' })}</p>
-          <button type="button" className="mu-btn mu-btn--lime t-first__go" onClick={() => setOpen('student')}>{t({ uk: '+ Додати першого учня', ru: '+ Добавить первого ученика', en: '+ Add your first student' })}</button>
+          <h2>{t({ uk: 'Крок 1: додайте учнів', ru: 'Шаг 1: добавьте учеников', en: 'Step 1: add your students' })}</h2>
+          <p>{t({ uk: 'Оберіть зручний спосіб. Учень одразу отримає свій кабінет з домашкою, словником та іграми, а у вас з’являться розклад, оплати й статистика.', ru: 'Выберите удобный способ. Ученик сразу получит свой кабинет с домашкой, словарём и играми, а у вас появятся расписание, оплаты и статистика.', en: 'Pick the easiest way. Each student gets their own space with homework, words and games, and you get a schedule, payments and progress.' })}</p>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button type="button" className="mu-btn mu-btn--lime t-first__go" onClick={() => setOpen('student')}>{t({ uk: '+ Додати одного учня', ru: '+ Добавить одного ученика', en: '+ Add one student' })}</button>
+            <Link href="/teacher/students?import=1" className="mu-btn">{t({ uk: 'Вставити список учнів', ru: 'Вставить список учеников', en: 'Paste a list of students' })}</Link>
+          </div>
           {demo && <p className="t-first__demo">{t({ uk: 'Хочете спершу подивитися, як це виглядає? ', ru: 'Хотите сначала посмотреть, как это выглядит? ', en: 'Want to see how it looks first? ' })}<Link href={`/teacher/students/${demo.id}?tab=hw`}>{t({ uk: 'Відкрийте домашку демо-учня', ru: 'Откройте домашку демо-ученика', en: 'Open the demo student’s homework' })}</Link>.</p>}
-          <p className="t-first__alt">{t({ uk: 'Або спершу подивіться ', ru: 'Или сначала посмотрите ', en: 'Or first look at ' })}<Link href="/teacher/lessons">{t({ uk: 'готові уроки', ru: 'готовые уроки', en: 'ready-made lessons' })}</Link>{t({ uk: ' чи ', ru: ' или ', en: ' or ' })}<Link href="/teacher/games">{t({ uk: 'ігри для заняття', ru: 'игры для занятия', en: 'games for class' })}</Link>. <Link href="/teacher/guide">{t({ uk: 'Чому Murly і як почати', ru: 'Почему Murly и как начать', en: 'Why Murly and how to start' })}</Link></p>
         </section>
       )}
-      <Onboarding onAddStudent={() => setOpen('student')} onAddLesson={() => setOpen('lesson')} />
+      {realCount === 0 && open !== 'student' && <JoinLinkCard big />}
+      {realCount > 0 && <Onboarding onAddStudent={() => setOpen('student')} onAddLesson={() => setOpen('lesson')} />}
 
       <section className="t-card">
         <h2><Icon id="e-cal" />{t({ uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' })}</h2>
