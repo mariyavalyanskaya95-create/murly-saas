@@ -33,10 +33,13 @@ export default function BookReader({ b }: { b: Book }) {
   const [state, setState] = useState<'' | 'saving' | 'ok' | 'dup' | 'err'>('');
   const [saved, setSaved] = useState<string[]>([]);
   const [ans, setAns] = useState<Record<number, number>>({});
+  // читання вголос по реченнях: поточне речення підсвічується
+  const [reading, setReading] = useState<[number, number] | null>(null);
+  const runId = useRef(0);
   const box = useRef<HTMLDivElement>(null);
   const total = b.pages.length;
   const end = page >= total;
-  useEffect(() => () => stopSpeak(), []);
+  useEffect(() => () => { runId.current++; stopSpeak(); }, []);
   useEffect(() => { who().then((w) => { setMe(w); const last = (() => { try { return localStorage.getItem(LAST) ?? ''; } catch { return ''; } })(); if (w.students?.length) setSid(w.students.some((s: { id: string }) => s.id === last) ? last : w.students[0].id); }); }, []);
   useEffect(() => {
     if (!pop) return;
@@ -66,6 +69,7 @@ export default function BookReader({ b }: { b: Book }) {
 
   const open = (w: string, at: number, el: HTMLElement) => {
     const r = el.getBoundingClientRect(); const host = el.closest('.bk-page')!.getBoundingClientRect();
+    runId.current++; setReading(null);
     setState(''); setPop({ w, at, ex: sentenceOf(b.pages[page], at), x: r.left - host.left + r.width / 2, y: r.bottom - host.top + 8 });
     say(w);
   };
@@ -80,7 +84,23 @@ export default function BookReader({ b }: { b: Book }) {
     setState(!j ? 'err' : j.dup ? 'dup' : 'ok');
     if (j) setSaved((s) => [...s, key(pop.w)]);
   };
-  const go = (p: number) => { stopSpeak(); setPop(null); setPage(Math.max(0, Math.min(total, p))); };
+  const stopRead = () => { runId.current++; stopSpeak(); setReading(null); };
+  const readPage = () => {
+    if (reading) { stopRead(); return; }
+    const text = b.pages[page] || '';
+    const spans: [number, number][] = [];
+    const re = /[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g; let m: RegExpExecArray | null;
+    while ((m = re.exec(text))) if (m[0].trim()) spans.push([m.index, m.index + m[0].length]);
+    const id = ++runId.current;
+    const next = (i: number) => {
+      if (id !== runId.current) return;
+      if (i >= spans.length) { setReading(null); return; }
+      setReading(spans[i]);
+      say(text.slice(spans[i][0], spans[i][1]).replace(/["“”]/g, '').trim(), { onEnd: () => setTimeout(() => next(i + 1), 250) });
+    };
+    setPop(null); next(0);
+  };
+  const go = (p: number) => { stopRead(); setPop(null); setPage(Math.max(0, Math.min(total, p))); };
   const score = b.questions.reduce((n, q, i) => n + (ans[i] === q.answer ? 1 : 0), 0);
 
   return (
@@ -89,7 +109,7 @@ export default function BookReader({ b }: { b: Book }) {
         <span className="bk-prog" aria-label={t({ uk: 'Сторінка', ru: 'Страница', en: 'Page' })}>
           {Array.from({ length: total + 1 }, (_, i) => <button key={i} type="button" className={`bk-dot ${i === page ? 'is-on' : ''} ${i < page ? 'is-done' : ''}`} onClick={() => go(i)} aria-label={i < total ? `${i + 1}` : t({ uk: 'Питання', ru: 'Вопросы', en: 'Questions' })} />)}
         </span>
-        {!end && <button type="button" className="mu-btn t-btn-sm" onClick={() => say(b.pages[page].replace(/["“”]/g, ''))}>{t({ uk: 'Слухати сторінку', ru: 'Слушать страницу', en: 'Listen to the page' })}</button>}
+        {!end && <button type="button" className="mu-btn t-btn-sm" onClick={readPage}>{reading ? t({ uk: 'Стоп', ru: 'Стоп', en: 'Stop' }) : t({ uk: 'Слухати сторінку', ru: 'Слушать страницу', en: 'Listen to the page' })}</button>}
       </div>
 
       {!end ? (
@@ -97,8 +117,8 @@ export default function BookReader({ b }: { b: Book }) {
           <div className="bk-pic" aria-hidden="true">{b.img ? <img src={b.img} alt="" className="bk-img" width={960} height={640} /> : <Kit id={b.kit} className="bk-kit" />}<span>{page + 1} / {total}</span></div>
           <p className="bk-text">
             {tokens.map((x, i) => x.w
-              ? <span key={i} className="bk-nw">{x.head}<button type="button" className={`bk-w ${b.words.includes(key(x.s)) ? 'is-key' : ''} ${saved.includes(key(x.s)) ? 'is-saved' : ''}`} onClick={(e) => open(x.s, x.at, e.currentTarget)}>{x.s}</button>{x.tail}</span>
-              : <span key={i}>{x.s}</span>)}
+              ? <span key={i} className="bk-nw" style={reading && x.at >= reading[0] && x.at < reading[1] ? { background: '#fff3a6', borderRadius: 4 } : undefined}>{x.head}<button type="button" className={`bk-w ${b.words.includes(key(x.s)) ? 'is-key' : ''} ${saved.includes(key(x.s)) ? 'is-saved' : ''}`} onClick={(e) => open(x.s, x.at, e.currentTarget)}>{x.s}</button>{x.tail}</span>
+              : <span key={i} style={reading && x.at >= reading[0] && x.at + 1 < reading[1] && x.s.trim() ? { background: '#fff3a6' } : undefined}>{x.s}</span>)}
           </p>
           {pop && (
             <div ref={box} className="bk-pop" role="dialog" style={{ left: `clamp(8px, ${pop.x - 130}px, calc(100% - 268px))`, top: pop.y }}>
