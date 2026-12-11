@@ -7,6 +7,7 @@ import MockCards, { mockFits } from '@/components/mock/MockCards';
 import LessonCard from '@/components/lesson/LessonCard';
 import { toCard } from '@/lib/plan-card';
 import GameLessonCards from '@/components/game-lessons/GameLessonCards';
+import AuthorLessonCards from '@/components/game-lessons/AuthorLessonCards';
 
 
 // Каталог уроків або практики з фільтрами (base: куди веде картка, skills: фільтр навичок)
@@ -34,6 +35,7 @@ export default function PracticeList({ items, base = '/practice', skills = ['Lis
         </div>
       </div>
       <div className="lc-grid" style={{ marginTop: 20 }}>
+        {mocks && <AuthorLessonCards level={level} age={age} focus={skill} />}
         {mocks && <GameLessonCards />}
         {list.map((p) => <LessonCard key={p.id} p={toCard(p)} href={`${base}/${p.id.replace(/^lib-/, '')}`} />)}
         {showMocks && <MockCards />}
