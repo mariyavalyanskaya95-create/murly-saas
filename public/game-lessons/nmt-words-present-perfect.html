@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NMT words 1-20 + Present Perfect and irregular verbs (B1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="B1 NMT lesson: the first 20 key NMT words (education, technology), Present Perfect, 24 irregular verbs, NMT-style reading and translation.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/nmt-words-present-perfect.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B1 · NMT</div>
+  <h1>NMT words <span>+ Present Perfect</span></h1>
+  <p>20 key words · 24 irregular verbs · NMT reading · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Learn the first 20 words from the NMT list.</li><li>Use the Present Perfect and the 24 most useful irregular verbs.</li><li>Read a short NMT-style text and translate it.</li><li>Practise NMT tasks: words that go together.</li><li>Play a verb race.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: school, phones and you <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=70&auto=format&fit=crop" alt="Exam season" loading="lazy"><figcaption>Exam season<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1495654794940-1c0cd2aeedc1?w=600&q=70&auto=format&fit=crop" alt="Always online" loading="lazy"><figcaption>Always online<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=600&q=70&auto=format&fit=crop" alt="Social media" loading="lazy"><figcaption>Social media<small>Photo: Unsplash</small></figcaption></figure></div><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;What subject have you found the hardest this year?&quot;, &quot;How many hours have you spent on your phone today?&quot;, &quot;What app have you downloaded recently?&quot;, &quot;Have you ever failed a test? What happened?&quot;, &quot;What have you done to get ready for the NMT?&quot;, &quot;Which subject do you want to pass with the best score?&quot;, &quot;Have you ever shared something that went viral?&quot;, &quot;Who do you rely on when you have a problem with homework?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Разогрев: 3-4 вопроса. Не исправляйте каждую ошибку, отмечайте фразы с Present Perfect («I have downloaded...», «I have never failed...»), к ним вернёмся в правиле. Если отвечает в Past Simple с «ever», мягко переспросите: «Have you ever...?»">Разогрев: 3-4 вопроса. Не исправляйте каждую ошибку, отмечайте фразы с Present Perfect («I have downloaded...», «I have never failed...»), к ним вернёмся в правиле. Если отвечает в Past Simple с «ever», мягко переспросите: «Have you ever...?»</p>
+</section>
+<section id="s2" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">2</span>NMT words 1-10: education and school <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="to revise for. I have revised for the NMT every weekend this month."><b>to revise for</b><span><span data-tr-uk="повторювати (до іспиту)" data-tr-ru="повторять (к экзамену)">повторювати (до іспиту)</span></span><em>I have revised for the NMT every weekend this month.</em></div>
+<div data-say="to pass an exam. My cousin has passed the exam with 190 points."><b>to pass an exam</b><span><span data-tr-uk="скласти іспит" data-tr-ru="сдать экзамен">скласти іспит</span></span><em>My cousin has passed the exam with 190 points.</em></div>
+<div data-say="to fail. He failed the first test but did much better the second time."><b>to fail</b><span><span data-tr-uk="не скласти, провалити" data-tr-ru="не сдать, провалить">не скласти, провалити</span></span><em>He failed the first test but did much better the second time.</em></div>
+<div data-say="to make progress. You have made great progress since September!"><b>to make progress</b><span><span data-tr-uk="робити успіхи" data-tr-ru="делать успехи">робити успіхи</span></span><em>You have made great progress since September!</em></div>
+<div data-say="to pay attention to. Pay attention to the time words in each sentence."><b>to pay attention to</b><span><span data-tr-uk="звертати увагу на" data-tr-ru="обращать внимание на">звертати увагу на</span></span><em>Pay attention to the time words in each sentence.</em></div>
+<div data-say="knowledge. Good knowledge of grammar helps in every part of the test."><b>knowledge</b><span><span data-tr-uk="знання" data-tr-ru="знания">знання</span></span><em>Good knowledge of grammar helps in every part of the test.</em></div>
+<div data-say="subject. Biology is my favourite subject because the teacher is great."><b>subject</b><span><span data-tr-uk="предмет (шкільний)" data-tr-ru="предмет (школьный)">предмет (шкільний)</span></span><em>Biology is my favourite subject because the teacher is great.</em></div>
+<div data-say="deadline. The deadline for the project is next Friday."><b>deadline</b><span><span data-tr-uk="кінцевий термін" data-tr-ru="крайний срок">кінцевий термін</span></span><em>The deadline for the project is next Friday.</em></div>
+<div data-say="to improve. Reading short stories has improved my vocabulary."><b>to improve</b><span><span data-tr-uk="покращувати" data-tr-ru="улучшать">покращувати</span></span><em>Reading short stories has improved my vocabulary.</em></div>
+<div data-say="to graduate from. My brother graduated from university last summer."><b>to graduate from</b><span><span data-tr-uk="закінчити (навчальний заклад)" data-tr-ru="окончить (учебное заведение)">закінчити (навчальний заклад)</span></span><em>My brother graduated from university last summer.</em></div></div><h3 class="lk-sub">Match the words</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;to revise for&quot;, &quot;повторювати (до іспиту)&quot;], [&quot;to pass an exam&quot;, &quot;скласти іспит&quot;], [&quot;to fail&quot;, &quot;не скласти, провалити&quot;], [&quot;to make progress&quot;, &quot;робити успіхи&quot;], [&quot;to pay attention to&quot;, &quot;звертати увагу на&quot;], [&quot;knowledge&quot;, &quot;знання&quot;], [&quot;subject&quot;, &quot;предмет (шкільний)&quot;], [&quot;deadline&quot;, &quot;кінцевий термін&quot;]]" data-pairs-uk="[[&quot;to revise for&quot;, &quot;повторювати (до іспиту)&quot;], [&quot;to pass an exam&quot;, &quot;скласти іспит&quot;], [&quot;to fail&quot;, &quot;не скласти, провалити&quot;], [&quot;to make progress&quot;, &quot;робити успіхи&quot;], [&quot;to pay attention to&quot;, &quot;звертати увагу на&quot;], [&quot;knowledge&quot;, &quot;знання&quot;], [&quot;subject&quot;, &quot;предмет (шкільний)&quot;], [&quot;deadline&quot;, &quot;кінцевий термін&quot;]]" data-pairs-ru="[[&quot;to revise for&quot;, &quot;повторять (к экзамену)&quot;], [&quot;to pass an exam&quot;, &quot;сдать экзамен&quot;], [&quot;to fail&quot;, &quot;не сдать, провалить&quot;], [&quot;to make progress&quot;, &quot;делать успехи&quot;], [&quot;to pay attention to&quot;, &quot;обращать внимание на&quot;], [&quot;knowledge&quot;, &quot;знания&quot;], [&quot;subject&quot;, &quot;предмет (школьный)&quot;], [&quot;deadline&quot;, &quot;крайний срок&quot;]]"></div><div class="score" data-mtres="m1"></div><h3 class="lk-sub">Choose the word</h3><div class="ch" data-a="revise for"><span class="n">1</span><span class="s">I need to ___ the NMT: I have only two months left.</span><span class="o"><button type="button">revise for</button><button type="button">graduate from</button></span></div>
+<div class="ch" data-a="passed"><span class="n">2</span><span class="s">She was so happy: she has ___ the exam!</span><span class="o"><button type="button">passed</button><button type="button">failed</button></span></div>
+<div class="ch" data-a="Pay attention to"><span class="n">3</span><span class="s">___ the question words: who, when, why.</span><span class="o"><button type="button">Make progress</button><button type="button">Pay attention to</button></span></div>
+<div class="ch" data-a="subject"><span class="n">4</span><span class="s">History is my least favourite ___.</span><span class="o"><button type="button">subject</button><button type="button">knowledge</button></span></div>
+<div class="ch" data-a="deadline"><span class="n">5</span><span class="s">The ___ for the essay is tomorrow at 9 a.m.</span><span class="o"><button type="button">deadline</button><button type="button">subject</button></span></div>
+<div class="ch" data-a="improved"><span class="n">6</span><span class="s">Watching films in English has ___ my listening.</span><span class="o"><button type="button">improved</button><button type="button">failed</button></span></div>
+<div class="ch" data-a="graduated from"><span class="n">7</span><span class="s">My sister ___ university in 2024.</span><span class="o"><button type="button">graduated from</button><button type="button">revised for</button></span></div>
+<div class="ch" data-a="made"><span class="n">8</span><span class="s">You have ___ a lot of progress this month!</span><span class="o"><button type="button">done</button><button type="button">made</button></span></div><p class="lk-tnote" data-ru="Слова 1-10 из списка «100 слов НМТ». Пусть ученик сам прочитает пример и переведёт. Кликом по карточке слово озвучивается. Обратите внимание на устойчивые сочетания: make progress (не do), pay attention TO, graduate FROM, revise FOR.&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; revise for · passed · Pay attention to · subject · deadline · improved · graduated from · made.">Слова 1-10 из списка «100 слов НМТ». Пусть ученик сам прочитает пример и переведёт. Кликом по карточке слово озвучивается. Обратите внимание на устойчивые сочетания: make progress (не do), pay attention TO, graduate FROM, revise FOR.<br><b>Ответы:</b> revise for · passed · Pay attention to · subject · deadline · improved · graduated from · made.</p>
+</section>
+<section id="s3" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">3</span>NMT words 11-20: technology and media <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="a device. Please switch off all devices before the exam starts."><b>a device</b><span><span data-tr-uk="пристрій" data-tr-ru="устройство">пристрій</span></span><em>Please switch off all devices before the exam starts.</em></div>
+<div data-say="to download. I have just downloaded a new app for flashcards."><b>to download</b><span><span data-tr-uk="завантажувати" data-tr-ru="скачивать">завантажувати</span></span><em>I have just downloaded a new app for flashcards.</em></div>
+<div data-say="to share. She has shared the photos in our class group chat."><b>to share</b><span><span data-tr-uk="ділитися" data-tr-ru="делиться">ділитися</span></span><em>She has shared the photos in our class group chat.</em></div>
+<div data-say="reliable. Not every website is a reliable source of information."><b>reliable</b><span><span data-tr-uk="надійний" data-tr-ru="надёжный">надійний</span></span><em>Not every website is a reliable source of information.</em></div>
+<div data-say="to rely on. Many students rely on their phones to check spelling."><b>to rely on</b><span><span data-tr-uk="покладатися на" data-tr-ru="полагаться на">покладатися на</span></span><em>Many students rely on their phones to check spelling.</em></div>
+<div data-say="screen time. My parents asked me to cut down my screen time at night."><b>screen time</b><span><span data-tr-uk="час біля екрана" data-tr-ru="время у экрана">час біля екрана</span></span><em>My parents asked me to cut down my screen time at night.</em></div>
+<div data-say="to keep up with. It is hard to keep up with all the new apps."><b>to keep up with</b><span><span data-tr-uk="встигати за, бути в курсі" data-tr-ru="успевать за, быть в курсе">встигати за, бути в курсі</span></span><em>It is hard to keep up with all the new apps.</em></div>
+<div data-say="an advertisement. The advertisement promised a free month of music."><b>an advertisement</b><span><span data-tr-uk="реклама, оголошення" data-tr-ru="реклама, объявление">реклама, оголошення</span></span><em>The advertisement promised a free month of music.</em></div>
+<div data-say="to update. Have you updated your apps this week?"><b>to update</b><span><span data-tr-uk="оновлювати" data-tr-ru="обновлять">оновлювати</span></span><em>Have you updated your apps this week?</em></div>
+<div data-say="to go viral. His short video about his cat has gone viral."><b>to go viral</b><span><span data-tr-uk="стати вірусним" data-tr-ru="стать вирусным">стати вірусним</span></span><em>His short video about his cat has gone viral.</em></div></div><h3 class="lk-sub">Match the words</h3><div class="mt" data-mt="m2" data-pairs="[[&quot;a device&quot;, &quot;пристрій&quot;], [&quot;to download&quot;, &quot;завантажувати&quot;], [&quot;to share&quot;, &quot;ділитися&quot;], [&quot;reliable&quot;, &quot;надійний&quot;], [&quot;to rely on&quot;, &quot;покладатися на&quot;], [&quot;screen time&quot;, &quot;час біля екрана&quot;], [&quot;to keep up with&quot;, &quot;встигати за, бути в курсі&quot;], [&quot;an advertisement&quot;, &quot;реклама, оголошення&quot;]]" data-pairs-uk="[[&quot;a device&quot;, &quot;пристрій&quot;], [&quot;to download&quot;, &quot;завантажувати&quot;], [&quot;to share&quot;, &quot;ділитися&quot;], [&quot;reliable&quot;, &quot;надійний&quot;], [&quot;to rely on&quot;, &quot;покладатися на&quot;], [&quot;screen time&quot;, &quot;час біля екрана&quot;], [&quot;to keep up with&quot;, &quot;встигати за, бути в курсі&quot;], [&quot;an advertisement&quot;, &quot;реклама, оголошення&quot;]]" data-pairs-ru="[[&quot;a device&quot;, &quot;устройство&quot;], [&quot;to download&quot;, &quot;скачивать&quot;], [&quot;to share&quot;, &quot;делиться&quot;], [&quot;reliable&quot;, &quot;надёжный&quot;], [&quot;to rely on&quot;, &quot;полагаться на&quot;], [&quot;screen time&quot;, &quot;время у экрана&quot;], [&quot;to keep up with&quot;, &quot;успевать за, быть в курсе&quot;], [&quot;an advertisement&quot;, &quot;реклама, объявление&quot;]]"></div><div class="score" data-mtres="m2"></div><h3 class="lk-sub">Choose the word</h3><div class="ch" data-a="download"><span class="n">1</span><span class="s">Can I ___ this file to my phone?</span><span class="o"><button type="button">rely on</button><button type="button">download</button></span></div>
+<div class="ch" data-a="reliable"><span class="n">2</span><span class="s">Wikipedia is useful, but is it always ___?</span><span class="o"><button type="button">viral</button><button type="button">reliable</button></span></div>
+<div class="ch" data-a="keep up with"><span class="n">3</span><span class="s">My little brother can&#x27;t ___ his friends: they all play new games every week.</span><span class="o"><button type="button">keep up with</button><button type="button">pay attention to</button></span></div>
+<div class="ch" data-a="gone viral"><span class="n">4</span><span class="s">A video of a dancing cat has ___ again.</span><span class="o"><button type="button">gone viral</button><button type="button">updated</button></span></div>
+<div class="ch" data-a="screen time"><span class="n">5</span><span class="s">My mum says my ___ is too long: six hours a day!</span><span class="o"><button type="button">deadline</button><button type="button">screen time</button></span></div>
+<div class="ch" data-a="advertisement"><span class="n">6</span><span class="s">I never click on that ___: it looks like a trick.</span><span class="o"><button type="button">advertisement</button><button type="button">device</button></span></div>
+<div class="ch" data-a="rely on"><span class="n">7</span><span class="s">Don&#x27;t ___ your phone for everything. Use your brain!</span><span class="o"><button type="button">share</button><button type="button">rely on</button></span></div>
+<div class="ch" data-a="shared"><span class="n">8</span><span class="s">I have ___ the playlist with my friends.</span><span class="o"><button type="button">shared</button><button type="button">downloaded</button></span></div><p class="lk-tnote" data-ru="Слова 11-20. Спросите: How much screen time do you have? Which app do you rely on most? Пусть ответит полными предложениями.&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; download · reliable · keep up with · gone viral · screen time · advertisement · rely on · shared.">Слова 11-20. Спросите: How much screen time do you have? Which app do you rely on most? Пусть ответит полными предложениями.<br><b>Ответы:</b> download · reliable · keep up with · gone viral · screen time · advertisement · rely on · shared.</p>
+</section>
+<section id="s4" data-stage="grammar" data-min="12">
+<h2><span class="lk-n">4</span>Present Perfect + irregular verbs <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram">
+<div class="gb g1"><h3>Form</h3><span class="f">have / has + V3</span><p>I <b>have revised</b>. She<b>'s passed</b> the test.<br>I <b>haven't done</b> it. <b>Have</b> you <b>seen</b> it?</p></div>
+<div class="gb g2"><h3>Result now</h3><span class="f">just · already · yet</span><p>I<b>'ve just finished</b> my essay.<br>Have you <b>done</b> the test <b>yet</b>?</p></div>
+<div class="gb g3"><h3>Experience / period</h3><span class="f">ever · never · for · since · this year</span><p>I<b>'ve never failed</b> an exam.<br>I<b>'ve known</b> him <b>since</b> 2020.</p></div>
+<div class="gb g4"><h3>Finished time</h3><span class="f">yesterday · ago · last · in 2024 = Past Simple</span><p>I <b>passed</b> the test <b>last week</b>.</p></div>
+</div>
+<div class="warn"><b>V3</b> = the third form. Regular verbs: <b>-ed</b> (revised, passed, improved). Irregular verbs: learn by heart.</div>
+<h3 class="lk-sub">24 irregular verbs for the NMT</h3><div class="vt"><div data-say="be"><b>be</b> · was / were · <b>been</b></div><div data-say="go"><b>go</b> · went · <b>gone</b></div><div data-say="do"><b>do</b> · did · <b>done</b></div><div data-say="make"><b>make</b> · made · <b>made</b></div><div data-say="take"><b>take</b> · took · <b>taken</b></div><div data-say="give"><b>give</b> · gave · <b>given</b></div><div data-say="see"><b>see</b> · saw · <b>seen</b></div><div data-say="write"><b>write</b> · wrote · <b>written</b></div><div data-say="read"><b>read</b> · read · <b>read</b></div><div data-say="buy"><b>buy</b> · bought · <b>bought</b></div><div data-say="lose"><b>lose</b> · lost · <b>lost</b></div><div data-say="win"><b>win</b> · won · <b>won</b></div><div data-say="forget"><b>forget</b> · forgot · <b>forgotten</b></div><div data-say="choose"><b>choose</b> · chose · <b>chosen</b></div><div data-say="teach"><b>teach</b> · taught · <b>taught</b></div><div data-say="send"><b>send</b> · sent · <b>sent</b></div><div data-say="get"><b>get</b> · got · <b>got</b></div><div data-say="find"><b>find</b> · found · <b>found</b></div><div data-say="know"><b>know</b> · knew · <b>known</b></div><div data-say="speak"><b>speak</b> · spoke · <b>spoken</b></div><div data-say="break"><b>break</b> · broke · <b>broken</b></div><div data-say="begin"><b>begin</b> · began · <b>begun</b></div><div data-say="fall"><b>fall</b> · fell · <b>fallen</b></div><div data-say="understand"><b>understand</b> · understood · <b>understood</b></div></div><h3 class="lk-sub">Write the V3 form</h3><div class="ty" data-a="written"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>write → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="forgotten"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>forget → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="chosen"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>choose → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="taught"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>teach → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="spoken"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>speak → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="begun"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>begin → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="fallen"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>fall → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="known"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>know → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="broken"><span class="n" style="font-weight:800;color:var(--violet)">9</span><span>break → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="given"><span class="n" style="font-weight:800;color:var(--violet)">10</span><span>give → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="sent"><span class="n" style="font-weight:800;color:var(--violet)">11</span><span>send → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="understood"><span class="n" style="font-weight:800;color:var(--violet)">12</span><span>understand → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="taken"><span class="n" style="font-weight:800;color:var(--violet)">13</span><span>take → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="bought"><span class="n" style="font-weight:800;color:var(--violet)">14</span><span>buy → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="gone"><span class="n" style="font-weight:800;color:var(--violet)">15</span><span>go → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="&lt;b&gt;Просто:&lt;/b&gt; Present Perfect = прошлое, которое важно СЕЙЧАС (результат, опыт, период до сегодня). Как только есть точное время в прошлом (yesterday, ago, last, in 2024), берём Past Simple.&lt;br&gt;Глаголы: ученик читает таблицу вслух по 3 формы, кликом слушает произношение. Обратите внимание на написание: written (две t), forgotten, chosen, begun.&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; written · forgotten · chosen · taught · spoken · begun · fallen · known · broken · given · sent · understood · taken · bought · gone."><b>Просто:</b> Present Perfect = прошлое, которое важно СЕЙЧАС (результат, опыт, период до сегодня). Как только есть точное время в прошлом (yesterday, ago, last, in 2024), берём Past Simple.<br>Глаголы: ученик читает таблицу вслух по 3 формы, кликом слушает произношение. Обратите внимание на написание: written (две t), forgotten, chosen, begun.<br><b>Ответы:</b> written · forgotten · chosen · taught · spoken · begun · fallen · known · broken · given · sent · understood · taken · bought · gone.</p>
+</section>
+<section id="s5" data-stage="reading" data-min="12">
+<h2><span class="lk-n">5</span>Reading: my NMT year so far <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<img class="photo" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&q=70&auto=format&fit=crop" alt="Studying" loading="lazy" style="height:220px"><div class="cap">Photo: Unsplash</div><div class="text"><h3>My NMT year so far</h3><p>Hi, I'm Jack and I'm in my last year at school. It <mark>has been</mark> a busy year! Since September I <mark>have revised for</mark> the NMT almost every day. My English teacher says I <mark>have made</mark> real progress, especially in reading.</p><p>At first I <mark>relied on</mark> my phone for everything: translators, videos, apps. Then I <mark>understood</mark> that I needed my own knowledge, not just a reliable app. So I <mark>have cut down</mark> my screen time. Now I use my device only for flashcards and podcasts.</p><p>I <mark>have</mark> also <mark>paid attention to</mark> grammar. Last month I <mark>failed</mark> a practice test because of the tenses, and that was a good lesson. Since then I <mark>have done</mark> ten practice tests and my score <mark>has improved</mark> a lot.</p><p>The funny thing? My short video "One day of an NMT student" <mark>has gone</mark> viral at school: 12,000 views! I <mark>haven't passed</mark> the exam yet, but I feel ready. My deadline is in May, and I <mark>have</mark> never <mark>been</mark> so motivated.</p></div><div class="ch" data-a="True"><span class="n">1</span><span class="s">Jack has revised for the NMT since September.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">2</span><span class="s">He still relies on his phone for everything.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">He failed a practice test last month.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">His score has got worse.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">5</span><span class="s">He has already passed the NMT.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">6</span><span class="s">His video has gone viral at school.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><h3 class="lk-sub">NMT style: choose the right word (A, B, C or D)</h3><div class="ch" data-a="made"><span class="n">1</span><span class="s">I have ___ a lot of progress this year.</span><span class="o"><button type="button">got</button><button type="button">done</button><button type="button">made</button><button type="button">taken</button></span></div>
+<div class="ch" data-a="to"><span class="n">2</span><span class="s">Please pay attention ___ the instructions.</span><span class="o"><button type="button">on</button><button type="button">to</button><button type="button">for</button><button type="button">at</button></span></div>
+<div class="ch" data-a="from"><span class="n">3</span><span class="s">She graduated ___ university two years ago.</span><span class="o"><button type="button">of</button><button type="button">at</button><button type="button">out</button><button type="button">from</button></span></div>
+<div class="ch" data-a="reliable"><span class="n">4</span><span class="s">Is this website a ___ source?</span><span class="o"><button type="button">relied</button><button type="button">reliable</button><button type="button">relying</button><button type="button">reliant</button></span></div>
+<div class="ch" data-a="with"><span class="n">5</span><span class="s">I can&#x27;t keep up ___ all these new trends!</span><span class="o"><button type="button">with</button><button type="button">to</button><button type="button">on</button><button type="button">for</button></span></div>
+<div class="ch" data-a="on"><span class="n">6</span><span class="s">Students often rely ___ apps to check words.</span><span class="o"><button type="button">at</button><button type="button">in</button><button type="button">to</button><button type="button">on</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Как работать:&lt;/b&gt; ученик читает по абзацу и переводит. После каждого абзаца: где Present Perfect и почему; где Past Simple (last month, understood).&lt;br&gt;&lt;b&gt;T/F:&lt;/b&gt; T, F, T, F, F, T.&lt;br&gt;&lt;b&gt;NMT:&lt;/b&gt; made · to · from · reliable · with · on (это как Task 5-6 на НМТ: предлоги и сочетания).&lt;br&gt;&lt;b&gt;Перевод:&lt;/b&gt; 1. Привет, я Джек, я в выпускном классе. Это был насыщенный год! С сентября я готовлюсь к НМТ почти каждый день. Учительница говорит, что я сделал настоящие успехи, особенно в чтении. 2. Сначала я во всём полагался на телефон: переводчики, видео, приложения. Потом я понял, что нужны собственные знания, а не просто надёжное приложение. Поэтому я сократил время у экрана. Теперь пользуюсь устройством только для карточек и подкастов. 3. Ещё я обращал внимание на грамматику. В прошлом месяце я провалил пробный тест из-за времён, и это был хороший урок. С тех пор я сделал десять пробных тестов, и мой балл сильно вырос. 4. Самое смешное? Моё короткое видео «Один день выпускника перед НМТ» стало вирусным в школе: 12 000 просмотров! Я ещё не сдал экзамен, но чувствую, что готов. Мой дедлайн в мае, и я никогда не был так мотивирован."><b>Как работать:</b> ученик читает по абзацу и переводит. После каждого абзаца: где Present Perfect и почему; где Past Simple (last month, understood).<br><b>T/F:</b> T, F, T, F, F, T.<br><b>NMT:</b> made · to · from · reliable · with · on (это как Task 5-6 на НМТ: предлоги и сочетания).<br><b>Перевод:</b> 1. Привет, я Джек, я в выпускном классе. Это был насыщенный год! С сентября я готовлюсь к НМТ почти каждый день. Учительница говорит, что я сделал настоящие успехи, особенно в чтении. 2. Сначала я во всём полагался на телефон: переводчики, видео, приложения. Потом я понял, что нужны собственные знания, а не просто надёжное приложение. Поэтому я сократил время у экрана. Теперь пользуюсь устройством только для карточек и подкастов. 3. Ещё я обращал внимание на грамматику. В прошлом месяце я провалил пробный тест из-за времён, и это был хороший урок. С тех пор я сделал десять пробных тестов, и мой балл сильно вырос. 4. Самое смешное? Моё короткое видео «Один день выпускника перед НМТ» стало вирусным в школе: 12 000 просмотров! Я ещё не сдал экзамен, но чувствую, что готов. Мой дедлайн в мае, и я никогда не был так мотивирован.</p>
+</section>
+<section id="s6" data-stage="grammar" data-min="15">
+<h2><span class="lk-n">6</span>Grammar workout <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">A. Present Perfect: write the verb</h3><div class="ty" data-a="have just downloaded|&#x27;ve just downloaded"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>I ___ (just / download) a new dictionary app.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="has passed"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>She ___ (pass) all her tests this term.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Have written|Have, written"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>___ you ___ (write) your essay yet?</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="haven&#x27;t chosen|have not chosen"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>We ___ (not / choose) a university yet.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="has improved"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>My knowledge of grammar ___ (improve) a lot.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="has forgotten"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>He ___ (forget) the deadline again!</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="have never failed|&#x27;ve never failed"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>I ___ (never / fail) a test.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="have shared"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>They ___ (share) the answers in the group chat.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="has taught"><span class="n" style="font-weight:800;color:var(--violet)">9</span><span>Our teacher ___ (teach) us 20 new words today.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="have known|&#x27;ve known"><span class="n" style="font-weight:800;color:var(--violet)">10</span><span>I ___ (know) my best friend since 2019.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="has gone"><span class="n" style="font-weight:800;color:var(--violet)">11</span><span>The video ___ (go) viral.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Has spoken|Has, spoken"><span class="n" style="font-weight:800;color:var(--violet)">12</span><span>___ she ___ (speak) to the teacher?</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">B. Present Perfect or Past Simple?</h3><div class="ch" data-a="passed"><span class="n">1</span><span class="s">I ___ the exam last year.</span><span class="o"><button type="button">have passed</button><button type="button">passed</button></span></div>
+<div class="ch" data-a="have done"><span class="n">2</span><span class="s">I ___ ten practice tests since October.</span><span class="o"><button type="button">have done</button><button type="button">did</button></span></div>
+<div class="ch" data-a="lost"><span class="n">3</span><span class="s">She ___ her phone yesterday.</span><span class="o"><button type="button">has lost</button><button type="button">lost</button></span></div>
+<div class="ch" data-a="has broken"><span class="n">4</span><span class="s">Look! He ___ the window!</span><span class="o"><button type="button">broke</button><button type="button">has broken</button></span></div>
+<div class="ch" data-a="did, begin"><span class="n">5</span><span class="s">When ___ you ___ English?</span><span class="o"><button type="button">have, begun</button><button type="button">did, begin</button></span></div>
+<div class="ch" data-a="have seen"><span class="n">6</span><span class="s">We ___ that film three times.</span><span class="o"><button type="button">have seen</button><button type="button">saw</button></span></div>
+<div class="ch" data-a="sent"><span class="n">7</span><span class="s">Two days ago I ___ an email to my teacher.</span><span class="o"><button type="button">have sent</button><button type="button">sent</button></span></div>
+<div class="ch" data-a="Have, made"><span class="n">8</span><span class="s">___ you ever ___ a YouTube video?</span><span class="o"><button type="button">Have, made</button><button type="button">Did, make</button></span></div>
+<div class="ch" data-a="graduated"><span class="n">9</span><span class="s">My brother ___ from school in 2023.</span><span class="o"><button type="button">graduated</button><button type="button">has graduated</button></span></div>
+<div class="ch" data-a="have cut down"><span class="n">10</span><span class="s">I ___ my screen time this month.</span><span class="o"><button type="button">have cut down</button><button type="button">cut down</button></span></div><h3 class="lk-sub">C. Translate into English</h3><div class="ty" data-a="I have already revised all the irregular verbs|I&#x27;ve already revised all the irregular verbs|I&#x27;ve already revised all irregular verbs|I have already revised all irregular verbs"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Я вже повторив усі неправильні дієслова." data-tr-ru="Я уже повторил все неправильные глаголы.">Я вже повторив усі неправильні дієслова.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Have you ever failed an exam"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Ти коли-небудь провалював іспит?" data-tr-ru="Ты когда-нибудь проваливал экзамен?">Ти коли-небудь провалював іспит?</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="My brother graduated from school last year|My brother finished school last year"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Мій брат закінчив школу минулого року." data-tr-ru="Мой брат окончил школу в прошлом году.">Мій брат закінчив школу минулого року.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I have made great progress since September|I&#x27;ve made great progress since September|I have made big progress since September|I&#x27;ve made a lot of progress since September|I have made a lot of progress since September"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Я зробив великі успіхи з вересня." data-tr-ru="Я сделал большие успехи с сентября.">Я зробив великі успіхи з вересня.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="She has just updated her phone|She&#x27;s just updated her phone"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Вона щойно оновила телефон." data-tr-ru="Она только что обновила телефон.">Вона щойно оновила телефон.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="We haven&#x27;t chosen the subjects for the NMT yet|We have not chosen the subjects for the NMT yet|We haven&#x27;t chosen subjects for the NMT yet"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Ми ще не обрали предмети для НМТ." data-tr-ru="Мы ещё не выбрали предметы для НМТ.">Ми ще не обрали предмети для НМТ.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Don&#x27;t rely on your phone|Do not rely on your phone|Don&#x27;t rely on the phone"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Не покладайся на телефон." data-tr-ru="Не полагайся на телефон.">Не покладайся на телефон.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="His video has gone viral|His video went viral"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Його відео стало вірусним." data-tr-ru="Его видео стало вирусным.">Його відео стало вірусним.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Pay attention to the tense in the sentence|Pay attention to the tense in a sentence|Pay attention to the time in the sentence"><span class="n" style="font-weight:800;color:var(--violet)">9</span><span style="flex:1 1 100%"><span data-tr-uk="Звертай увагу на час у реченні." data-tr-ru="Обращай внимание на время в предложении.">Звертай увагу на час у реченні.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I have known this teacher since 2022|I&#x27;ve known this teacher since 2022"><span class="n" style="font-weight:800;color:var(--violet)">10</span><span style="flex:1 1 100%"><span data-tr-uk="Я знаю цю вчительку з 2022 року." data-tr-ru="Я знаю эту учительницу с 2022 года.">Я знаю цю вчительку з 2022 року.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="&lt;b&gt;A:&lt;/b&gt; have just downloaded · has passed · Have written · haven&#x27;t chosen · has improved · has forgotten · have never failed · have shared · has taught · have known · has gone · Has spoken.&lt;br&gt;&lt;b&gt;B:&lt;/b&gt; passed · have done · lost · has broken · did begin · have seen · sent · Have made · graduated · have cut down.&lt;br&gt;&lt;b&gt;C&lt;/b&gt; проверяется автоматически, допускаются краткие формы (I&#x27;ve). Подсказка ученику: «Я знаю с 2022» по-английски всегда Present Perfect: I have known (не I know since)."><b>A:</b> have just downloaded · has passed · Have written · haven't chosen · has improved · has forgotten · have never failed · have shared · has taught · have known · has gone · Has spoken.<br><b>B:</b> passed · have done · lost · has broken · did begin · have seen · sent · Have made · graduated · have cut down.<br><b>C</b> проверяется автоматически, допускаются краткие формы (I've). Подсказка ученику: «Я знаю с 2022» по-английски всегда Present Perfect: I have known (не I know since).</p>
+</section>
+<section id="s7" data-stage="game" data-min="8">
+<h2><span class="lk-n">7</span>Game: verb race <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click the button. Say the three forms as fast as you can, then make a sentence with <b>I have ...</b> or <b>I have never ...</b>. Your teacher counts the seconds!</p><div class="spin"><div class="card" id="vCard">Click "Next verb"</div><br><button class="btn" type="button" data-spin="[&quot;be&quot;, &quot;go&quot;, &quot;do&quot;, &quot;make&quot;, &quot;take&quot;, &quot;give&quot;, &quot;see&quot;, &quot;write&quot;, &quot;read&quot;, &quot;buy&quot;, &quot;lose&quot;, &quot;win&quot;, &quot;forget&quot;, &quot;choose&quot;, &quot;teach&quot;, &quot;send&quot;, &quot;get&quot;, &quot;find&quot;, &quot;know&quot;, &quot;speak&quot;, &quot;break&quot;, &quot;begin&quot;, &quot;fall&quot;, &quot;understand&quot;, &quot;learn&quot;, &quot;teach&quot;, &quot;think&quot;, &quot;bring&quot;, &quot;drink&quot;, &quot;swim&quot;]" data-target="vCard">Next verb</button></div><p class="lk-tnote" data-ru="Ответы на дополнительные: learn · learnt/learned · learnt/learned; think · thought · thought; bring · brought · brought; drink · drank · drunk; swim · swam · swum. За 3 секунды и правильное предложение = очко. 10 очков = победа.">Ответы на дополнительные: learn · learnt/learned · learnt/learned; think · thought · thought; bring · brought · brought; drink · drank · drunk; swim · swam · swum. За 3 секунды и правильное предложение = очко. 10 очков = победа.</p>
+</section>
+<section id="s8" data-stage="homework" data-min="0">
+<h2><span class="lk-n">8</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>My study year so far</h3><p>Write <b>80-100 words</b>: what you have done this year to get ready for the NMT. Use <b>6 words</b> from the lesson and <b>5 sentences</b> in the Present Perfect.</p><textarea id="hwText" placeholder="This year I have..."></textarea></div><div class="hwc"><h3>Verbs</h3><p>Learn the 24 verbs. Next lesson: a 2-minute verb race!</p></div></div><p class="lk-tnote mk-hint" data-ru="Как проверять: сначала похвалите 1-2 удачных предложения, потом исправьте 3-5 главных ошибок. Проверьте 6 слов урока и 5 предложений в Present Perfect. Типичная ошибка: I have passed the test last week (с точным временем только Past Simple).">Как проверять: сначала похвалите 1-2 удачных предложения, потом исправьте 3-5 главных ошибок. Проверьте 6 слов урока и 5 предложений в Present Perfect. Типичная ошибка: I have passed the test last week (с точным временем только Past Simple).</p><p class="lk-tnote mk-model" data-ru="Образец: This year I have revised for the NMT four times a week. I have made progress in reading, and my knowledge of grammar has improved. I have downloaded a flashcard app, but I don&#x27;t rely on it for everything. I have cut down my screen time at night. Last month I failed a practice test, so I paid attention to the tenses. Since then I have done six tests. I haven&#x27;t chosen my university yet, but I have never been so motivated.">Образец: This year I have revised for the NMT four times a week. I have made progress in reading, and my knowledge of grammar has improved. I have downloaded a flashcard app, but I don't rely on it for everything. I have cut down my screen time at night. Last month I failed a practice test, so I paid attention to the tenses. Since then I have done six tests. I haven't chosen my university yet, but I have never been so motivated.</p>
+</section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "nmt-words-present-perfect", "title": "NMT words + Present Perfect", "homework": ["s6", "s8"], "hw": {"s6": [{"type": "gap", "instruction": "Put the verb into the Present Perfect.", "text": "I [have just downloaded/'ve just downloaded] (just / download) a new dictionary app.\nShe [has passed] (pass) all her tests this term.\nWe [haven't chosen/have not chosen] (not / choose) a university yet.\nMy knowledge of grammar [has improved] (improve) a lot.\nHe [has forgotten] (forget) the deadline again!\nI [have known/'ve known] (know) my best friend since 2019."}, {"type": "choice", "instruction": "Present Perfect or Past Simple?", "text": "I {passed|have passed} the exam last year.\nI {have done|did} ten practice tests since October.\nTwo days ago I {sent|have sent} an email to my teacher.\nWe {have seen|saw} that film three times."}], "s8": [{"type": "open", "instruction": "Write 80-100 words: what you have done this year to get ready for the NMT. Use 6 words from the lesson and 5 sentences in the Present Perfect.", "text": "This year I have ..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
