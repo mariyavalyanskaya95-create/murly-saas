@@ -8,6 +8,7 @@ import { TEACHERS } from './teachers';
 import { KIDS } from './kids';
 import { FUN } from './fun';
 import { XMAS } from './xmas';
+import { DO_MAKE } from './do-make';
 import { GRAMMAR } from '../grammar';
 import { localizeGrammar } from '../content/grammar';
 import type { L2 } from './types';
@@ -101,6 +102,6 @@ function boost(d: PrintDoc): PrintDoc {
 }
 
 export const DOCS: Record<string, PrintDoc> = Object.fromEntries(
-  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, ...FUN, ...XMAS, grammarDoc()].map((d) => [d.id, norm(boost(d))]),
+  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, ...FUN, ...XMAS, ...DO_MAKE, grammarDoc()].map((d) => [d.id, norm(boost(d))]),
 );
 export const getDoc = (id: string) => DOCS[id];
