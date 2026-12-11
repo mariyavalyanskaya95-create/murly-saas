@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { LIBRARY } from '@/lib/library';
 import { aiTranslate } from '@/lib/ai-check';
+import { isRude } from '@/lib/chat-filter';
 import ru1 from '@/lib/content/ru/lessons1.json';
 import ru2 from '@/lib/content/ru/lessons2.json';
 import ru3 from '@/lib/content/ru/lessons3.json';
@@ -49,7 +50,7 @@ export async function GET(req: Request) {
     aiTranslate(w, to),
     fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(w.replace(/^to\s+/i, ''))}&langpair=en|${to}`, { next: { revalidate: 86400 } })
       .then((r) => r.json()).catch(() => null),
-    fetch(`https://api.tatoeba.org/unstable/sentences?lang=eng&q=${encodeURIComponent(w)}&trans:lang=${to === 'ru' ? 'rus' : 'ukr'}&sort=relevance&limit=8`, { next: { revalidate: 86400 } })
+    fetch(`https://api.tatoeba.org/unstable/sentences?lang=eng&q=${encodeURIComponent(w)}&trans:lang=${to === 'ru' ? 'rus' : 'ukr'}&sort=relevance&limit=30&word_count=4-14`, { next: { revalidate: 86400 } })
       .then((r) => r.json()).catch(() => null),
   ]);
 
@@ -69,11 +70,13 @@ export async function GET(req: Request) {
   for (const m of good) mmList.push(String(m.translation));
   }
   const translations = uniq([...fromLocal, ...mmList.map(clean)].map((x) => (lower && x ? x[0].toLowerCase() + x.slice(1) : x)))
-    .filter((x) => x.length <= 60 && !/[a-z]{4,}/i.test(x)).slice(0, 6);
+    .filter((x) => x.length <= 60 && !/[a-z]{4,}/i.test(x) && !isRude(x)).slice(0, 6);
 
   const examples: Ex[] = [];
   for (const s of (tat?.data ?? []) as { text: string; translations?: { text: string }[] }[]) {
-    if (s.text && s.text.length <= 90) examples.push({ en: s.text, tr: s.translations?.[0]?.text ?? '' });
+    // Tatoeba наповнюють люди: там є лайка й «вільні» переклади. Беремо лише чисті речення з 3+ слів, без лайки ні в англійському, ні в перекладі.
+    const tr = (s.translations ?? []).map((x) => x.text).find((x) => x && !isRude(x)) ?? '';
+    if (s.text && s.text.length <= 90 && s.text.trim().split(/\s+/).length >= 3 && !isRude(s.text) && !(s.translations ?? []).some((x) => isRude(x.text))) examples.push({ en: s.text, tr });
     if (examples.length >= 5) break;
   }
   return NextResponse.json({ translations, examples });
