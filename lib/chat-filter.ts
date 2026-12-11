@@ -53,3 +53,28 @@ export const FILTER_MSG = {
   english: 'Please write in English! Only English letters work in the island chat.',
   empty: '',
 };
+
+// Лайка й недитячі теми в будь-якому тексті (приклади зі словників, переклади). Особисті дані тут не шукаємо.
+const RUDE_ANY = ['пизд', 'мудак', 'мудил', 'гандон', 'пидор', 'підор', 'пидар', 'пидр', 'шлюх', 'залуп', 'дроч', 'мразь', 'порно', 'засран'];
+const RUDE_EXTRA = ['жоп', 'уёб', 'заёб', 'наёб', 'съёб', 'выёб', 'отъёб', 'ёб', 'отъеб', 'отьеб', 'долбоеб', 'долбоёб', 'наху', 'херн', 'херов', 'нахер', 'похер', 'хрен', 'ебл', 'еби', 'ёба', 'ебё', 'ёбн', 'заеб', 'наеб', 'проеб', 'уеб', 'выеб', 'съеб', 'їба', 'їбл', 'єба', 'залуп', 'дроч', 'срать', 'сраный', 'засран', 'обосс', 'мразь', 'падла', 'пидр', 'блять', 'блядь', 'бляд', 'похуй', 'шалав', 'потаскух', 'fucking', 'motherf', 'bullshit', 'goddamn', 'bloody'];
+const RUDE_WORDS = ['drunk', 'drugs', 'drug', 'cocaine', 'heroin', 'weed', 'vodka', 'murder', 'murdered', 'suicide', 'rape', 'raped', 'gun', 'guns', 'shoot', 'shot', 'hell', 'piss', 'crap', 'sucks', 'killed', 'killer', 'blood',
+  'пьяный', 'пьяная', 'пьян', 'водка', 'водку', 'наркот', 'убил', 'убила', 'убийство', 'вбив', 'вбила', 'вбивство', 'п’яний', 'горілк'];
+export function isRude(raw: string): boolean {
+  if (!raw) return false;
+  const n = ` ${normalize(raw)} `; const squashed = n.replace(/\s+/g, '');
+  const roots = [...ROOTS.filter((k) => !PRIVATE.test(k)), ...RUDE_EXTRA];
+  for (const k of roots) {
+    const cyr = /[а-яіїєґё]/.test(k);
+    // кириличні корені лише на початку слова, щоб не ловити «корабля», «колебания», «употреблять»;
+    // будь-де лише ті, що не трапляються в звичайних словах
+    const any = !cyr || RUDE_ANY.some((a) => k.startsWith(a));
+    if (any ? n.includes(k) : new RegExp(`\\s${k}`, 'u').test(n)) return true;
+  }
+  if (/\sхер(а|у|ом)?\s/u.test(n)) return true;
+  for (const k of [...WORDS.filter((k) => !PRIVATE.test(k)), ...RUDE_WORDS]) {
+    const cyr = /[а-яіїєґё’]/.test(k);
+    const re = cyr ? new RegExp(`\\s${k}\\p{L}{0,4}\\s`, 'u') : new RegExp(`\\s${k}(s|es|ed|ing|y|ty)?\\s`, 'u');
+    if (re.test(n)) return true;
+  }
+  return false;
+}
