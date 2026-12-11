@@ -16,14 +16,14 @@ export function generateMetadata(): Metadata {
   return {
     title: t({ uk: 'Тарифи Murly: від 0 ₴', ru: 'Тарифы Murly: от 0 ₴', en: 'Murly pricing: from 0 ₴' }),
     description: t({
-      uk: 'Зараз усе безкоштовно. Кабінет вчителя від 0 ₴, Учень Плюс 99 ₴ на місяць і міні-продукти від 85 ₴: чек-лист НМТ, граматика A1-B1, неправильні дієслова.',
-      ru: 'Сейчас всё бесплатно. Кабинет учителя от 0 ₴, Ученик Плюс 99 ₴ в месяц и мини-продукты от 85 ₴: чек-лист НМТ, грамматика A1-B1, неправильные глаголы.',
-      en: 'Everything is free right now. Teacher dashboard from 0 ₴, Student Plus 99 ₴ a month and mini products from 85 ₴: NMT checklist, A1-B1 grammar, irregular verbs.',
+      uk: 'Зараз усе безкоштовно. Кабінет вчителя від 0 ₴, Учень Плюс 99 ₴ на місяць і міні-продукти від 50 ₴: чек-лист НМТ, граматика A1-B1, неправильні дієслова.',
+      ru: 'Сейчас всё бесплатно. Кабинет учителя от 0 ₴, Ученик Плюс 99 ₴ в месяц и мини-продукты от 50 ₴: чек-лист НМТ, грамматика A1-B1, неправильные глаголы.',
+      en: 'Everything is free right now. Teacher dashboard from 0 ₴, Student Plus 99 ₴ a month and mini products from 50 ₴: NMT checklist, A1-B1 grammar, irregular verbs.',
     }),
   };
 }
 
-// Міні-продукти: купуються один раз, без підписки. Мінімум 85 ₴.
+// Міні-продукти: купуються один раз, без підписки. Мінімум 50 ₴.
 const FAQ: { q: T; a: T }[] = [
   { q: { uk: 'Що можна безкоштовно?', ru: 'Что можно бесплатно?', en: 'What can I do for free?' }, a: { uk: 'Учням: граматика, неправильні дієслова, ігри і квіз щодня. Вчителям: кабінет на 3 учнів і 6 готових уроків. Без картки і без терміну.', ru: 'Ученикам: грамматика, неправильные глаголы, игры и квиз каждый день. Учителям: кабинет на 3 учеников и 6 готовых уроков. Без карты и без срока.', en: 'Students: grammar, irregular verbs, games and a daily quiz. Teachers: a dashboard for 3 students and 6 ready-made lessons. No card, no time limit.' } },
   { q: { uk: 'Мій вчитель уже платить. Мені теж треба?', ru: 'Мой учитель уже платит. Мне тоже надо?', en: 'My teacher already pays. Do I need to?' }, a: { uk: 'Ні. Якщо вчитель на платному тарифі, уроки, домашка і все для навчання з ним для тебе безкоштовні.', ru: 'Нет. Если учитель на платном тарифе, уроки, домашка и всё для учёбы с ним для тебя бесплатны.', en: 'No. If your teacher is on a paid plan, lessons, homework and everything for learning with them are free for you.' } },
