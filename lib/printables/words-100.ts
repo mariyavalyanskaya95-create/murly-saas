@@ -6,7 +6,7 @@ const L = (uk: string, ru: string): L2 => ({ uk, ru });
 type W = [en: string, uk: string, ru: string, example: string];
 type Topic = { title: string; uk: string; ru: string; words: W[] };
 
-const TOPICS: Topic[] = [
+export const TOPICS: Topic[] = [
   {
     title: 'Education and school',
     uk: 'Освіта і школа',
