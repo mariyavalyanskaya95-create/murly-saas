@@ -330,6 +330,28 @@ export const SHOP_SEO: Record<string, ShopSeo> = {
     ],
     free: ['/level-test', '/lessons', '/activities', '/tongue-twisters'],
   },
+  'do-make': {
+    title: { uk: 'Do чи make: чек-лист з перекладом і лайфхаками', ru: 'Do или make: чек-лист с переводом и лайфхаками', en: 'Do or make: checklist with translations and life hacks' },
+    desc: { uk: 'Коли do, а коли make: 65 фраз з перекладом і прикладами, 15 лайфхаків, як запам’ятати назавжди, план на 7 днів і вправи з ключами. PDF для друку, 50 ₴.', ru: 'Когда do, а когда make: 65 фраз с переводом и примерами, 15 лайфхаков, как запомнить навсегда, план на 7 дней и упражнения с ключами. PDF для печати, 50 ₴.', en: 'When to use do and when make: 65 phrases with translations and examples, 15 life hacks, how to remember them, a 7-day plan and tasks with keys. Printable PDF, 50 ₴.' },
+    intro: { uk: 'Головне правило одним питанням, 30 фраз з do і 35 з make з перекладом і прикладами, групи-коробки, 15 лайфхаків, 10 способів запам’ятати, план на 7 днів, історія для читання вголос, пастки готовими парами, 24 картки для вирізання і 40 завдань з ключами.', ru: 'Главное правило одним вопросом, 30 фраз с do и 35 с make с переводом и примерами, группы-коробки, 15 лайфхаков, 10 способов запомнить, план на 7 дней, история для чтения вслух, ловушки готовыми парами, 24 карточки для вырезания и 40 заданий с ключами.', en: 'The main rule in one question, 30 do phrases and 35 make phrases with translations and examples, phrase groups, 15 life hacks, 10 ways to remember, a 7-day plan, a story to read aloud, tricky pairs, 24 cut-out cards and 40 tasks with keys.' },
+    who: [
+      { uk: 'Учням, які плутають do і make', ru: 'Ученикам, которые путают do и make', en: 'Students who mix up do and make' },
+      { uk: 'Тим, хто готується до НМТ', ru: 'Тем, кто готовится к НМТ', en: 'Students preparing for the NMT' },
+      { uk: 'Вчителям як готовий роздатковий матеріал', ru: 'Учителям как готовый раздаточный материал', en: 'Teachers who need a ready handout' },
+    ],
+    how: [
+      { uk: 'Прочитай правило і познач фрази, які вже знаєш', ru: 'Прочитай правило и отметь фразы, которые уже знаешь', en: 'Read the rule and tick the phrases you know' },
+      { uk: 'Йди за планом на 7 днів, по 10-15 хвилин', ru: 'Иди по плану на 7 дней, по 10-15 минут', en: 'Follow the 7-day plan, 10-15 minutes a day' },
+      { uk: 'Перевір себе вправами і ключами в кінці', ru: 'Проверь себя упражнениями и ключами в конце', en: 'Check yourself with the tasks and keys at the end' },
+    ],
+    faq: [
+      { q: { uk: 'Для якого рівня?', ru: 'Для какого уровня?', en: 'What level is it for?' }, a: { uk: 'A2-B2. Перші фрази прості, далі сталі вирази, які трапляються в НМТ.', ru: 'A2-B2. Первые фразы простые, дальше устойчивые выражения, которые встречаются в НМТ.', en: 'A2-B2. The first phrases are simple, then come set phrases that appear in the NMT.' } },
+      Q_PRINT,
+      Q_FILES,
+      Q_LANG,
+    ],
+    free: ['/lessons', '/bonus/nmt-checklist', '/grammar', '/level-test'],
+  },
   'xmas-pack': {
     title: { uk: 'Новорічний урок англійської: готовий набір для друку', ru: 'Новогодний урок английского: готовый набор для печати', en: 'Christmas English lesson: printable pack' },
     desc: { uk: 'Готовий новорічний урок англійської на 60 хвилин: 20 святкових слів, пошук слів, 28 карток, лист Санті, вправи з ключами. PDF для вчителів, A1-B1.', ru: 'Готовый новогодний урок английского на 60 минут: 20 праздничных слов, поиск слов, 28 карточек, письмо Санте, упражнения с ключами. PDF для учителей, A1-B1.', en: 'A ready 60-minute Christmas English lesson: 20 holiday words, a word search, 28 cards, a letter to Santa and tasks with keys. PDF for teachers, A1-B1.' },
