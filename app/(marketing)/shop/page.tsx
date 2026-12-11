@@ -10,7 +10,7 @@ import { PRODUCTS } from '@/lib/shop';
 export function generateMetadata(): Metadata {
   const t = tr();
   return {
-    title: t({ uk: 'Магазин Murly: матеріали для друку з англійської від 85 ₴', ru: 'Магазин Murly: материалы для печати по английскому от 85 ₴', en: 'Murly shop: printable English materials from 85 ₴' }),
+    title: t({ uk: 'Магазин Murly: матеріали для друку з англійської від 50 ₴', ru: 'Магазин Murly: материалы для печати по английскому от 50 ₴', en: 'Murly shop: printable English materials from 50 ₴' }),
     description: t({ uk: 'Чек-листи НМТ, граматика A1-B1, неправильні дієслова, уроки для вчителів. Оплата переказом, файли приходять на пошту.', ru: 'Чек-листы НМТ, грамматика A1-B1, неправильные глаголы, уроки для учителей. Оплата переводом, файлы приходят на почту.', en: 'NMT checklists, A1-B1 grammar, irregular verbs, lessons for teachers. Pay by transfer, files arrive by email.' }),
     alternates: alt('/shop'),
   };
