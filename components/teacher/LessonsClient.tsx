@@ -14,6 +14,7 @@ import MockCards, { mockFits } from '@/components/mock/MockCards';
 import { MOCKS } from '@/lib/mock';
 import { coverOf } from '@/lib/lesson-covers';
 import GameLessonCards from '@/components/game-lessons/GameLessonCards';
+import AuthorLessonCards from '@/components/game-lessons/AuthorLessonCards';
 import LessonCard, { readFavs } from '@/components/lesson/LessonCard';
 import MaterialTiles from '@/components/teacher/MaterialTiles';
 import QuickLesson from '@/components/teacher/QuickLesson';
@@ -114,7 +115,7 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
       )}
       {tab === 'games' && <MaterialTiles />}
       {tab === 'lib' && (
-        lib.length || showMocks ? <div className="lc-grid">{!onlyFav && <GameLessonCards />}{lib.map((p) => <LessonCard key={p.id} p={p} href={`/teacher/lessons/${p.id}`} lib />)}{showMocks && !onlyFav && <MockCards />}</div> : <p className="t-empty">{t({ uk: 'Під ці фільтри уроків поки немає. Бібліотека поповнюється.', ru: 'Под эти фильтры уроков пока нет. Библиотека пополняется.', en: 'No lessons match these filters yet. The library keeps growing.' })}</p>
+        lib.length || showMocks ? <div className="lc-grid">{!onlyFav && <AuthorLessonCards level={level} age={age} focus={focus} q={q} />}{!onlyFav && <GameLessonCards />}{lib.map((p) => <LessonCard key={p.id} p={p} href={`/teacher/lessons/${p.id}`} lib />)}{showMocks && !onlyFav && <MockCards />}</div> : <p className="t-empty">{t({ uk: 'Під ці фільтри уроків поки немає. Бібліотека поповнюється.', ru: 'Под эти фильтры уроков пока нет. Библиотека пополняется.', en: 'No lessons match these filters yet. The library keeps growing.' })}</p>
       )}
     </div>
   );
