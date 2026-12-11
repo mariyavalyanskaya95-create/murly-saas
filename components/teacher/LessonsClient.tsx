@@ -16,6 +16,8 @@ import { coverOf } from '@/lib/lesson-covers';
 import GameLessonCards from '@/components/game-lessons/GameLessonCards';
 import LessonCard, { readFavs } from '@/components/lesson/LessonCard';
 import MaterialTiles from '@/components/teacher/MaterialTiles';
+import QuickLesson from '@/components/teacher/QuickLesson';
+import LessonImport from '@/components/teacher/LessonImport';
 
 // Підписи віку для показу (значення в AGES лишаються як є)
 const AGE_T: Record<string, T> = {
@@ -39,6 +41,8 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
   const [q, setQ] = useState('');
   const [focus, setFocus] = useState('');
   const [onlyFav, setOnlyFav] = useState(false);
+  const [tool, setTool] = useState<'' | 'quick' | 'file'>('');
+  useEffect(() => { const m = new URLSearchParams(window.location.search).get('make'); if (m === 'quick' || m === 'file') setTool(m); }, []);
   const [favs, setFavs] = useState<string[]>([]);
   useEffect(() => { const f = () => setFavs(readFavs()); f(); window.addEventListener('murly:fav', f); return () => window.removeEventListener('murly:fav', f); }, []);
 
@@ -59,8 +63,10 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
     <div className="t-page">
       <div className="t-head">
         <div><h1>{t({ uk: 'Бібліотека', ru: 'Библиотека', en: 'Library' })}</h1></div>
-        <div className="t-head__actions"><Link href="/teacher/placement" className="mu-btn">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Placement test' })}</Link><button className="mu-btn mu-btn--lime" onClick={create}>{t({ uk: '+ Новий урок', ru: '+ Новый урок', en: '+ New lesson' })}</button></div>
+        <div className="t-head__actions"><Link href="/teacher/placement" className="mu-btn">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Placement test' })}</Link><button className="mu-btn" onClick={() => setTool(tool === 'file' ? '' : 'file')}>{t({ uk: 'Урок з файлу', ru: 'Урок из файла', en: 'From a file' })}</button><button className="mu-btn mu-btn--lime" onClick={() => setTool(tool === 'quick' ? '' : 'quick')}>{t({ uk: 'Урок за хвилину', ru: 'Урок за минуту', en: 'Lesson in a minute' })}</button><button className="mu-btn" onClick={create}>{t({ uk: '+ Порожній урок', ru: '+ Пустой урок', en: '+ Blank lesson' })}</button></div>
       </div>
+      {tool === 'quick' && <QuickLesson onClose={() => setTool('')} />}
+      {tool === 'file' && <LessonImport onClose={() => setTool('')} />}
 
       <div className="t-tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'lib'} className={`t-tab ${tab === 'lib' ? 'is-on' : ''}`} onClick={() => setTab('lib')}><Icon id="e-book" />{t({ uk: 'Готові уроки', ru: 'Готовые уроки', en: 'Ready lessons' })}</button>
@@ -97,7 +103,9 @@ export default function LessonsClient({ libCards }: { libCards: Record<Lang, Pla
               <div>
                 <h2>{data.plans.length ? t({ uk: 'Нічого не знайдено', ru: 'Ничего не найдено', en: 'Nothing found' }) : t({ uk: 'Створи перший урок', ru: 'Создай первый урок', en: 'Create your first lesson' })}</h2>
                 <div className="t-head__actions" style={{ marginTop: 10 }}>
-                  <button className="mu-btn mu-btn--lime" onClick={create}>{t({ uk: '+ Новий урок', ru: '+ Новый урок', en: '+ New lesson' })}</button>
+                  <button className="mu-btn mu-btn--lime" onClick={() => { setTool('quick'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t({ uk: 'Урок за хвилину', ru: 'Урок за минуту', en: 'Lesson in a minute' })}</button>
+                  <button className="mu-btn" onClick={() => { setTool('file'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t({ uk: 'Урок з файлу', ru: 'Урок из файла', en: 'From a file' })}</button>
+                  <button className="mu-btn" onClick={create}>{t({ uk: '+ Порожній урок', ru: '+ Пустой урок', en: '+ Blank lesson' })}</button>
                   <button className="mu-btn" onClick={() => setTab('lib')}>{t({ uk: 'Відкрити бібліотеку', ru: 'Открыть библиотеку', en: 'Open the library' })}</button>
                 </div>
               </div>
