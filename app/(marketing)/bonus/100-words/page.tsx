@@ -6,6 +6,7 @@ import Stickers from '@/components/Stickers';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import GameHub from '@/components/games/GameHub';
+import WordCourse from '@/components/games/WordCourse';
 import Kit from '@/components/Kit';
 import type { GameSet } from '@/components/games/engine';
 import { NMT_WORDS, NMT_TOPICS_T, NMT_WORDS_RU } from '@/lib/content/nmt-bonus';
@@ -44,6 +45,9 @@ export default function Words100Page() {
           <HeroTip>{t({ uk: 'Обери тему і гру. Слова щоразу перемішуються, а підказка показує приклад з файлу.', ru: 'Выбери тему и игру. Слова каждый раз перемешиваются, а подсказка показывает пример из файла.', en: 'Pick a topic and a game. Words are shuffled every time, and the hint shows the example from the PDF.' })}</HeroTip>
           <SeoNote free={{ uk: 'Безкоштовно, без реєстрації', ru: 'Бесплатно, без регистрации', en: 'Free, no sign-up' }} sell={{ text: { uk: 'Слова з прикладами і тест на папері:', ru: 'Слова с примерами и тест на бумаге:', en: 'Words with examples and a test on paper:' }, links: [{ href: '/shop/words-100', label: { uk: '100 важливих слів для НМТ', ru: '100 важных слов для НМТ', en: '100 key words for the NMT' } }] }} />
         </div>
+      </section>
+      <section className="mu-section" style={{ paddingTop: 8 }}>
+        <div className="mu-container"><WordCourse words={all.map((x) => ({ w: x.w, tr: tr2(x), ex: x.ex }))} /></div>
       </section>
       <section className="mu-section" style={{ paddingTop: 8 }}>
         <div className="mu-container"><GameHub sets={SETS} /></div>
