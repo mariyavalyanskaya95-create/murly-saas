@@ -11,6 +11,7 @@ const RELATED: Record<string, string[]> = {
   tenses: ['grammar-a1b1', 'verbs-30', 'grammar-easy'], 'phrasal-60': ['idioms-50', 'slang', 'nmt-phrases'],
   writing: ['nmt-phrases', 'grammar-a1b1', 'idioms-50'], 'kids-pack': ['grammar-easy', 'verbs-30', 'idioms-50'],
   'idioms-50': ['slang', 'phrasal-60', 'writing'], slang: ['idioms-50', 'phrasal-60', 'nmt-phrases'],
+  'do-make': ['grammar-easy', 'idioms-50', 'nmt-phrases'],
   'nmt-phrases': ['words-100', 'nmt-checklist', 'writing'], 'grammar-easy': ['tenses', 'grammar-a1b1', 'verbs-30'],
   'speaking-club': ['first-lesson', 'xmas-pack', 'kids-pack'], 'xmas-pack': ['speaking-club', 'kids-pack', 'first-lesson'], 'first-lesson': ['speaking-club', 'kids-pack', 'grammar-easy'],
 };
