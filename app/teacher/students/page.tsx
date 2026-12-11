@@ -3,10 +3,11 @@ import TSkeleton from '@/components/teacher/Skeleton';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import StudentImport from '@/components/teacher/StudentImport';
+import JoinLinkCard from '@/components/teacher/JoinLinkCard';
 import Icon from '@/components/Icon';
 import Avatar from '@/components/Avatar';
 import { StudentForm } from '@/components/teacher/forms';
-import { balanceOf, balanceText, fmtDate, fmtMoney, fmtTime, plural, useTeacher } from '@/lib/teacher-store';
+import { balanceOf, balanceText, fmtDate, fmtMoney, fmtTime, isDemo, plural, useTeacher } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
 
 // Коротко про останній урок: посилання замінюємо словом, щоб довгий URL не розпирав картку
@@ -46,6 +47,8 @@ export default function StudentsPage() {
           <StudentImport onDone={() => setOpen(false)} />
         </details>
       </div>}
+
+      {(open || data.students.filter((x) => !isDemo(x)).length < 3) && <JoinLinkCard />}
 
       {data.students.length > 3 && (
         <label className="v-search" style={{ marginBottom: 16 }}>
