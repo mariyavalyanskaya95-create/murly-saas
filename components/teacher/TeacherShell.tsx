@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import FullSiteToggle from '@/components/FullSiteToggle';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { LessonModeProvider, useLessonMode } from '@/lib/lesson-mode';
@@ -83,6 +84,7 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
                 </Link>
               ))}
               <FeedbackButton name={name} />
+              <FullSiteToggle className="t-side__link" />
             </div>
           </nav>
           <main className="t-main">
