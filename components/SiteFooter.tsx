@@ -5,10 +5,11 @@ import { LangSwitch } from './LangProvider';
 import { tr } from '@/lib/i18n-server';
 import Kit from '@/components/Kit';
 import FreeNote from '@/components/FreeNote';
+import FullSiteToggle from '@/components/FullSiteToggle';
 import { LEGAL } from '@/lib/legal-config';
 import { LEGAL_DOCS } from '@/lib/legal';
 
-export default function SiteFooter({ note = true }: { note?: boolean } = {}) {
+export default function SiteFooter({ note = true, fullToggle = true }: { note?: boolean; fullToggle?: boolean } = {}) {
   const t = tr();
   return (
     <>
@@ -84,6 +85,18 @@ export default function SiteFooter({ note = true }: { note?: boolean } = {}) {
             <LangSwitch className="mu-lang--footer" />
           </div>
         </div>
+        {/* телефон: замість 40 посилань стовпчиком коротка сітка головних розділів */}
+        <nav className="mu-footer__mob" aria-label={t({ uk: 'Розділи', ru: 'Разделы', en: 'Sections' })}>
+          <Link href="/lessons">{t({ uk: 'Уроки', ru: 'Уроки', en: 'Lessons' })}</Link>
+          <Link href="/heroes">{t({ uk: 'Історії', ru: 'Истории', en: 'Stories' })}</Link>
+          <Link href="/grammar">{t({ uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' })}</Link>
+          <Link href="/level-test">{t({ uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Level test' })}</Link>
+          <Link href="/games">{t({ uk: 'Ігри', ru: 'Игры', en: 'Games' })}</Link>
+          <Link href="/nmt">{t({ uk: 'НМТ', ru: 'НМТ', en: 'NMT' })}</Link>
+          <Link href="/shop">{t({ uk: 'Магазин', ru: 'Магазин', en: 'Shop' })}</Link>
+          <Link href="/for-teachers">{t({ uk: 'Вчителям', ru: 'Учителям', en: 'Teachers' })}</Link>
+          <Link href="/contact">{t({ uk: 'Контакти', ru: 'Контакты', en: 'Contact' })}</Link>
+        </nav>
         {(
           <div className="mu-footer__legal">
             {Object.values(LEGAL_DOCS).filter((d) => LEGAL.ready || d.public).map((d) => (
@@ -91,6 +104,7 @@ export default function SiteFooter({ note = true }: { note?: boolean } = {}) {
             ))}
           </div>
         )}
+        {fullToggle && <FullSiteToggle className="mu-fullsite--footer" />}
         <div className="mu-footer__social">
           {SOCIALS.map((x) => <a key={x.name} href={x.url} target="_blank" rel="me noopener">{x.name}</a>)}
         </div>
