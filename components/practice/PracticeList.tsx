@@ -16,11 +16,16 @@ export default function PracticeList({ items, base = '/practice', skills = ['Lis
   const [skill, setSkill] = useState('');
   const [age, setAge] = useState<Age | ''>('');
   const [level, setLevel] = useState('');
+  // телефон: фільтри за кнопкою і спершу 12 уроків (на комп’ютері все як було)
+  const [open, setOpen] = useState(false);
+  const [all, setAll] = useState(false);
+  const active = [skill, age, level].filter(Boolean).length;
   const showMocks = mocks && mockFits({ focus: skill, age, level });
   const list = items.filter((p) => (!skill || (p.focus ?? []).includes(skill)) && (!age || p.age === age) && (!level || p.level === level));
   return (
     <>
-      <div className="le-filters">
+      <button type="button" className={`le-ftoggle ${open ? 'is-on' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open}>{t({ uk: 'Фільтри', ru: 'Фильтры', en: 'Filters' })}{active ? ` · ${active}` : ''}</button>
+      <div className={`le-filters ${open ? 'is-open' : ''}`}>
         <div className="g-chips">
           <button className={`g-chip ${!skill ? 'is-on' : ''}`} onClick={() => setSkill('')}>{t({ uk: 'Усе', ru: 'Всё', en: 'All' })}</button>
           {skills.map((sk) => <button key={sk} className={`g-chip ${skill === sk ? 'is-on' : ''}`} onClick={() => setSkill(sk)}>{sk === 'НМТ' && t.lang === 'en' ? 'NMT' : sk}</button>)}
@@ -34,12 +39,13 @@ export default function PracticeList({ items, base = '/practice', skills = ['Lis
           {LEVELS.map((l) => <button key={l} className={`g-chip ${level === l ? 'is-on' : ''}`} onClick={() => setLevel(l)}>{l}</button>)}
         </div>
       </div>
-      <div className="lc-grid" style={{ marginTop: 20 }}>
+      <div className={`lc-grid ${all ? '' : 'is-short'}`} style={{ marginTop: 20 }}>
         {mocks && <AuthorLessonCards level={level} age={age} focus={skill} />}
         {mocks && <GameLessonCards />}
         {list.map((p) => <LessonCard key={p.id} p={toCard(p)} href={`${base}/${p.id.replace(/^lib-/, '')}`} />)}
         {showMocks && <MockCards />}
       </div>
+      {!all && <button type="button" className="lc-more mu-btn" onClick={() => setAll(true)}>{t({ uk: 'Показати ще', ru: 'Показать ещё', en: 'Show more' })}</button>}
       {!list.length && !showMocks && <p className="t-empty" style={{ textAlign: 'center' }}>{t({ uk: 'Під ці фільтри поки нічого немає. Розділ поповнюється.', ru: 'Под эти фильтры пока ничего нет. Раздел пополняется.', en: 'Nothing matches these filters yet. New items are added regularly.' })}</p>}
     </>
   );
