@@ -98,7 +98,7 @@ export default function IrregularVerbsPage() {
         </div>
       </section>
 
-      {(() => { const lang = getLang(); const g = guideFor('page:irregular-verbs', lang); return g ? <section className="mu-section" style={{ paddingTop: 0 }}><div className="mu-container" style={{ maxWidth: 820 }}><SeoGuide g={g} lang={lang} /></div></section> : null; })()}
+      {(() => { const lang = getLang(); const g = guideFor('page:irregular-verbs', lang); return g ? <section className="mu-section" style={{ paddingTop: 0 }}><div className="mu-container" style={{ maxWidth: 820 }}><SeoGuide g={g} lang={lang} faqSchema={false} /></div></section> : null; })()}
 
 
       <section className="mu-section">
