@@ -44,8 +44,8 @@ export default function BookUnitView({ unit, book, prev, next }: { unit: BookUni
           {unit.examples.map(([en, tr], i) => <li key={i}><span lang="en">{en}</span><small>{t(tr)}</small></li>)}
         </ul>
         <div className="gb-traps">
-          <b>{t({ uk: 'Пастки', ru: 'Ловушки', en: 'Traps' })}</b>
-          {unit.traps.map(([w, r], i) => <p key={i}><s>{w}</s> <span aria-hidden="true">→</span> <strong>{r}</strong></p>)}
+          <b>{t({ uk: 'Як правильно', ru: 'Как правильно', en: 'Say it right' })}</b>
+          {unit.traps.map(([, r], i) => <p key={i}><strong>{r}</strong></p>)}
         </div>
       </article>
 
