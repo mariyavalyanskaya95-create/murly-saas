@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { GRAMMAR } from '@/lib/grammar';
+import { drillForGrammar } from '@/lib/drills';
 import { alt } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
@@ -39,6 +42,7 @@ export function generateStaticParams() { return DRILLS.map((d) => ({ slug: d.slu
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const L = tr();
+  if (!getDrill(params.slug)) return {};
   const d = localizeDrill(getDrill(params.slug)!, L.lang);
   return {
     title: params.slug === 'prepositions-place' ? L({ uk: 'In, on, under, next to, behind: прийменники місця, вправи | Murly', ru: 'In, on, under, next to, behind: предлоги места, упражнения | Murly', en: 'In, on, under, next to, behind: prepositions of place | Murly' }) : pickTitle([
@@ -53,8 +57,11 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 
 export default function DrillPage({ params }: { params: { slug: string } }) {
   const L = tr();
-  const d0 = getDrill(params.slug)!;
+  const d0 = getDrill(params.slug);
+  if (!d0) notFound();
   const d = localizeDrill(d0, L.lang);
+  // окрема сторінка правила з таблицями, якщо є (past-simple, present-perfect, passive...)
+  const rule = GRAMMAR.find((g) => drillForGrammar(g.slug)?.slug === d0.slug);
   const idx = DRILLS.indexOf(d0);
   const prev = DRILLS[idx - 1];
   const next = DRILLS[idx + 1];
@@ -69,6 +76,7 @@ export default function DrillPage({ params }: { params: { slug: string } }) {
           <h1>{d.title}<em>.</em></h1>
           <p>{d.uk}. {d.lead}</p>
           <a href="#practice" className="mu-btn mu-btn--lime mu-btn--lg">{L({ uk: 'Одразу до завдань', ru: 'Сразу к заданиям', en: 'Skip to the tasks' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></a>
+          {rule && <Link href={`/grammar/${rule.slug}`} className="mu-btn mu-btn--lg" style={{ marginLeft: 10 }}>{L({ uk: 'Правило з таблицею', ru: 'Правило с таблицей', en: 'Rule with a table' })}</Link>}
         </div>
       </section>
 
