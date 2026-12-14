@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import FullSiteToggle from '@/components/FullSiteToggle';
 import { alt } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
@@ -64,16 +63,6 @@ const HOW: { img: string; title: T; text: T }[] = [
   { img: '/teach/homework.webp', title: { uk: 'Задай домашку', ru: 'Задай домашку', en: 'Set homework' }, text: { uk: 'Учень грає, отримує монетки, ти бачиш результат.', ru: 'Ученик играет, получает монетки, ты видишь результат.', en: 'The student plays, earns coins, you see the result.' } },
 ];
 
-// Телефон: вчитися самому (з телефону кабінетом ніхто не працює, тому тут лише навчання)
-const SELF: { icon: string; href: string; title: T; line: T }[] = [
-  { icon: 'e-board', href: '/lessons', title: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' }, line: { uk: 'Завдання з перевіркою', ru: 'Задания с проверкой', en: 'Tasks that check themselves' } },
-  { icon: 'e-book', href: '/heroes', title: { uk: 'Історії', ru: 'Истории', en: 'Stories' }, line: { uk: 'Тапни слово, побач переклад', ru: 'Тапни слово, увидишь перевод', en: 'Tap a word to translate' } },
-  { icon: 'e-cap', href: '/level-test', title: { uk: 'Тест на рівень', ru: 'Тест на уровень', en: 'Level test' }, line: { uk: '10 хвилин', ru: '10 минут', en: '10 minutes' } },
-  { icon: 'e-pencil', href: '/grammar', title: { uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' }, line: { uk: 'Просто і з тренажерами', ru: 'Просто и с тренажёрами', en: 'Simple, with drills' } },
-  { icon: 'e-game', href: '/games', title: { uk: 'Ігри', ru: 'Игры', en: 'Games' }, line: { uk: 'Слова в грі', ru: 'Слова в игре', en: 'Words in games' } },
-  { icon: 'e-trophy', href: '/nmt', title: { uk: 'НМТ', ru: 'НМТ', en: 'NMT' }, line: { uk: 'Пробні тести', ru: 'Пробные тесты', en: 'Mock tests' } },
-];
-
 const NUMS: { n: string; label: T }[] = [
   { n: '140+', label: { uk: 'готових уроків', ru: 'готовых уроков', en: 'ready lessons' } },
   { n: '67', label: { uk: 'тем граматики', ru: 'тем грамматики', en: 'grammar topics' } },
@@ -96,13 +85,10 @@ export default function HomePage() {
               <em>{t({ uk: 'хочеться', ru: 'хочется', en: 'actually want' })}</em>
               {t({ uk: ' вчити', ru: ' учить', en: ' to learn' })}
             </h1>
-            <p className="hp-hero__lead hp-desk">{t({ uk: 'Обери готовий урок, проведи його і задай домашку-гру в один клік.', ru: 'Выбери готовый урок, проведи его и задай домашку-игру в один клик.', en: 'Pick a ready lesson, teach it and set game homework in one click.' })}</p>
-            <p className="hp-hero__lead hp-mob">{t({ uk: 'Уроки, історії та ігри. Вчись сам прямо з телефону.', ru: 'Уроки, истории и игры. Учись сам прямо с телефона.', en: 'Lessons, stories and games. Learn on your own, right from your phone.' })}</p>
+            <p className="hp-hero__lead">{t({ uk: 'Платформа англійської для всіх: для вчителів, учнів і батьків і для тих, хто вчиться сам. Уроки, домашка-гра, граматика й НМТ в одному місці.', ru: 'Платформа английского для всех: для учителей, учеников и родителей и для тех, кто учится сам. Уроки, домашка-игра, грамматика и НМТ в одном месте.', en: 'An English platform for everyone: teachers, students, parents and self-learners. Lessons, homework games, grammar and NMT prep in one place.' })}</p>
             <div className="hp-hero__cta">
-              <Link href="/sign-up" className="mu-btn mu-btn--ink mu-btn--lg hp-desk">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
-              <Link href="/lessons" className="mu-btn mu-btn--ink mu-btn--lg hp-mob">{t({ uk: 'Почати вчитися', ru: 'Начать учиться', en: 'Start learning' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
-              <Link href="/#code" className="mu-textlink hp-desk">{t({ uk: 'Я учень, маю код', ru: 'Я ученик, есть код', en: 'I’m a student with a code' })}</Link>
-              <Link href="/#code-m" className="mu-textlink hp-mob">{t({ uk: 'Я учень, маю код', ru: 'Я ученик, есть код', en: 'I’m a student with a code' })}</Link>
+              <Link href="/sign-up" className="mu-btn mu-btn--ink mu-btn--lg">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
+              <Link href="/#code" className="mu-textlink">{t({ uk: 'Я учень, маю код', ru: 'Я ученик, есть код', en: 'I’m a student with a code' })}</Link>
             </div>
           </div>
           <div className="hp-hero__shot" aria-hidden="true">
@@ -118,26 +104,9 @@ export default function HomePage() {
       <HomeContinue />
 
       {/* Телефон: шість дверей у навчання замість розповіді про кабінет */}
-      <section className="hp-self hp-mob" aria-labelledby="hp-self-h">
-        <div className="mu-container">
-          <h2 id="hp-self-h" className="hp-h2">{t({ uk: 'Вчись сам', ru: 'Учись сам', en: 'Learn on your own' })}</h2>
-          <div className="hp-self__grid">
-            {SELF.map((f) => (
-              <Link key={f.href} href={f.href} className="hp-self__tile">
-                <span className="hp-tile__ic"><Icon id={f.icon} /></span>
-                <b>{t(f.title)}</b>
-                <span>{t(f.line)}</span>
-              </Link>
-            ))}
-          </div>
-          <div id="code-m" className="hp-code hp-self__code"><JoinCode /></div>
-          <p className="hp-self__teach">{t({ uk: 'Ти вчитель? Кабінет зручніше відкривати з комп’ютера.', ru: 'Ты учитель? Кабинет удобнее открывать с компьютера.', en: 'A teacher? The dashboard works best on a computer.' })} <Link href="/for-teachers" className="mu-textlink">{t({ uk: 'Що є для вчителя', ru: 'Что есть для учителя', en: 'What teachers get' })}</Link></p>
-          <p className="hp-self__teach"><FullSiteToggle /></p>
-        </div>
-      </section>
 
       {/* 2. Хто ти */}
-      <section className="hp-desk hp-sec" id="who">
+      <section className="hp-sec" id="who">
         <div className="mu-container">
           <h2 className="hp-h2">{t({ uk: 'Для кого Murly', ru: 'Для кого Murly', en: 'Who Murly is for' })}</h2>
           <div className="hp-roles">
@@ -155,7 +124,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. Що всередині */}
-      <section className="hp-desk hp-sec hp-sec--soft" id="features">
+      <section className="hp-sec hp-sec--soft" id="features">
         <div className="mu-container">
           <h2 className="hp-h2">{t({ uk: 'Що всередині', ru: 'Что внутри', en: 'What’s inside' })}</h2>
           <div className="hp-tiles">
@@ -172,7 +141,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. Як це працює */}
-      <section className="hp-desk hp-sec" id="how">
+      <section className="hp-sec" id="how">
         <div className="mu-container">
           <h2 className="hp-h2">{t({ uk: 'Як це працює', ru: 'Как это работает', en: 'How it works' })}</h2>
           <ol className="hp-how">
@@ -190,7 +159,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. Цифри */}
-      <section className="hp-desk hp-sec hp-sec--tight">
+      <section className="hp-sec hp-sec--tight">
         <div className="mu-container">
           <ul className="hp-nums">
             {NUMS.map((x) => <li key={x.n}><b>{x.n}</b><span>{t(x.label)}</span></li>)}
@@ -199,7 +168,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. Один фінальний заклик */}
-      <section className="hp-desk hp-sec">
+      <section className="hp-sec">
         <div className="mu-container">
           <div className="hp-final">
             <Kit id="st-cat-heart" className="hp-final__cat" />
@@ -212,7 +181,7 @@ export default function HomePage() {
 
       {/* навчання по сайту лише за посиланням у футері, без вікна на першому екрані */}
       <Tour id="site" steps={SITE_TOUR} auto={false} />
-      <SiteFooter note={false} fullToggle={false} />
+      <SiteFooter note={false} />
     </main>
   );
 }
