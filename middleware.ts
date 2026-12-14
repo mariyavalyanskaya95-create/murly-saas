@@ -24,6 +24,8 @@ export default clerkMiddleware(async (auth, req) => {
   if (lang) h.set('x-lang', lang); else h.delete('x-lang');
   const res = NextResponse.next({ request: { headers: h } });
   if (lang) res.cookies.set('murly_lang', lang, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' });
+  // англійські копії сторінок для українського ринку: не індексуємо, але посилання враховуємо
+  if (lang === 'en') res.headers.set('X-Robots-Tag', 'noindex, follow');
   return res;
 }, { signInUrl: '/sign-in', signUpUrl: '/sign-up' });
 
