@@ -23,9 +23,9 @@ export function topicMetadata(slug: string): Metadata {
     // назва рідною мовою в заголовку: так шукають («степени сравнения в английском»)
     title: L({ uk: `${t.title}: ${low(t.uk)} в англійській, правило і вправи | Murly`, ru: `${t.title}: ${low(t.uk)} в английском, правило и упражнения | Murly`, en: `${t.title}: rules, examples and exercises | Murly` }),
     description: L({
-      uk: `${t.uk} в англійській простими словами: формула, коли вживати, приклади з перекладом, типові помилки і квіз.`,
-      ru: `${t.uk} (${t.title}) в английском простыми словами: формула, когда употреблять, примеры с переводом, типичные ошибки и квиз.`,
-      en: `${t.title} in English made simple: the formula, when to use it, examples with translations, common mistakes and a quiz.`,
+      uk: `${t.uk} в англійській простими словами: формула, коли вживати, приклади з перекладом, як правильно, лайфхак і квіз.`,
+      ru: `${t.uk} (${t.title}) в английском простыми словами: формула, когда употреблять, примеры с переводом, как правильно, лайфхак и квиз.`,
+      en: `${t.title} in English made simple: the formula, when to use it, examples with translations, a pro tip and a quiz.`,
     }),
     alternates: alt(`/grammar/${t.slug}`),
   };

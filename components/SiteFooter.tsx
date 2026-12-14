@@ -69,7 +69,12 @@ export default function SiteFooter({ note = true, fullToggle = true }: { note?: 
               <li><Link href="/lessons/gr-have-you-ever">{t({ uk: 'Have you ever: приклади', ru: 'Have you ever: примеры', en: 'Have you ever examples' })}</Link></li>
               <li><Link href="/grammar/trainer">{t({ uk: 'Тренажери граматики', ru: 'Тренажёры грамматики', en: 'Grammar trainers' })}</Link></li>
               <li><Link href="/irregular-verbs">{t({ uk: 'Таблиця неправильних дієслів', ru: 'Таблица неправильных глаголов', en: 'Irregular verbs table' })}</Link></li>
+              <li><Link href="/grammar/present-simple">Present Simple</Link></li>
               <li><Link href="/grammar/present-continuous">Present Continuous</Link></li>
+              <li><Link href="/grammar/past-simple">Past Simple</Link></li>
+              <li><Link href="/grammar/present-perfect">Present Perfect</Link></li>
+              <li><Link href="/grammar/passive-voice">Passive Voice</Link></li>
+              <li><Link href="/grammar/comparatives-superlatives">{t({ uk: 'Ступені порівняння', ru: 'Степени сравнения', en: 'Comparatives' })}</Link></li>
               <li><Link href="/grammar/articles">{t({ uk: 'Артиклі a, an, the', ru: 'Артикли a, an, the', en: 'Articles a, an, the' })}</Link></li>
               <li><Link href="/learn/listening?level=A1">Listening A1</Link></li>
               <li><Link href="/learn/listening?level=A2">Listening A2</Link></li>
