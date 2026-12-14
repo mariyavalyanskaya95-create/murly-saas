@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cats of Maple Street: Present Simple, character and feelings (A2) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="A2 kids lesson: Present Simple (he/she/it + s, don&#x27;t/doesn&#x27;t, do/does), 12 character words, 12 feelings, 10 fun phrases, a reading about cats and games.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/cats-and-feelings-present-simple.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1536589961747-e239b2abbec2?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A2 · kids · grammar + words</div>
+  <h1>The cats of <span>Maple Street</span></h1>
+  <p>Present Simple · character · feelings · fun phrases · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Learn 12 words for character and 12 feelings.</li><li>Use the Present Simple: the little thieves and their letter s.</li><li>Read about three very different cats.</li><li>Learn 10 fun phrases about people.</li><li>Play guess the animal.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: how do you feel today? <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1536589961747-e239b2abbec2?w=600&q=70&auto=format&fit=crop" alt="An orange cat" loading="lazy"><figcaption>An orange cat<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1606011334315-025e4baab810?w=600&q=70&auto=format&fit=crop" alt="A sleepy cat" loading="lazy"><figcaption>A sleepy cat<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1498674202614-ac0172c6c61a?w=600&q=70&auto=format&fit=crop" alt="Laughing" loading="lazy"><figcaption>Laughing<small>Photo: Unsplash</small></figcaption></figure></div><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;How do you feel today?&quot;, &quot;What makes you happy?&quot;, &quot;Do you like cats or dogs? Why?&quot;, &quot;What do you do after school?&quot;, &quot;What is your favourite day of the week?&quot;, &quot;Who is the funniest person in your family?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Начните с вопроса «How do you feel today?» и подскажите: I feel happy / tired / OK. Посмотрите на фото: Is this cat happy or sleepy? Полина отвечает короткими фразами, это нормально. Не исправляйте, слушайте, какие слова она уже знает.">Начните с вопроса «How do you feel today?» и подскажите: I feel happy / tired / OK. Посмотрите на фото: Is this cat happy or sleepy? Полина отвечает короткими фразами, это нормально. Не исправляйте, слушайте, какие слова она уже знает.</p>
+</section>
+<section id="s2" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">2</span>What are they like? 12 character words <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="kind. My grandma is very kind. She always helps people."><b>kind</b><span><span data-tr-uk="добрий" data-tr-ru="добрый">добрий</span></span><em>My grandma is very kind. She always helps people.</em></div>
+<div data-say="funny. My dad is funny. He tells silly jokes."><b>funny</b><span><span data-tr-uk="смішний" data-tr-ru="смешной">смішний</span></span><em>My dad is funny. He tells silly jokes.</em></div>
+<div data-say="shy. Tom is shy. He doesn&#x27;t talk to new people."><b>shy</b><span><span data-tr-uk="сором’язливий" data-tr-ru="стеснительный">сором’язливий</span></span><em>Tom is shy. He doesn&#x27;t talk to new people.</em></div>
+<div data-say="brave. My sister is brave. She isn&#x27;t scared of spiders."><b>brave</b><span><span data-tr-uk="сміливий" data-tr-ru="смелый">сміливий</span></span><em>My sister is brave. She isn&#x27;t scared of spiders.</em></div>
+<div data-say="lazy. Biscuit is lazy. He sleeps all day."><b>lazy</b><span><span data-tr-uk="лінивий" data-tr-ru="ленивый">лінивий</span></span><em>Biscuit is lazy. He sleeps all day.</em></div>
+<div data-say="bossy. My cousin is bossy. She always tells me what to do."><b>bossy</b><span><span data-tr-uk="командирка, любить командувати" data-tr-ru="командир, любит командовать">командирка, любить командувати</span></span><em>My cousin is bossy. She always tells me what to do.</em></div>
+<div data-say="clever. Emma is clever. She knows all the answers."><b>clever</b><span><span data-tr-uk="розумний" data-tr-ru="умный">розумний</span></span><em>Emma is clever. She knows all the answers.</em></div>
+<div data-say="curious. Kittens are curious. They look in every box."><b>curious</b><span><span data-tr-uk="допитливий" data-tr-ru="любопытный">допитливий</span></span><em>Kittens are curious. They look in every box.</em></div>
+<div data-say="friendly. Our neighbour is friendly. He always says hello."><b>friendly</b><span><span data-tr-uk="привітний" data-tr-ru="дружелюбный">привітний</span></span><em>Our neighbour is friendly. He always says hello.</em></div>
+<div data-say="grumpy. My brother is grumpy in the morning."><b>grumpy</b><span><span data-tr-uk="буркотливий" data-tr-ru="ворчливый">буркотливий</span></span><em>My brother is grumpy in the morning.</em></div>
+<div data-say="cheerful. Lily is cheerful. She smiles all the time."><b>cheerful</b><span><span data-tr-uk="життєрадісний" data-tr-ru="весёлый, жизнерадостный">життєрадісний</span></span><em>Lily is cheerful. She smiles all the time.</em></div>
+<div data-say="polite. Polite children say please and thank you."><b>polite</b><span><span data-tr-uk="ввічливий" data-tr-ru="вежливый">ввічливий</span></span><em>Polite children say please and thank you.</em></div></div><h3 class="lk-sub">Match the words</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;kind&quot;, &quot;добрий&quot;], [&quot;funny&quot;, &quot;смішний&quot;], [&quot;shy&quot;, &quot;сором’язливий&quot;], [&quot;brave&quot;, &quot;сміливий&quot;], [&quot;lazy&quot;, &quot;лінивий&quot;], [&quot;bossy&quot;, &quot;командирка, любить командувати&quot;]]" data-pairs-uk="[[&quot;kind&quot;, &quot;добрий&quot;], [&quot;funny&quot;, &quot;смішний&quot;], [&quot;shy&quot;, &quot;сором’язливий&quot;], [&quot;brave&quot;, &quot;сміливий&quot;], [&quot;lazy&quot;, &quot;лінивий&quot;], [&quot;bossy&quot;, &quot;командирка, любить командувати&quot;]]" data-pairs-ru="[[&quot;kind&quot;, &quot;добрый&quot;], [&quot;funny&quot;, &quot;смешной&quot;], [&quot;shy&quot;, &quot;стеснительный&quot;], [&quot;brave&quot;, &quot;смелый&quot;], [&quot;lazy&quot;, &quot;ленивый&quot;], [&quot;bossy&quot;, &quot;командир, любит командовать&quot;]]"></div><div class="score" data-mtres="m1"></div><div class="mt" data-mt="m2" data-pairs="[[&quot;clever&quot;, &quot;розумний&quot;], [&quot;curious&quot;, &quot;допитливий&quot;], [&quot;friendly&quot;, &quot;привітний&quot;], [&quot;grumpy&quot;, &quot;буркотливий&quot;], [&quot;cheerful&quot;, &quot;життєрадісний&quot;], [&quot;polite&quot;, &quot;ввічливий&quot;]]" data-pairs-uk="[[&quot;clever&quot;, &quot;розумний&quot;], [&quot;curious&quot;, &quot;допитливий&quot;], [&quot;friendly&quot;, &quot;привітний&quot;], [&quot;grumpy&quot;, &quot;буркотливий&quot;], [&quot;cheerful&quot;, &quot;життєрадісний&quot;], [&quot;polite&quot;, &quot;ввічливий&quot;]]" data-pairs-ru="[[&quot;clever&quot;, &quot;умный&quot;], [&quot;curious&quot;, &quot;любопытный&quot;], [&quot;friendly&quot;, &quot;дружелюбный&quot;], [&quot;grumpy&quot;, &quot;ворчливый&quot;], [&quot;cheerful&quot;, &quot;весёлый, жизнерадостный&quot;], [&quot;polite&quot;, &quot;вежливый&quot;]]"></div><div class="score" data-mtres="m2"></div><h3 class="lk-sub">Choose the word</h3><div class="ch" data-a="lazy"><span class="n">1</span><span class="s">Biscuit sleeps all day. He is ___.</span><span class="o"><button type="button">lazy</button><button type="button">brave</button></span></div>
+<div class="ch" data-a="polite"><span class="n">2</span><span class="s">She says please and thank you. She is ___.</span><span class="o"><button type="button">grumpy</button><button type="button">polite</button></span></div>
+<div class="ch" data-a="funny"><span class="n">3</span><span class="s">He tells funny jokes. He is ___.</span><span class="o"><button type="button">shy</button><button type="button">funny</button></span></div>
+<div class="ch" data-a="bossy"><span class="n">4</span><span class="s">My sister always tells me what to do. She is ___.</span><span class="o"><button type="button">bossy</button><button type="button">kind</button></span></div>
+<div class="ch" data-a="curious"><span class="n">5</span><span class="s">Kittens look in every box. They are ___.</span><span class="o"><button type="button">curious</button><button type="button">lazy</button></span></div>
+<div class="ch" data-a="brave"><span class="n">6</span><span class="s">He isn&#x27;t scared of anything. He is ___.</span><span class="o"><button type="button">shy</button><button type="button">brave</button></span></div><p class="lk-tnote" data-ru="Кликом слово озвучивается. Полина повторяет и переводит пример. Спросите: Are you shy or friendly? Who is bossy in your family? Is your teacher clever?&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; lazy · polite · funny · bossy · curious · brave.">Кликом слово озвучивается. Полина повторяет и переводит пример. Спросите: Are you shy or friendly? Who is bossy in your family? Is your teacher clever?<br><b>Ответы:</b> lazy · polite · funny · bossy · curious · brave.</p>
+</section>
+<section id="s3" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">3</span>How do you feel? 12 emotions <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="voc"><div data-say="happy. I feel happy when I play with my cat."><b>happy</b><span><span data-tr-uk="щасливий" data-tr-ru="счастливый">щасливий</span></span><em>I feel happy when I play with my cat.</em></div>
+<div data-say="excited. I am excited about the holidays!"><b>excited</b><span><span data-tr-uk="в захваті, з нетерпінням" data-tr-ru="в предвкушении, в восторге">в захваті, з нетерпінням</span></span><em>I am excited about the holidays!</em></div>
+<div data-say="nervous. I feel nervous before a test."><b>nervous</b><span><span data-tr-uk="хвилююся" data-tr-ru="волнуюсь">хвилююся</span></span><em>I feel nervous before a test.</em></div>
+<div data-say="scared. My dog is scared of the vacuum cleaner."><b>scared</b><span><span data-tr-uk="наляканий" data-tr-ru="напуганный">наляканий</span></span><em>My dog is scared of the vacuum cleaner.</em></div>
+<div data-say="angry. Mum gets angry when I don&#x27;t tidy my room."><b>angry</b><span><span data-tr-uk="злий, сердитий" data-tr-ru="злой, сердитый">злий, сердитий</span></span><em>Mum gets angry when I don&#x27;t tidy my room.</em></div>
+<div data-say="bored. I feel bored on long car trips."><b>bored</b><span><span data-tr-uk="нудно" data-tr-ru="скучно">нудно</span></span><em>I feel bored on long car trips.</em></div>
+<div data-say="proud. I feel proud when I get a good mark."><b>proud</b><span><span data-tr-uk="гордий" data-tr-ru="гордый">гордий</span></span><em>I feel proud when I get a good mark.</em></div>
+<div data-say="surprised. She was surprised by the big cake."><b>surprised</b><span><span data-tr-uk="здивований" data-tr-ru="удивлённый">здивований</span></span><em>She was surprised by the big cake.</em></div>
+<div data-say="embarrassed. I feel embarrassed when I fall over at school."><b>embarrassed</b><span><span data-tr-uk="зніяковілий, ніяково" data-tr-ru="смущённый, неловко">зніяковілий, ніяково</span></span><em>I feel embarrassed when I fall over at school.</em></div>
+<div data-say="worried. Mum feels worried when I am late."><b>worried</b><span><span data-tr-uk="стурбований" data-tr-ru="обеспокоенный">стурбований</span></span><em>Mum feels worried when I am late.</em></div>
+<div data-say="jealous. My cat gets jealous when I hug the dog."><b>jealous</b><span><span data-tr-uk="ревнивий, заздрить" data-tr-ru="ревнивый, завидует">ревнивий, заздрить</span></span><em>My cat gets jealous when I hug the dog.</em></div>
+<div data-say="calm. Reading makes me calm."><b>calm</b><span><span data-tr-uk="спокійний" data-tr-ru="спокойный">спокійний</span></span><em>Reading makes me calm.</em></div></div><h3 class="lk-sub">Match the feelings</h3><div class="mt" data-mt="m3" data-pairs="[[&quot;happy&quot;, &quot;щасливий&quot;], [&quot;excited&quot;, &quot;в захваті, з нетерпінням&quot;], [&quot;nervous&quot;, &quot;хвилююся&quot;], [&quot;scared&quot;, &quot;наляканий&quot;], [&quot;angry&quot;, &quot;злий, сердитий&quot;], [&quot;bored&quot;, &quot;нудно&quot;]]" data-pairs-uk="[[&quot;happy&quot;, &quot;щасливий&quot;], [&quot;excited&quot;, &quot;в захваті, з нетерпінням&quot;], [&quot;nervous&quot;, &quot;хвилююся&quot;], [&quot;scared&quot;, &quot;наляканий&quot;], [&quot;angry&quot;, &quot;злий, сердитий&quot;], [&quot;bored&quot;, &quot;нудно&quot;]]" data-pairs-ru="[[&quot;happy&quot;, &quot;счастливый&quot;], [&quot;excited&quot;, &quot;в предвкушении, в восторге&quot;], [&quot;nervous&quot;, &quot;волнуюсь&quot;], [&quot;scared&quot;, &quot;напуганный&quot;], [&quot;angry&quot;, &quot;злой, сердитый&quot;], [&quot;bored&quot;, &quot;скучно&quot;]]"></div><div class="score" data-mtres="m3"></div><div class="mt" data-mt="m4" data-pairs="[[&quot;proud&quot;, &quot;гордий&quot;], [&quot;surprised&quot;, &quot;здивований&quot;], [&quot;embarrassed&quot;, &quot;зніяковілий, ніяково&quot;], [&quot;worried&quot;, &quot;стурбований&quot;], [&quot;jealous&quot;, &quot;ревнивий, заздрить&quot;], [&quot;calm&quot;, &quot;спокійний&quot;]]" data-pairs-uk="[[&quot;proud&quot;, &quot;гордий&quot;], [&quot;surprised&quot;, &quot;здивований&quot;], [&quot;embarrassed&quot;, &quot;зніяковілий, ніяково&quot;], [&quot;worried&quot;, &quot;стурбований&quot;], [&quot;jealous&quot;, &quot;ревнивий, заздрить&quot;], [&quot;calm&quot;, &quot;спокійний&quot;]]" data-pairs-ru="[[&quot;proud&quot;, &quot;гордый&quot;], [&quot;surprised&quot;, &quot;удивлённый&quot;], [&quot;embarrassed&quot;, &quot;смущённый, неловко&quot;], [&quot;worried&quot;, &quot;обеспокоенный&quot;], [&quot;jealous&quot;, &quot;ревнивый, завидует&quot;], [&quot;calm&quot;, &quot;спокойный&quot;]]"></div><div class="score" data-mtres="m4"></div><h3 class="lk-sub">Choose the feeling</h3><div class="ch" data-a="nervous"><span class="n">1</span><span class="s">I have a test tomorrow. I feel ___.</span><span class="o"><button type="button">nervous</button><button type="button">calm</button></span></div>
+<div class="ch" data-a="excited"><span class="n">2</span><span class="s">It&#x27;s my birthday tomorrow! I am so ___!</span><span class="o"><button type="button">bored</button><button type="button">excited</button></span></div>
+<div class="ch" data-a="bored"><span class="n">3</span><span class="s">There is nothing to do. I am ___.</span><span class="o"><button type="button">bored</button><button type="button">proud</button></span></div>
+<div class="ch" data-a="proud"><span class="n">4</span><span class="s">I got the best mark in the class. I feel ___.</span><span class="o"><button type="button">proud</button><button type="button">scared</button></span></div>
+<div class="ch" data-a="scared"><span class="n">5</span><span class="s">My cat hides under the bed. He is ___ of the storm.</span><span class="o"><button type="button">happy</button><button type="button">scared</button></span></div>
+<div class="ch" data-a="jealous"><span class="n">6</span><span class="s">My friend has a new phone and I don&#x27;t. I am a bit ___.</span><span class="o"><button type="button">calm</button><button type="button">jealous</button></span></div><p class="lk-tnote" data-ru="Изобразите эмоцию лицом, Полина угадывает слово, потом наоборот. Спросите: When do you feel nervous? What makes you proud? Are you scared of spiders?&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; nervous · excited · bored · proud · scared · jealous.">Изобразите эмоцию лицом, Полина угадывает слово, потом наоборот. Спросите: When do you feel nervous? What makes you proud? Are you scared of spiders?<br><b>Ответы:</b> nervous · excited · bored · proud · scared · jealous.</p>
+</section>
+<section id="s4" data-stage="grammar" data-min="15">
+<h2><span class="lk-n">4</span>Present Simple: the little thieves <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram">
+<div class="gb g1"><h3>I / you / we / they</h3><span class="f">verb</span><p>I <b>like</b> cats. They <b>play</b> every day.</p></div>
+<div class="gb g2"><h3>he / she / it</h3><span class="f">verb + s / es</span><p>She <b>likes</b> cats. He <b>watches</b> TV.<br>It <b>flies</b>. She <b>has</b> a dog.</p></div>
+<div class="gb g3"><h3>Negative</h3><span class="f">don't / doesn't + verb</span><p>I <b>don't like</b> soup.<br>He <b>doesn't like</b> soup.</p></div>
+<div class="gb g4"><h3>Question</h3><span class="f">Do / Does + ... + verb?</span><p><b>Do</b> you <b>like</b> cats? Yes, I do.<br><b>Does</b> she <b>like</b> cats? No, she doesn't.</p></div>
+</div>
+<div class="warn"><b>The little thieves:</b> he, she and it wanted to steal dollars, but they stole only the letter <b>s</b>! Now they put it on the verb: she play<b>s</b>, he run<b>s</b>, it sleep<b>s</b>. But when <b>does</b> or <b>doesn't</b> comes, the thieves give the <b>s</b> to it: She <b>doesn't</b> play. <b>Does</b> he run?</div>
+<div class="warn"><b>How often?</b> always · usually · often · sometimes · never<br>Biscuit <b>always</b> sleeps after lunch. I <b>never</b> eat broccoli.</div><h3 class="lk-sub">A. Add -s or -es</h3><div class="ty" data-a="plays"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>He (play) → he ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="watches"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>She (watch) → she ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="flies"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>It (fly) → it ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="goes"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>He (go) → he ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="has"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>She (have) → she ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="sleeps"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>It (sleep) → it ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="does"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>He (do) → he ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="cries"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>She (cry) → she ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:200px"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">B. Choose the right form</h3><div class="ch" data-a="likes"><span class="n">1</span><span class="s">My cat ___ fish.</span><span class="o"><button type="button">like</button><button type="button">likes</button></span></div>
+<div class="ch" data-a="do"><span class="n">2</span><span class="s">I ___ my homework after school.</span><span class="o"><button type="button">does</button><button type="button">do</button></span></div>
+<div class="ch" data-a="has"><span class="n">3</span><span class="s">Emma ___ two brothers.</span><span class="o"><button type="button">has</button><button type="button">have</button></span></div>
+<div class="ch" data-a="go"><span class="n">4</span><span class="s">We ___ to school by bus.</span><span class="o"><button type="button">go</button><button type="button">goes</button></span></div>
+<div class="ch" data-a="doesn&#x27;t"><span class="n">5</span><span class="s">He ___ like broccoli.</span><span class="o"><button type="button">doesn&#x27;t</button><button type="button">don&#x27;t</button></span></div>
+<div class="ch" data-a="Does"><span class="n">6</span><span class="s">___ your mum work at home?</span><span class="o"><button type="button">Does</button><button type="button">Do</button></span></div>
+<div class="ch" data-a="don&#x27;t"><span class="n">7</span><span class="s">They ___ play football on Mondays.</span><span class="o"><button type="button">doesn&#x27;t</button><button type="button">don&#x27;t</button></span></div>
+<div class="ch" data-a="Do"><span class="n">8</span><span class="s">___ you have a pet?</span><span class="o"><button type="button">Does</button><button type="button">Do</button></span></div>
+<div class="ch" data-a="sleeps"><span class="n">9</span><span class="s">Biscuit always ___ after lunch.</span><span class="o"><button type="button">sleep</button><button type="button">sleeps</button></span></div>
+<div class="ch" data-a="watches"><span class="n">10</span><span class="s">My sister ___ TV in the evening.</span><span class="o"><button type="button">watch</button><button type="button">watches</button></span></div><h3 class="lk-sub">C. Make it negative</h3><div class="ty" data-a="doesn&#x27;t like|does not like"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>She likes milk. → She ___ milk.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="don&#x27;t play|do not play"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>I play the piano. → I ___ the piano.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="doesn&#x27;t get|does not get"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>He gets up early. → He ___ up early.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="don&#x27;t live|do not live"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>They live in Zurich. → They ___ in Zurich.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">D. Make a question</h3><div class="ty" data-a="Do you like cats"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>you / like / cats? → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Does she have a dog"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>she / have / a dog? → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Does he play football"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>he / play / football? → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="What do you do after school"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>What / you / do / after school? → ___</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="&lt;b&gt;История про воришек&lt;/b&gt; (наша асоциация из книги Murly): he, she, it хотели украсть доллары, а украли только букву S и теперь лепят её к глаголу. Когда приходит does / doesn&#x27;t, воришки отдают букву ему, и глагол снова без S.&lt;br&gt;&lt;b&gt;-es:&lt;/b&gt; после ch, sh, s, x, o (watches, goes, does). Согласная + y → ies (flies, cries). have → has.&lt;br&gt;&lt;b&gt;A:&lt;/b&gt; plays · watches · flies · goes · has · sleeps · does · cries.&lt;br&gt;&lt;b&gt;B:&lt;/b&gt; likes · do · has · go · doesn&#x27;t · Does · don&#x27;t · Do · sleeps · watches.&lt;br&gt;&lt;b&gt;C:&lt;/b&gt; doesn&#x27;t like · don&#x27;t play · doesn&#x27;t get · don&#x27;t live.&lt;br&gt;&lt;b&gt;D:&lt;/b&gt; Do you like cats? · Does she have a dog? · Does he play football? · What do you do after school?"><b>История про воришек</b> (наша асоциация из книги Murly): he, she, it хотели украсть доллары, а украли только букву S и теперь лепят её к глаголу. Когда приходит does / doesn't, воришки отдают букву ему, и глагол снова без S.<br><b>-es:</b> после ch, sh, s, x, o (watches, goes, does). Согласная + y → ies (flies, cries). have → has.<br><b>A:</b> plays · watches · flies · goes · has · sleeps · does · cries.<br><b>B:</b> likes · do · has · go · doesn't · Does · don't · Do · sleeps · watches.<br><b>C:</b> doesn't like · don't play · doesn't get · don't live.<br><b>D:</b> Do you like cats? · Does she have a dog? · Does he play football? · What do you do after school?</p>
+</section>
+<section id="s5" data-stage="reading" data-min="12">
+<h2><span class="lk-n">5</span>Reading: the cats of Maple Street <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<img class="photo" src="https://images.unsplash.com/photo-1536589961747-e239b2abbec2?w=900&q=70&auto=format&fit=crop" alt="An orange cat" loading="lazy" style="height:220px"><div class="cap">Photo: Unsplash</div><div class="text"><h3>The cats of Maple Street</h3><p>Three cats <mark>live</mark> on Maple Street. They are very different!</p><p><b>Biscuit</b> is a big orange cat. He is lazy and a real couch potato. He <mark>sleeps</mark> on the sofa all day and he <mark>watches</mark> TV with his family. He <mark>loves</mark> food. He <mark>doesn't like</mark> rain and he <mark>never goes</mark> out when it is wet. When his bowl is empty, he <mark>gets</mark> very grumpy!</p><p><b>Luna</b> is a small black cat. She is curious and brave. She <mark>climbs</mark> trees and she <mark>looks</mark> in every box. She is a night owl: she <mark>plays</mark> all night and she <mark>sleeps</mark> in the morning. Luna is friendly, but she <mark>gets</mark> jealous when her owner <mark>hugs</mark> other cats.</p><p><b>Snow</b> is a white kitten. She is shy and a bit of a scaredy-cat. She <mark>hides</mark> under the bed when somebody <mark>comes</mark>. But she <mark>has</mark> a heart of gold. When her little girl Amy <mark>feels</mark> sad, Snow always <mark>sits</mark> on her lap and <mark>purrs</mark>. Then Amy <mark>feels</mark> calm and happy.</p><p>Which cat are you? Are you lazy like Biscuit, brave like Luna or shy like Snow?</p></div><div class="ch" data-a="True"><span class="n">1</span><span class="s">Biscuit sleeps on the sofa.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">2</span><span class="s">Biscuit likes rain.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">Luna plays all night.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">Luna is shy.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">5</span><span class="s">Snow hides under the bed.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">6</span><span class="s">Amy feels angry when Snow sits on her lap.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><div class="qs"><div>What does Biscuit do all day?</div><div>When does Biscuit get grumpy?</div><div>What does Luna do at night?</div><div>Why does Snow hide?</div><div>Which cat are you? Why?</div></div><p class="lk-tnote" data-ru="&lt;b&gt;Как работать:&lt;/b&gt; Полина читает по абзацу и переводит. Ищем все глаголы с -s (воришки!). Подсказывайте слова.&lt;br&gt;&lt;b&gt;T/F:&lt;/b&gt; T, F, T, F, T, F.&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; He sleeps on the sofa and watches TV. · When his bowl is empty. · She plays. · She is shy (a scaredy-cat).&lt;br&gt;&lt;b&gt;Перевод:&lt;/b&gt; На улице Мейпл живут три кошки. Они очень разные! Бисквит большой рыжий кот. Он ленивый и настоящий лежебока. Он целый день спит на диване и смотрит телевизор с семьёй. Он обожает еду. Он не любит дождь и никогда не выходит, когда мокро. Когда миска пустая, он становится очень ворчливым! Луна маленькая чёрная кошка. Она любопытная и смелая. Она лазит по деревьям и заглядывает в каждую коробку. Она сова: играет всю ночь и спит утром. Луна дружелюбная, но ревнует, когда хозяйка обнимает других кошек. Сноу белый котёнок. Она стеснительная и немножко трусишка. Она прячется под кровать, когда кто-то приходит. Но у неё золотое сердце. Когда её девочке Эми грустно, Сноу всегда садится к ней на колени и мурлычет. Тогда Эми становится спокойно и радостно."><b>Как работать:</b> Полина читает по абзацу и переводит. Ищем все глаголы с -s (воришки!). Подсказывайте слова.<br><b>T/F:</b> T, F, T, F, T, F.<br><b>Ответы:</b> He sleeps on the sofa and watches TV. · When his bowl is empty. · She plays. · She is shy (a scaredy-cat).<br><b>Перевод:</b> На улице Мейпл живут три кошки. Они очень разные! Бисквит большой рыжий кот. Он ленивый и настоящий лежебока. Он целый день спит на диване и смотрит телевизор с семьёй. Он обожает еду. Он не любит дождь и никогда не выходит, когда мокро. Когда миска пустая, он становится очень ворчливым! Луна маленькая чёрная кошка. Она любопытная и смелая. Она лазит по деревьям и заглядывает в каждую коробку. Она сова: играет всю ночь и спит утром. Луна дружелюбная, но ревнует, когда хозяйка обнимает других кошек. Сноу белый котёнок. Она стеснительная и немножко трусишка. Она прячется под кровать, когда кто-то приходит. Но у неё золотое сердце. Когда её девочке Эми грустно, Сноу всегда садится к ней на колени и мурлычет. Тогда Эми становится спокойно и радостно.</p>
+</section>
+<section id="s6" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">6</span>10 fun phrases about people <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="idi"><div data-say="a chatterbox. My friend is a chatterbox. She talks all the time!"><b>a chatterbox</b><span><span data-tr-uk="балакуха" data-tr-ru="болтушка">балакуха</span></span><em>My friend is a chatterbox. She talks all the time!</em></div><div data-say="a night owl. My mum is a night owl. She goes to bed at midnight."><b>a night owl</b><span><span data-tr-uk="сова (пізно лягає)" data-tr-ru="сова (поздно ложится)">сова (пізно лягає)</span></span><em>My mum is a night owl. She goes to bed at midnight.</em></div><div data-say="an early bird. Dad is an early bird. He gets up at six."><b>an early bird</b><span><span data-tr-uk="жайворонок (рано встає)" data-tr-ru="жаворонок (рано встаёт)">жайворонок (рано встає)</span></span><em>Dad is an early bird. He gets up at six.</em></div><div data-say="a couch potato. Biscuit is a couch potato. He watches TV with us."><b>a couch potato</b><span><span data-tr-uk="лежень біля телевізора" data-tr-ru="лежебока у телевизора">лежень біля телевізора</span></span><em>Biscuit is a couch potato. He watches TV with us.</em></div><div data-say="a scaredy-cat. Don&#x27;t be a scaredy-cat, it&#x27;s just a mouse!"><b>a scaredy-cat</b><span><span data-tr-uk="боягузик" data-tr-ru="трусишка">боягузик</span></span><em>Don&#x27;t be a scaredy-cat, it&#x27;s just a mouse!</em></div><div data-say="a busy bee. My teacher is a busy bee."><b>a busy bee</b><span><span data-tr-uk="трудівниця, завжди зайнята" data-tr-ru="трудяга, вечно занята">трудівниця, завжди зайнята</span></span><em>My teacher is a busy bee.</em></div><div data-say="to have a heart of gold. Grandpa has a heart of gold."><b>to have a heart of gold</b><span><span data-tr-uk="мати золоте серце" data-tr-ru="иметь золотое сердце">мати золоте серце</span></span><em>Grandpa has a heart of gold.</em></div><div data-say="to have butterflies in my stomach. I have butterflies in my stomach before my show."><b>to have butterflies in my stomach</b><span><span data-tr-uk="метелики в животі (хвилювання)" data-tr-ru="бабочки в животе (волнение)">метелики в животі (хвилювання)</span></span><em>I have butterflies in my stomach before my show.</em></div><div data-say="to be over the moon. I am over the moon! I have a new kitten!"><b>to be over the moon</b><span><span data-tr-uk="бути на сьомому небі" data-tr-ru="быть на седьмом небе">бути на сьомому небі</span></span><em>I am over the moon! I have a new kitten!</em></div><div data-say="as cool as a cucumber. Before the race she is as cool as a cucumber."><b>as cool as a cucumber</b><span><span data-tr-uk="спокійний як удав" data-tr-ru="невозмутимый, спокойный как удав">спокійний як удав</span></span><em>Before the race she is as cool as a cucumber.</em></div></div><h3 class="lk-sub">Match</h3><div class="mt" data-mt="m5" data-pairs="[[&quot;a chatterbox&quot;, &quot;балакуха&quot;], [&quot;a night owl&quot;, &quot;сова (пізно лягає)&quot;], [&quot;an early bird&quot;, &quot;жайворонок (рано встає)&quot;], [&quot;a couch potato&quot;, &quot;лежень біля телевізора&quot;], [&quot;a scaredy-cat&quot;, &quot;боягузик&quot;]]" data-pairs-uk="[[&quot;a chatterbox&quot;, &quot;балакуха&quot;], [&quot;a night owl&quot;, &quot;сова (пізно лягає)&quot;], [&quot;an early bird&quot;, &quot;жайворонок (рано встає)&quot;], [&quot;a couch potato&quot;, &quot;лежень біля телевізора&quot;], [&quot;a scaredy-cat&quot;, &quot;боягузик&quot;]]" data-pairs-ru="[[&quot;a chatterbox&quot;, &quot;болтушка&quot;], [&quot;a night owl&quot;, &quot;сова (поздно ложится)&quot;], [&quot;an early bird&quot;, &quot;жаворонок (рано встаёт)&quot;], [&quot;a couch potato&quot;, &quot;лежебока у телевизора&quot;], [&quot;a scaredy-cat&quot;, &quot;трусишка&quot;]]"></div><div class="score" data-mtres="m5"></div><div class="mt" data-mt="m6" data-pairs="[[&quot;a busy bee&quot;, &quot;трудівниця, завжди зайнята&quot;], [&quot;to have a heart of gold&quot;, &quot;мати золоте серце&quot;], [&quot;to have butterflies in my stomach&quot;, &quot;метелики в животі (хвилювання)&quot;], [&quot;to be over the moon&quot;, &quot;бути на сьомому небі&quot;], [&quot;as cool as a cucumber&quot;, &quot;спокійний як удав&quot;]]" data-pairs-uk="[[&quot;a busy bee&quot;, &quot;трудівниця, завжди зайнята&quot;], [&quot;to have a heart of gold&quot;, &quot;мати золоте серце&quot;], [&quot;to have butterflies in my stomach&quot;, &quot;метелики в животі (хвилювання)&quot;], [&quot;to be over the moon&quot;, &quot;бути на сьомому небі&quot;], [&quot;as cool as a cucumber&quot;, &quot;спокійний як удав&quot;]]" data-pairs-ru="[[&quot;a busy bee&quot;, &quot;трудяга, вечно занята&quot;], [&quot;to have a heart of gold&quot;, &quot;иметь золотое сердце&quot;], [&quot;to have butterflies in my stomach&quot;, &quot;бабочки в животе (волнение)&quot;], [&quot;to be over the moon&quot;, &quot;быть на седьмом небе&quot;], [&quot;as cool as a cucumber&quot;, &quot;невозмутимый, спокойный как удав&quot;]]"></div><div class="score" data-mtres="m6"></div><h3 class="lk-sub">Who is it?</h3><div class="ch" data-a="a chatterbox"><span class="n">1</span><span class="s">She talks and talks and talks. She is ___.</span><span class="o"><button type="button">a night owl</button><button type="button">a chatterbox</button></span></div>
+<div class="ch" data-a="an early bird"><span class="n">2</span><span class="s">He gets up at 6 am every day. He is ___.</span><span class="o"><button type="button">an early bird</button><button type="button">a couch potato</button></span></div>
+<div class="ch" data-a="a couch potato"><span class="n">3</span><span class="s">He watches TV all weekend. He is ___.</span><span class="o"><button type="button">a busy bee</button><button type="button">a couch potato</button></span></div>
+<div class="ch" data-a="a scaredy-cat"><span class="n">4</span><span class="s">She is scared of everything. She is ___.</span><span class="o"><button type="button">a scaredy-cat</button><button type="button">an early bird</button></span></div>
+<div class="ch" data-a="butterflies in my stomach"><span class="n">5</span><span class="s">I have a show today. I have ___.</span><span class="o"><button type="button">butterflies in my stomach</button><button type="button">a heart of gold</button></span></div>
+<div class="ch" data-a="over the moon"><span class="n">6</span><span class="s">I have a new puppy! I am ___.</span><span class="o"><button type="button">over the moon</button><button type="button">as cool as a cucumber</button></span></div><p class="lk-tnote" data-ru="Это смешные фразы, которые дети и взрослые в Англии говорят каждый день. Многие про животных: owl (сова), bird, bee (пчела), cat. Спросите: Are you a night owl or an early bird? Who is a chatterbox in your class? When do you have butterflies in your stomach?&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; a chatterbox · an early bird · a couch potato · a scaredy-cat · butterflies in my stomach · over the moon.">Это смешные фразы, которые дети и взрослые в Англии говорят каждый день. Многие про животных: owl (сова), bird, bee (пчела), cat. Спросите: Are you a night owl or an early bird? Who is a chatterbox in your class? When do you have butterflies in your stomach?<br><b>Ответы:</b> a chatterbox · an early bird · a couch potato · a scaredy-cat · butterflies in my stomach · over the moon.</p>
+</section>
+<section id="s7" data-stage="speaking" data-min="10">
+<h2><span class="lk-n">7</span>Quiz: which cat are you? <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Answer the questions. Use <b>always, usually, sometimes, never</b>. Then your teacher tells you which cat you are!</p><div class="qs"><div>Do you get up early?</div><div>Do you like sleeping in the afternoon?</div><div>Do you talk a lot in class?</div><div>Do you climb trees?</div><div>Do you feel nervous before tests?</div><div>Do you help your friends when they are sad?</div><div>Do you watch TV at the weekend?</div><div>Do you go to bed late?</div></div><h3 class="lk-sub">Now ask your teacher!</h3><div class="spin"><div class="card" id="qCard">Click "Question"</div><br><button class="btn" type="button" data-spin="[&quot;Does your teacher like cats?&quot;, &quot;Is your teacher an early bird or a night owl?&quot;, &quot;What makes your teacher happy?&quot;, &quot;What does your teacher do at the weekend?&quot;, &quot;Is your teacher a chatterbox?&quot;, &quot;What makes your teacher nervous?&quot;]" data-target="qCard">Question</button></div><p class="lk-tnote" data-ru="Полина отвечает полным предложением: I usually get up at 7. I never climb trees. Подсчитайте: много sleep / TV = Biscuit, много climb / late = Luna, nervous / help friends = Snow. Потом она задаёт вам вопросы и следит за Do / Does.">Полина отвечает полным предложением: I usually get up at 7. I never climb trees. Подсчитайте: много sleep / TV = Biscuit, много climb / late = Luna, nervous / help friends = Snow. Потом она задаёт вам вопросы и следит за Do / Does.</p>
+</section>
+<section id="s8" data-stage="translation" data-min="8">
+<h2><span class="lk-n">8</span>Translate into English <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<div class="ty" data-a="My cat is very lazy"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Мій кіт дуже лінивий." data-tr-ru="Мой кот очень ленивый.">Мій кіт дуже лінивий.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="She is always polite"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Вона завжди ввічлива." data-tr-ru="Она всегда вежливая.">Вона завжди ввічлива.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I feel nervous before a test|I am nervous before a test|I&#x27;m nervous before a test|I feel nervous before the test|I am nervous before the test"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Я хвилююся перед тестом." data-tr-ru="Я волнуюсь перед тестом.">Я хвилююся перед тестом.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="My brother doesn&#x27;t like soup|My brother does not like soup"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Мій брат не любить суп." data-tr-ru="Мой брат не любит суп.">Мій брат не любить суп.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Does your sister play the piano"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Твоя сестра грає на піаніно?" data-tr-ru="Твоя сестра играет на пианино?">Твоя сестра грає на піаніно?</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="My friend is a chatterbox"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Моя подруга балакуха." data-tr-ru="Моя подруга болтушка.">Моя подруга балакуха.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Mum gets up early|My mum gets up early|My mom gets up early|Mom gets up early"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Мама рано встає." data-tr-ru="Мама рано встаёт.">Мама рано встає.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I&#x27;m over the moon|I am over the moon"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Я на сьомому небі!" data-tr-ru="Я на седьмом небе!">Я на сьомому небі!</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Проверяется автоматически. Если забудет S у he/she: «Где наши воришки?»">Проверяется автоматически. Если забудет S у he/she: «Где наши воришки?»</p>
+</section>
+<section id="s9" data-stage="game" data-min="8">
+<h2><span class="lk-n">9</span>Game: guess the animal <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click the button. Describe the animal with 3 sentences, but <b>don't say its name</b>! Use character words: <i>It is lazy. It sleeps a lot. It likes...</i> Your teacher guesses. Then swap!</p><div class="spin"><div class="card" id="gCard">Click "Next animal"</div><br><button class="btn" type="button" data-spin="[&quot;a cat&quot;, &quot;a dog&quot;, &quot;a lion&quot;, &quot;a monkey&quot;, &quot;a mouse&quot;, &quot;a penguin&quot;, &quot;a rabbit&quot;, &quot;a snake&quot;, &quot;a horse&quot;, &quot;a fox&quot;, &quot;a koala&quot;, &quot;a parrot&quot;]" data-target="gCard">Next animal</button></div><p class="lk-tnote" data-ru="Образец: «It is lazy. It sleeps 20 hours a day. It lives in Australia and it eats leaves.» (a koala). Следите за -s: It sleeps, It eats. За каждое верное описание 1 очко.">Образец: «It is lazy. It sleeps 20 hours a day. It lives in Australia and it eats leaves.» (a koala). Следите за -s: It sleeps, It eats. За каждое верное описание 1 очко.</p>
+</section>
+<section id="s10" data-stage="speaking" data-min="6">
+<h2><span class="lk-n">10</span>My best friend <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Tell your teacher about your best friend or someone from your family. Answer: <b>What is he / she like? What does he / she do every day? What makes him / her happy?</b></p><p class="lk-tnote" data-ru="Образец: «My best friend is Ava. She is funny and kind. She is a real chatterbox! She goes to school with me. She plays the guitar and she loves dogs. She doesn&#x27;t like maths. When she gets a good mark, she is over the moon.»">Образец: «My best friend is Ava. She is funny and kind. She is a real chatterbox! She goes to school with me. She plays the guitar and she loves dogs. She doesn't like maths. When she gets a good mark, she is over the moon.»</p>
+</section>
+<section id="s11" data-stage="homework" data-min="0">
+<h2><span class="lk-n">11</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>My pet or my friend</h3><p>Write <b>6-8 sentences</b> about your pet, your friend or a cartoon animal. Use <b>3 character words</b>, <b>2 feelings</b>, <b>always / never</b> and one fun phrase.</p><textarea id="hwText" placeholder="My friend is..."></textarea></div><div class="hwc"><h3>Words</h3><p>Learn 12 character words and 12 feelings. Next lesson: a quick game!</p></div></div><p class="lk-tnote mk-hint" data-ru="Как проверять: найдите 3 слова характера и 2 эмоции, похвалите. Главное: S у he / she / it и doesn&#x27;t в отрицании.">Как проверять: найдите 3 слова характера и 2 эмоции, похвалите. Главное: S у he / she / it и doesn't в отрицании.</p><p class="lk-tnote mk-model" data-ru="Образец: My cat is called Tiger. He is curious and funny, but sometimes he is lazy. He always sleeps on my bed. He never eats vegetables. He feels scared when the dog barks. He is happy when I play with him. He is a real couch potato!">Образец: My cat is called Tiger. He is curious and funny, but sometimes he is lazy. He always sleeps on my bed. He never eats vegetables. He feels scared when the dog barks. He is happy when I play with him. He is a real couch potato!</p>
+</section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "cats-and-feelings-present-simple", "title": "The cats of Maple Street: Present Simple + character and feelings", "homework": ["s4", "s11"], "hw": {"s4": [{"type": "choice", "instruction": "Choose the right form.", "text": "My cat {likes|like} fish.\nHe {doesn't|don't} like broccoli.\n{Does|Do} your mum work at home?\nWe {go|goes} to school by bus."}, {"type": "gap", "instruction": "Add -s or -es.", "text": "He [plays] (play) football.\nShe [watches] (watch) TV.\nIt [flies] (fly)."}], "s11": [{"type": "open", "instruction": "Write 6-8 sentences about your pet, your friend or a cartoon animal. Use 3 character words, 2 feelings, always / never and one fun phrase.", "text": "My friend is ..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
