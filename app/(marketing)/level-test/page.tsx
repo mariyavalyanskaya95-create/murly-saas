@@ -9,6 +9,8 @@ import { getLang } from '@/lib/i18n-server';
 import { routeTopics } from '@/lib/route';
 import { SONGS } from '@/lib/songs';
 import type { LvlPlan } from '@/components/level/LevelTest';
+import SeoGuide from '@/components/SeoGuide';
+import { guideFor } from '@/lib/seo-guides';
 
 // план після тесту: 4 теми граматики рівня, 2 пісні, слова й тексти
 function plans(): Record<string, LvlPlan> {
@@ -51,6 +53,7 @@ export default function LevelTestPage() {
       <section className="mu-section" style={{ paddingTop: 0 }}>
         <div className="mu-container"><LevelTest plans={plans()} /></div>
       </section>
+      {(() => { const lang = getLang(); const g = guideFor('page:level-test', lang); return g ? <section className="mu-section" style={{ paddingTop: 0 }}><div className="mu-container" style={{ maxWidth: 820 }}><SeoGuide g={g} lang={lang} /></div></section> : null; })()}
       <SiteFooter />
     </>
   );
