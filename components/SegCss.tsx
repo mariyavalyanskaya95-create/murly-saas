@@ -24,7 +24,7 @@ const MAP: Record<string, string> = {
   "grammar-book": "grammar-book.00acc5ca.css",
   "grammar": "grammar.982db98d.css",
   "heroes": "heroes.00a01b39.css",
-  "irregular-verbs": "irregular-verbs.c43c4e90.css",
+  "irregular-verbs": "irregular-verbs.cebb4520.css",
   "join": "join.ba5b7f51.css",
   "learn": "learn.f35a13db.css",
   "legal": "legal.58573748.css",
