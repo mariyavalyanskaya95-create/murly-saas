@@ -17,7 +17,7 @@ const RELATED: Record<string, string[]> = {
 };
 const NMT = ['nmt-checklist', 'words-100', 'verbs-30', 'grammar-a1b1', 'tenses', 'phrasal-60', 'writing', 'nmt-phrases'];
 
-export default function PrintView({ doc, lang, base, qr }: { doc: PrintDoc; lang: 'uk' | 'ru'; base?: string; qr?: { svg: string; url: string } }) {
+export default function PrintView({ doc, lang, base, qr, play }: { doc: PrintDoc; lang: 'uk' | 'ru'; base?: string; qr?: { svg: string; url: string }; play?: { svg: string; url: string; label: string } }) {
   const s = (x: L2 | string) => (typeof x === 'string' ? x : x[lang] || x.uk);
   const answers = doc.blocks.filter((b): b is Extract<Block, { answers: unknown }> => 'answers' in b);
   // без порожніх сторінок: два розриви поспіль і розрив у самому кінці прибираємо
@@ -74,14 +74,27 @@ export default function PrintView({ doc, lang, base, qr }: { doc: PrintDoc; lang
         <header className="pv-head"><span className="pv-logo">Murly</span>{doc.level && <span className="pv-level">{doc.level}</span>}</header>
         <h1>{doc.title[lang]}</h1>
         {doc.subtitle && <p className="pv-sub">{doc.subtitle[lang]}</p>}
-        {qr && (
-          <a className="pv-qr" href={qr.url} target="_blank" rel="noopener">
-            <span className="pv-qr__code" dangerouslySetInnerHTML={{ __html: qr.svg }} />
-            <span className="pv-qr__text">
-              <b>{lang === 'ru' ? 'Тренируйся онлайн' : 'Тренуйся онлайн'}</b>
-              {lang === 'ru' ? 'Наведи камеру телефона: все задания с проверкой, твои ответы сохраняются, можно вернуться в любой момент.' : 'Наведи камеру телефону: усі завдання з перевіркою, твої відповіді зберігаються, можна повернутися будь-коли.'}
-            </span>
-          </a>
+        {(qr || play) && (
+          <div className="pv-qrs">
+            {qr && (
+              <a className="pv-qr" href={qr.url} target="_blank" rel="noopener">
+                <span className="pv-qr__code" dangerouslySetInnerHTML={{ __html: qr.svg }} />
+                <span className="pv-qr__text">
+                  <b>{lang === 'ru' ? 'Тренируйся онлайн' : 'Тренуйся онлайн'}</b>
+                  {lang === 'ru' ? 'Наведи камеру телефона: все задания с проверкой, твои ответы сохраняются, можно вернуться в любой момент.' : 'Наведи камеру телефону: усі завдання з перевіркою, твої відповіді зберігаються, можна повернутися будь-коли.'}
+                </span>
+              </a>
+            )}
+            {play && (
+              <a className="pv-qr" href={play.url} target="_blank" rel="noopener">
+                <span className="pv-qr__code" dangerouslySetInnerHTML={{ __html: play.svg }} />
+                <span className="pv-qr__text">
+                  <b>{lang === 'ru' ? 'Играй и повторяй' : 'Грай і повторюй'}</b>
+                  {play.label}
+                </span>
+              </a>
+            )}
+          </div>
         )}
         {body.map((b, i) => {
           // заголовок ніколи не лишається сам унизу сторінки: друкуємо його разом з наступним блоком
