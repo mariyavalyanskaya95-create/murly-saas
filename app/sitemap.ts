@@ -64,7 +64,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // уроки за іграми: окремі англомовні сторінки
   const games = GAME_LESSONS.filter((g) => g.ready).map((g) => ({ url: `${SITE_URL}/game-lessons/${g.id}.html`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 }));
   return [...blog, ...games, ...[...STATIC, ...dyn].flatMap(([path, priority]) => {
-    const languages = { 'uk-UA': u(path), 'ru-UA': u(path, 'ru'), en: u(path, 'en') };
-    return [undefined, 'ru', 'en'].map((l) => ({ url: u(path, l), lastModified: now, changeFrequency: 'weekly' as const, priority: l === 'en' ? Math.round(priority * 7) / 10 : priority, alternates: { languages } }));
+    // англійські копії (?lang=en) закриті від індексу (noindex у middleware), тому в карті лише uk і ru
+    const languages = { 'uk-UA': u(path), 'ru-UA': u(path, 'ru') };
+    return [undefined, 'ru'].map((l) => ({ url: u(path, l), lastModified: now, changeFrequency: 'weekly' as const, priority, alternates: { languages } }));
   })];
 }
