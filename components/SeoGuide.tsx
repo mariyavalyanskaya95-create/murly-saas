@@ -20,13 +20,13 @@ function B({ b }: { b: GBlock }) {
   }
 }
 
-export default function SeoGuide({ g, lang }: { g: Guide; lang: string }) {
+export default function SeoGuide({ g, lang, faqSchema = true }: { g: Guide; lang: string; faqSchema?: boolean }) {
   return (
     <article className="sg bl-body" aria-label={g.title}>
       <h2 className="sg-title">{g.title}</h2>
       {g.blocks.map((b, i) => <B key={i} b={b} />)}
       <h2>{lang === 'ru' ? 'Частые вопросы' : 'Часті питання'}</h2>
-      <Faq items={g.faq} />
+      <Faq items={g.faq} schema={faqSchema} />
       <nav className="sg-links" aria-label={lang === 'ru' ? 'Читайте также' : 'Читайте також'}>
         <b>{lang === 'ru' ? 'Читайте также:' : 'Читайте також:'}</b>
         {g.links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
