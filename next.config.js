@@ -14,6 +14,12 @@ const nextConfig = {
       { source: '/fonts/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ];
   },
+  // старі адреси з суфіксом -reading (Google їх ще пам'ятає) ведуть на саму сторінку
+  async redirects() {
+    return [
+      { source: '/:sec(stories|practice|lessons)/:slug(.+)-reading', destination: '/:sec/:slug', permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       {
