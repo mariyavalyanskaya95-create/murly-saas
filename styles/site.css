@@ -6597,3 +6597,32 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 /* кнопка «Версія як на комп’ютері» (телефон) */
 .mu-fullsite { font: inherit; font-weight: 700; font-size: 14px; background: transparent; border: 2px solid currentColor; border-radius: 999px; padding: 8px 16px; cursor: pointer; color: inherit; }
 .mu-fullsite--footer { display: block; margin: 0 auto 16px; color: var(--mu-paper); }
+/* Телефон простіше, частина 2: герої, НМТ, тарифи */
+@media (max-width: 640px) {
+  .mu-desk { display: none !important; }
+  /* герої: чіпси в один рядок, картка героя компактна, історії гортаються вбік */
+  .hr-jump { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 6px; margin: 14px -20px 0; padding-left: 20px; padding-right: 20px; scrollbar-width: none; }
+  .hr-jump::-webkit-scrollbar { display: none; }
+  .hr-jump__h { flex: none; }
+  .hr-head { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 12px; border-radius: 20px; margin-bottom: 12px; }
+  .hr-head__img { width: 96px; aspect-ratio: 1; border-radius: 14px; }
+  .hr-head__txt { gap: 6px; }
+  .hr-head__txt p { display: none; }
+  .hr-head .bk-group { font-size: 19px; }
+  .hr-row { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 2px 20px 10px; scrollbar-width: none; }
+  .hr-row::-webkit-scrollbar { display: none; }
+  .hr-row > * { flex: 0 0 74%; scroll-snap-align: start; }
+  .hr-row .bk-card__about { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; }
+  .hr-sec { padding-bottom: 8px; }
+  /* тарифи: картки гортаються вбік, міні-продукти списком */
+  .mu-pricing { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 14px 20px 12px; scrollbar-width: none; }
+  .mu-pricing::-webkit-scrollbar { display: none; }
+  .mu-pricing > * { flex: 0 0 84%; scroll-snap-align: center; }
+  .pr-mini { grid-template-columns: 1fr; gap: 10px; }
+  .pr-mini__card { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 14px; }
+  .pr-mini__card small, .pr-mini__soon { display: none; }
+  .pr-mini__ic .mu-ic { width: 28px; height: 28px; }
+  .pr-mini__foot { margin: 0; }
+  .pr-mini__price { font-size: 17px; white-space: nowrap; }
+  .pr-mini__old { display: none; }
+}
