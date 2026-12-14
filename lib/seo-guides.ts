@@ -70,13 +70,13 @@ const hye = (L: 'uk' | 'ru'): Guide => {
       ] },
       { t: 'h2', text: u ? 'Been чи gone: часта плутанина' : 'Been или gone: частая путаница' },
       { t: 'p', text: u ? '**Have you ever been to Spain?** означає «Ти коли-небудь був в Іспанії (і повернувся)?». **She has gone to Spain** означає «Вона поїхала в Іспанію (і зараз там)». У питаннях про досвід майже завжди потрібне **been**.' : '**Have you ever been to Spain?** значит «Ты когда-нибудь был в Испании (и вернулся)?». **She has gone to Spain** значит «Она уехала в Испанию (и сейчас там)». В вопросах об опыте почти всегда нужно **been**.' },
-      { t: 'h2', text: u ? 'Типові помилки' : 'Типичные ошибки' },
-      { t: 'table', head: u ? ['Неправильно', 'Правильно', 'Чому'] : ['Неправильно', 'Правильно', 'Почему'], rows: [
-        ['Did you ever try sushi?', 'Have you ever tried sushi?', u ? 'досвід без дати = Present Perfect' : 'опыт без даты = Present Perfect'],
-        ['Have you ever saw it?', 'Have you ever seen it?', u ? 'після have потрібна V3' : 'после have нужна V3'],
-        ['I haven’t never been there.', 'I have never been there.', u ? 'never вже заперечення' : 'never уже отрицание'],
-        ['Have you ever been in London last year?', 'Did you go to London last year?', u ? 'last year = Past Simple' : 'last year = Past Simple'],
-        ['Has you ever...?', 'Have you ever...?', u ? 'has тільки з he, she, it' : 'has только с he, she, it'],
+      { t: 'h2', text: u ? 'Як правильно' : 'Как правильно' },
+      { t: 'table', head: u ? ['Як правильно', 'Чому'] : ['Как правильно', 'Почему'], rows: [
+        ['Have you ever tried sushi?', u ? 'досвід без дати = Present Perfect' : 'опыт без даты = Present Perfect'],
+        ['Have you ever seen it?', u ? 'після have потрібна V3' : 'после have нужна V3'],
+        ['I have never been there.', u ? 'never вже заперечення' : 'never уже отрицание'],
+        ['Did you go to London last year?', u ? 'last year = Past Simple' : 'last year = Past Simple'],
+        ['Have you ever...?', u ? 'has тільки з he, she, it' : 'has только с he, she, it'],
       ] },
       { t: 'quiz', title: u ? 'Вправа 1. Постав дієслово в правильну форму' : 'Упражнение 1. Поставь глагол в правильную форму', items: [
         ['Have you ever ___ (eat) octopus?', 'eaten'], ['Has he ever ___ (be) to Canada?', 'been'], ['Have you ever ___ (see) a ghost?', 'seen'],
@@ -150,14 +150,14 @@ const be = (L: 'uk' | 'ru'): Guide => {
         x('This is my brother.', 'Це мій брат.', 'Это мой брат.'), x('These are my shoes.', 'Це мої черевики.', 'Это мои ботинки.'), x('English is easy!', 'Англійська легка!', 'Английский лёгкий!'),
         x('Tom and Lily are cousins.', 'Том і Лілі двоюрідні брат і сестра.', 'Том и Лили двоюродные брат и сестра.'), x('There is a cat in the garden.', 'У саду є кіт.', 'В саду есть кот.'),
       ] },
-      { t: 'h2', text: u ? 'Типові помилки з am, is, are' : 'Типичные ошибки с am, is, are' },
-      { t: 'table', head: u ? ['Неправильно', 'Правильно', 'Чому'] : ['Неправильно', 'Правильно', 'Почему'], rows: [
-        ['I student.', 'I am a student.', u ? 'to be не пропускаємо' : 'to be не пропускаем'],
-        ['She are happy.', 'She is happy.', u ? 'she = один, тому is' : 'she = один, поэтому is'],
-        ['My friends is nice.', 'My friends are nice.', u ? 'friends = багато, тому are' : 'friends = много, поэтому are'],
-        ['I amn’t tired.', 'I’m not tired.', u ? 'amn’t не існує' : 'amn’t не существует'],
-        ['I am agree.', 'I agree.', u ? 'agree вже дієслово' : 'agree уже глагол'],
-        ['You is late.', 'You are late.', u ? 'you завжди з are' : 'you всегда с are'],
+      { t: 'h2', text: u ? 'Як правильно: am, is, are' : 'Как правильно: am, is, are' },
+      { t: 'table', head: u ? ['Як правильно', 'Чому'] : ['Как правильно', 'Почему'], rows: [
+        ['I am a student.', u ? 'to be не пропускаємо' : 'to be не пропускаем'],
+        ['She is happy.', u ? 'she = один, тому is' : 'she = один, поэтому is'],
+        ['My friends are nice.', u ? 'friends = багато, тому are' : 'friends = много, поэтому are'],
+        ['I’m not tired.', u ? 'amn’t не існує' : 'amn’t не существует'],
+        ['I agree.', u ? 'agree вже дієслово' : 'agree уже глагол'],
+        ['You are late.', u ? 'you завжди з are' : 'you всегда с are'],
       ] },
       { t: 'quiz', title: u ? 'Вправа 1. Встав am, is або are' : 'Упражнение 1. Вставь am, is или are', items: [
         ['I ___ at home.', 'am'], ['She ___ my teacher.', 'is'], ['We ___ in class 5.', 'are'], ['It ___ cold today.', 'is'], ['You ___ very kind.', 'are'],
@@ -325,6 +325,7 @@ const pc = (L: 'uk' | 'ru'): Guide => {
 import { GUIDES_2 } from './seo-guides-2';
 import { GUIDES_3 } from './seo-guides-3';
 import { GUIDES_4 } from './seo-guides-4';
+import { GUIDES_5 } from './seo-guides-5';
 
 export const GUIDES: Record<string, Both> = {
   ...GUIDES_2,
@@ -336,6 +337,7 @@ export const GUIDES: Record<string, Both> = {
   'listening:A2': { uk: listening('A2', 'uk'), ru: listening('A2', 'ru') },
   'listening:B1': { uk: listening('B1', 'uk'), ru: listening('B1', 'ru') },
   'grammar:present-continuous': { uk: pc('uk'), ru: pc('ru') },
+  ...GUIDES_5,
 };
 export function guideFor(key: string, lang: string): Guide | null {
   const g = GUIDES[key]; if (!g) return null;

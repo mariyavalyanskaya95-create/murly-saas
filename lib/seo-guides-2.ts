@@ -56,13 +56,13 @@ const cmp = (L: 'uk' | 'ru'): Guide => {
         '**the + comparative, the + comparative**: чем больше, тем лучше. The sooner, the better.',
         '**much / a lot / a bit + comparative**: намного или немного. Much bigger, a bit cheaper.',
       ] },
-      { t: 'h2', text: u ? 'Типові помилки' : 'Типичные ошибки' },
-      { t: 'table', head: u ? ['Неправильно', 'Правильно'] : ['Неправильно', 'Правильно'], rows: [
-        ['more bigger', 'bigger'],
-        ['gooder, the goodest', 'better, the best'],
-        ['taller then me', 'taller than me'],
-        ['She is most famous', 'She is the most famous'],
-        ['more easy', 'easier'],
+      { t: 'h2', text: u ? 'Як правильно' : 'Как правильно' },
+      { t: 'table', head: u ? ['Як правильно'] : ['Как правильно'], rows: [
+        ['bigger'],
+        ['better, the best'],
+        ['taller than me'],
+        ['She is the most famous'],
+        ['easier'],
       ] },
       { t: 'quiz', title: u ? 'Міні-тест' : 'Мини-тест', items: [
         ['An elephant is ___ (heavy) than a horse.', 'heavier'],
@@ -188,7 +188,7 @@ const have = (L: 'uk' | 'ru'): Guide => {
         ['I / you / we / they', 'I have', 'I don’t have', 'Do you have...?'],
         ['he / she / it', 'She has', 'She doesn’t have', 'Does she have...?'],
       ] },
-      { t: 'p', text: u ? 'Не змішуйте: **Do you have got** неправильно. Або Have you got...?, або Do you have...? Відповідь коротка: Yes, I have. / No, I haven’t. або Yes, I do. / No, I don’t.' : 'Не смешивайте: **Do you have got** неправильно. Либо Have you got...?, либо Do you have...? Ответ короткий: Yes, I have. / No, I haven’t. или Yes, I do. / No, I don’t.' },
+      { t: 'p', text: u ? 'Запам’ятайте дві пари: **Have you got...?** або **Do you have...?** Відповідь коротка: Yes, I have. / No, I haven’t. або Yes, I do. / No, I don’t.' : 'Запомните две пары: **Have you got...?** или **Do you have...?** Ответ короткий: Yes, I have. / No, I haven’t. или Yes, I do. / No, I don’t.' },
       { t: 'h2', text: u ? 'Коли have got не підходить' : 'Когда have got не подходит' },
       { t: 'ul', items: u ? [
         'Дії та звички: have breakfast, have a shower, have fun, have a lesson. Тут тільки have.',

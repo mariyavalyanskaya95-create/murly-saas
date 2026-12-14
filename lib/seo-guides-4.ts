@@ -44,12 +44,12 @@ const ps = (L: 'uk' | 'ru'): Guide => {
       { t: 'p', text: 'yesterday, last week, last year, two days ago, in 2019, when I was a child, then, after that' },
       { t: 'h2', text: u ? '15 прикладів з перекладом' : '15 примеров с переводом' },
       { t: 'ex', items: PS_EX.map(pick(u)) },
-      { t: 'h2', text: u ? 'Типові помилки' : 'Типичные ошибки' },
-      { t: 'table', head: u ? ['Так не кажуть', 'Правильно'] : ['Так не говорят', 'Правильно'], rows: [
-        ['I didn’t went', 'I didn’t go'],
-        ['Did you saw it?', 'Did you see it?'],
-        ['She goed home', 'She went home'],
-        ['I was go to school', 'I went to school'],
+      { t: 'h2', text: u ? 'Як правильно' : 'Как правильно' },
+      { t: 'table', head: u ? ['Як правильно'] : ['Как правильно'], rows: [
+        ['I didn’t go'],
+        ['Did you see it?'],
+        ['She went home'],
+        ['I went to school'],
       ] },
       { t: 'h2', text: u ? 'Past Simple чи Present Perfect' : 'Past Simple или Present Perfect' },
       { t: 'p', text: u ? 'Past Simple для дії з конкретним часом у минулому: **I saw this film yesterday.** [Present Perfect](/grammar/present-perfect) для досвіду чи результату без точного часу: **I have seen this film.**' : 'Past Simple для действия с конкретным временем в прошлом: **I saw this film yesterday.** [Present Perfect](/grammar/present-perfect) для опыта или результата без точного времени: **I have seen this film.**' },
@@ -67,13 +67,13 @@ const ps = (L: 'uk' | 'ru'): Guide => {
     faq: u ? [
       { q: 'Коли вживається Past Simple?', a: 'Коли дія відбулася й закінчилася в минулому і зрозуміло коли: yesterday, last year, in 2020. Також для послідовних дій у розповіді: I woke up, had breakfast and left.' },
       { q: 'Яка формула Past Simple?', a: 'Ствердження: дієслово з -ed або друга форма неправильного (worked, went). Заперечення: didn’t + перша форма (didn’t work). Питання: Did + підмет + перша форма (Did you work?).' },
-      { q: 'Чому після did дієслово без -ed?', a: 'Минулий час уже показує did, тому дієслово стоїть у першій формі: Did you go?, а не Did you went?' },
+      { q: 'Чому після did дієслово без -ed?', a: 'Минулий час уже показує did, тому дієслово стоїть у першій формі: Did you go? Did she see?' },
       { q: 'Як запам’ятати неправильні дієслова?', a: 'Вчіть по 10 на день групами, які звучать схоже (buy, bought, bought; think, thought, thought), і повторюйте в іграх. Таблиця з вимовою і ігри є на сторінці неправильних дієслів.' },
       { q: 'Яка різниця між Past Simple і Past Continuous?', a: 'Past Simple для завершеної дії (I read a book), Past Continuous для дії, яка тривала в певний момент (I was reading at 8 pm).' },
     ] : [
       { q: 'Когда употребляется Past Simple?', a: 'Когда действие произошло и закончилось в прошлом и понятно когда: yesterday, last year, in 2020. Также для последовательных действий в рассказе: I woke up, had breakfast and left.' },
       { q: 'Какая формула Past Simple?', a: 'Утверждение: глагол с -ed или вторая форма неправильного (worked, went). Отрицание: didn’t + первая форма (didn’t work). Вопрос: Did + подлежащее + первая форма (Did you work?).' },
-      { q: 'Почему после did глагол без -ed?', a: 'Прошедшее время уже показывает did, поэтому глагол стоит в первой форме: Did you go?, а не Did you went?' },
+      { q: 'Почему после did глагол без -ed?', a: 'Прошедшее время уже показывает did, поэтому глагол стоит в первой форме: Did you go? Did she see?' },
       { q: 'Как запомнить неправильные глаголы?', a: 'Учите по 10 в день группами, которые звучат похоже (buy, bought, bought; think, thought, thought), и повторяйте в играх. Таблица с произношением и игры есть на странице неправильных глаголов.' },
       { q: 'Какая разница между Past Simple и Past Continuous?', a: 'Past Simple для завершённого действия (I read a book), Past Continuous для действия, которое длилось в определённый момент (I was reading at 8 pm).' },
     ],
@@ -129,7 +129,7 @@ const pp = (L: 'uk' | 'ru'): Guide => {
       { t: 'h2', text: u ? '15 прикладів з перекладом' : '15 примеров с переводом' },
       { t: 'ex', items: PP_EX.map(pick(u)) },
       { t: 'h2', text: u ? 'Present Perfect чи Past Simple' : 'Present Perfect или Past Simple' },
-      { t: 'p', text: u ? 'Якщо в реченні є точний час у минулому (yesterday, last year, in 2020, ago), потрібен [Past Simple](/grammar/past-simple): **I saw him yesterday.** Без точного часу, коли важливий результат чи досвід, потрібен Present Perfect: **I have seen him.** Тому неправильно: I have seen him yesterday.' : 'Если в предложении есть точное время в прошлом (yesterday, last year, in 2020, ago), нужен [Past Simple](/grammar/past-simple): **I saw him yesterday.** Без точного времени, когда важен результат или опыт, нужен Present Perfect: **I have seen him.** Поэтому неправильно: I have seen him yesterday.' },
+      { t: 'p', text: u ? 'Якщо в реченні є точний час у минулому (yesterday, last year, in 2020, ago), потрібен [Past Simple](/grammar/past-simple): **I saw him yesterday.** Без точного часу, коли важливий результат чи досвід, потрібен Present Perfect: **I have seen him.** Лайфхак: бачиш ago, yesterday чи last, бери Past Simple.' : 'Если в предложении есть точное время в прошлом (yesterday, last year, in 2020, ago), нужен [Past Simple](/grammar/past-simple): **I saw him yesterday.** Без точного времени, когда важен результат или опыт, нужен Present Perfect: **I have seen him.** Лайфхак: видишь ago, yesterday или last, бери Past Simple.' },
       { t: 'quiz', title: u ? 'Міні-тест' : 'Мини-тест', items: [
         ['I ___ (never / be) to Paris.', 'have never been'],
         ['She ___ (already / do) the shopping.', 'has already done'],
@@ -146,13 +146,13 @@ const pp = (L: 'uk' | 'ru'): Guide => {
       { q: 'Яка формула Present Perfect?', a: 'have / has + третя форма дієслова. Has для he, she, it: She has seen. Have для інших: They have seen.' },
       { q: 'Які слова-маркери Present Perfect?', a: 'ever, never, already, just, yet, for, since, so far, recently, this week.' },
       { q: 'Яка різниця між for і since?', a: 'For показує, скільки часу (for two hours, for a year). Since показує, з якого моменту (since 9 am, since 2020).' },
-      { q: 'Чому не можна сказати I have seen him yesterday?', a: 'Yesterday називає точний час у минулому, а з точним часом потрібен Past Simple: I saw him yesterday.' },
+      { q: 'Present Perfect чи Past Simple з yesterday?', a: 'Yesterday називає точний час у минулому, а з точним часом потрібен Past Simple: I saw him yesterday.' },
     ] : [
       { q: 'Когда употребляется Present Perfect?', a: 'Когда важен результат сейчас (I have lost my keys), опыт без точного времени (Have you ever been to London?), действие длится до сих пор (I have lived here for 5 years) или только что произошло (I have just finished).' },
       { q: 'Какая формула Present Perfect?', a: 'have / has + третья форма глагола. Has для he, she, it: She has seen. Have для остальных: They have seen.' },
       { q: 'Какие слова-маркеры Present Perfect?', a: 'ever, never, already, just, yet, for, since, so far, recently, this week.' },
       { q: 'Какая разница между for и since?', a: 'For показывает, сколько времени (for two hours, for a year). Since показывает, с какого момента (since 9 am, since 2020).' },
-      { q: 'Почему нельзя сказать I have seen him yesterday?', a: 'Yesterday называет точное время в прошлом, а с точным временем нужен Past Simple: I saw him yesterday.' },
+      { q: 'Present Perfect или Past Simple с yesterday?', a: 'Yesterday называет точное время в прошлом, а с точным временем нужен Past Simple: I saw him yesterday.' },
     ],
     links: [
       { href: '/grammar/trainer/present-perfect', label: u ? 'Тренажер Present Perfect' : 'Тренажёр Present Perfect' },
@@ -198,12 +198,12 @@ const pv = (L: 'uk' | 'ru'): Guide => {
       { t: 'h2', text: u ? '12 прикладів з перекладом' : '12 примеров с переводом' },
       { t: 'ex', items: PV_EX.map(pick(u)) },
       { t: 'p', text: u ? 'Зверніть увагу: українською пасив часто перекладаємо неозначено-особовим реченням: **English is spoken** → **розмовляють англійською**.' : 'Обратите внимание: на русский пассив часто переводим неопределённо-личным предложением: **English is spoken** → **говорят по-английски**.' },
-      { t: 'h2', text: u ? 'Типові помилки' : 'Типичные ошибки' },
-      { t: 'table', head: u ? ['Так не кажуть', 'Правильно'] : ['Так не говорят', 'Правильно'], rows: [
-        ['The house built in 1900.', 'The house was built in 1900.'],
-        ['The letter was wrote.', 'The letter was written.'],
-        ['English is speaking here.', 'English is spoken here.'],
-        ['The cake was made from my mum.', 'The cake was made by my mum.'],
+      { t: 'h2', text: u ? 'Як правильно' : 'Как правильно' },
+      { t: 'table', head: u ? ['Як правильно'] : ['Как правильно'], rows: [
+        ['The house was built in 1900.'],
+        ['The letter was written.'],
+        ['English is spoken here.'],
+        ['The cake was made by my mum.'],
       ] },
       { t: 'quiz', title: u ? 'Міні-тест' : 'Мини-тест', items: [
         ['Coffee ___ (grow) in Brazil.', 'is grown'],
@@ -285,12 +285,12 @@ const ar = (L: 'uk' | 'ru'): Guide => {
       { t: 'ex', items: AR_EX.map(pick(u)) },
       { t: 'h2', text: u ? 'Стійкі вирази без артикля' : 'Устойчивые выражения без артикля' },
       { t: 'p', text: 'go to school, go to bed, at home, at work, by bus, by car, have breakfast, watch TV, in time, at night' },
-      { t: 'h2', text: u ? 'Типові помилки' : 'Типичные ошибки' },
-      { t: 'table', head: u ? ['Так не кажуть', 'Правильно'] : ['Так не говорят', 'Правильно'], rows: [
-        ['She is teacher.', 'She is a teacher.'],
-        [u ? 'I like the music. (загалом)' : 'I like the music. (вообще)', 'I like music.'],
-        ['a apple', 'an apple'],
-        ['Sun is hot.', 'The sun is hot.'],
+      { t: 'h2', text: u ? 'Як правильно' : 'Как правильно' },
+      { t: 'table', head: u ? ['Як правильно'] : ['Как правильно'], rows: [
+        ['She is a teacher.'],
+        ['I like music. (загалом / в целом)'],
+        ['an apple'],
+        ['The sun is hot.'],
       ] },
       { t: 'quiz', title: u ? 'Міні-тест' : 'Мини-тест', items: [
         ['I need ___ umbrella.', 'an'],
