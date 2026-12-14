@@ -12,6 +12,9 @@ import { tr } from '@/lib/i18n-server';
 import type { T } from '@/lib/i18n';
 import Kit from '@/components/Kit';
 import Faq from '@/components/Faq';
+import SeoGuide from '@/components/SeoGuide';
+import { guideFor } from '@/lib/seo-guides';
+import { getLang } from '@/lib/i18n-server';
 
 export function generateMetadata(): Metadata {
   const t = tr();
@@ -94,6 +97,8 @@ export default function IrregularVerbsPage() {
           </div>
         </div>
       </section>
+
+      {(() => { const lang = getLang(); const g = guideFor('page:irregular-verbs', lang); return g ? <section className="mu-section" style={{ paddingTop: 0 }}><div className="mu-container" style={{ maxWidth: 820 }}><SeoGuide g={g} lang={lang} /></div></section> : null; })()}
 
 
       <section className="mu-section">
