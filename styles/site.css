@@ -3515,6 +3515,7 @@ button.mu-role:disabled{opacity:.6;cursor:wait}
 .bl-table table{width:100%;border-collapse:collapse;background:#fff;font-size:1rem}
 .bl-table th,.bl-table td{padding:10px 12px;border:1px solid var(--mu-paper-dark);text-align:left;vertical-align:top}
 .bl-table th{background:var(--mu-paper)}
+@media (max-width:560px){.bl-table table{table-layout:fixed;font-size:14px}.bl-table th,.bl-table td{padding:8px 6px;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}}
 .bl-cta{margin:30px 0;padding:22px 24px;background:#fff;border:2px solid var(--mu-ink);border-radius:20px;box-shadow:var(--mu-shadow-stamp-lg);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .bl-cta p{margin:0;flex:1 1 280px;font-weight:600}
 @media (max-width:640px){.bl-card{grid-template-columns:1fr}.bl-card__art{justify-content:flex-start}}
