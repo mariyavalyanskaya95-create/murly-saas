@@ -83,11 +83,10 @@ export default function GrammarTopicPage({ slug }: { slug: string }) {
             </>
           )}
 
-          <h2 className="gr-h"><Icon id="d-lock" />{L({ uk: 'Типові помилки', ru: 'Типичные ошибки', en: 'Common mistakes' })}</h2>
+          <h2 className="gr-h"><Icon id="d-spark" />{L({ uk: 'Як правильно', ru: 'Как правильно', en: 'Say it right' })}</h2>
           <div className="gr-mistakes">
             {t.mistakes.map((m) => (
               <div key={m.wrong} className="gr-mistake">
-                <span className="gr-wrong">{m.wrong}</span>
                 <span className="gr-right">{m.right}</span>
                 <span className="gr-note">{m.note}</span>
               </div>
