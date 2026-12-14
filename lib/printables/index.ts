@@ -13,6 +13,8 @@ import { GRAMMAR } from '../grammar';
 import { localizeGrammar } from '../content/grammar';
 import type { L2 } from './types';
 import { BOOST, GRAMMAR_MORE } from './boost';
+import { BOOST_2 } from './boost-2';
+import type { Boost } from './boost';
 
 // Граматика A1-B1 з наших тем: правило, приклади, помилки, вправи; ключі в кінці
 function grammarDoc(): PrintDoc {
@@ -83,12 +85,15 @@ void UKR;
 // Розширення з boost.ts: нові блоки вставляємо перед вказаним заголовком (або в кінець),
 // ключі вправ з keys збираємо в окремий блок відповідей
 function boost(d: PrintDoc): PrintDoc {
-  const b = BOOST[d.id];
+  const b1 = BOOST[d.id]; const b2 = BOOST_2[d.id];
+  // обидва розширення разом: спершу перше (з before), друге завжди в кінець документа
+  const b: Boost | undefined = b1 || (b2 ? { blocks: [] } : undefined);
   let blocks = [...d.blocks];
   if (b) {
     const at = b.before ? blocks.findIndex((x) => 'h' in x && typeof x.h !== 'string' && x.h.ru === b.before) : -1;
     if (at >= 0) blocks.splice(at, 0, ...b.blocks); else blocks.push(...b.blocks);
     if (b.head) blocks.splice(1, 0, ...b.head);
+    if (b2) { blocks.push(...b2.blocks); if (b2.head) blocks.splice(1, 0, ...b2.head); }
   }
   const keyed = blocks.filter((x): x is Extract<Block, { tasks: unknown }> => 'tasks' in x && !!x.tasks.keys?.length);
   if (keyed.length) {

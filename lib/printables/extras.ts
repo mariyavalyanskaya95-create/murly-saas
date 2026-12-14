@@ -254,8 +254,8 @@ const PHRASAL: PrintDoc = {
     { table: { head: pvHead, rows: pvRows(40, 60) } },
     {
       tip: L(
-        'Якщо в дієслова є додаток-займенник, він стоїть між дієсловом і часткою: pick me up, turn it down (не turn down it).',
-        'Если у глагола есть дополнение-местоимение, оно стоит между глаголом и частицей: pick me up, turn it down (не turn down it).',
+        'Якщо в дієслова є додаток-займенник, він стоїть між дієсловом і часткою: pick me up, turn it down, look it up.',
+        'Если у глагола есть дополнение-местоимение, оно стоит между глаголом и частицей: pick me up, turn it down, look it up.',
       ),
     },
     { pagebreak: true },
