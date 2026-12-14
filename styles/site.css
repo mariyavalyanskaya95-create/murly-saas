@@ -6175,7 +6175,7 @@ h1 em, h2 em, h3 em, .mu-ital { font-style: normal; }
 .t-seg__btn.is-on { background: var(--mu-ink); color: #fff; }
 .t-tabs--sub { gap: 6px; }
 .t-tabs--sub .t-tab { padding: 6px 14px; font-size: 14px; border-width: 1.5px; }
-.t-tabs--sub .t-tab.is-on { background: var(--mu-lime); }
+.t-tabs--sub .t-tab.is-on { background: var(--mu-lime); color: var(--mu-ink); }
 @media (max-width: 520px) { .t-seg { width: 100%; } .t-seg__btn { flex: 1; justify-content: center; padding: 10px 8px; font-size: 14px; } }
 /* заголовки сторінок кабінету спокійніші */
 .t-head h1 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
@@ -6627,3 +6627,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
   .pr-mini__price { font-size: 17px; white-space: nowrap; }
   .pr-mini__old { display: none; }
 }
+
+@media (max-width: 700px) { .qw-fab { padding: 7px 12px; font-size: 14px; bottom: 80px; right: 10px; } .qw-fab .mu-ic { width: 16px; height: 16px; } }
+@media (max-width: 700px) { .t-hw .t-card__head h2 { flex-wrap: wrap; row-gap: 6px; font-size: 17px; line-height: 1.25; } }
