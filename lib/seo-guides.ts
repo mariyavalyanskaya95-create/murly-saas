@@ -414,6 +414,7 @@ import { GUIDES_4 } from './seo-guides-4';
 import { GUIDES_5 } from './seo-guides-5';
 import { GUIDES_6 } from './seo-guides-6';
 import { GUIDES_7 } from './seo-guides-7';
+import { GUIDES_8 } from './seo-guides-8';
 
 export const GUIDES: Record<string, Both> = {
   ...GUIDES_2,
@@ -428,6 +429,7 @@ export const GUIDES: Record<string, Both> = {
   ...GUIDES_5,
   ...GUIDES_6,
   ...GUIDES_7,
+  ...GUIDES_8,
 };
 export function guideFor(key: string, lang: string): Guide | null {
   const g = GUIDES[key]; if (!g) return null;

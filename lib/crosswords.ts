@@ -265,6 +265,240 @@ showoff|to try to impress people (show ...)|хизуватися|хвастат�
 bringup|to raise a child (bring ...)|виховувати|воспитывать
 carryon|to continue (carry ...)|продовжувати|продолжать
 breakdown|to stop working, about a car (break ...)|зламатися|сломаться`) },
+  { id: 'colours', title: 'Colours', level: 'A1', age: 'kids', rows: parse(`
+red|the colour of a strawberry|червоний|красный
+blue|the colour of the sky on a sunny day|синій|синий
+green|the colour of grass|зелений|зелёный
+yellow|the colour of the sun and bananas|жовтий|жёлтый
+orange|the colour of a carrot|помаранчевий|оранжевый
+pink|the colour of a flamingo|рожевий|розовый
+purple|red and blue together make this colour|фіолетовий|фиолетовый
+brown|the colour of chocolate|коричневий|коричневый
+black|the colour of the night sky|чорний|чёрный
+white|the colour of snow|білий|белый
+grey|the colour of an elephant|сірий|серый
+gold|the colour of a winner’s medal|золотий|золотой`) },
+  { id: 'toys', title: 'Toys and games', level: 'A1', age: 'kids', rows: parse(`
+doll|a toy that looks like a small person|лялька|кукла
+ball|you kick it or throw it in games|м’яч|мяч
+teddy|a soft toy bear|плюшевий ведмедик|плюшевый мишка
+kite|it flies in the wind on a long string|повітряний змій|воздушный змей
+puzzle|you put small pieces together to make a picture|пазл|пазл
+robot|a toy machine that can move and talk|робот|робот
+balloon|you blow air into it at a party|повітряна кулька|воздушный шарик
+drum|you hit it to make music|барабан|барабан
+blocks|you build towers with them|кубики|кубики
+skateboard|a board with four wheels that you ride|скейтборд|скейтборд
+game|you play it with friends, sometimes on a board|гра|игра
+yoyo|a round toy that goes up and down on a string|йо-йо|йо-йо`) },
+  { id: 'sea', title: 'Sea animals', level: 'A1', age: 'kids', rows: parse(`
+fish|it lives in water and swims|риба|рыба
+shark|a big fish with sharp teeth|акула|акула
+whale|the biggest animal in the sea|кит|кит
+dolphin|a clever sea animal that loves to jump|дельфін|дельфин
+octopus|a sea animal with eight arms|восьминіг|осьминог
+crab|it walks sideways on the beach|краб|краб
+starfish|a sea animal shaped like a star|морська зірка|морская звезда
+jellyfish|a soft sea animal, don’t touch it!|медуза|медуза
+turtle|a sea animal with a hard shell|черепаха|черепаха
+seal|it lies on rocks and eats fish|тюлень|тюлень
+seahorse|a small fish that looks like a horse|морський коник|морской конёк
+shrimp|a small pink sea animal|креветка|креветка`) },
+  { id: 'farm', title: 'On the farm', level: 'A1', age: 'kids', rows: parse(`
+cow|it gives us milk|корова|корова
+pig|a pink farm animal that says “oink”|свиня|свинья
+horse|you can ride it|кінь|лошадь
+sheep|it gives us wool|вівця|овца
+goat|it has horns and a beard|коза|коза
+chicken|a farm bird that lays eggs|курка|курица
+donkey|it looks like a small horse with long ears|віслюк|осёл
+farmer|the person who works on a farm|фермер|фермер
+tractor|a big farm machine|трактор|трактор
+barn|a big building for animals and hay|хлів|сарай
+goose|a big white bird that says “honk”|гуска|гусь
+lamb|a baby sheep|ягня|ягнёнок`) },
+  { id: 'transport', title: 'Transport', level: 'A1', age: 'kids', rows: parse(`
+bus|a big car for a lot of people|автобус|автобус
+taxi|a car you pay to ride in|таксі|такси
+bike|it has two wheels and pedals|велосипед|велосипед
+plane|it flies in the sky|літак|самолёт
+boat|a small one floats on a lake|човен|лодка
+ship|a very big boat|корабель|корабль
+train|it goes on rails|потяг|поезд
+helicopter|it flies and has blades on top|гелікоптер|вертолёт
+tram|a city train that goes along the street|трамвай|трамвай
+scooter|you stand on it and push with one foot|самокат|самокат
+rocket|it flies into space|ракета|ракета
+truck|a big car that carries heavy things|вантажівка|грузовик`) },
+  { id: 'bugs', title: 'Bugs and insects', level: 'A2', age: 'kids', rows: parse(`
+bee|it makes honey|бджола|пчела
+ant|a tiny insect that works very hard|мураха|муравей
+butterfly|an insect with beautiful wings|метелик|бабочка
+spider|it has eight legs and makes webs|павук|паук
+ladybird|a small red insect with black spots|сонечко|божья коровка
+fly|a small insect that buzzes around food|муха|муха
+mosquito|it bites you on summer evenings|комар|комар
+caterpillar|it becomes a butterfly|гусениця|гусеница
+beetle|an insect with a hard shiny back|жук|жук
+grasshopper|a green insect that jumps very high|коник|кузнечик
+dragonfly|an insect with four long wings that lives near rivers|бабка|стрекоза
+worm|a long thin animal that lives in the soil|черв’як|червяк`) },
+  { id: 'space', title: 'Space', level: 'A2', age: 'kids', rows: parse(`
+sun|the star that gives us light and heat|Сонце|Солнце
+moon|you see it in the sky at night|Місяць|Луна
+star|a small bright light in the night sky|зірка|звезда
+planet|Earth and Mars are these|планета|планета
+earth|the planet where we live|Земля|Земля
+astronaut|a person who travels into space|астронавт|астронавт
+alien|a creature from another planet|інопланетянин|инопланетянин
+comet|a ball of ice and dust with a long tail|комета|комета
+mars|the red planet|Марс|Марс
+telescope|you look at the stars through it|телескоп|телескоп
+spaceship|astronauts fly in it|космічний корабель|космический корабль
+galaxy|a huge group of stars|галактика|галактика`) },
+  { id: 'birthday', title: 'Birthday party', level: 'A1', age: 'kids', rows: parse(`
+party|friends come together to have fun|вечірка|вечеринка
+cake|you eat it on your birthday|торт|торт
+candle|you blow it out on a cake|свічка|свеча
+present|a gift in a box|подарунок|подарок
+balloon|a colourful rubber ball full of air|повітряна кулька|воздушный шарик
+card|you write “Happy birthday” in it|листівка|открытка
+guest|a person who comes to your party|гість|гость
+wish|you make it when you blow out the candles|бажання|желание
+music|you dance to it|музика|музыка
+dance|to move to music|танцювати|танцевать
+sweets|small sugary treats for children|цукерки|конфеты
+games|things you play at a party|ігри|игры`) },
+  { id: 'irregular', title: 'Irregular verbs: Past Simple', level: 'A2', age: 'teens', rows: parse(`
+went|past of “go”|пішов, поїхав|пошёл, поехал
+saw|past of “see”|побачив|увидел
+ate|past of “eat”|з’їв|съел
+bought|past of “buy”|купив|купил
+thought|past of “think”|подумав|подумал
+took|past of “take”|взяв|взял
+made|past of “make”|зробив|сделал
+wrote|past of “write”|написав|написал
+came|past of “come”|прийшов|пришёл
+gave|past of “give”|дав|дал
+found|past of “find”|знайшов|нашёл
+spoke|past of “speak”|розмовляв|говорил`) },
+  { id: 'music', title: 'Music', level: 'A2', age: 'teens', rows: parse(`
+song|music with words|пісня|песня
+singer|a person who sings|співак|певец
+band|a group of musicians|гурт|группа
+guitar|an instrument with six strings|гітара|гитара
+piano|an instrument with black and white keys|піаніно|пианино
+drums|you hit them with sticks|барабани|барабаны
+concert|a live music show|концерт|концерт
+playlist|a list of songs you save|плейлист|плейлист
+headphones|you wear them to listen to music alone|навушники|наушники
+violin|a small string instrument you play with a bow|скрипка|скрипка
+album|a collection of songs by one artist|альбом|альбом
+chorus|the part of a song that repeats|приспів|припев`) },
+  { id: 'films', title: 'Films and TV', level: 'A2', age: 'teens', rows: parse(`
+film|a story you watch at the cinema|фільм|фильм
+actor|a person who plays a role|актор|актёр
+cinema|a place with a very big screen|кінотеатр|кинотеатр
+popcorn|a snack you eat while you watch|попкорн|попкорн
+comedy|a funny film|комедія|комедия
+horror|a scary film|фільм жахів|фильм ужасов
+cartoon|an animated film|мультфільм|мультфильм
+ticket|you buy it to go in|квиток|билет
+screen|the film is on it|екран|экран
+series|a show with a lot of episodes|серіал|сериал
+director|the person who makes a film|режисер|режиссёр
+trailer|a short video about a new film|трейлер|трейлер`) },
+  { id: 'social', title: 'Social media', level: 'B1', age: 'teens', rows: parse(`
+post|a photo or text that you share online|пост|пост
+follower|a person who sees your updates|підписник|подписчик
+comment|you write it under a post|коментар|комментарий
+story|a photo or video that disappears after a day|сторіз|сторис
+share|to send a post to your friends|поширити|поделиться
+profile|the page about you|профіль|профиль
+password|a secret word to log in|пароль|пароль
+selfie|a photo you take of yourself|селфі|селфи
+hashtag|a word with # in front of it|хештег|хештег
+download|to save a file from the internet|завантажити|скачать
+notification|a message from an app on your phone|сповіщення|уведомление
+viral|so popular that everyone shares it|вірусний|вирусный`) },
+  { id: 'nature', title: 'Nature and the planet', level: 'B1', age: 'teens', rows: parse(`
+forest|a lot of trees together|ліс|лес
+river|water that flows to the sea|річка|река
+mountain|a very high hill|гора|гора
+ocean|a very big sea|океан|океан
+recycle|to use paper or plastic again|переробляти|перерабатывать
+plastic|bottles and bags are often made of it|пластик|пластик
+pollution|dirty air or water|забруднення|загрязнение
+climate|the usual weather in a place|клімат|климат
+energy|power from the sun or the wind|енергія|энергия
+waste|things we throw away|відходи|отходы
+desert|a hot dry place with a lot of sand|пустеля|пустыня
+island|land with water all around it|острів|остров`) },
+  { id: 'people', title: 'Describing people', level: 'B1', age: 'teens', rows: parse(`
+tall|not short|високий|высокий
+curly|hair that is not straight|кучерявий|кудрявый
+friendly|kind and nice to people|привітний|дружелюбный
+lazy|doesn’t like to work|лінивий|ленивый
+shy|quiet with new people|сором’язливий|застенчивый
+funny|makes people laugh|смішний|смешной
+clever|good at thinking and learning|розумний|умный
+honest|always tells the truth|чесний|честный
+brave|not afraid|сміливий|смелый
+polite|always says please and thank you|ввічливий|вежливый
+generous|likes to give and share|щедрий|щедрый
+beard|hair on a man’s chin|борода|борода`) },
+  { id: 'airport', title: 'At the airport', level: 'B1', age: 'adults', rows: parse(`
+passport|a document you need to travel abroad|паспорт|паспорт
+luggage|all your bags and suitcases|багаж|багаж
+suitcase|a big bag for your clothes|валіза|чемодан
+gate|the place where you get on the plane|вихід на посадку|выход на посадку
+flight|a trip by plane|рейс|рейс
+delay|when the plane leaves later than planned|затримка|задержка
+boarding|getting on the plane|посадка|посадка
+pilot|the person who flies the plane|пілот|пилот
+arrivals|the hall where you meet passengers|прибуття|прилёт
+departures|flights that are leaving|виліт|вылет
+customs|they check what you bring into a country|митниця|таможня
+terminal|a big building at the airport|термінал|терминал`) },
+  { id: 'restaurant', title: 'At a restaurant', level: 'B1', age: 'adults', rows: parse(`
+menu|a list of the food you can order|меню|меню
+waiter|a person who brings your food|офіціант|официант
+bill|you pay it at the end of the meal|рахунок|счёт
+tip|extra money for good service|чайові|чаевые
+starter|a small dish before the main course|закуска|закуска
+dessert|sweet food at the end of a meal|десерт|десерт
+booking|you make it to get a table|бронювання|бронирование
+vegetarian|a person who doesn’t eat meat|вегетаріанець|вегетарианец
+spicy|food with a lot of chilli|гострий|острый
+delicious|very tasty|смачний|вкусный
+chef|the main cook in a kitchen|шеф-кухар|шеф-повар
+napkin|you wipe your mouth with it|серветка|салфетка`) },
+  { id: 'money', title: 'Money', level: 'B1', age: 'adults', rows: parse(`
+cash|money in notes and coins|готівка|наличные
+card|you pay with it in a shop|картка|карта
+price|how much something costs|ціна|цена
+discount|a lower price than usual|знижка|скидка
+salary|money you get for your work every month|зарплата|зарплата
+save|to keep money for later|заощаджувати|копить
+spend|to use money to buy things|витрачати|тратить
+loan|money you borrow from a bank|позика, кредит|заём, кредит
+budget|a plan for your money|бюджет|бюджет
+receipt|a piece of paper you get after you pay|чек|чек
+bank|a place that keeps your money|банк|банк
+coin|round metal money|монета|монета`) },
+  { id: 'housework', title: 'Housework', level: 'A2', age: 'adults', rows: parse(`
+cook|to make food|готувати|готовить
+clean|to make something not dirty|прибирати|убирать
+dishes|plates and cups after a meal|посуд|посуда
+laundry|clothes that need washing|прання|стирка
+iron|you make clothes smooth with it|праска|утюг
+vacuum|to clean the floor with a machine|пилососити|пылесосить
+dust|grey dirt on furniture|пил|пыль
+bin|you put rubbish in it|смітник|мусорное ведро
+mop|you wash the floor with it|швабра|швабра
+tidy|to put things back in their places|наводити лад|наводить порядок
+sweep|to clean the floor with a brush|підмітати|подметать
+shopping|buying food and things for the house|покупки|покупки`) },
 ];
 
 export const cwItems = (s: CwSet, mode: 'def' | 'uk' | 'ru') => s.rows.map((r) => ({ q: mode === 'def' ? r.def : mode === 'uk' ? r.uk : r.ru, a: r.en }));

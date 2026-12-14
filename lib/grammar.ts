@@ -283,6 +283,169 @@ export const GRAMMAR: GrammarTopic[] = [
       { q: 'These photos were taken ___ my brother.', a: 'by', options: ['from', 'by', 'with', 'of'] },
     ],
   },
+  {
+    slug: 'past-perfect', title: 'Past Perfect', uk: 'Минулий доконаний час', level: 'B1', icon: 'e-book', color: 'tomato',
+    lead: 'Дія, яка сталася раніше за іншу дію в минулому. «Минуле минулого».',
+    formula: [
+      { sign: '+', text: 'had + V3', example: 'She had left before I came.' },
+      { sign: '−', text: 'hadn’t + V3', example: 'We hadn’t seen the film before.' },
+      { sign: '?', text: 'Had + підмет + V3?', example: 'Had you finished your homework?' },
+    ],
+    uses: [
+      { title: 'Що сталося раніше', example: 'When we arrived, the film had started.', uk: 'Коли ми прийшли, фільм уже почався.' },
+      { title: 'Після before, after, by the time', example: 'By the time she called, I had gone to bed.', uk: 'Коли вона подзвонила, я вже ліг спати.' },
+      { title: 'Третій тип умовних речень', example: 'If I had known, I would have helped.', uk: 'Якби я знав, я б допоміг.' },
+    ],
+    markers: ['already', 'just', 'before', 'after', 'by the time', 'never ... before'],
+    mistakes: [
+      { wrong: 'When I came, she already left.', right: 'When I came, she had already left.', note: 'Для дії, що сталася раніше за іншу в минулому, беремо had + V3.' },
+      { wrong: 'I had went there.', right: 'I had gone there.', note: 'Після had тільки третя форма: gone, seen, done.' },
+    ],
+    tip: 'Намалюй лінію часу з двома подіями в минулому. Та, що була першою, отримує had. Якщо порядок і так зрозумілий (I woke up and had breakfast), залишай Past Simple.',
+    quiz: [
+      { q: 'When we got to the station, the train ___.', a: 'had left', options: ['left', 'had left', 'has left', 'leaves'] },
+      { q: 'He couldn’t pay because he ___ his wallet.', a: 'had lost', options: ['had lost', 'has lost', 'loses', 'is losing'] },
+      { q: 'Had you ever ___ snow before you moved to Scotland?', a: 'seen', options: ['saw', 'seen', 'see', 'seeing'] },
+      { q: 'By the time Mum came home, we ___ the whole cake.', a: 'had eaten', options: ['eat', 'had eaten', 'have eaten', 'are eating'] },
+      { q: 'She was happy because she ___ the exam.', a: 'had passed', options: ['has passed', 'had passed', 'passes', 'will pass'] },
+    ],
+  },
+  {
+    slug: 'present-perfect-continuous', title: 'Present Perfect Continuous', uk: 'Теперішній доконано-тривалий час', level: 'B1', icon: 'e-flame', color: 'sky',
+    lead: 'Дія почалася в минулому і триває досі або щойно закінчилась. Важливо, як довго.',
+    formula: [
+      { sign: '+', text: 'have / has been + V-ing', example: 'I have been waiting for an hour.' },
+      { sign: '−', text: 'haven’t / hasn’t been + V-ing', example: 'She hasn’t been sleeping well.' },
+      { sign: '?', text: 'Have / Has + підмет + been + V-ing?', example: 'How long have you been learning English?' },
+    ],
+    uses: [
+      { title: 'Як довго триває дія', example: 'We have been living here for five years.', uk: 'Ми живемо тут уже п’ять років.' },
+      { title: 'Видно результат щойно закінченої дії', example: 'Your eyes are red. Have you been crying?', uk: 'У тебе червоні очі. Ти плакав?' },
+      { title: 'Останнім часом', example: 'I have been reading a lot lately.', uk: 'Останнім часом я багато читаю.' },
+    ],
+    markers: ['for', 'since', 'how long', 'all day', 'lately', 'recently'],
+    mistakes: [
+      { wrong: 'I am waiting for an hour.', right: 'I have been waiting for an hour.', note: 'Коли кажемо, скільки часу дія триває до цього моменту, беремо have been + V-ing.' },
+      { wrong: 'I have been knowing him for years.', right: 'I have known him for years.', note: 'Дієслова стану (know, like, want) не вживаємо з -ing: тут Present Perfect.' },
+    ],
+    tip: 'Питання How long...? майже завжди веде до have been + V-ing. А для know, like, believe бери простий Present Perfect.',
+    quiz: [
+      { q: 'I ___ for you for twenty minutes!', a: 'have been waiting', options: ['am waiting', 'have been waiting', 'waited', 'wait'] },
+      { q: 'How long ___ you been learning English?', a: 'have', options: ['have', 'are', 'did', 'has'] },
+      { q: 'She is tired because she ___ all morning.', a: 'has been running', options: ['runs', 'has been running', 'is run', 'run'] },
+      { q: 'We ___ here since 2020.', a: 'have been living', options: ['live', 'are living', 'have been living', 'lived'] },
+      { q: 'I ___ him since we were kids.', a: 'have known', options: ['have been knowing', 'have known', 'know', 'am knowing'] },
+    ],
+  },
+  {
+    slug: 'reported-speech', title: 'Reported Speech', uk: 'Непряма мова', level: 'B1', icon: 'd-chat', color: 'lime',
+    lead: 'Як переказати чужі слова: час робить крок назад у минуле.',
+    formula: [
+      { sign: '1', text: 'said (that) + речення', example: 'He said (that) he was tired.' },
+      { sign: '2', text: 'told + кого + (that) + речення', example: 'She told me she liked the film.' },
+      { sign: '?', text: 'asked + if / whether', example: 'He asked if I was ready.' },
+    ],
+    uses: [
+      { title: 'Крок назад у часі', example: '“I am tired.” → He said he was tired.', uk: 'Він сказав, що втомився.' },
+      { title: 'Питання без інверсії', example: '“Where do you live?” → She asked where I lived.', uk: 'Вона запитала, де я живу.' },
+      { title: 'Прохання і накази', example: '“Close the door.” → He told me to close the door.', uk: 'Він попросив мене зачинити двері.' },
+    ],
+    markers: ['said', 'told', 'asked', 'now → then', 'today → that day', 'tomorrow → the next day', 'here → there'],
+    mistakes: [
+      { wrong: 'She said me that she was busy.', right: 'She told me that she was busy.', note: 'Said вживаємо без «кому», а told завжди з «кому»: told me, told him.' },
+      { wrong: 'He asked where did I live.', right: 'He asked where I lived.', note: 'У непрямому питанні звичайний порядок слів, без do і did.' },
+    ],
+    tip: 'Крок назад: am → was, will → would, can → could, Past Simple → had + V3. Якщо факт правдивий досі, час можна не змінювати: She said she lives in London.',
+    quiz: [
+      { q: '“I am hungry,” said Tom. → Tom said he ___ hungry.', a: 'was', options: ['is', 'was', 'were', 'be'] },
+      { q: '“I will call you.” → She said she ___ call me.', a: 'would', options: ['will', 'would', 'can', 'does'] },
+      { q: 'He ___ me that he was busy.', a: 'told', options: ['said', 'told', 'spoke', 'asked'] },
+      { q: '“Do you like jazz?” → She asked me ___ I liked jazz.', a: 'if', options: ['that', 'if', 'do', 'what'] },
+      { q: '“Close the window, please.” → He asked me ___ the window.', a: 'to close', options: ['close', 'to close', 'closing', 'closed'] },
+    ],
+  },
+  {
+    slug: 'there-is-there-are', title: 'There is / There are', uk: 'Речення «щось є»', level: 'A1', icon: 'd-home', color: 'mustard',
+    lead: 'Кажемо, що щось є або знаходиться десь.',
+    formula: [
+      { sign: '+', text: 'there is + однина; there are + множина', example: 'There is a cat on the sofa.' },
+      { sign: '−', text: 'there isn’t / there aren’t', example: 'There aren’t any eggs.' },
+      { sign: '?', text: 'Is there...? / Are there...?', example: 'Is there a bank near here?' },
+    ],
+    uses: [
+      { title: 'Що є в місці', example: 'There is a park near my house.', uk: 'Біля мого будинку є парк.' },
+      { title: 'Скільки чогось', example: 'There are thirty students in our class.', uk: 'У нашому класі тридцять учнів.' },
+      { title: 'Минулий час: was і were', example: 'There was a big tree here.', uk: 'Тут було велике дерево.' },
+    ],
+    markers: ['a / an', 'some', 'any', 'many', 'a lot of'],
+    mistakes: [
+      { wrong: 'There is two books.', right: 'There are two books.', note: 'Для множини беремо there are.' },
+      { wrong: 'In my room is a desk.', right: 'There is a desk in my room.', note: 'Речення про те, що десь щось є, починаємо з there is / there are.' },
+    ],
+    tip: 'Українською ми починаємо з місця: «На столі є книжка». Англійською спершу there is, а місце в кінці: There is a book on the table.',
+    quiz: [
+      { q: 'There ___ a dog in the garden.', a: 'is', options: ['is', 'are', 'be', 'am'] },
+      { q: 'There ___ three apples in the bag.', a: 'are', options: ['is', 'are', 'be', 'has'] },
+      { q: '___ there any milk in the fridge?', a: 'Is', options: ['Is', 'Are', 'Do', 'Has'] },
+      { q: 'There ___ any chairs in the room.', a: 'aren’t', options: ['isn’t', 'aren’t', 'not', 'no'] },
+      { q: 'There ___ a lot of people at the party yesterday.', a: 'were', options: ['was', 'were', 'are', 'is'] },
+    ],
+  },
+  {
+    slug: 'modal-verbs', title: 'Modal verbs', uk: 'Модальні дієслова', level: 'A2', icon: 'd-lock', color: 'tomato',
+    lead: 'Can, must, should і компанія: вміння, обов’язок, порада і дозвіл.',
+    formula: [
+      { sign: '+', text: 'модальне дієслово + V (без to)', example: 'You should see a doctor.' },
+      { sign: '−', text: 'can’t / mustn’t / shouldn’t + V', example: 'You mustn’t run here.' },
+      { sign: '?', text: 'Can / Should + підмет + V?', example: 'Can I open the window?' },
+    ],
+    uses: [
+      { title: 'can: вміння і дозвіл', example: 'I can swim. Can I come in?', uk: 'Я вмію плавати. Можна зайти?' },
+      { title: 'must / have to: обов’язок', example: 'I have to get up early on Mondays.', uk: 'По понеділках мені треба рано вставати.' },
+      { title: 'should: порада', example: 'You should drink more water.', uk: 'Тобі варто пити більше води.' },
+      { title: 'might / may: можливо', example: 'It might rain later.', uk: 'Пізніше, можливо, буде дощ.' },
+    ],
+    markers: ['can', 'could', 'must', 'have to', 'should', 'may', 'might'],
+    mistakes: [
+      { wrong: 'She can to swim.', right: 'She can swim.', note: 'Після модального дієслова to не ставимо (крім have to і ought to).' },
+      { wrong: 'He cans play chess.', right: 'He can play chess.', note: 'Модальні дієслова не змінюються: he can, she must, it should.' },
+    ],
+    tip: 'Mustn’t і don’t have to схожі, але різні: mustn’t означає «не можна», а don’t have to означає «не обов’язково».',
+    quiz: [
+      { q: 'You ___ see a doctor if you feel bad.', a: 'should', options: ['should', 'can to', 'musts', 'have'] },
+      { q: 'I ___ swim when I was five.', a: 'could', options: ['can', 'could', 'must', 'should'] },
+      { q: 'You ___ use your phone during the test. It’s not allowed.', a: 'mustn’t', options: ['don’t have to', 'mustn’t', 'can', 'should'] },
+      { q: 'Tomorrow is Sunday, so I ___ get up early.', a: 'don’t have to', options: ['mustn’t', 'don’t have to', 'can’t', 'shouldn’t'] },
+      { q: '___ I borrow your pen, please?', a: 'Can', options: ['Can', 'Must', 'Should', 'Have'] },
+    ],
+  },
+  {
+    slug: 'much-many', title: 'Much, many, a lot of', uk: 'Слова «багато» і «мало»', level: 'A2', icon: 'd-cup', color: 'sky',
+    lead: 'Як сказати «багато» і «мало» з різними іменниками.',
+    formula: [
+      { sign: '1', text: 'many + злічувані: books, friends', example: 'How many friends do you have?' },
+      { sign: '2', text: 'much + незлічувані: water, time', example: 'I don’t have much time.' },
+      { sign: '3', text: 'a lot of + будь-які', example: 'She has a lot of books and a lot of free time.' },
+    ],
+    uses: [
+      { title: 'Питання: how many і how much', example: 'How much milk do we need?', uk: 'Скільки молока нам треба?' },
+      { title: 'Заперечення: not much і not many', example: 'There aren’t many people here.', uk: 'Тут небагато людей.' },
+      { title: 'Мало: few і little', example: 'I have a few friends and a little money.', uk: 'У мене є кілька друзів і трохи грошей.' },
+    ],
+    markers: ['many', 'much', 'a lot of', 'a few', 'a little', 'how many', 'how much'],
+    mistakes: [
+      { wrong: 'How much apples do you want?', right: 'How many apples do you want?', note: 'Яблука можна порахувати, тому how many.' },
+      { wrong: 'I have many homeworks.', right: 'I have a lot of homework.', note: 'Homework, information, advice незлічувані: без -s, з much або a lot of.' },
+    ],
+    tip: 'Не знаєш, much чи many? У стверджувальному реченні сміливо кажи a lot of: воно підходить до всього.',
+    quiz: [
+      { q: 'How ___ brothers have you got?', a: 'many', options: ['many', 'much', 'a lot', 'little'] },
+      { q: 'We don’t have ___ time.', a: 'much', options: ['many', 'much', 'few', 'a few'] },
+      { q: 'There are ___ cars in the street today.', a: 'a lot of', options: ['much', 'a lot of', 'little', 'a little'] },
+      { q: 'How ___ is this T-shirt?', a: 'much', options: ['many', 'much', 'lot', 'few'] },
+      { q: 'I need ___ advice.', a: 'some', options: ['some', 'many', 'a few', 'an'] },
+    ],
+  },
 ];
 
 export const getTopic = (slug: string) => GRAMMAR.find((t) => t.slug === slug);
