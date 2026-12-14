@@ -45,7 +45,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!getDrill(params.slug)) return {};
   const d = localizeDrill(getDrill(params.slug)!, L.lang);
   return {
-    title: params.slug === 'prepositions-place' ? L({ uk: 'In, on, under, next to, behind: прийменники місця, вправи | Murly', ru: 'In, on, under, next to, behind: предлоги места, упражнения | Murly', en: 'In, on, under, next to, behind: prepositions of place | Murly' }) : pickTitle([
+    title: params.slug === 'prepositions-place' ? L({ uk: 'Prepositions of place: прийменники місця, таблиця і вправи', ru: 'Prepositions of place: предлоги места, таблица и упражнения', en: 'In, on, under, next to, behind: prepositions of place | Murly' }) : pickTitle([
       L({ uk: `${d.title}: тренажер на 100 завдань | Murly`, ru: `${d.title}: тренажёр на 100 заданий | Murly`, en: `${d.title}: 100-task grammar trainer | Murly` }),
       L({ uk: `${d.title}: тренажер | Murly`, ru: `${d.title}: тренажёр | Murly`, en: `${d.title}: grammar trainer | Murly` }),
       L({ uk: `${d.title}: тренажер`, ru: `${d.title}: тренажёр`, en: `${d.title}: trainer` }),
