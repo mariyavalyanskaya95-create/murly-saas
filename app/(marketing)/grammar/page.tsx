@@ -15,6 +15,8 @@ import SeoNote from '@/components/SeoNote';
 import Kit from '@/components/Kit';
 
 import HeroTip from '@/components/HeroTip';
+import { GRAMMAR } from '@/lib/grammar';
+import { localizeGrammar } from '@/lib/content/grammar';
 export function generateMetadata(): Metadata {
   const t = tr();
   return {
@@ -49,6 +51,22 @@ export default function GrammarIndexPage() {
       <section className="mu-section" style={{ paddingTop: 0, paddingBottom: 0 }}>
         <div className="mu-container gr-jump">
           {GRAMMAR_GROUPS.map((g) => <a key={g.id} href={`#${g.id}`} className="g-chip"><Icon id={g.icon} />{t(g.title)} <small>{g.slugs.length}</small></a>)}
+        </div>
+      </section>
+      {/* головні правила з таблицями: окремі сторінки /grammar/<тема>, щоб Google їх бачив і з хабу */}
+      <section className="mu-section gr-block" style={{ paddingTop: 24 }}>
+        <div className="mu-container">
+          <h2 className="gr-h"><Icon id="e-book" />{t({ uk: 'Головні правила з таблицями', ru: 'Главные правила с таблицами', en: 'Key rules with tables' })}</h2>
+          <div className="gr-grid">
+            {GRAMMAR.map((g0) => { const g = localizeGrammar(g0, t.lang); return (
+              <Link key={g.slug} href={`/grammar/${g.slug}`} className={`gr-card gr--${g.color}`}>
+                <span className="gr-card__ic"><Icon id={g.icon} /></span>
+                <span className="gr-level gr-card__lv">{g.level}</span>
+                <span className="gr-card__title">{g.title}</span>
+                <span className="gr-card__uk">{g.uk}</span>
+              </Link>
+            ); })}
+          </div>
         </div>
       </section>
       {GRAMMAR_GROUPS.map((g) => (
