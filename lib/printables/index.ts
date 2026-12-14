@@ -14,6 +14,7 @@ import { localizeGrammar } from '../content/grammar';
 import type { L2 } from './types';
 import { BOOST, GRAMMAR_MORE } from './boost';
 import { BOOST_2 } from './boost-2';
+import { BOOST_3 } from './boost-3';
 import type { Boost } from './boost';
 
 // Граматика A1-B1 з наших тем: правило, приклади, помилки, вправи; ключі в кінці
@@ -85,7 +86,7 @@ void UKR;
 // Розширення з boost.ts: нові блоки вставляємо перед вказаним заголовком (або в кінець),
 // ключі вправ з keys збираємо в окремий блок відповідей
 function boost(d: PrintDoc): PrintDoc {
-  const b1 = BOOST[d.id]; const b2 = BOOST_2[d.id];
+  const b1 = BOOST[d.id]; const b2 = BOOST_2[d.id] || BOOST_3[d.id];
   // обидва розширення разом: спершу перше (з before), друге завжди в кінець документа
   const b: Boost | undefined = b1 || (b2 ? { blocks: [] } : undefined);
   let blocks = [...d.blocks];

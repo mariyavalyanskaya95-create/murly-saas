@@ -68,7 +68,7 @@ const IDIOMS: Row[] = [
 
 const IDIOMS_DOC: PrintDoc = {
   id: 'idioms-50',
-  title: L('50 найважливіших ідіом англійської', '50 самых важных идиом английского'),
+  title: L('70 ідіом англійської, які люблять носії', '70 идиом английского, которые любят носители'),
   subtitle: L('Що означають, як звучать у житті, вправи і ключі', 'Что значат, как звучат в жизни, упражнения и ключи'),
   level: 'A2-B2',
   blocks: [
@@ -179,12 +179,12 @@ const slangDoc = (id: string, rows: Row[], title: L2, sub: L2, quiz: string[], k
 });
 
 const UK_DOC = slangDoc('slang-uk', UK_SLANG,
-  L('Говори як британець: 25 сленгових слів', 'Говори как британец: 25 сленговых слов'),
+  L('Говори як британець: 45 сленгових слів', 'Говори как британец: 45 сленговых слов'),
   L('Що кажуть у Лондоні насправді, з прикладами і вправою', 'Что говорят в Лондоне на самом деле, с примерами и упражнением'),
   ['1. I played football for 3 hours, I’m totally ___ . (knackered / chuffed)', '2. Thanks for the help! ___ ! (Cheers / Innit)', '3. I can’t buy it, I’m ___ . (skint / proper)', '4. We lost the final. I’m so ___ . (gutted / sorted)', '5. Excuse me, where is the ___ ? (loo / quid)', '6. ___ a cup of tea? (Fancy / Faff)'],
   ['1 knackered', '2 Cheers', '3 skint', '4 gutted', '5 loo', '6 Fancy']);
 const US_DOC = slangDoc('slang-us', US_SLANG,
-  L('Говори як американець: 25 сленгових слів', 'Говори как американец: 25 сленговых слов'),
+  L('Говори як американець: 45 сленгових слів', 'Говори как американец: 45 сленговых слов'),
   L('Що кажуть у серіалах і TikTok, з прикладами і вправою', 'Что говорят в сериалах и TikTok, с примерами и упражнением'),
   ['1. Hey, what’s ___ ? (up / down)', '2. Oops, sorry, my ___ ! (bad / cool)', '3. It costs only ten ___ . (bucks / dudes)', '4. Pizza tonight? Yes, I’m ___ ! (down / beat)', '5. He stopped answering my messages, he ___ me. (ghosted / chilled)', '6. This is the best song ever, no ___ . (cap / way)'],
   ['1 up', '2 bad', '3 bucks', '4 down', '5 ghosted', '6 cap']);
