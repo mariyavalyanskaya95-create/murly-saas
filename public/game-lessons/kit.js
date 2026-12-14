@@ -114,12 +114,24 @@
     if (LANG !== 'ru' || !ON_SITE || trBusy) return; trBusy = true;
     const list = [...document.querySelectorAll('.lk-tnote[data-ru]')].filter((p) => p.dataset.ru === p.dataset.uk || p.getAttribute('data-ru') === (p.dataset.uk || ''));
     for (const p of list) {
-      const src = p.dataset.uk || p.innerHTML; const key = 'murly:ru:' + src.length + ':' + src.slice(0, 60);
+      const src = p.dataset.uk || p.innerHTML;
+      // нотатка вже російською (є ы/э/ъ/ё і немає і/ї/є/ґ): не перекладаємо, інакше довгий текст обрізався
+      const txt = src.replace(/<[^>]+>/g, '');
+      if (/[ыэъё]/i.test(txt) && !/[іїєґ]/i.test(txt)) continue;
+      const key = 'murly:ru2:' + src.length + ':' + src.slice(0, 60);
       let ru = ls.get(key);
       if (!ru) {
-        const tmp = document.createElement('div'); tmp.innerHTML = src;
         const plain = src.replace(/<br\s*\/?>/g, '\n').replace(/<(\/?)(b|i|strong|em)>/g, '[[$1$2]]').replace(/<[^>]+>/g, '');
-        try { const r = await fetch('/api/translate?src=uk&to=ru&q=' + encodeURIComponent(plain.slice(0, 1500)), { credentials: 'same-origin' }); if (!r.ok) break; const j = await r.json(); if (j.text) { ru = j.text.replace(/\[\[(\/?)(b|i|strong|em)\]\]/g, '<$1$2>').replace(/\n/g, '<br>'); ls.set(key, ru); } } catch (e) { break; }
+        // довгий текст перекладаємо частинами по реченнях (до 1400 символів), щоб нічого не загубилося
+        const parts = []; let cur = '';
+        for (const sn of plain.split(/(?<=[.!?…])\s+/)) { if (cur && (cur + ' ' + sn).length > 1400) { parts.push(cur); cur = sn; } else cur = cur ? cur + ' ' + sn : sn; }
+        if (cur) parts.push(cur);
+        const out = []; let fail = false;
+        for (const part of parts) {
+          try { const r = await fetch('/api/translate?src=uk&to=ru&q=' + encodeURIComponent(part.slice(0, 1500)), { credentials: 'same-origin' }); if (!r.ok) { fail = true; break; } const j = await r.json(); if (!j.text) { fail = true; break; } out.push(j.text); } catch (e) { fail = true; break; }
+        }
+        if (fail) break;
+        ru = out.join(' ').replace(/\[\[(\/?)(b|i|strong|em)\]\]/g, '<$1$2>').replace(/\n/g, '<br>'); ls.set(key, ru);
       }
       if (ru) { p.dataset.ru = ru; if (LANG === 'ru') p.innerHTML = ru; }
     }
