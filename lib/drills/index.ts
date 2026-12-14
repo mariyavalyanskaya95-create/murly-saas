@@ -91,7 +91,7 @@ export const DRILLS: Drill[] = [
 export const getDrill = (slug: string) => DRILLS.find((d) => d.slug === slug);
 
 // тема граматики (/grammar/<slug>) → тренажер
-const BY_GRAMMAR: Record<string, string> = { 'comparatives-superlatives': 'comparatives', 'passive-voice': 'passive' };
+const BY_GRAMMAR: Record<string, string> = { 'comparatives-superlatives': 'comparatives', 'passive-voice': 'passive', 'there-is-there-are': 'there-is-are', 'modal-verbs': 'modals', 'much-many': 'quantifiers' };
 export const drillForGrammar = (grammarSlug: string) => getDrill(BY_GRAMMAR[grammarSlug] ?? grammarSlug);
 
 // ---------- тренажер як урок бібліотеки ----------
