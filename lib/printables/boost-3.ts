@@ -254,9 +254,125 @@ const WRITING_3: Boost = {
   ],
 };
 
+// ---------- Новорічний урок ----------
+const XMAS_3: Boost = {
+  blocks: [
+    { pagebreak: true },
+    { h: L('Christmas quiz: традиції Британії та США', 'Christmas quiz: традиции Британии и США') },
+    T('Квіз. Обери a, b або c', 'Квиз. Выбери a, b или c', [
+      ['What do British people pull at Christmas dinner? a) crackers  b) socks  c) ribbons', 'a'],
+      ['Where do children hang stockings? a) on the door  b) by the fireplace  c) on the tree', 'b'],
+      ['What do American kids leave for Santa? a) tea and cake  b) milk and cookies  c) juice and sweets', 'b'],
+      ['What is Santa’s helper called? a) an elf  b) a fairy  c) a gnome', 'a'],
+      ['What day is 26 December in the UK? a) Boxing Day  b) Gift Day  c) Snow Day', 'a'],
+      ['Which animals pull Santa’s sleigh? a) horses  b) dogs  c) reindeer', 'c'],
+      ['What is the name of the red-nosed reindeer? a) Rudolph  b) Robin  c) Ralph', 'a'],
+      ['What traditional pudding do British people eat? a) apple pie  b) Christmas pudding  c) cheesecake', 'b'],
+      ['What do people hang over doors to kiss under? a) holly  b) mistletoe  c) ivy', 'b'],
+      ['What is a “white Christmas”? a) Christmas with snow  b) Christmas with white gifts  c) a quiet Christmas', 'a'],
+      ['What do Americans celebrate in late November? a) Halloween  b) Thanksgiving  c) Easter', 'b'],
+      ['Which famous clock tower do Londoners watch on New Year’s Eve? a) Big Ben  b) Big Tom  c) Big Bell', 'a'],
+      ['What do people sing at midnight on New Year’s Eve? a) Jingle Bells  b) Auld Lang Syne  c) Silent Night', 'b'],
+      ['What is a “Secret Santa”? a) a gift game with hidden names  b) a Christmas film  c) a cake', 'a'],
+      ['What do you say on 1 January? a) Merry Christmas!  b) Happy New Year!  c) Happy Birthday!', 'b'],
+    ]),
+    { h: L('10 зимових виразів, які звучать у фільмах', '10 зимних выражений, которые звучат в фильмах') },
+    table([
+      ['to be snowed under', 'бути завантаженим по вуха', 'быть заваленным делами', 'I’m snowed under with homework.'],
+      ['to break the ice', 'розрядити атмосферу', 'разрядить обстановку', 'A funny game helped us break the ice.'],
+      ['the tip of the iceberg', 'верхівка айсберга', 'верхушка айсберга', 'This problem is just the tip of the iceberg.'],
+      ['to put something on ice', 'відкласти', 'отложить', 'Let’s put the plan on ice until spring.'],
+      ['to feel under the weather', 'нездужати', 'неважно себя чувствовать', 'I feel a bit under the weather today.'],
+      ['to be full of the joys of spring', 'сяяти від радості', 'сиять от радости', 'She came in full of the joys of spring.'],
+      ['a cold shoulder', 'холодний прийом', 'холодный приём', 'He gave me the cold shoulder.'],
+      ['to chill out', 'відпочити, розслабитися', 'отдохнуть, расслабиться', 'Let’s chill out after the party.'],
+      ['a snowball effect', 'ефект снігової кулі', 'эффект снежного кома', 'One small idea had a snowball effect.'],
+      ['the season of goodwill', 'час доброти', 'время доброты', 'It’s the season of goodwill, so be kind!'],
+    ]),
+    { pagebreak: true },
+    { h: L('Настільна гра «Christmas race»: 24 клітинки', 'Настольная игра «Christmas race»: 24 клетки') },
+    { p: L('Гравці по черзі кидають кубик і виконують завдання на клітинці. Хто перший дійде до 24, отримує зірку. Можна грати 2-4 гравцям або командами.', 'Игроки по очереди бросают кубик и выполняют задание на клетке. Кто первым дойдёт до 24, получает звезду. Можно играть 2-4 игрокам или командами.') },
+    { table: { head: ['№', 'Task', '№', 'Task'], rows: [
+      ['1', 'Name 3 winter clothes.', '13', 'Say what you did last New Year’s Eve.'],
+      ['2', 'Spell “snowman”.', '14', 'Describe your perfect Christmas dinner.'],
+      ['3', 'What colour is Santa’s coat?', '15', 'Name 5 things on a Christmas tree.'],
+      ['4', 'Say 2 New Year’s resolutions with going to.', '16', 'Go back 2 squares!'],
+      ['5', 'Sing one line of a Christmas song.', '17', 'What would you buy for your best friend?'],
+      ['6', 'Go forward 2 squares!', '18', 'Say 3 words that rhyme with “snow”.'],
+      ['7', 'What is your favourite winter activity? Why?', '19', 'Make a sentence with “will”.'],
+      ['8', 'Name 4 animals that live where it’s cold.', '20', 'Miss a turn: you’re making snow angels!'],
+      ['9', 'Miss a turn: you’re building a snowman!', '21', 'Tell a winter story in 3 sentences.'],
+      ['10', 'Describe a present without saying what it is.', '22', 'What was the best moment of your year?'],
+      ['11', 'Ask the player on your left a winter question.', '23', 'Say “Happy New Year” in 3 languages.'],
+      ['12', 'What do you usually eat on holidays?', '24', 'FINISH! Shout “Merry Christmas!”'],
+    ] } },
+    { h: L('Secret Santa англійською: правила і фрази', 'Secret Santa на английском: правила и фразы') },
+    { list: [
+      L('Кожен витягує ім’я іншого учня і готує йому маленький подарунок або листівку.', 'Каждый вытягивает имя другого ученика и готовит ему маленький подарок или открытку.'),
+      L('На уроці учні по черзі описують подарунок англійською, а інші вгадують, кому він.', 'На уроке ученики по очереди описывают подарок на английском, а остальные угадывают, кому он.'),
+      'Useful phrases: This is for someone who loves… / I chose it because… / I hope you like it! / Thank you so much, it’s lovely! / How did you know?',
+    ] },
+  ],
+};
+
+// ---------- Перший урок: ігри-криголами і що робити, якщо… ----------
+const FIRST_3: Boost = {
+  blocks: [
+    { pagebreak: true },
+    { h: L('10 ігор-криголамів для першого уроку', '10 игр-ледоколов для первого урока') },
+    { table: { head: [L('Гра', 'Игра'), L('Як грати', 'Как играть'), L('Рівень', 'Уровень')], rows: [
+      ['Two truths and a lie', L('Учень каже 3 факти про себе, один вигаданий. Вчитель вгадує, потім навпаки.', 'Ученик говорит 3 факта о себе, один выдуманный. Учитель угадывает, потом наоборот.'), 'A2+'],
+      ['Would you rather…?', L('Вибір з двох варіантів і пояснення because…', 'Выбор из двух вариантов и объяснение because…'), 'A1+'],
+      ['My week in 3 pictures', L('Учень показує 3 фото з телефону і розповідає.', 'Ученик показывает 3 фото с телефона и рассказывает.'), 'A2+'],
+      ['Find 5 things', L('За 1 хвилину знайти вдома 5 предметів на задану літеру і назвати їх.', 'За 1 минуту найти дома 5 предметов на заданную букву и назвать их.'), 'A1'],
+      ['This or that', L('Швидкі питання: tea or coffee, cats or dogs, summer or winter.', 'Быстрые вопросы: tea or coffee, cats or dogs, summer or winter.'), 'A1'],
+      ['Guess who', L('Вчитель описує відомого персонажа мультфільму, учень вгадує, потім навпаки.', 'Учитель описывает известного персонажа мультфильма, ученик угадывает, потом наоборот.'), 'A2+'],
+      ['Desert island', L('Які 3 речі взяти на безлюдний острів і чому.', 'Какие 3 вещи взять на необитаемый остров и почему.'), 'A2+'],
+      ['Word chain', L('Остання літера слова = перша літера наступного.', 'Последняя буква слова = первая буква следующего.'), 'A1'],
+      ['Hot seat', L('Учень 2 хвилини відповідає на швидкі питання без пауз.', 'Ученик 2 минуты отвечает на быстрые вопросы без пауз.'), 'B1+'],
+      ['Dream day', L('Опиши свій ідеальний день від ранку до вечора.', 'Опиши свой идеальный день с утра до вечера.'), 'B1+'],
+    ] } },
+    { h: L('Що робити, якщо…', 'Что делать, если…') },
+    { table: { head: [L('Ситуація', 'Ситуация'), L('Що допоможе', 'Что поможет')], rows: [
+      [L('Учень соромиться і мовчить', 'Ученик стесняется и молчит'), L('Почніть з вибору з двох варіантів і жестів, хваліть кожну спробу, говоріть повільніше. Дайте 10 секунд подумати.', 'Начните с выбора из двух вариантов и жестов, хвалите каждую попытку, говорите медленнее. Дайте 10 секунд подумать.')],
+      [L('Рівень вищий, ніж казали', 'Уровень выше, чем говорили'), L('Перейдіть до відкритих питань і дискусії, запропонуйте тест B1-B2 і ціль на складніші тексти.', 'Перейдите к открытым вопросам и дискуссии, предложите тест B1-B2 и цель на более сложные тексты.')],
+      [L('Рівень нижчий, ніж казали', 'Уровень ниже, чем говорили'), L('Не показуйте розчарування. Поверніться до картинок і простих питань, зафіксуйте 3 речі, які учень уже вміє.', 'Не показывайте разочарование. Вернитесь к картинкам и простым вопросам, зафиксируйте 3 вещи, которые ученик уже умеет.')],
+      [L('Учень говорить тільки українською', 'Ученик говорит только по-русски или по-украински'), L('Дозвольте одне слово рідною мовою в реченні англійською, потім підкажіть англійський варіант.', 'Разрешите одно слово на родном языке в английском предложении, потом подскажите английский вариант.')],
+      [L('Батьки хочуть швидкого результату', 'Родители хотят быстрого результата'), L('Покажіть шаблон цілей і план на 8 тижнів, домовтеся про короткий звіт щомісяця.', 'Покажите шаблон целей и план на 8 недель, договоритесь о коротком отчёте каждый месяц.')],
+      [L('Урок закінчився раніше', 'Урок закончился раньше'), L('Тримайте в запасі 2 гри з таблиці вище: Would you rather і Word chain.', 'Держите в запасе 2 игры из таблицы выше: Would you rather и Word chain.')],
+    ] } },
+    { tip: L('Лайфхак: наприкінці першого уроку попросіть учня назвати 3 нові слова, які він запам’ятав. Так урок закінчується відчуттям успіху.', 'Лайфхак: в конце первого урока попросите ученика назвать 3 новых слова, которые он запомнил. Так урок заканчивается ощущением успеха.') },
+  ],
+};
+
+// ---------- Тест 100 слів: ще 2 частини ----------
+const W100T_3: Boost = {
+  blocks: [
+    { pagebreak: true },
+    T('Тест 8. Що з чим поєднується? Обери дієслово', 'Тест 8. Что с чем сочетается? Выбери глагол', [
+      ['___ a decision (make / do)', 'make'], ['___ your homework (do / make)', 'do'], ['___ part in (take / make)', 'take'],
+      ['___ attention to (pay / give)', 'pay'], ['___ a mistake (make / do)', 'make'], ['___ care of (take / have)', 'take'],
+      ['___ a good time (have / make)', 'have'], ['___ progress (make / do)', 'make'], ['___ your best (do / make)', 'do'], ['___ a photo (take / make)', 'take'],
+    ]),
+    T('Тест 9. Переклади англійською', 'Тест 9. Переведи на английский', [
+      ['Я не можу собі цього дозволити. / Я не могу себе этого позволить.', 'I can’t afford it.'],
+      ['Чекаю на канікули з нетерпінням. / Жду каникулы с нетерпением.', 'I’m looking forward to the holidays.'],
+      ['Ми забронювали номер у готелі. / Мы забронировали номер в отеле.', 'We booked a hotel room.'],
+      ['Він добре ладнає з братом. / Он хорошо ладит с братом.', 'He gets on well with his brother.'],
+      ['У нас закінчилося молоко. / У нас закончилось молоко.', 'We have run out of milk.'],
+      ['Потяг був переповнений. / Поезд был переполнен.', 'The train was crowded.'],
+      ['Вибач, що запізнився. / Извини, что опоздал.', 'Sorry I’m late.'],
+      ['Мені треба покращити англійську. / Мне нужно улучшить английский.', 'I need to improve my English.'],
+    ]),
+  ],
+};
+
 export const BOOST_3: Record<string, Boost> = {
   'slang-uk': SLANG_UK_3,
   'slang-us': SLANG_US_3,
   'idioms-50': IDIOMS_3,
   'writing-templates': WRITING_3,
+  'xmas-lesson-pack': XMAS_3,
+  'first-lesson': FIRST_3,
+  'words-100-test': W100T_3,
 };
