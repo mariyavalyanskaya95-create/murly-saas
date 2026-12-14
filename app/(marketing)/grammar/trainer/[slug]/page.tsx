@@ -110,7 +110,6 @@ export default function DrillPage({ params }: { params: { slug: string } }) {
             {th.trap.map((m) => (
               <div key={m.title} className="gr-mistake">
                 <b className="dr-trap__title">{m.title}</b>
-                <span className="gr-wrong">{m.wrong}</span>
                 <span className="gr-right">{m.right}</span>
                 <span className="gr-note">{m.text}</span>
               </div>
