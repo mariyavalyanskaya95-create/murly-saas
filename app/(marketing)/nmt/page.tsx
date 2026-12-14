@@ -124,10 +124,10 @@ export default function NmtPage() {
         </div>
       </section>
 
-      <div className="mu-scallop" style={{ backgroundColor: 'var(--mu-tomato)' }} />
+      <div className="mu-scallop mu-desk" style={{ backgroundColor: 'var(--mu-tomato)' }} />
 
       {/* FEATURES */}
-      <section className="mu-section mu-section--tomato" id="how" data-stickers="4">
+      <section className="mu-section mu-section--tomato mu-desk" id="how" data-stickers="4">
         <div className="mu-container">
           <div className="mu-section__head">
             <h2 className="mu-section__title">{t({ uk: 'Що є для', ru: 'Что есть для', en: 'What you get for the' })} <em>{t({ uk: 'НМТ.', ru: 'НМТ.', en: 'NMT.' })}</em></h2>
@@ -144,7 +144,7 @@ export default function NmtPage() {
         </div>
       </section>
 
-      <div className="mu-scallop mu-scallop--up" style={{ backgroundColor: 'var(--mu-tomato)' }} />
+      <div className="mu-scallop mu-scallop--up mu-desk" style={{ backgroundColor: 'var(--mu-tomato)' }} />
 
       {/* PATH */}
       <section className="mu-section" id="path" data-stickers="4">
@@ -173,7 +173,7 @@ export default function NmtPage() {
       </section>
 
       {/* PRICING */}
-      <section className="mu-section" id="pricing" data-stickers="4" style={{ paddingTop: 40 }}>
+      <section className="mu-section mu-desk" id="pricing" data-stickers="4" style={{ paddingTop: 40 }}>
         <div className="mu-container">
           <div className="mu-section__head">
             <h2 className="mu-section__title"><em>{t({ uk: 'Тарифи.', ru: 'Тарифы.', en: 'Pricing.' })}</em></h2>
