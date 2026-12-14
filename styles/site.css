@@ -5398,6 +5398,9 @@ details.t-fold:not(.t-card) > summary { color: var(--mu-ink-soft); font-size: 15
 .pv-qr__code svg{width:100%;height:100%;display:block}
 .pv-qr__text{font-size:13px;line-height:1.45}
 .pv-qr__text b{display:block;font-size:15px;margin-bottom:2px}
+.pv-qrs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px;break-inside:avoid}
+.pv-qrs .pv-qr{margin:0}
+@media (max-width:640px){.pv-qrs{grid-template-columns:1fr}}
 /* Онлайн-тренажер */
 .sheet-wrap{max-width:760px}
 .sheet-kicker{font-weight:800;color:#534AB7;margin:0 0 4px}
