@@ -413,6 +413,7 @@ import { GUIDES_3 } from './seo-guides-3';
 import { GUIDES_4 } from './seo-guides-4';
 import { GUIDES_5 } from './seo-guides-5';
 import { GUIDES_6 } from './seo-guides-6';
+import { GUIDES_7 } from './seo-guides-7';
 
 export const GUIDES: Record<string, Both> = {
   ...GUIDES_2,
@@ -426,6 +427,7 @@ export const GUIDES: Record<string, Both> = {
   'grammar:present-continuous': { uk: pc('uk'), ru: pc('ru') },
   ...GUIDES_5,
   ...GUIDES_6,
+  ...GUIDES_7,
 };
 export function guideFor(key: string, lang: string): Guide | null {
   const g = GUIDES[key]; if (!g) return null;
