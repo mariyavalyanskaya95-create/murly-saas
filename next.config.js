@@ -18,6 +18,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/:sec(stories|practice|lessons)/:slug(.+)-reading', destination: '/:sec/:slug', permanent: true },
+      { source: '/listening', destination: '/learn/listening', permanent: true },
+      { source: '/grammar/prepositions-of-place', destination: '/grammar/trainer/prepositions-place', permanent: true },
     ];
   },
   async rewrites() {
