@@ -35,7 +35,7 @@ const MAP: Record<string, string> = {
   "play": "play.1260834e.css",
   "practice": "practice.dab55487.css",
   "pricing": "pricing.82670b04.css",
-  "print": "print.ce1d8ca5.css",
+  "print": "print.cf9586e8.css",
   "quiz": "quiz.a6d3cb1d.css",
   "result": "result.6a921179.css",
   "root": "root.a5875730.css",
