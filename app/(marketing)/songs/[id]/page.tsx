@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation';
 import { alt } from '@/lib/seo';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
-import { tr } from '@/lib/i18n-server';
+import { tr, getLang } from '@/lib/i18n-server';
 import { SONGS, songById } from '@/lib/songs';
 import { SongChoice, SongDeepList, SongGap, SongPhrases, SongQuiz, SongVideo, SongVocab } from '@/components/songs/SongParts';
 import { SONG_DEEP } from '@/lib/songs-deep';
@@ -29,12 +29,21 @@ function rawMetadata({ params }: { params: { id: string } }): Metadata {
   if (!s) return {};
   return {
     // так шукають: «льюис капальди someone you loved», «одри нуна golden»: імʼя кирилицею першим
-    title: t({ uk: `${artistCyr(s.artist, 'uk')} «${s.title}»: переклад і зміст пісні | Murly`, ru: `${artistCyr(s.artist, 'ru')} «${s.title}»: перевод и смысл песни | Murly`, en: `${s.title} by ${s.artist}: meaning and phrases explained | Murly` }),
+    // довгі імена (Ідіна Мензел, Крижане серце) раніше обрізали «переклад»: беремо перший варіант, що вміщується
+    title: (() => {
+      const lang = getLang();
+      if (lang === 'en') return `${s.title} by ${s.artist}: meaning and phrases explained | Murly`;
+      const a = artistCyr(s.artist, lang === 'ru' ? 'ru' : 'uk'); const q = `«${s.title}»`;
+      const tr1 = lang === 'ru' ? 'перевод и смысл песни' : 'переклад і зміст пісні';
+      const tr2 = lang === 'ru' ? 'перевод песни' : 'переклад пісні';
+      const opts = [`${a} ${q}: ${tr1} | Murly`, `${a} ${q}: ${tr1}`, `${a} ${q}: ${tr2}`, `${a.split(',')[0]} ${q}: ${tr2}`];
+      return { absolute: opts.find((x) => x.length <= 62) || opts[3] };
+    })(),
     // коротко й по суті: Google показує ~155 символів, тож перше речення «про що пісня» і 3 фрази
     description: (() => {
       const first = (t(s.about).match(/^[^.!?]+[.!?]/) || [t(s.about)])[0].trim();
       const ph = s.phrases.slice(0, 3).map((p) => p.en).join(', ');
-      return `${t({ uk: `Про що пісня «${s.title}»:`, ru: `О чём песня «${s.title}»:`, en: `What “${s.title}” is about:` })} ${first} ${t({ uk: 'Переклад фраз:', ru: 'Перевод фраз:', en: 'Phrases explained:' })} ${ph}.`;
+      return `${s.artist}, «${s.title}». ${t({ uk: `Про що пісня:`, ru: `О чём песня:`, en: `What it is about:` })} ${first} ${t({ uk: 'Переклад фраз:', ru: 'Перевод фраз:', en: 'Phrases explained:' })} ${ph}.`;
     })(),
     alternates: alt(`/songs/${s.id}`),
   };
