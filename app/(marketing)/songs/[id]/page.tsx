@@ -117,7 +117,7 @@ export default function SongPage({ params }: { params: { id: string } }) {
 
           {D && (<>
             <h2>{t({ uk: 'Розбір виразів', ru: 'Разбор выражений', en: 'Phrase deep-dive' })}</h2>
-            <p className="t-muted">{t({ uk: 'Вирази на тему пісні: що означають, коли їх кажуть носії, приклади й типові помилки. Додавай потрібні у свій словник.', ru: 'Выражения на тему песни: что значат, когда их говорят носители, примеры и типичные ошибки. Добавляй нужные в свой словарь.', en: 'Expressions on the song’s theme: meaning, when natives use them, examples and common mistakes. Save the ones you need.' })}</p>
+            <p className="t-muted">{t({ uk: 'Вирази на тему пісні: що означають, коли їх кажуть носії, приклади й лайфхаки. Додавай потрібні у свій словник.', ru: 'Выражения на тему песни: что значат, когда их говорят носители, примеры и лайфхаки. Добавляй нужные в свой словарь.', en: 'Expressions on the song’s theme: meaning, when natives use them, examples and tips. Save the ones you need.' })}</p>
             <SongDeepList phrases={D.phrases} />
             <h2>{t({ uk: 'Цікаво знати', ru: 'Интересно знать', en: 'Good to know' })}</h2>
             <ul className="sg-facts">{D.culture.map((c, k) => <li key={k}>{t(c)}</li>)}</ul>
