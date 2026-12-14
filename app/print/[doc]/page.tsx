@@ -9,6 +9,7 @@ import { tr } from '@/lib/i18n-server';
 import QRCode from 'qrcode';
 import PrintView from '@/components/shop/PrintView';
 import { hasSheet } from '@/lib/sheet';
+import { PLAY, playUrl } from '@/lib/printables/play-links';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Murly', robots: { index: false, follow: false } };
@@ -44,5 +45,12 @@ export default async function PrintPage({ params, searchParams }: { params: { do
     const svg = await QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1B2140', light: '#ffffff' } }).catch(() => '');
     if (svg) qr = { svg, url };
   }
-  return <PrintView doc={doc} lang={lang} base={base} qr={qr} />;
+  // другий QR: сторінка сайту з іграми й завданнями на ту саму тему
+  let play: { svg: string; url: string; label: string } | undefined;
+  const pu = playUrl(doc.id, lang);
+  if (pu) {
+    const svg = await QRCode.toString(pu, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1B2140', light: '#ffffff' } }).catch(() => '');
+    if (svg) play = { svg, url: pu, label: PLAY[doc.id].label[lang] };
+  }
+  return <PrintView doc={doc} lang={lang} base={base} qr={qr} play={play} />;
 }
