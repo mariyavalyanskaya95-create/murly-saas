@@ -6,13 +6,13 @@ import { getLang } from './i18n-server';
 export const SITE_URL = 'https://murly.com.ua';
 export const withLang = (path: string, lang: string) => (lang === 'uk' ? path : `${path}${path.includes('?') ? '&' : '?'}lang=${lang}`);
 
-// canonical для поточної мови + hreflang для всіх трьох
+// canonical для поточної мови + hreflang для uk і ru (англійські копії ?lang=en не індексуємо)
 export function alt(path?: string): Metadata['alternates'] {
   const p = path ?? (headers().get('x-path') || '/');
   const lang = getLang();
   return {
     canonical: withLang(p, lang),
-    languages: { 'uk-UA': withLang(p, 'uk'), 'ru-UA': withLang(p, 'ru'), en: withLang(p, 'en'), 'x-default': p },
+    languages: { 'uk-UA': withLang(p, 'uk'), 'ru-UA': withLang(p, 'ru'), 'x-default': p },
   };
 }
 
