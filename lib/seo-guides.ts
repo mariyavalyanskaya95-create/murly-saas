@@ -323,9 +323,11 @@ const pc = (L: 'uk' | 'ru'): Guide => {
 };
 
 import { GUIDES_2 } from './seo-guides-2';
+import { GUIDES_3 } from './seo-guides-3';
 
 export const GUIDES: Record<string, Both> = {
   ...GUIDES_2,
+  ...GUIDES_3,
   'lesson:gr-have-you-ever': { uk: hye('uk'), ru: hye('ru') },
   'book:am-is-are': { uk: be('uk'), ru: be('ru') },
   'listening:A1': { uk: listening('A1', 'uk'), ru: listening('A1', 'ru') },
