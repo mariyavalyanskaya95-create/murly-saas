@@ -73,6 +73,8 @@ export default function CrosswordGame({ items, max = 12, title }: { items: GameI
 
   if (!cw.words.length) return <p className="g-hint">{t({ uk: 'Для кросворду потрібно хоча б 3 англійських слова (лише літери).', ru: 'Для кроссворда нужно хотя бы 3 английских слова (только буквы).', en: 'A crossword needs at least 3 English words (letters only).' })}</p>;
   const solved = cw.words.filter((w) => solvedWord(w, vals)).length;
+  // клітинки правильно вписаних слів одразу підсвічуються зеленим
+  const okCells = new Set(cw.words.filter((w) => solvedWord(w, vals)).flatMap((w) => w.answer.split('').map((_, i) => key(w.row + (w.dir === 'down' ? i : 0), w.col + (w.dir === 'across' ? i : 0)))));
   if (done) return <GameDone score={solved} total={cw.words.length} onRestart={() => setSeed((s) => s + 1)} />;
 
   const across = cw.words.filter((w) => w.dir === 'across'), down = cw.words.filter((w) => w.dir === 'down');
@@ -109,7 +111,7 @@ export default function CrosswordGame({ items, max = 12, title }: { items: GameI
             const v = shown ? cell.ch : (vals[k] || '');
             const wrong = checked && !!vals[k] && vals[k] !== cell.ch;
             return (
-              <label key={k} className={`g-cw__cell ${inActive(r, c) ? 'is-word' : ''} ${pos?.r === r && pos?.c === c ? 'is-cur' : ''} ${wrong ? 'is-bad' : ''} ${checked && vals[k] === cell.ch ? 'is-good' : ''}`}>
+              <label key={k} className={`g-cw__cell ${inActive(r, c) ? 'is-word' : ''} ${pos?.r === r && pos?.c === c ? 'is-cur' : ''} ${wrong ? 'is-bad' : ''} ${(checked && vals[k] === cell.ch) || (!shown && okCells.has(k)) ? 'is-good' : ''}`}>
                 {cell.n && <i>{cell.n}</i>}
                 <input ref={(el) => { refs.current[k] = el; }} value={v} maxLength={1} readOnly={shown} autoComplete="off" autoCapitalize="none" spellCheck={false}
                   aria-label={`${r + 1}-${c + 1}`}
