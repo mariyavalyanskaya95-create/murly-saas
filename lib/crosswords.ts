@@ -499,6 +499,19 @@ mop|you wash the floor with it|швабра|швабра
 tidy|to put things back in their places|наводити лад|наводить порядок
 sweep|to clean the floor with a brush|підмітати|подметать
 shopping|buying food and things for the house|покупки|покупки`) },
+  { id: 'used-to', title: 'Used to: when I was little', level: 'B1', age: 'teens', rows: parse(`
+cartoons|I used to watch these on TV every morning|мультфільми|мультфильмы
+playground|a place with swings and slides where kids play|дитячий майданчик|детская площадка
+nursery|kids went there before school|дитячий садок|детский сад
+swing|you sit on it and go up and down in the park|гойдалка|качели
+scared|I used to be ... of the dark|наляканий|испуганный
+nap|a short sleep in the afternoon|денний сон|дневной сон
+bike|I used to ride my ... with three wheels|велосипед|велосипед
+hobby|something you do for fun in your free time|хобі|хобби
+habit|something you do again and again, often without thinking|звичка|привычка
+childhood|the time when you were a child|дитинство|детство
+grandma|I used to visit my ... in the village every summer|бабуся|бабушка
+memories|things you remember from the past|спогади|воспоминания`) },
 ];
 
 export const cwItems = (s: CwSet, mode: 'def' | 'uk' | 'ru') => s.rows.map((r) => ({ q: mode === 'def' ? r.def : mode === 'uk' ? r.uk : r.ru, a: r.en }));
