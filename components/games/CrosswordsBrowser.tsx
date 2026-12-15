@@ -1,6 +1,6 @@
 'use client';
 // Тематичні кросворди: обираєш тему й тип підказок, граєш онлайн або друкуєш.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CrosswordGame from './CrosswordGame';
 import { CROSSWORDS, cwItems } from '@/lib/crosswords';
 import { useT } from '../LangProvider';
@@ -15,6 +15,8 @@ export default function CrosswordsBrowser() {
   const t = useT();
   const [id, setId] = useState(CROSSWORDS[0].id);
   const [mode, setMode] = useState<'def' | 'tr'>('def');
+  // ?t=<id>: одразу відкрити потрібну тему (посилання з уроку)
+  useEffect(() => { const q = new URLSearchParams(window.location.search).get('t'); if (q && CROSSWORDS.some((s) => s.id === q)) setId(q); }, []);
   const set = CROSSWORDS.find((s) => s.id === id) ?? CROSSWORDS[0];
   const items = cwItems(set, mode === 'def' ? 'def' : t.lang === 'ru' ? 'ru' : 'uk');
   return (
