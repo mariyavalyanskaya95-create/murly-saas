@@ -6633,3 +6633,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 
 @media (max-width: 700px) { .qw-fab { padding: 7px 12px; font-size: 14px; bottom: 80px; right: 10px; } .qw-fab .mu-ic { width: 16px; height: 16px; } }
 @media (max-width: 700px) { .t-hw .t-card__head h2 { flex-wrap: wrap; row-gap: 6px; font-size: 17px; line-height: 1.25; } }
+
+/* Телефони: після натискання кнопка не «залипає» в стані наведення */
+@media (hover: none) {
+  .mu-btn:hover { transform: none; box-shadow: var(--mu-shadow-stamp); }
+  .mu-btn--lime:hover { background: var(--mu-lime); }
+  .mu-btn--blue:hover { background: var(--mu-pink); }
+}
+
+/* Телефон: без плаваючої кнопки «Словник» і без підказки про режим уроку, лишається тільки банер cookies */
+@media (max-width: 760px) {
+  .qw-fab, .t-lesson-pop { display: none !important; }
+}
