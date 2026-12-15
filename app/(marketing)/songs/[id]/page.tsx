@@ -21,8 +21,12 @@ import { MEANING_D } from '@/lib/songs-extra7';
 import { MEANING_E } from '@/lib/songs-extra8';
 import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
 import Faq from '@/components/Faq';
+import PdSongView, { pdSongMetadata } from '@/components/songs/PdSongView';
+import PdListView, { pdListMetadata } from '@/components/songs/PdListView';
+import { PD_SONGS, pdById } from '@/lib/songs-pd';
 
-export function generateStaticParams() { return SONGS.map((s) => ({ id: s.id })); }
+// старі пісні з повним текстом (public domain) і їх список /songs/lyrics живуть у тому ж маршруті
+export function generateStaticParams() { return [...SONGS.map((s) => ({ id: s.id })), { id: 'lyrics' }, ...PD_SONGS.map((s) => ({ id: s.id }))]; }
 
 function rawMetadata({ params }: { params: { id: string } }): Metadata {
   const s = songById(params.id); const t = tr();
@@ -50,6 +54,8 @@ function rawMetadata({ params }: { params: { id: string } }): Metadata {
 }
 
 export default function SongPage({ params }: { params: { id: string } }) {
+  if (params.id === 'lyrics') return <PdListView />;
+  if (pdById(params.id)) return <PdSongView params={params} />;
   const s = songById(params.id);
   if (!s) notFound();
   const t = tr();
@@ -172,6 +178,8 @@ export default function SongPage({ params }: { params: { id: string } }) {
 }
 
 export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+  if (a[0].params.id === 'lyrics') return pdListMetadata();
+  if (pdById(a[0].params.id)) return pdSongMetadata(a[0].params);
   const s = songById(a[0].params.id);
   return fitMeta(await rawMetadata(...a), { image: s ? `https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg` : undefined });
 }
