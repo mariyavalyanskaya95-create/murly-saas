@@ -1269,3 +1269,10 @@
 @media (max-width: 640px){.pr-mini__price{ font-size: 17px; white-space: nowrap; }}
 @media (max-width: 640px){.pr-mini__old{ display: none; }}
 @media (max-width: 700px){.qw-fab .mu-ic{ width: 16px; height: 16px; }}
+
+/* Телефони: після натискання кнопка не «залипає» в стані наведення */
+@media (hover: none){.mu-btn:hover{ transform: none; box-shadow: var(--mu-shadow-stamp); }}
+@media (hover: none){.mu-btn--lime:hover{ background: var(--mu-lime); }}
+@media (hover: none){.mu-btn--blue:hover{ background: var(--mu-pink); }}
+
+/* Телефон: без плаваючої кнопки «Словник» і без підказки про режим уроку, лишається тільки банер cookies */
