@@ -1,75 +1,115 @@
 'use client';
-// Кнопка для вчителя на будь-якому завданні сайту (граматика, ігри, кросворди, пісні, уроки…):
-// «Зробили з учнем» записує сторінку в «Що було на уроці», і вона з'являється в кабінеті учня.
-// Лише вчителю, лише на комп'ютері (на телефоні не захаращуємо екран).
+// Панель вчителя над будь-яким завданням сайту (граматика, книжки, ігри, кросворди, пісні, уроки…), як над пробним НМТ:
+// обрати учня → «Зробили на уроці» (запис у «Що було на уроці», з'являється в кабінеті учня) або «Задати додому».
+// Бачить лише вчитель.
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { useT } from './LangProvider';
+import Icon from './Icon';
+import { WhenPicker, WhoPicker, localDue, dueIso } from './teacher/AssignPicker';
 
-type Who = { role: 'guest' | 'teacher' | 'student'; students?: { id: string; name: string }[] };
-const LAST = 'murly-wordpick-student';
-const SHOW = /^\/(activities|baby-english|cartoons|challenge|cheatsheets|crosswords|games|grammar|grammar-book|heroes|irregular-verbs|learn|lessons\/|level-test|nmt\/|practice|scary-stories|series|sheet|shorts|songs|stories|tongue-twisters|quiz)/;
-const HIDE = /^\/nmt\/mock\//; // у пробного НМТ своя панель вчителя
-let whoP: Promise<Who> | null = null;
-const who = (): Promise<Who> => (whoP ??= fetch('/api/word-pick').then((r) => r.json() as Promise<Who>).catch((): Who => ({ role: 'guest' })));
+type St = { id: string; name: string; archived?: boolean };
+type Gr = { id: string; name: string; studentIds: string[] };
+type Data = { students: St[]; groups: Gr[] };
+const LAST = 'murly:lk-student';
+const SHOW = /^\/(activities|baby-english|books\/|cartoons|challenge|cheatsheets|crosswords|games|grammar|grammar-book|heroes|irregular-verbs|learn|lessons\/|level-test|nmt\/|practice|scary-stories|series|sheet|shorts|songs|stories|tongue-twisters|quiz)/;
+const HIDE = /^\/nmt\/mock\//; // у пробного НМТ своя панель
+const api = (op: string, p: unknown) => fetch('/api/teacher', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op, p }) }).then((r) => r.ok).catch(() => false);
+const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `x${Date.now()}${Math.random().toString(16).slice(2)}`);
+let dataP: Promise<Data | null> | null = null;
+const load = (): Promise<Data | null> => (dataP ??= fetch('/api/teacher', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).then((d): Data | null => {
+  if (!d || !d.teacher) return null;
+  return { students: ((d.students || []) as St[]).filter((s) => !s.archived).sort((a, b) => a.name.localeCompare(b.name)), groups: (d.groups || []) as Gr[] };
+}).catch(() => null));
 
 export default function DoneWithStudent() {
   const t = useT();
   const path = usePathname() || '/';
-  const [me, setMe] = useState<Who | null>(null);
-  const [open, setOpen] = useState(false);
-  const [sid, setSid] = useState('');
-  const [state, setState] = useState<'' | 'saving' | 'ok' | 'err'>('');
   const fit = SHOW.test(path) && !HIDE.test(path);
+  const [data, setData] = useState<Data | null>(null);
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  const [sid, setSid] = useState('');
+  const [hw, setHw] = useState(false);
+  const [who, setWho] = useState<string[]>([]);
+  const [due, setDue] = useState(localDue(3));
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
 
   useEffect(() => {
-    if (!fit || me) return;
-    if (window.innerWidth < 760) return;
-    if (!/__client_uat=[1-9]/.test(document.cookie)) return; // не увійшов: нічого не питаємо в сервера
-    who().then((w) => {
-      setMe(w);
-      let last = ''; try { last = localStorage.getItem(LAST) ?? ''; } catch { /* */ }
-      if (w.students?.length) setSid(w.students.some((s) => s.id === last) ? last : w.students[0].id);
+    if (!fit) return;
+    if (!/__client_uat[^=;]*=[1-9]/.test(document.cookie)) return; // не увійшов: сервер не питаємо
+    load().then((d) => {
+      if (!d?.students.length) return;
+      setData(d);
+      let s0 = ''; try { s0 = localStorage.getItem(LAST) || ''; } catch { /* */ }
+      if (d.students.some((s) => s.id === s0)) setSid(s0);
     });
-  }, [fit, me]);
-  useEffect(() => { setOpen(false); setState(''); }, [path]);
+  }, [fit]);
 
-  if (!fit || me?.role !== 'teacher' || !me.students?.length) return null;
+  // панель стоїть першою всередині main, над завданням
+  useEffect(() => {
+    setHw(false); setMsg('');
+    if (!fit || !data) { setHost(null); return; }
+    const main = document.getElementById('main'); if (!main) return;
+    const el = document.createElement('div'); el.style.cssText = 'max-width:1160px;margin:12px auto 0;padding:0 16px';
+    main.prepend(el); setHost(el);
+    return () => { el.remove(); };
+  }, [fit, data, path]);
 
+  if (!fit || !data || !host) return null;
+  const st = data.students.find((s) => s.id === sid);
+  const pick = (id: string) => { setSid(id); setMsg(''); try { localStorage.setItem(LAST, id); } catch { /* */ } };
+  const flash = (m: string) => { setMsg(m); window.setTimeout(() => setMsg(''), 4000); };
   const title = () => {
-    const h = document.querySelector('main h1, h1')?.textContent?.trim();
-    return (h || document.title.replace(/\s*\|\s*Murly.*$/i, '')).slice(0, 120);
+    const h = document.querySelector('#main h1')?.textContent?.trim();
+    return (h || document.title.replace(/\s*\|\s*Murly.*$/i, '')).replace(/\s+/g, ' ').slice(0, 120);
   };
-  const save = async () => {
-    if (!sid) return; setState('saving');
-    const name = title();
-    const url = path + window.location.search;
-    const id = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Date.now());
-    const text = t({ uk: `Зробили на уроці: ${name}`, ru: `Сделали на уроке: ${name}`, en: `Done in the lesson: ${name}` });
-    const r = await fetch('/api/teacher', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'addNote', p: { id, studentId: sid, text, at: new Date().toISOString(), files: [{ url, name }] } }) }).catch(() => null);
-    setState(r?.ok ? 'ok' : 'err');
-    if (r?.ok) window.setTimeout(() => { setOpen(false); setState(''); }, 2500);
-  };
-  const st = me.students.find((s) => s.id === sid);
+  const url = () => path + window.location.search;
 
-  return (
-    <div data-nopick style={{ position: 'fixed', left: 14, bottom: 14, zIndex: 44, display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', maxWidth: 'calc(100vw - 90px)' }}>
-      {!open ? (
-        <button type="button" className="mu-btn mu-btn--lime t-btn-sm" onClick={() => setOpen(true)}>{t({ uk: '+ Зробили з учнем', ru: '+ Сделали с учеником', en: '+ Done with a student' })}</button>
-      ) : (
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', background: '#fff', border: '1.5px solid var(--mu-ink)', borderRadius: 16, padding: '8px 10px', boxShadow: '0 6px 20px rgba(27,33,64,.15)' }}>
-          {state === 'ok' ? (
-            <span role="status">{t({ uk: `Записано в кабінет: ${st?.name ?? ''}`, ru: `Записано в кабинет: ${st?.name ?? ''}`, en: `Saved for ${st?.name ?? ''}` })}</span>
-          ) : (
-            <>
-              <span>{t({ uk: 'Записати в «Що було на уроці»', ru: 'Записать в «Что было на уроке»', en: 'Add to the lesson log' })}</span>
-              {me.students.length > 1 && <select value={sid} onChange={(e) => { setSid(e.target.value); try { localStorage.setItem(LAST, e.target.value); } catch { /* */ } }} aria-label={t({ uk: 'Учень', ru: 'Ученик', en: 'Student' })}>{me.students.map((s) => <option key={s.id} value={s.id}>{s.name || '…'}</option>)}</select>}
-              <button type="button" className="mu-btn mu-btn--lime t-btn-sm" disabled={state === 'saving'} onClick={save}>{state === 'err' ? t({ uk: 'Ще раз', ru: 'Ещё раз', en: 'Try again' }) : t({ uk: 'Записати', ru: 'Записать', en: 'Save' })}</button>
-              <button type="button" className="mu-btn t-btn-sm" onClick={() => { setOpen(false); setState(''); }}>{t({ uk: 'Закрити', ru: 'Закрыть', en: 'Close' })}</button>
-            </>
-          )}
+  const done = async () => {
+    if (!st) return; setBusy(true);
+    const name = title();
+    const ok = await api('addNote', { id: uid(), studentId: st.id, text: t({ uk: `Зробили на уроці: ${name}`, ru: `Сделали на уроке: ${name}`, en: `Done in the lesson: ${name}` }), at: new Date().toISOString(), files: [{ url: url(), name }] });
+    setBusy(false);
+    flash(ok ? t({ uk: `Записано в «Що було на уроці» у ${st.name}.`, ru: `Записано в «Что было на уроке» у ${st.name}.`, en: `Saved to ${st.name}'s lesson log.` }) : t({ uk: 'Не вдалося зберегти. Спробуй ще раз.', ru: 'Не удалось сохранить. Попробуй ещё раз.', en: 'Could not save. Please try again.' }));
+  };
+
+  const give = async () => {
+    const to = data.students.filter((s) => who.includes(s.id));
+    if (!to.length) return; setBusy(true);
+    const name = title();
+    const link = `https://murly.com.ua${url()}`;
+    const instructions = t({ uk: `Зроби на сайті: ${link}`, ru: `Сделай на сайте: ${link}`, en: `Do it on the site: ${link}` });
+    const res = await Promise.all(to.map((s) => api('addHomework', { id: uid(), studentId: s.id, title: name, instructions, kind: 'text', due: dueIso(due), status: 'assigned', createdAt: new Date().toISOString() })));
+    setBusy(false);
+    const ok = res.every(Boolean);
+    if (ok) setHw(false);
+    flash(ok ? t({ uk: `Задано: ${to.map((s) => s.name).join(', ')}.`, ru: `Задано: ${to.map((s) => s.name).join(', ')}.`, en: `Assigned: ${to.map((s) => s.name).join(', ')}.` }) : t({ uk: 'Не вдалося задати. Спробуй ще раз.', ru: 'Не удалось задать. Попробуй ещё раз.', en: 'Could not assign. Try again.' }));
+  };
+
+  return createPortal(
+    <div className="mk-tbar" data-nopick>
+      <div className="mk-tbar__row">
+        <b><Icon id="d-kid" />{t({ uk: 'Урок з учнем', ru: 'Урок с учеником', en: 'Lesson with' })}:</b>
+        <select value={sid} onChange={(e) => pick(e.target.value)} aria-label={t({ uk: 'Учень', ru: 'Ученик', en: 'Student' })}>
+          <option value="">{t({ uk: 'Обери учня', ru: 'Выбери ученика', en: 'Choose a student' })}</option>
+          {data.students.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </select>
+        {st && <button type="button" className="mu-btn mu-btn--lime t-btn-sm" disabled={busy} onClick={done}><Icon id="e-pencil" />{t({ uk: 'Зробили на уроці', ru: 'Сделали на уроке', en: 'Done in the lesson' })}</button>}
+        {st && <button type="button" className={`mu-btn t-btn-sm ${hw ? 'mu-btn--lime' : ''}`} onClick={() => { setHw(!hw); setWho([st.id]); }}>{t({ uk: 'Задати додому', ru: 'Задать домой', en: 'Homework' })}</button>}
+      </div>
+      {hw && (
+        <div className="t-assign">
+          <WhoPicker students={data.students} groups={data.groups} ids={who} setIds={setWho} />
+          <WhenPicker value={due} onChange={setDue} />
+          <div className="t-assign__go"><button type="button" className="mu-btn t-btn-sm" onClick={() => setHw(false)}>{t({ uk: 'Скасувати', ru: 'Отмена', en: 'Cancel' })}</button>
+            <button type="button" className="mu-btn mu-btn--lime t-btn-sm" disabled={busy || !who.length} onClick={give}>{t({ uk: 'Задати', ru: 'Задать', en: 'Assign' })}{who.length > 1 ? ` (${who.length})` : ''}</button></div>
         </div>
       )}
-    </div>
+      {msg && <p className="mk-tbar__msg" role="status">{msg}</p>}
+      {!st && <p className="t-muted" style={{ margin: 0, fontSize: 13 }}>{t({ uk: 'Обери учня: тоді можна записати це завдання в «Що було на уроці» (з’явиться в кабінеті учня) або задати додому.', ru: 'Выбери ученика: тогда можно записать это задание в «Что было на уроке» (появится в кабинете ученика) или задать домой.', en: 'Choose a student to add this task to the lesson log (it appears in their account) or give it as homework.' })}</p>}
+    </div>,
+    host,
   );
 }
