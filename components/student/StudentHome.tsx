@@ -40,7 +40,7 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
     const tick = () => {
       if (document.hidden) return;
       fetch(`/api/word-pick?list=${encodeURIComponent(id)}`).then((r) => r.json()).then((d) => {
-        if (Array.isArray(d.words)) setLive((m) => ({ ...m, [id]: d.words }));
+        if (Array.isArray(d.words)) setLive((m) => (JSON.stringify(m[id] ?? e0.words) === JSON.stringify(d.words) ? m : { ...m, [id]: d.words }));
       }).catch(() => {});
     };
     const timer = setInterval(tick, 15000);
