@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import TzSelect, { browserTz } from '../TzSelect';
 import Icon from '../Icon';
 import GameHub from '../games/GameHub';
+import WeeklyCrossword from './WeeklyCrossword';
 import HomeworkList from './HomeworkList';
 import WordReview from './WordReview';
 import CoinsCard from './CoinsCard';
@@ -125,6 +126,7 @@ export default function StudentHome({ enrollments, name, top, children }: { enro
 
       <Zone icon="e-abc" title={t({ uk: 'Слова', ru: 'Слова', en: 'Words' })} hint={t({ uk: 'Повторюю і граю', ru: 'Повторяю и играю', en: 'Review and play' })} />
       <WordReview key={`r${e.studentId}`} words={e.words} adult={e.adult} />
+      <GameFinishContext.Provider value={earnWords}><WeeklyCrossword key={`c${e.studentId}`} words={e.words} /></GameFinishContext.Provider>
       <section className="t-card" id="words">
         <div className="t-card__head">
           <h2><Icon id="e-abc" />{t({ uk: 'Мій словник', ru: 'Мой словарь', en: 'My dictionary' })} ({e.words.length})</h2>
