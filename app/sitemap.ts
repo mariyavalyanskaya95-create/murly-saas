@@ -23,6 +23,7 @@ import { SITE_URL } from '@/lib/seo';
 import { BLOG } from '@/lib/blog';
 import { GAME_LESSONS } from '@/lib/game-lessons';
 import { SONGS } from '@/lib/songs';
+import { PD_SONGS } from '@/lib/songs-pd';
 import { PRODUCTS } from '@/lib/shop';
 import { QUEST_LIST } from '@/lib/quest-list';
 import { QUIZZES } from '@/lib/quizzes';
@@ -46,6 +47,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ALL_STORIES.map((s) => [`/stories/${s.id}`, 0.5] as [string, number]),
     ...MOCKS.map((m) => [`/nmt/mock/${m.id}`, 0.8] as [string, number]),
     ...SONGS.map((x) => [`/songs/${x.id}`, 0.6] as [string, number]),
+    ['/songs/lyrics', 0.8] as [string, number],
+    ...PD_SONGS.map((x) => [`/songs/${x.id}`, 0.7] as [string, number]),
     ...PRODUCTS.map((x) => [`/shop/${x.id}`, 0.7] as [string, number]),
     ...QUEST_LIST.map((q) => [`/play/quest/${q.id}`, 0.5] as [string, number]),
     ...QUIZZES.map((q) => [`/quiz/${q.slug}`, 0.6] as [string, number]),
