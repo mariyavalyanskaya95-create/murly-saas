@@ -14,7 +14,7 @@ export type GameSet = {
   items: GameItem[];
 };
 
-export type GameTemplate = 'quiz' | 'match' | 'anagram' | 'cards' | 'hangman' | 'spell' | 'memory' | 'listen' | 'crossword';
+export type GameTemplate = 'quiz' | 'match' | 'anagram' | 'cards' | 'hangman' | 'spell' | 'memory' | 'listen' | 'crossword' | 'wordsearch';
 
 export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];

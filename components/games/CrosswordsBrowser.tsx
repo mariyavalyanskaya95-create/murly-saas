@@ -1,7 +1,8 @@
 'use client';
-// Тематичні кросворди: обираєш тему й тип підказок, граєш онлайн або друкуєш.
+// Тематичні кросворди і пошук слів на тих самих темах: обираєш тему й тип підказок, граєш онлайн або друкуєш.
 import { useEffect, useState } from 'react';
 import CrosswordGame from './CrosswordGame';
+import WordSearchGame from './WordSearchGame';
 import { CROSSWORDS, cwItems } from '@/lib/crosswords';
 import { useT } from '../LangProvider';
 
@@ -11,7 +12,7 @@ const AGES = [
   { id: 'adults', label: { uk: 'Дорослим', ru: 'Взрослым', en: 'Adults' } },
 ] as const;
 
-export default function CrosswordsBrowser() {
+export default function CrosswordsBrowser({ kind = 'crossword' }: { kind?: 'crossword' | 'wordsearch' }) {
   const t = useT();
   const [id, setId] = useState(CROSSWORDS[0].id);
   const [mode, setMode] = useState<'def' | 'tr'>('def');
@@ -32,11 +33,13 @@ export default function CrosswordsBrowser() {
         </div>
       ))}
       <div className="g-chips g-cw-mode" role="group" aria-label={t({ uk: 'Підказки', ru: 'Подсказки', en: 'Clues' })}>
-        <button className={`g-chip ${mode === 'def' ? 'is-on' : ''}`} aria-pressed={mode === 'def'} onClick={() => setMode('def')}>{t({ uk: 'Підказки англійською', ru: 'Подсказки на английском', en: 'Clues in English' })}</button>
-        <button className={`g-chip ${mode === 'tr' ? 'is-on' : ''}`} aria-pressed={mode === 'tr'} onClick={() => setMode('tr')}>{t({ uk: 'Підказки перекладом', ru: 'Подсказки переводом', en: 'Translation clues' })}</button>
+        <button className={`g-chip ${mode === 'def' ? 'is-on' : ''}`} aria-pressed={mode === 'def'} onClick={() => setMode('def')}>{kind === 'wordsearch' ? t({ uk: 'Пояснення англійською', ru: 'Объяснения на английском', en: 'English definitions' }) : t({ uk: 'Підказки англійською', ru: 'Подсказки на английском', en: 'Clues in English' })}</button>
+        <button className={`g-chip ${mode === 'tr' ? 'is-on' : ''}`} aria-pressed={mode === 'tr'} onClick={() => setMode('tr')}>{kind === 'wordsearch' ? t({ uk: 'Переклад', ru: 'Перевод', en: 'Translation' }) : t({ uk: 'Підказки перекладом', ru: 'Подсказки переводом', en: 'Translation clues' })}</button>
       </div>
       <div className="g-stage">
-        <CrosswordGame key={set.id + mode} items={items} title={`${set.title} (${set.level})`} />
+        {kind === 'wordsearch'
+          ? <WordSearchGame key={set.id + mode} items={items} diag={set.age !== 'kids'} title={`${set.title} (${set.level})`} />
+          : <CrosswordGame key={set.id + mode} items={items} title={`${set.title} (${set.level})`} />}
       </div>
     </div>
   );
