@@ -8,6 +8,7 @@ import Icon from '@/components/Icon';
 import Kit from '@/components/Kit';
 import HeroTip from '@/components/HeroTip';
 import CrosswordsBrowser from '@/components/games/CrosswordsBrowser';
+import CrosswordPack from '@/components/games/CrosswordPack';
 import { tr } from '@/lib/i18n-server';
 
 export function generateMetadata(): Metadata {
@@ -33,6 +34,7 @@ export default function CrosswordsPage() {
           <Kit id="st-cat-loaf" className="kit-hero" />
           <h1>{t({ uk: 'Кросворди', ru: 'Кроссворды', en: 'Crosswords' })} <em>{t({ uk: 'англійською.', ru: 'на английском.', en: 'in English.' })}</em></h1>
           <HeroTip>{t({ uk: 'Обери тему, розгадуй онлайн або друкуй на урок. Кнопка «Нова сітка» перемішує слова.', ru: 'Выбери тему, разгадывай онлайн или печатай на урок. Кнопка «Новая сетка» перемешивает слова.', en: 'Pick a topic, solve online or print for class. “New grid” reshuffles the words.' })}</HeroTip>
+          <p style={{ marginTop: 12 }}><Link href="/word-search" className="mu-btn t-btn-sm">{t({ uk: 'Пошук слів на ці ж теми', ru: 'Поиск слов на эти же темы', en: 'Word search on the same topics' })}</Link></p>
         </div>
       </section>
       <section className="mu-section" style={{ paddingTop: 8 }}>
@@ -40,6 +42,7 @@ export default function CrosswordsPage() {
       </section>
       <section className="mu-section" style={{ paddingTop: 0 }}>
         <div className="mu-container">
+          <div style={{ marginBottom: 24 }}><CrosswordPack /></div>
           <div className="mu-cta-box">
             <Icon id="c-cat-glass" className="mu-ic mu-ic--cta" />
             <h2>{t({ uk: 'Кросворд зі слів', ru: 'Кроссворд из слов', en: 'A crossword from' })} <em>{t({ uk: 'вашого учня.', ru: 'вашего ученика.', en: 'your student’s words.' })}</em></h2>
