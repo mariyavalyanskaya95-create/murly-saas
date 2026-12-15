@@ -24,6 +24,9 @@ export default function ChallengePage() {
         <div className="mu-container">
           <h1>{t({ uk: '10 днів англійської', ru: '10 дней английского', en: '10 days of English' })} <em>{t({ uk: 'на канікулах', ru: 'на каникулах', en: 'over the holidays' })}</em></h1>
           <p className="mu-hero__lead">{t({ uk: 'По 15 хвилин на день, щоб англійська не забулася за свята. Безкоштовно і без реєстрації.', ru: 'По 15 минут в день, чтобы английский не забылся за праздники. Бесплатно и без регистрации.', en: '15 minutes a day so your English stays fresh over the holidays. Free, no sign-up.' })}</p>
+          <p style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', margin: '14px 0 0' }}>
+            {[t({ uk: 'Діти 6-11 і підлітки', ru: 'Дети 6-11 и подростки', en: 'Kids 6-11 and teens' }), t({ uk: '15 хвилин на день', ru: '15 минут в день', en: '15 minutes a day' }), t({ uk: 'Будь-який рівень', ru: 'Любой уровень', en: 'Any level' })].map((x) => <span key={x} style={{ border: "2px solid var(--mu-ink)", borderRadius: 999, padding: "4px 12px", background: "#fff", fontWeight: 700, fontSize: 14 }}>{x}</span>)}
+          </p>
         </div>
       </section>
       <section className="mu-section" style={{ paddingTop: 0 }}>
