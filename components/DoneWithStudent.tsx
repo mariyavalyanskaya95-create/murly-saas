@@ -13,7 +13,7 @@ type St = { id: string; name: string; archived?: boolean };
 type Gr = { id: string; name: string; studentIds: string[] };
 type Data = { students: St[]; groups: Gr[] };
 const LAST = 'murly:lk-student';
-const SHOW = /^\/(activities|baby-english|books\/|cartoons|challenge|cheatsheets|crosswords|games|grammar|grammar-book|heroes|irregular-verbs|learn|lessons\/|level-test|nmt\/|practice|scary-stories|series|sheet|shorts|songs|stories|tongue-twisters|quiz)/;
+const SHOW = /^\/(activities|baby-english|books\/|cartoons|challenge|cheatsheets|crosswords|games|grammar|grammar-book|heroes|irregular-verbs|learn|lessons\/|level-test|nmt\/|practice|scary-stories|series|sheet|shorts|songs|stories|tongue-twisters|quiz|word-search)/;
 const HIDE = /^\/nmt\/mock\//; // у пробного НМТ своя панель
 const api = (op: string, p: unknown) => fetch('/api/teacher', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op, p }) }).then((r) => r.ok).catch(() => false);
 const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `x${Date.now()}${Math.random().toString(16).slice(2)}`);

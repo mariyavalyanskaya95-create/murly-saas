@@ -9,7 +9,7 @@ import { useT } from './LangProvider';
 
 // сторінки-матеріали (списки й лендинги лишаються вільними)
 const DETAIL = ['/activities/', '/books/', '/grammar/', '/grammar-book/', '/lessons/', '/practice/', '/scary-stories/', '/series/', '/songs/', '/stories/', '/quiz/', '/irregular-verbs/games'];
-const PAGES = ['/cartoons', '/crosswords', '/tongue-twisters', '/baby-english', '/games'];
+const PAGES = ['/cartoons', '/crosswords', '/word-search', '/tongue-twisters', '/baby-english', '/games'];
 // завжди лише з реєстрацією: ігри-світи й пробні НМТ
 const CLOSED = ['/play/', '/worlds/', '/nmt/mock/'];
 const isClosed = (p: string) => CLOSED.some((x) => p.startsWith(x));
