@@ -9,8 +9,8 @@ type Day = { title: L3; text: L3; href?: string; go?: L3 };
 const OPEN: L3 = { uk: 'Відкрити', ru: 'Открыть', en: 'Open' };
 const DAYS: Day[] = [
   { title: { uk: 'Дізнайся свій рівень', ru: 'Узнай свой уровень', en: 'Find your level' }, text: { uk: 'Тест за 10 хвилин. Для дітей у форматі гри.', ru: 'Тест за 10 минут. Для детей в формате игры.', en: 'A 10-minute test. A game for kids.' }, href: '/level-test' },
-  { title: { uk: 'Різдвяна пісня', ru: 'Рождественская песня', en: 'A Christmas song' }, text: { uk: 'Обери пісню, прочитай розбір фраз і пройди квіз.', ru: 'Выбери песню, прочитай разбор фраз и пройди квиз.', en: 'Pick a song, read the phrase breakdown and take the quiz.' }, href: '/songs' },
-  { title: { uk: 'Кросворд Christmas', ru: 'Кроссворд Christmas', en: 'Christmas crossword' }, text: { uk: 'Розв’яжи святковий кросворд. Не виходить, бери підказки перекладом.', ru: 'Реши праздничный кроссворд. Не получается, бери подсказки переводом.', en: 'Solve the holiday crossword. Stuck? Use the translation hints.' }, href: '/crosswords' },
+  { title: { uk: 'Різдвяна пісня', ru: 'Рождественская песня', en: 'A Christmas song' }, text: { uk: 'Jingle Bells чи Silent Night: текст із перекладом кожного рядка. Натискай на рядок і співай разом.', ru: 'Jingle Bells или Silent Night: текст с переводом каждой строки. Нажимай на строку и пой вместе.', en: 'Jingle Bells or Silent Night with every line explained. Tap a line and sing along.' }, href: '/songs/lyrics' },
+  { title: { uk: 'Кросворд Christmas', ru: 'Кроссворд Christmas', en: 'Christmas crossword' }, text: { uk: 'Розв’яжи святковий кросворд. Не виходить, бери підказки перекладом.', ru: 'Реши праздничный кроссворд. Не получается, бери подсказки переводом.', en: 'Solve the holiday crossword. Stuck? Use the translation hints.' }, href: '/crosswords?t=christmas' },
   { title: { uk: 'Неправильні дієслова', ru: 'Неправильные глаголы', en: 'Irregular verbs' }, text: { uk: '10 хвилин гри: квіз, пари або анаграми.', ru: '10 минут игры: квиз, пары или анаграммы.', en: '10 minutes of games: quiz, pairs or anagrams.' }, href: '/irregular-verbs/games' },
   { title: { uk: 'Історія з перекладом', ru: 'История с переводом', en: 'A story with translations' }, text: { uk: 'Натискаєш на слово і бачиш переклад. Обери казку свого рівня.', ru: 'Нажимаешь на слово и видишь перевод. Выбери сказку своего уровня.', en: 'Tap a word to see the translation. Pick a story for your level.' }, href: '/books' },
   { title: { uk: 'Мультик англійською', ru: 'Мультик на английском', en: 'A cartoon in English' }, text: { uk: 'Одна серія з англійськими субтитрами. Випиши 3 нові слова.', ru: 'Одна серия с английскими субтитрами. Выпиши 3 новых слова.', en: 'One episode with English subtitles. Write down 3 new words.' }, href: '/cartoons' },
@@ -38,6 +38,14 @@ export default function WinterChallenge() {
     }
   };
   const n = done.length;
+  const [shared, setShared] = useState(false);
+  // батьки пересилають челендж іншим батькам: системне меню «Поділитися» або копія посилання
+  const share = async () => {
+    const url = 'https://murly.com.ua/challenge';
+    const text = t({ uk: '10 днів англійської на канікулах, по 15 хвилин. Безкоштовно.', ru: '10 дней английского на каникулах, по 15 минут. Бесплатно.', en: '10 days of English over the holidays, 15 minutes a day. Free.' });
+    try { if (navigator.share) { await navigator.share({ title: 'Murly', text, url }); return; } } catch { return; }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); setShared(true); setTimeout(() => setShared(false), 2500); } catch { /* */ }
+  };
   return (
     <div className="wc">
       <div className="t-card wc-progress">
@@ -65,6 +73,14 @@ export default function WinterChallenge() {
         })}
       </ol>
       <p className="t-muted" style={{ textAlign: 'center' }}>{t({ uk: 'Прогрес зберігається в цьому браузері. Учні з кабінетом Murly отримують +10 монеток за кожен день.', ru: 'Прогресс сохраняется в этом браузере. Ученики с кабинетом Murly получают +10 монеток за каждый день.', en: 'Progress is saved in this browser. Students with a Murly account get +10 coins for each day.' })}</p>
+      <div className="t-card" style={{ marginTop: 20, padding: '18px 20px' }}>
+        <h3 style={{ margin: '0 0 8px' }}>{t({ uk: 'Батькам', ru: 'Родителям', en: 'For parents' })}</h3>
+        <p style={{ margin: '0 0 12px' }}>{t({ uk: 'Хочете бачити, як дитина займається? Створіть їй безкоштовний кабінет учня: прогрес не загубиться, за кожен день будуть монетки, а вчитель зможе задавати домашку.', ru: 'Хотите видеть, как ребёнок занимается? Создайте ему бесплатный кабинет ученика: прогресс не потеряется, за каждый день будут монетки, а учитель сможет задавать домашку.', en: 'Want to see how your child is doing? Create a free student account: progress is kept, every day gives coins, and a teacher can set homework.' })}</p>
+        <div className="wc-acts">
+          <Link href="/sign-up" className="mu-btn mu-btn--lime t-btn-sm">{t({ uk: 'Створити кабінет дитини', ru: 'Создать кабинет ребёнка', en: 'Create a child account' })}</Link>
+          <button type="button" className="mu-btn t-btn-sm" onClick={share}>{shared ? t({ uk: 'Посилання скопійовано', ru: 'Ссылка скопирована', en: 'Link copied' }) : t({ uk: 'Поділитися з друзями', ru: 'Поделиться с друзьями', en: 'Share with friends' })}</button>
+        </div>
+      </div>
     </div>
   );
 }
