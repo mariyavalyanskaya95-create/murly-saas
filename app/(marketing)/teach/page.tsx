@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import StickyCta from '@/components/StickyCta';
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
 import Kit from '@/components/Kit';
@@ -102,6 +103,7 @@ export default function TeachLanding() {
         <div className="tl-hero__text">
           <h1>{t({ uk: 'Усе, що потрібно вчителю', ru: 'Всё, что нужно учителю', en: 'Everything a teacher needs' })} <em>{t({ uk: 'для викладання англійської мови.', ru: 'для преподавания английского языка.', en: 'to teach English.' })}</em></h1>
           <div className="tl-cta">{cta()}</div>
+          <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--mu-ink-soft, #3d4466)' }}>{t({ uk: 'Зараз усе безкоштовно, картка не потрібна. Перший учень за хвилину.', ru: 'Сейчас всё бесплатно, карта не нужна. Первый ученик за минуту.', en: 'Everything is free right now, no card needed. Your first student in a minute.' })}</p>
         </div>
         <div className="tl-hero__pic">
           <img src="/teach/lesson.webp" width={1100} height={831} alt={t({ uk: 'Сторінка уроку Murly з фото для опису', ru: 'Страница урока Murly с фото для описания', en: 'A Murly lesson page with a photo to describe' })} />
@@ -128,6 +130,18 @@ export default function TeachLanding() {
         <div className="tl-cta tl-cta--c">{cta()}</div>
       </section>
 
+      <section style={{ maxWidth: 1100, margin: '0 auto', padding: '0 20px 40px' }}>
+        <div style={{ background: 'var(--mu-lime)', border: '3px solid var(--mu-ink)', borderRadius: 28, padding: '24px 26px', boxShadow: '0 8px 0 var(--mu-ink)' }}>
+          <h2 style={{ margin: '0 0 10px' }}>{t({ uk: 'Подарунок одразу після реєстрації', ru: 'Подарок сразу после регистрации', en: 'A gift right after you sign up' })}</h2>
+          <ul style={{ margin: '0 0 16px', paddingLeft: 20, fontWeight: 600, lineHeight: 1.6 }}>
+            <li>{t({ uk: '20 кросвордів у PDF від A1 до B2, з відповідями', ru: '20 кроссвордов в PDF от A1 до B2, с ответами', en: '20 crosswords as a PDF, A1 to B2, with answers' })}</li>
+            <li>{t({ uk: 'Готові уроки на 60 хвилин: відкрив і ведеш, без підготовки', ru: 'Готовые уроки на 60 минут: открыл и ведёшь, без подготовки', en: 'Ready 60-minute lessons: open and teach, no prep' })}</li>
+            <li>{t({ uk: 'Ігри зі словника кожного учня: кросворд, пошук слів, квіз', ru: 'Игры из словаря каждого ученика: кроссворд, поиск слов, квиз', en: 'Games from each student’s words: crossword, word search, quiz' })}</li>
+          </ul>
+          {cta('')}
+        </div>
+      </section>
+
       <section className="tl-faq">
         <h2>{t({ uk: 'Питання вчителів', ru: 'Вопросы учителей', en: 'Teacher questions' })}</h2>
         <Faq items={FAQ.map((f) => ({ q: t(f.q), a: t(f.a) }))} />
@@ -143,6 +157,7 @@ export default function TeachLanding() {
         <Link href="/for-teachers">{t({ uk: 'Детальніше для вчителів', ru: 'Подробнее для учителей', en: 'More for teachers' })}</Link>
         <Link href="/legal/privacy">{t({ uk: 'Конфіденційність', ru: 'Конфиденциальность', en: 'Privacy' })}</Link>
       </footer>
+      <StickyCta href={SIGNUP} label={t({ uk: 'Створити кабінет', ru: 'Создать кабинет', en: 'Create your dashboard' })} />
     </div>
   );
 }
