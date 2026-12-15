@@ -69,7 +69,7 @@ function Buddy({ kind, t }: { kind: Kind | null; t: (x: L3) => string }) {
 
 const SKIP = /^\/(room|board|play|worlds|games\/|lesson-room|teacher\/board)/;
 const PAL: Record<Kind, string[]> = {
-  snow: ['#FFFFFF', '#DCE5FB', '#C5D3F6'],
+  snow: ['#8FA8EC', '#A9BCF2', '#7B97E4'],
   leaves: ['#E8A04A', '#D9773B', '#C9572F', '#E7C25A', '#B9763E'],
   hearts: ['#F4C0D1', '#EE9DB8', '#E7799E', '#F8D6E2'],
   petals: ['#F8D6E2', '#F4C0D1', '#FFFFFF', '#F1E2F7'],
@@ -81,8 +81,8 @@ function draw(ctx: CanvasRenderingContext2D, k: Kind, p: P) {
   ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.strokeStyle = p.c;
   const r = p.r;
   if (k === 'snow') {
-    ctx.globalAlpha = 0.95; ctx.lineWidth = Math.max(1, r / 5); ctx.lineCap = 'round';
-    ctx.shadowColor = 'rgba(80,100,170,.35)'; ctx.shadowBlur = 2;
+    // чіткі блакитні сніжинки без тіні: білі на світлому фоні виглядали як сірі плями
+    ctx.globalAlpha = 0.75; ctx.lineWidth = Math.max(1.2, r / 5); ctx.lineCap = 'round';
     for (let i = 0; i < 6; i++) {
       ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, r);
       ctx.moveTo(0, r * 0.55); ctx.lineTo(r * 0.25, r * 0.75); ctx.moveTo(0, r * 0.55); ctx.lineTo(-r * 0.25, r * 0.75); ctx.stroke();
