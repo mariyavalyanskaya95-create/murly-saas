@@ -13,6 +13,7 @@ import { lessonSections, type Block } from '@/lib/lesson';
 import { uniqLessons } from '@/lib/lesson-dedupe';
 import { demoId, demoRows } from '@/lib/demo-student';
 import { getLang } from '@/lib/i18n-server';
+import { teacherWelcomeNow } from '@/lib/welcome-mail';
 
 // Термін домашки показуємо в часовому поясі учня (учні з різних країн), інакше за Києвом
 async function stTz(studentId: string): Promise<string> {
@@ -127,7 +128,11 @@ async function load(seeded: boolean): Promise<Response> {
     // чи це вчитель: є учні, налаштування або роль «вчитель» (новий вчитель без учнів теж бачить пульт і відповіді в уроках)
     let teacher: boolean = students.length > 0 || !!s;
     if (!teacher) { const u = await currentUser().catch(() => null); teacher = (u?.unsafeMetadata as { role?: string } | undefined)?.role === 'teacher'; }
-    if (teacher && !seeded && students.length === 0 && (await seedDemo(userId))) return load(true);
+    if (teacher && !seeded && students.length === 0 && (await seedDemo(userId))) {
+      // новий вчитель: одразу лист-привітання (раз; демо-учень сідає лише один раз)
+      await teacherWelcomeNow(userId, getLang()).catch((e) => console.error(e));
+      return load(true);
+    }
     // нік і аватар учнів, які вже приєдналися (з їхнього профілю Clerk)
     const prof: Record<string, { nick?: string; avatar?: string; image?: string; selfSong?: string; selfSongUrl?: string; selfAbout?: string }> = {};
     const uids = students.map((x) => x.user_id).filter(Boolean).map(String);
