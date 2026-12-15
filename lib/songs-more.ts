@@ -23,4 +23,6 @@ import { MORE_G } from './songs-extra5';
 import { MORE_H } from './songs-extra6';
 import { MORE_I } from './songs-extra7';
 import { MORE_J } from './songs-extra8';
-export const SONG_LESSONS: Record<string, SongLesson> = { ...MORE_A, ...MORE_B, ...MORE_C, ...MORE_D, ...MORE_E, ...MORE_F, ...MORE_G, ...MORE_H, ...MORE_I, ...MORE_J };
+import { MORE_K } from './songs-more-k';
+import { MORE_L } from './songs-more-l';
+export const SONG_LESSONS: Record<string, SongLesson> = { ...MORE_A, ...MORE_B, ...MORE_C, ...MORE_D, ...MORE_E, ...MORE_F, ...MORE_G, ...MORE_H, ...MORE_I, ...MORE_J, ...MORE_K, ...MORE_L };

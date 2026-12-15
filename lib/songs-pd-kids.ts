@@ -1,0 +1,472 @@
+// Дитячі пісні й віршики, вільні від авторських прав: лише традиційні тексти, написані до 1929 року.
+import type { PdSong } from './songs-pd-types';
+
+export const PD_KIDS: PdSong[] = [
+  {
+    id: 'twinkle-twinkle-little-star',
+    title: 'Twinkle, Twinkle, Little Star',
+    year: '1806',
+    author: 'Jane Taylor',
+    level: 'A2',
+    group: 'kids',
+    about: {
+      uk: 'Дитина дивиться на нічне небо й дивується: що ж це за маленька зірочка, яка так мерехтить? Це одна з найвідоміших колискових у світі.',
+      ru: 'Ребёнок смотрит на ночное небо и удивляется: что же это за маленькая звёздочка, которая так мерцает? Это одна из самых известных колыбельных в мире.',
+      en: 'A child looks up at the night sky and wonders what the little shining star is. It is one of the best-known lullabies in the world.',
+    },
+    story: [
+      {
+        uk: 'Ці слова написала англійська поетеса Джейн Тейлор. Вірш називався «The Star» («Зірка») і вийшов у 1806 році в книжці «Rhymes for the Nursery», яку Джейн написала разом зі своєю сестрою Енн. У вірші п’ять куплетів, але зазвичай співають лише перший або перші два-три. Співаючи, люди часто повторюють два перші рядки наприкінці кожного куплета.',
+        ru: 'Эти слова написала английская поэтесса Джейн Тейлор. Стихотворение называлось «The Star» («Звезда») и вышло в 1806 году в книжке «Rhymes for the Nursery», которую Джейн написала вместе со своей сестрой Энн. В стихотворении пять куплетов, но обычно поют только первый или первые два-три. Когда поют, часто повторяют две первые строчки в конце каждого куплета.',
+        en: 'The words were written by the English poet Jane Taylor. The poem was called “The Star” and came out in 1806 in the book “Rhymes for the Nursery”, which Jane wrote together with her sister Ann. The poem has five verses, but people usually sing only the first one or the first two or three. When they sing, people often repeat the first two lines at the end of each verse.',
+      },
+      {
+        uk: 'Мелодія ще старіша: це французька пісенька «Ah! vous dirai-je, maman». Моцарт написав на цю мелодію дванадцять варіацій для фортепіано. На ту саму мелодію співають англійську абетку (ABC Song) і пісеньку «Baa, Baa, Black Sheep». А Льюїс Керролл у книжці «Аліса в Країні чудес» зробив смішну переробку: там замість зірочки мерехтить кажан.',
+        ru: 'Мелодия ещё старше: это французская песенка «Ah! vous dirai-je, maman». Моцарт написал на эту мелодию двенадцать вариаций для фортепиано. На ту же мелодию поют английский алфавит (ABC Song) и песенку «Baa, Baa, Black Sheep». А Льюис Кэрролл в книге «Алиса в Стране чудес» сделал смешную переделку: там вместо звёздочки мерцает летучая мышь.',
+        en: 'The tune is even older: it is a French song called “Ah! vous dirai-je, maman”. Mozart wrote twelve variations on this tune for the piano. People also sing the English ABC Song and “Baa, Baa, Black Sheep” to the same tune. In “Alice’s Adventures in Wonderland”, Lewis Carroll made a funny version where a little bat twinkles instead of a star.',
+      },
+    ],
+    stanzas: [
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Twinkle, twinkle, little star,', uk: 'Мерехти, мерехти, маленька зірко,', ru: 'Мерцай, мерцай, маленькая звёздочка,' },
+          { en: 'How I wonder what you are!', uk: 'Як же мені цікаво, хто ти така!', ru: 'Как же мне интересно, кто ты такая!' },
+          { en: 'Up above the world so high,', uk: 'Високо-високо над світом,', ru: 'Высоко-высоко над миром,' },
+          { en: 'Like a diamond in the sky.', uk: 'Немов діамант у небі.', ru: 'Словно бриллиант в небе.' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'When the blazing sun is gone,', uk: 'Коли палюче сонце зайде,', ru: 'Когда палящее солнце уйдёт,' },
+          { en: 'When he nothing shines upon,', uk: 'Коли воно вже ні на що не світить,', ru: 'Когда оно уже ни на что не светит,' },
+          { en: 'Then you show your little light,', uk: 'Тоді ти показуєш свій маленький вогник,', ru: 'Тогда ты показываешь свой маленький огонёк,' },
+          { en: 'Twinkle, twinkle, all the night.', uk: 'Мерехтиш, мерехтиш усю ніч.', ru: 'Мерцаешь, мерцаешь всю ночь.' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Then the traveller in the dark', uk: 'Тоді мандрівник у темряві', ru: 'Тогда путник в темноте' },
+          { en: 'Thanks you for your tiny spark;', uk: 'Дякує тобі за твою крихітну іскорку;', ru: 'Благодарит тебя за твою крошечную искорку;' },
+          { en: 'He could not see which way to go,', uk: 'Він не бачив би, куди йти,', ru: 'Он не видел бы, куда идти,' },
+          { en: 'If you did not twinkle so.', uk: 'Якби ти так не мерехтіла.', ru: 'Если бы ты так не мерцала.' },
+        ],
+      },
+    ],
+    words: [
+      { en: 'twinkle', uk: 'мерехтіти', ru: 'мерцать', note: { uk: 'Так кажуть про зірки й вогники, які то спалахують, то ледь світять.', ru: 'Так говорят о звёздах и огоньках, которые то вспыхивают, то еле светят.', en: 'Used for stars and small lights that shine on and off.' } },
+      { en: 'star', uk: 'зірка', ru: 'звезда' },
+      { en: 'wonder', uk: 'дивуватися, хотіти знати', ru: 'удивляться, хотеть знать', note: { uk: 'I wonder what… означає «цікаво, що…».', ru: 'I wonder what… значит «интересно, что…».', en: 'I wonder what… means “I would like to know what…”.' } },
+      { en: 'above', uk: 'над, угорі', ru: 'над, наверху' },
+      { en: 'diamond', uk: 'діамант', ru: 'бриллиант, алмаз' },
+      { en: 'sky', uk: 'небо', ru: 'небо' },
+      { en: 'blazing', uk: 'палючий, сліпучий', ru: 'палящий, слепящий', note: { uk: 'Дуже гарячий і яскравий, як вогонь.', ru: 'Очень горячий и яркий, как огонь.', en: 'Very hot and bright, like a fire.' } },
+      { en: 'shine', uk: 'світити, сяяти', ru: 'светить, сиять' },
+      { en: 'traveller', uk: 'мандрівник', ru: 'путник, путешественник', note: { uk: 'Британське написання з двома l. Американці пишуть traveler.', ru: 'Британское написание с двумя l. Американцы пишут traveler.', en: 'British spelling with double l. In American English it is traveler.' } },
+      { en: 'spark', uk: 'іскорка', ru: 'искорка' },
+    ],
+    grammar: {
+      uk: 'How I wonder what you are! Зверни увагу: після what іде звичайний порядок слів, what you are, а не what are you. Так буває в непрямих питаннях: I wonder where my cat is. У третьому куплеті є умова про те, чого насправді немає: He could not see which way to go, if you did not twinkle so, «він не бачив би дороги, якби ти так не мерехтіла». А рядок When he nothing shines upon має старий поетичний порядок слів, звичайною мовою це when he shines upon nothing. Сонце тут названо he, як часто робили в старих віршах.',
+      ru: 'How I wonder what you are! Обрати внимание: после what идёт обычный порядок слов, what you are, а не what are you. Так бывает в косвенных вопросах: I wonder where my cat is. В третьем куплете есть условие о том, чего на самом деле нет: He could not see which way to go, if you did not twinkle so, «он не видел бы дороги, если бы ты так не мерцала». А строчка When he nothing shines upon написана со старым поэтическим порядком слов, обычным языком это when he shines upon nothing. Солнце здесь названо he, как часто делали в старых стихах.',
+      en: 'How I wonder what you are! After what, the word order is normal: what you are, not what are you. This happens in indirect questions: I wonder where my cat is. The third verse has an unreal condition: He could not see which way to go, if you did not twinkle so. The line When he nothing shines upon uses old poetic word order; in everyday English it is when he shines upon nothing. The sun is called he here, as in many old poems.',
+    },
+    talk: [
+      'Do you like to look at the stars at night?',
+      'What can you see in the sky in the day? And at night?',
+      'What colour is a star in your pictures?',
+      'Who thanks the little star in the song? Why?',
+      'Can you draw a star? How many points does it have?',
+    ],
+  },
+  {
+    id: 'old-macdonald-had-a-farm',
+    title: 'Old MacDonald Had a Farm',
+    year: '1925',
+    author: 'Traditional',
+    level: 'A1',
+    group: 'kids',
+    about: {
+      uk: 'Весела пісня про старого фермера Макдональда і його тварин. У кожному куплеті з’являється нова тварина, і всі разом співають, як вона «говорить».',
+      ru: 'Весёлая песня про старого фермера Макдональда и его животных. В каждом куплете появляется новое животное, и все вместе поют, как оно «говорит».',
+      en: 'A happy song about old farmer MacDonald and his animals. Each verse brings a new animal, and everyone sings the sound it makes.',
+    },
+    story: [
+      {
+        uk: 'Пісні про ферму, де кожна тварина співає по-своєму, дуже старі. Ще у 1706 році англійський автор Томас д’Юрфі написав для опери пісеньку «In the Fields in Frost and Snow», де корови роблять «boo» тут і там, майже як у нашій пісні. Потім схожі пісні сотні років співали в Англії, Ірландії та Америці, і кожен співав трохи по-своєму.',
+        ru: 'Песни про ферму, где каждое животное поёт по-своему, очень старые. Ещё в 1706 году английский автор Томас д’Юрфей написал для оперы песенку «In the Fields in Frost and Snow», где коровы делают «boo» тут и там, почти как в нашей песне. Потом похожие песни сотни лет пели в Англии, Ирландии и Америке, и каждый пел немного по-своему.',
+        en: 'Songs about a farm where every animal sings in its own way are very old. Back in 1706, the English writer Thomas d’Urfey wrote a song for an opera, “In the Fields in Frost and Snow”, where cows go “boo” here and there, almost like in our song. After that, people in England, Ireland and America sang similar songs for hundreds of years, each in their own way.',
+      },
+      {
+        uk: 'Ім’я Old MacDonald і мелодія, яку ми знаємо сьогодні, вперше трапляються в американських записах 1925 і 1927 років. Часто в кожному новому куплеті повторюють звуки всіх попередніх тварин, тож останній куплет стає дуже довгим і смішним. Тварин можна додавати скільки завгодно: собаку, кота, коня, курку.',
+        ru: 'Имя Old MacDonald и мелодия, которую мы знаем сегодня, впервые встречаются в американских записях 1925 и 1927 годов. Часто в каждом новом куплете повторяют звуки всех предыдущих животных, поэтому последний куплет становится очень длинным и смешным. Животных можно добавлять сколько угодно: собаку, кота, лошадь, курицу.',
+        en: 'The name Old MacDonald and the tune we know today first appear in American recordings from 1925 and 1927. Singers often repeat the sounds of all the earlier animals in each new verse, so the last verse gets very long and funny. You can add as many animals as you like: a dog, a cat, a horse, a hen.',
+      },
+    ],
+    stanzas: [
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Old MacDonald had a farm, E-I-E-I-O!', uk: 'У старого Макдональда була ферма, E-I-E-I-O!', ru: 'У старого Макдональда была ферма, E-I-E-I-O!' },
+          { en: 'And on that farm he had a cow, E-I-E-I-O!', uk: 'І на тій фермі була в нього корова, E-I-E-I-O!', ru: 'И на этой ферме была у него корова, E-I-E-I-O!' },
+          { en: 'With a moo-moo here and a moo-moo there,', uk: 'Тут moo-moo, і там moo-moo,', ru: 'Тут moo-moo, и там moo-moo,' },
+          { en: 'Here a moo, there a moo,', uk: 'Тут moo, там moo,', ru: 'Тут moo, там moo,' },
+          { en: 'Everywhere a moo-moo,', uk: 'Усюди moo-moo,', ru: 'Повсюду moo-moo,' },
+          { en: 'Old MacDonald had a farm, E-I-E-I-O!', uk: 'У старого Макдональда була ферма, E-I-E-I-O!', ru: 'У старого Макдональда была ферма, E-I-E-I-O!' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Old MacDonald had a farm, E-I-E-I-O!', uk: 'У старого Макдональда була ферма, E-I-E-I-O!', ru: 'У старого Макдональда была ферма, E-I-E-I-O!' },
+          { en: 'And on that farm he had a duck, E-I-E-I-O!', uk: 'І на тій фермі була в нього качка, E-I-E-I-O!', ru: 'И на этой ферме была у него утка, E-I-E-I-O!' },
+          { en: 'With a quack-quack here and a quack-quack there,', uk: 'Тут quack-quack, і там quack-quack,', ru: 'Тут quack-quack, и там quack-quack,' },
+          { en: 'Here a quack, there a quack,', uk: 'Тут quack, там quack,', ru: 'Тут quack, там quack,' },
+          { en: 'Everywhere a quack-quack,', uk: 'Усюди quack-quack,', ru: 'Повсюду quack-quack,' },
+          { en: 'Old MacDonald had a farm, E-I-E-I-O!', uk: 'У старого Макдональда була ферма, E-I-E-I-O!', ru: 'У старого Макдональда была ферма, E-I-E-I-O!' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Old MacDonald had a farm, E-I-E-I-O!', uk: 'У старого Макдональда була ферма, E-I-E-I-O!', ru: 'У старого Макдональда была ферма, E-I-E-I-O!' },
+          { en: 'And on that farm he had a pig, E-I-E-I-O!', uk: 'І на тій фермі була в нього свиня, E-I-E-I-O!', ru: 'И на этой ферме была у него свинья, E-I-E-I-O!' },
+          { en: 'With an oink-oink here and an oink-oink there,', uk: 'Тут oink-oink, і там oink-oink,', ru: 'Тут oink-oink, и там oink-oink,' },
+          { en: 'Here an oink, there an oink,', uk: 'Тут oink, там oink,', ru: 'Тут oink, там oink,' },
+          { en: 'Everywhere an oink-oink,', uk: 'Усюди oink-oink,', ru: 'Повсюду oink-oink,' },
+          { en: 'Old MacDonald had a farm, E-I-E-I-O!', uk: 'У старого Макдональда була ферма, E-I-E-I-O!', ru: 'У старого Макдональда была ферма, E-I-E-I-O!' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Old MacDonald had a farm, E-I-E-I-O!', uk: 'У старого Макдональда була ферма, E-I-E-I-O!', ru: 'У старого Макдональда была ферма, E-I-E-I-O!' },
+          { en: 'And on that farm he had a sheep, E-I-E-I-O!', uk: 'І на тій фермі була в нього вівця, E-I-E-I-O!', ru: 'И на этой ферме была у него овца, E-I-E-I-O!' },
+          { en: 'With a baa-baa here and a baa-baa there,', uk: 'Тут baa-baa, і там baa-baa,', ru: 'Тут baa-baa, и там baa-baa,' },
+          { en: 'Here a baa, there a baa,', uk: 'Тут baa, там baa,', ru: 'Тут baa, там baa,' },
+          { en: 'Everywhere a baa-baa,', uk: 'Усюди baa-baa,', ru: 'Повсюду baa-baa,' },
+          { en: 'Old MacDonald had a farm, E-I-E-I-O!', uk: 'У старого Макдональда була ферма, E-I-E-I-O!', ru: 'У старого Макдональда была ферма, E-I-E-I-O!' },
+        ],
+      },
+    ],
+    words: [
+      { en: 'farm', uk: 'ферма', ru: 'ферма' },
+      { en: 'had', uk: 'мав, була в когось', ru: 'имел, было у кого-то', note: { uk: 'Had: минулий час від have. He had a cow: у нього була корова.', ru: 'Had: прошедшее время от have. He had a cow: у него была корова.', en: 'Had is the past form of have.' } },
+      { en: 'cow', uk: 'корова', ru: 'корова', note: { uk: 'Англійська корова каже moo [му], українська теж «му-у». Тут ми з коровами розуміємо одна одну!', ru: 'Английская корова говорит moo [му], русская тоже «му-у». Тут коровы понимают друг друга!', en: 'An English cow says moo. A Ukrainian cow says “mu-u”, almost the same!' } },
+      { en: 'duck', uk: 'качка', ru: 'утка', note: { uk: 'Англійська качка каже quack [квек], українська «кря-кря».', ru: 'Английская утка говорит quack [квэк], русская «кря-кря».', en: 'An English duck says quack. A Ukrainian duck says “kria-kria”.' } },
+      { en: 'pig', uk: 'свиня', ru: 'свинья', note: { uk: 'Англійська свиня каже oink [ойнк], українська «рох-рох» або «хрю-хрю».', ru: 'Английская свинья говорит oink [ойнк], русская «хрю-хрю».', en: 'An English pig says oink. A Ukrainian pig says “rokh-rokh” or “khriu-khriu”.' } },
+      { en: 'sheep', uk: 'вівця', ru: 'овца', note: { uk: 'Англійська вівця каже baa [ба-а], українська «бе-е» або «ме-е». Слово sheep однакове в однині й множині: one sheep, two sheep.', ru: 'Английская овца говорит baa [ба-а], русская «бе-е» или «ме-е». Слово sheep одинаковое в единственном и множественном числе: one sheep, two sheep.', en: 'An English sheep says baa. A Ukrainian sheep says “be-e” or “me-e”. Sheep is the same for one and many: one sheep, two sheep.' } },
+      { en: 'here', uk: 'тут', ru: 'тут, здесь' },
+      { en: 'there', uk: 'там', ru: 'там' },
+      { en: 'everywhere', uk: 'усюди', ru: 'везде, повсюду' },
+      { en: 'E-I-E-I-O', uk: 'весела співанка без значення', ru: 'весёлая припевка без смысла', note: { uk: 'Це просто назви літер, які весело звучать разом: [і-ай-і-ай-оу].', ru: 'Это просто названия букв, которые весело звучат вместе: [и-ай-и-ай-оу].', en: 'Just letter names that sound fun together. They have no meaning.' } },
+    ],
+    grammar: {
+      uk: 'Had: це минулий час від have, тому Old MacDonald had a farm означає «у старого Макдональда була ферма». Перед однією твариною стоїть a: a cow, a duck, a pig. А якщо слово починається з голосного звуку, то an: an oink, an apple. Слова here, there, everywhere показують, де щось є: тут, там, усюди.',
+      ru: 'Had: это прошедшее время от have, поэтому Old MacDonald had a farm значит «у старого Макдональда была ферма». Перед одним животным стоит a: a cow, a duck, a pig. А если слово начинается с гласного звука, то an: an oink, an apple. Слова here, there, everywhere показывают, где что-то есть: тут, там, везде.',
+      en: 'Had is the past form of have, so Old MacDonald had a farm means the farm was his. We use a before one animal: a cow, a duck, a pig. Before a vowel sound we use an: an oink, an apple. Here, there and everywhere tell us where something is.',
+    },
+    talk: [
+      'What animals live on a farm?',
+      'What does a cow say in English? And in Ukrainian?',
+      'Which farm animal do you like best?',
+      'Can you sing a new verse with a dog or a cat?',
+      'Have you ever been to a farm?',
+    ],
+  },
+  {
+    id: 'row-row-row-your-boat',
+    title: 'Row, Row, Row Your Boat',
+    year: '1852',
+    author: 'Traditional',
+    level: 'A1',
+    group: 'kids',
+    about: {
+      uk: 'Коротенька пісенька про те, як весело пливти човном за течією. Її часто співають каноном: групи починають одна за одною, і виходить гарне багатоголосся.',
+      ru: 'Коротенькая песенка о том, как весело плыть на лодке по течению. Её часто поют каноном: группы начинают одна за другой, и получается красивое многоголосие.',
+      en: 'A short song about rowing a boat happily down a stream. People often sing it as a round: groups start one after another, and the voices weave together.',
+    },
+    story: [
+      {
+        uk: 'Пісенька походить з Америки. Слова, дуже схожі на сьогоднішні, вперше надрукували у 1852 році, але тоді їх співали на зовсім іншу мелодію. Мелодію, яку ми знаємо зараз, уперше надрукували разом зі словами у 1881 році в збірці «The Franklin Square Song Collection». Там згадано ім’я Еліфалета Орама Лайта, але незрозуміло, чи він сам склав мелодію, чи тільки її записав.',
+        ru: 'Песенка родом из Америки. Слова, очень похожие на сегодняшние, впервые напечатали в 1852 году, но тогда их пели на совсем другую мелодию. Мелодию, которую мы знаем сейчас, впервые напечатали вместе со словами в 1881 году в сборнике «The Franklin Square Song Collection». Там упомянуто имя Элифалета Орама Лайта, но непонятно, сам ли он сочинил мелодию или только её записал.',
+        en: 'The song comes from America. Words very close to the ones we sing today were first printed in 1852, but back then they had a very different tune. The tune we know now was first printed with the words in 1881 in “The Franklin Square Song Collection”. The book mentions the name Eliphalet Oram Lyte, but it is not clear if he wrote the tune or only wrote it down.',
+      },
+      {
+        uk: 'Це один з найвідоміших дитячих канонів. Перша група починає співати, а коли доходить до другого рядка, друга група починає з самого початку, потім вступають третя й четверта. Усі співають ту саму пісню, але в різний час, і здається, що пісня наздоганяє сама себе. Спробуй заспівати так із друзями або з родиною!',
+        ru: 'Это один из самых известных детских канонов. Первая группа начинает петь, а когда доходит до второй строчки, вторая группа начинает с самого начала, потом вступают третья и четвёртая. Все поют одну и ту же песню, но в разное время, и кажется, что песня догоняет сама себя. Попробуй спеть так с друзьями или с семьёй!',
+        en: 'It is one of the best-known rounds for children. The first group starts singing, and when it reaches the second line, the second group starts from the beginning, then the third and the fourth. Everyone sings the same song at different times, so the song seems to chase itself. Try singing it like this with your friends or family!',
+      },
+    ],
+    stanzas: [
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Row, row, row your boat,', uk: 'Греби, греби, греби своїм човном,', ru: 'Греби, греби, греби на своей лодке,' },
+          { en: 'Gently down the stream.', uk: 'Тихенько вниз за течією.', ru: 'Тихонько вниз по течению.' },
+          { en: 'Merrily, merrily, merrily, merrily,', uk: 'Весело, весело, весело, весело,', ru: 'Весело, весело, весело, весело,' },
+          { en: 'Life is but a dream.', uk: 'Життя лише сон.', ru: 'Жизнь всего лишь сон.' },
+        ],
+      },
+    ],
+    words: [
+      { en: 'row', uk: 'гребти, веслувати', ru: 'грести (вёслами)', note: { uk: 'Ще row означає «ряд»: three days in a row, три дні поспіль.', ru: 'Ещё row значит «ряд»: three days in a row, три дня подряд.', en: 'Row can also mean a line of things: three days in a row.' } },
+      { en: 'boat', uk: 'човен', ru: 'лодка' },
+      { en: 'your', uk: 'твій, свій', ru: 'твой, свой' },
+      { en: 'gently', uk: 'лагідно, тихенько', ru: 'мягко, тихонько', note: { uk: 'gentle (лагідний) + -ly = gently.', ru: 'gentle (мягкий, нежный) + -ly = gently.', en: 'gentle + -ly = gently.' } },
+      { en: 'down', uk: 'униз', ru: 'вниз' },
+      { en: 'stream', uk: 'струмок, течія', ru: 'ручей, течение', note: { uk: 'Down the stream: за течією, туди, куди тече вода.', ru: 'Down the stream: по течению, туда, куда течёт вода.', en: 'Down the stream: the same way the water flows.' } },
+      { en: 'merrily', uk: 'весело', ru: 'весело', note: { uk: 'merry (веселий) + -ly. Буква y змінюється на i. Пам’ятаєш Merry Christmas?', ru: 'merry (весёлый) + -ly. Буква y меняется на i. Помнишь Merry Christmas?', en: 'merry + -ly; the y changes to i. Remember Merry Christmas?' } },
+      { en: 'life', uk: 'життя', ru: 'жизнь' },
+      { en: 'dream', uk: 'сон, мрія', ru: 'сон, мечта' },
+      { en: 'but', uk: 'лише (у цій пісні)', ru: 'лишь (в этой песне)', note: { uk: 'Зазвичай but означає «але». А тут, як у старій мові, «лише»: life is but a dream = life is only a dream.', ru: 'Обычно but значит «но». А здесь, как в старом языке, «лишь»: life is but a dream = life is only a dream.', en: 'Usually but means “however”. Here it is old English for “only”: life is only a dream.' } },
+    ],
+    grammar: {
+      uk: 'Row your boat: це наказовий спосіб (Imperative). Так ми кажемо комусь, що робити: дієслово стоїть на початку, без you. Row! Sing! Sit down! А слова gently і merrily відповідають на питання «як?». Їх утворюють від прикметників за допомогою -ly: gentle → gently, merry → merrily, quick → quickly.',
+      ru: 'Row your boat: это повелительное наклонение (Imperative). Так мы говорим кому-то, что делать: глагол стоит в начале, без you. Row! Sing! Sit down! А слова gently и merrily отвечают на вопрос «как?». Их образуют от прилагательных с помощью -ly: gentle → gently, merry → merrily, quick → quickly.',
+      en: 'Row your boat is the imperative. We use it to tell someone what to do: the verb comes first, without you. Row! Sing! Sit down! Gently and merrily tell us how something happens. We make them from adjectives with -ly: gentle → gently, merry → merrily, quick → quickly.',
+    },
+    talk: [
+      'Have you ever been in a boat?',
+      'Where can you see boats: on a river, on the sea or in the sky?',
+      'What do you need to row a boat?',
+      'What makes you feel merry?',
+      'Can you sing this song with a friend as a round?',
+    ],
+  },
+  {
+    id: 'mary-had-a-little-lamb',
+    title: 'Mary Had a Little Lamb',
+    year: '1830',
+    author: 'Sarah Josepha Hale',
+    level: 'A2',
+    group: 'kids',
+    about: {
+      uk: 'Вірш про дівчинку Мері та її ягня, яке всюди ходило за нею, навіть до школи. Це історія про дружбу людини й тварини.',
+      ru: 'Стихотворение про девочку Мэри и её ягнёнка, который везде ходил за ней, даже в школу. Это история о дружбе человека и животного.',
+      en: 'A poem about a girl called Mary and her little lamb that followed her everywhere, even to school. It is a story about a child and an animal who are friends.',
+    },
+    story: [
+      {
+        uk: 'Вірш написала американська письменниця Сара Джозефа Гейл. Він вийшов 1830 року в Бостоні у збірці «Poems for Our Children» («Вірші для наших дітей»). Кажуть, що в основі справжня історія: до школи прийшла дівчинка, а за нею ягня. Уже в 1830-х роках композитор Лоуелл Мейсон поклав вірш на музику. Сара Гейл відома ще й тим, що багато років домагалася, щоб День подяки став загальним святом для всіх США.',
+        ru: 'Стихотворение написала американская писательница Сара Джозефа Хейл. Оно вышло в 1830 году в Бостоне в сборнике «Poems for Our Children» («Стихи для наших детей»). Говорят, что в основе настоящая история: в школу пришла девочка, а за ней ягнёнок. Уже в 1830-х годах композитор Лоуэлл Мейсон положил стихи на музыку. Сара Хейл известна ещё и тем, что много лет добивалась, чтобы День благодарения стал общим праздником для всех США.',
+        en: 'The poem was written by the American writer Sarah Josepha Hale. It came out in 1830 in Boston, in the book “Poems for Our Children”. People say it is based on a true story about a girl whose lamb followed her to school. In the 1830s the composer Lowell Mason set the poem to music. Sarah Hale is also famous for working for many years to make Thanksgiving a holiday for the whole United States.',
+      },
+      {
+        uk: 'У 1877 році винахідник Томас Едісон випробовував свій новий апарат, фонограф, який умів записувати й відтворювати звук. За словами самого Едісона, першими словами, які він записав, були рядки «Mary had a little lamb». Сьогодні вірш співають з повторами, наприклад «little lamb, little lamb», щоб його було легше запам’ятати.',
+        ru: 'В 1877 году изобретатель Томас Эдисон испытывал свой новый аппарат, фонограф, который умел записывать и воспроизводить звук. По словам самого Эдисона, первыми словами, которые он записал, были строчки «Mary had a little lamb». Сегодня стихи поют с повторами, например «little lamb, little lamb», чтобы их было легче запомнить.',
+        en: 'In 1877 the inventor Thomas Edison was testing his new machine, the phonograph, which could record sound and play it back. Edison himself said that the first words he recorded were “Mary had a little lamb”. Today people sing the poem with repeats, like “little lamb, little lamb”, to make it easier to remember.',
+      },
+    ],
+    stanzas: [
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Mary had a little lamb,', uk: 'У Мері було маленьке ягня,', ru: 'У Мэри был маленький ягнёнок,' },
+          { en: 'Its fleece was white as snow;', uk: 'Його вовна була біла, як сніг;', ru: 'Его шерсть была белой, как снег;' },
+          { en: 'And everywhere that Mary went,', uk: 'І куди б не йшла Мері,', ru: 'И куда бы ни шла Мэри,' },
+          { en: 'The lamb was sure to go.', uk: 'Ягня неодмінно йшло за нею.', ru: 'Ягнёнок непременно шёл за ней.' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'He followed her to school one day,', uk: 'Одного дня воно пішло за нею до школи,', ru: 'Однажды он пошёл за ней в школу,' },
+          { en: 'That was against the rule;', uk: 'А це було проти правил;', ru: 'А это было против правил;' },
+          { en: 'It made the children laugh and play', uk: 'Діти сміялися й гралися,', ru: 'Дети смеялись и играли,' },
+          { en: 'To see a lamb at school.', uk: 'Бо побачили ягня у школі.', ru: 'Потому что увидели ягнёнка в школе.' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'And so the teacher turned him out,', uk: 'Тож учителька випровадила його надвір,', ru: 'Поэтому учительница выпроводила его на улицу,' },
+          { en: 'But still he lingered near,', uk: 'Але воно все одно трималося поблизу,', ru: 'Но он всё равно держался рядом,' },
+          { en: 'And waited patiently about', uk: 'І терпляче чекало неподалік,', ru: 'И терпеливо ждал неподалёку,' },
+          { en: 'Till Mary did appear.', uk: 'Поки не з’явиться Мері.', ru: 'Пока не появится Мэри.' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: '‘What makes the lamb love Mary so?’', uk: '«Чому ягня так любить Мері?»', ru: '«Почему ягнёнок так любит Мэри?»' },
+          { en: 'The eager children cry.', uk: 'Нетерпляче вигукують діти.', ru: 'Нетерпеливо восклицают дети.' },
+          { en: '‘Oh, Mary loves the lamb, you know,’', uk: '«Ну, Мері ж любить ягня, розумієте»,', ru: '«Ну, Мэри ведь любит ягнёнка, понимаете»,' },
+          { en: 'The teacher did reply.', uk: 'Відповіла вчителька.', ru: 'Ответила учительница.' },
+        ],
+      },
+    ],
+    words: [
+      { en: 'lamb', uk: 'ягня', ru: 'ягнёнок', note: { uk: 'Lamb: маленька вівця (sheep). Буква b у кінці не читається: [лем].', ru: 'Lamb: маленькая овца (sheep). Буква b в конце не читается: [лэм].', en: 'A lamb is a baby sheep. The b at the end is silent.' } },
+      { en: 'fleece', uk: 'овеча вовна, руно', ru: 'овечья шерсть, руно' },
+      { en: 'white as snow', uk: 'білий, як сніг', ru: 'белый, как снег', note: { uk: 'Так порівнюють: as white as snow, as cold as ice, as busy as a bee.', ru: 'Так сравнивают: as white as snow, as cold as ice, as busy as a bee.', en: 'A comparison: as white as snow, as cold as ice, as busy as a bee.' } },
+      { en: 'everywhere', uk: 'усюди', ru: 'везде' },
+      { en: 'follow', uk: 'іти слідом', ru: 'идти следом', note: { uk: 'Followed: минулий час. The lamb followed her: ягня пішло за нею.', ru: 'Followed: прошедшее время. The lamb followed her: ягнёнок пошёл за ней.', en: 'Followed is the past form.' } },
+      { en: 'rule', uk: 'правило', ru: 'правило', note: { uk: 'Against the rules: проти правил. Сьогодні частіше кажуть у множині: rules.', ru: 'Against the rules: против правил. Сегодня чаще говорят во множественном числе: rules.', en: 'Today we usually say against the rules.' } },
+      { en: 'laugh', uk: 'сміятися', ru: 'смеяться', note: { uk: 'Буквосполучення gh тут читається як [ф]: [лаф].', ru: 'Сочетание gh здесь читается как [ф]: [лаф].', en: 'Here gh sounds like f.' } },
+      { en: 'teacher', uk: 'учитель, учителька', ru: 'учитель, учительница' },
+      { en: 'patiently', uk: 'терпляче', ru: 'терпеливо' },
+      { en: 'reply', uk: 'відповідати', ru: 'отвечать', note: { uk: 'Те саме, що answer.', ru: 'То же самое, что answer.', en: 'The same as answer.' } },
+    ],
+    grammar: {
+      uk: 'Вірш розповідає історію, тому майже всі дієслова тут у Past Simple. Правильні дієслова отримують -ed: followed, waited, turned. Неправильні змінюються по-своєму: have → had, go → went, make → made. У рядках Till Mary did appear і The teacher did reply стоїть старе поетичне did: сьогодні ми сказали б appeared і replied.',
+      ru: 'Стихотворение рассказывает историю, поэтому почти все глаголы здесь в Past Simple. Правильные глаголы получают -ed: followed, waited, turned. Неправильные меняются по-своему: have → had, go → went, make → made. В строчках Till Mary did appear и The teacher did reply стоит старое поэтическое did: сегодня мы сказали бы appeared и replied.',
+      en: 'The poem tells a story, so most verbs are in the Past Simple. Regular verbs add -ed: followed, waited, turned. Irregular verbs change in their own way: have → had, go → went, make → made. In Till Mary did appear and The teacher did reply, did is an old poetic form; today we would say appeared and replied.',
+    },
+    talk: [
+      'Do you have a pet?',
+      'What colour was Mary’s lamb?',
+      'Where did the lamb follow Mary?',
+      'Why did the children laugh?',
+      'Would you like to bring a pet to school?',
+    ],
+  },
+  {
+    id: 'london-bridge-is-falling-down',
+    title: 'London Bridge Is Falling Down',
+    year: '1744',
+    author: 'Traditional',
+    level: 'A1',
+    group: 'kids',
+    about: {
+      uk: 'Пісня-гра про Лондонський міст, який усе падає, і про те, з чого його можна збудувати знову. Під неї діти грають: двоє тримаються за руки «аркою», а інші пробігають під нею.',
+      ru: 'Песня-игра про Лондонский мост, который всё падает, и про то, из чего его можно построить снова. Под неё дети играют: двое держатся за руки «аркой», а остальные пробегают под ней.',
+      en: 'A singing game about London Bridge, which keeps falling down, and about what to build it with. Two children hold hands to make an arch, and the others walk under it.',
+    },
+    story: [
+      {
+        uk: 'Цей віршик дуже старий. Його надрукували приблизно у 1744 році в найстарішій відомій збірці англійських дитячих віршиків «Tommy Thumb’s Pretty Song Book». Схожі пісні-ігри є й в інших країнах Європи: у Данії, Німеччині, Франції та Італії. Мелодію, яку співають сьогодні, вперше записали у США у 1879 році. Наприкінці гри «арка» опускається і «ловить» того, хто саме проходить під нею.',
+        ru: 'Этот стишок очень старый. Его напечатали примерно в 1744 году в самом старом известном сборнике английских детских стишков «Tommy Thumb’s Pretty Song Book». Похожие песни-игры есть и в других странах Европы: в Дании, Германии, Франции и Италии. Мелодию, которую поют сегодня, впервые записали в США в 1879 году. В конце игры «арка» опускается и «ловит» того, кто как раз проходит под ней.',
+        en: 'This rhyme is very old. It was printed around 1744 in the oldest known book of English nursery rhymes, “Tommy Thumb’s Pretty Song Book”. Similar singing games exist in other European countries too: Denmark, Germany, France and Italy. The tune we sing today was first written down in the USA in 1879. At the end of the game, the “arch” comes down and “catches” whoever is walking under it.',
+      },
+      {
+        uk: 'Колись Лондонський міст був кам’яним і простояв понад 600 років. На ньому стояли будинки й крамниці, справжня вулиця над річкою Темзою! Пізніше поруч збудували новий міст, а 1968 року його продали американцю. Міст розібрали, камені перевезли до США й зібрали знову в місті Лейк-Гавасу-Сіті в Аризоні, де він стоїть і досі.',
+        ru: 'Когда-то Лондонский мост был каменным и простоял больше 600 лет. На нём стояли дома и лавки, настоящая улица над рекой Темзой! Позже рядом построили новый мост, а в 1968 году его продали американцу. Мост разобрали, камни перевезли в США и собрали снова в городе Лейк-Хавасу-Сити в Аризоне, где он стоит до сих пор.',
+        en: 'Long ago, London Bridge was made of stone and stood for more than 600 years. There were houses and shops on it, a real street above the River Thames! Later a new bridge was built next to it, and in 1968 it was sold to an American. The bridge was taken apart, the stones were sent to the USA, and it was put together again in Lake Havasu City, Arizona, where it still stands today.',
+      },
+    ],
+    stanzas: [
+      {
+        label: 'verse',
+        lines: [
+          { en: 'London Bridge is falling down,', uk: 'Лондонський міст падає,', ru: 'Лондонский мост падает,' },
+          { en: 'Falling down, falling down.', uk: 'Падає, падає.', ru: 'Падает, падает.' },
+          { en: 'London Bridge is falling down,', uk: 'Лондонський міст падає,', ru: 'Лондонский мост падает,' },
+          { en: 'My fair lady.', uk: 'Моя прекрасна леді.', ru: 'Моя прекрасная леди.' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Build it up with wood and clay,', uk: 'Збудуй його з дерева й глини,', ru: 'Построй его из дерева и глины,' },
+          { en: 'Wood and clay, wood and clay,', uk: 'З дерева й глини, з дерева й глини,', ru: 'Из дерева и глины, из дерева и глины,' },
+          { en: 'Build it up with wood and clay,', uk: 'Збудуй його з дерева й глини,', ru: 'Построй его из дерева и глины,' },
+          { en: 'My fair lady.', uk: 'Моя прекрасна леді.', ru: 'Моя прекрасная леди.' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Wood and clay will wash away,', uk: 'Дерево й глину змиє вода,', ru: 'Дерево и глину смоет водой,' },
+          { en: 'Wash away, wash away,', uk: 'Змиє вода, змиє вода,', ru: 'Смоет водой, смоет водой,' },
+          { en: 'Wood and clay will wash away,', uk: 'Дерево й глину змиє вода,', ru: 'Дерево и глину смоет водой,' },
+          { en: 'My fair lady.', uk: 'Моя прекрасна леді.', ru: 'Моя прекрасная леди.' },
+        ],
+      },
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Build it up with iron and steel,', uk: 'Збудуй його із заліза й сталі,', ru: 'Построй его из железа и стали,' },
+          { en: 'Iron and steel, iron and steel,', uk: 'Із заліза й сталі, із заліза й сталі,', ru: 'Из железа и стали, из железа и стали,' },
+          { en: 'Build it up with iron and steel,', uk: 'Збудуй його із заліза й сталі,', ru: 'Построй его из железа и стали,' },
+          { en: 'My fair lady.', uk: 'Моя прекрасна леді.', ru: 'Моя прекрасная леди.' },
+        ],
+      },
+    ],
+    words: [
+      { en: 'bridge', uk: 'міст', ru: 'мост' },
+      { en: 'fall down', uk: 'падати, руйнуватися', ru: 'падать, рушиться' },
+      { en: 'build up', uk: 'будувати, зводити', ru: 'строить, возводить', note: { uk: 'Неправильне дієслово: build → built.', ru: 'Неправильный глагол: build → built.', en: 'An irregular verb: build → built.' } },
+      { en: 'wood', uk: 'дерево (матеріал), деревина', ru: 'дерево (материал), древесина', note: { uk: 'Wood: дерево як матеріал. Tree: дерево, яке росте.', ru: 'Wood: дерево как материал. Tree: дерево, которое растёт.', en: 'Wood is what trees are made of. A tree is the plant that grows.' } },
+      { en: 'clay', uk: 'глина', ru: 'глина' },
+      { en: 'wash away', uk: 'змивати (водою)', ru: 'смывать (водой)' },
+      { en: 'iron', uk: 'залізо', ru: 'железо', note: { uk: 'Читається [айрн]. Ще iron означає «праска».', ru: 'Читается [айрн]. Ещё iron значит «утюг».', en: 'Iron is also the thing we use to make clothes smooth.' } },
+      { en: 'steel', uk: 'сталь', ru: 'сталь' },
+      { en: 'fair', uk: 'прекрасний (старе слово)', ru: 'прекрасный (старое слово)', note: { uk: 'У старих піснях fair означає beautiful. Сьогодні fair частіше означає «чесний»: That’s not fair!', ru: 'В старых песнях fair значит beautiful. Сегодня fair чаще значит «честный»: That’s not fair!', en: 'In old songs fair means beautiful. Today it usually means “right and equal”: That’s not fair!' } },
+      { en: 'lady', uk: 'пані, леді', ru: 'дама, леди' },
+    ],
+    grammar: {
+      uk: 'Is falling down: це Present Continuous (am, is, are + дієслово з -ing). Так кажуть про те, що відбувається саме зараз. Build it up: наказ, як у пісні Row your boat. Will wash away: майбутній час з will, так кажуть про те, що станеться потім: The rain will wash it away. The ice will melt.',
+      ru: 'Is falling down: это Present Continuous (am, is, are + глагол с -ing). Так говорят о том, что происходит прямо сейчас. Build it up: приказ, как в песне Row your boat. Will wash away: будущее время с will, так говорят о том, что случится потом: The rain will wash it away. The ice will melt.',
+      en: 'Is falling down is the Present Continuous (am, is, are + verb with -ing). We use it for things happening right now. Build it up is an imperative, like Row your boat. Will wash away is the future with will, for things that are going to happen later: The rain will wash it away. The ice will melt.',
+    },
+    talk: [
+      'Is there a bridge in your town?',
+      'What can you build a bridge with?',
+      'Which is stronger: wood or iron?',
+      'Have you ever played London Bridge?',
+      'What would you make with clay?',
+    ],
+  },
+  {
+    id: 'hickory-dickory-dock',
+    title: 'Hickory Dickory Dock',
+    year: '1744',
+    author: 'Traditional',
+    level: 'A1',
+    group: 'kids',
+    about: {
+      uk: 'Коротенький смішний віршик про мишку, яка побігла вгору по годиннику, а коли годинник пробив, швиденько збігла вниз.',
+      ru: 'Коротенький смешной стишок про мышку, которая побежала вверх по часам, а когда часы пробили, быстренько сбежала вниз.',
+      en: 'A short funny rhyme about a mouse that runs up a clock and quickly runs back down when the clock strikes.',
+    },
+    story: [
+      {
+        uk: 'Уперше віршик надрукували в Лондоні у 1744 році, у збірці «Tommy Thumb’s Pretty Song Book». Тоді він починався словами «Hickere, Dickere Dock». Слова hickory, dickory, dock нічого не означають, вони просто весело звучать. Деякі дослідники думають, що віршик колись був лічилкою, щоб вибрати, хто водить у грі.',
+        ru: 'Впервые стишок напечатали в Лондоне в 1744 году, в сборнике «Tommy Thumb’s Pretty Song Book». Тогда он начинался словами «Hickere, Dickere Dock». Слова hickory, dickory, dock ничего не значат, они просто весело звучат. Некоторые исследователи думают, что стишок когда-то был считалкой, чтобы выбрать, кто водит в игре.',
+        en: 'The rhyme was first printed in London in 1744, in “Tommy Thumb’s Pretty Song Book”. Back then it started with the words “Hickere, Dickere Dock”. The words hickory, dickory, dock do not mean anything, they just sound fun. Some experts think the rhyme was once a counting-out rhyme, used to choose who is “it” in a game.',
+      },
+      {
+        uk: 'У соборі англійського міста Ексетер є дуже старий астрономічний годинник. У дверях під ним зробили маленький отвір, щоб кіт, який жив у соборі, міг пролазити й ловити мишей. Дехто вважає, що віршик саме про цей годинник, але напевно цього ніхто не знає.',
+        ru: 'В соборе английского города Эксетер есть очень старые астрономические часы. В двери под ними сделали маленькое отверстие, чтобы кот, который жил в соборе, мог пролезать и ловить мышей. Некоторые считают, что стишок именно про эти часы, но наверняка этого никто не знает.',
+        en: 'In the cathedral of Exeter, a city in England, there is a very old astronomical clock. The door below it has a small hole, so the cathedral cat could get in and catch mice. Some people think the rhyme is about this clock, but nobody knows for sure.',
+      },
+    ],
+    stanzas: [
+      {
+        label: 'verse',
+        lines: [
+          { en: 'Hickory, dickory, dock,', uk: 'Hickory, dickory, dock,', ru: 'Hickory, dickory, dock,' },
+          { en: 'The mouse ran up the clock.', uk: 'Мишка побігла вгору по годиннику.', ru: 'Мышка побежала вверх по часам.' },
+          { en: 'The clock struck one,', uk: 'Годинник пробив першу годину,', ru: 'Часы пробили час,' },
+          { en: 'The mouse ran down,', uk: 'Мишка збігла вниз,', ru: 'Мышка сбежала вниз,' },
+          { en: 'Hickory, dickory, dock.', uk: 'Hickory, dickory, dock.', ru: 'Hickory, dickory, dock.' },
+        ],
+      },
+    ],
+    words: [
+      { en: 'hickory, dickory, dock', uk: 'слова-забавлянки', ru: 'слова-прибаутки', note: { uk: 'Вони нічого не означають і просто весело звучать. Хоча hickory ще й назва дерева (гікорі).', ru: 'Они ничего не значат и просто весело звучат. Хотя hickory ещё и название дерева (гикори).', en: 'Fun words with no meaning. Hickory is also the name of a tree.' } },
+      { en: 'mouse', uk: 'миша, мишка', ru: 'мышь, мышка', note: { uk: 'Множина неправильна: one mouse, two mice.', ru: 'Множественное число неправильное: one mouse, two mice.', en: 'An irregular plural: one mouse, two mice.' } },
+      { en: 'ran', uk: 'побіг, побігла', ru: 'побежал, побежала', note: { uk: 'Минулий час від run: run → ran.', ru: 'Прошедшее время от run: run → ran.', en: 'The past form of run: run → ran.' } },
+      { en: 'up', uk: 'угору', ru: 'вверх' },
+      { en: 'down', uk: 'униз', ru: 'вниз' },
+      { en: 'clock', uk: 'годинник (на стіні, на вежі)', ru: 'часы (на стене, на башне)', note: { uk: 'Clock висить на стіні або стоїть. Годинник на руці англійською watch.', ru: 'Clock висят на стене или стоят. Часы на руке по-английски watch.', en: 'A clock is on a wall or stands on the floor. A watch is on your wrist.' } },
+      { en: 'struck', uk: 'пробив', ru: 'пробили', note: { uk: 'Минулий час від strike: strike → struck. The clock struck one: годинник пробив першу.', ru: 'Прошедшее время от strike: strike → struck. The clock struck one: часы пробили час.', en: 'The past form of strike: strike → struck.' } },
+      { en: 'one', uk: 'один, перша (година)', ru: 'один, час (об одном часе)' },
+      { en: 'o’clock', uk: 'година (коли кажемо час)', ru: 'час (когда говорим время)', note: { uk: 'It’s one o’clock: зараз перша година.', ru: 'It’s one o’clock: сейчас час.', en: 'It’s one o’clock.' } },
+    ],
+    grammar: {
+      uk: 'У віршику є неправильні дієслова в Past Simple: run → ran (бігти, побігла), strike → struck (бити, пробив). А слова up і down показують напрямок: ran up (побігла вгору), ran down (збігла вниз). Порівняй: go up the stairs, go down the stairs.',
+      ru: 'В стишке есть неправильные глаголы в Past Simple: run → ran (бежать, побежала), strike → struck (бить, пробили). А слова up и down показывают направление: ran up (побежала вверх), ran down (сбежала вниз). Сравни: go up the stairs, go down the stairs.',
+      en: 'The rhyme has irregular verbs in the Past Simple: run → ran, strike → struck. Up and down show direction: ran up, ran down. Compare: go up the stairs, go down the stairs.',
+    },
+    talk: [
+      'What time is it now?',
+      'Can you say the time in English: one o’clock, two o’clock?',
+      'Is a mouse big or small?',
+      'Where did the mouse run?',
+      'Which animal likes to catch mice?',
+    ],
+  },
+];
