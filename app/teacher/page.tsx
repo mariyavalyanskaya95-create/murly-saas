@@ -72,6 +72,17 @@ export default function TeacherToday() {
         </section>
       )}
       {realCount === 0 && open !== 'student' && <JoinLinkCard big />}
+      {realCount === 0 && open !== 'student' && (
+        <section className="t-card" style={{ background: 'var(--mu-lime)' }}>
+          <h2><Icon id="e-book" />{t({ uk: 'Ваші подарунки', ru: 'Ваши подарки', en: 'Your gifts' })}</h2>
+          <p style={{ margin: '0 0 12px' }}>{t({ uk: 'Можна почати вже сьогодні: готовий урок без підготовки й кросворди для друку.', ru: 'Можно начать уже сегодня: готовый урок без подготовки и кроссворды для печати.', en: 'Start today: a ready lesson with no prep and printable crosswords.' })}</p>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <Link href="/lessons" className="mu-btn">{t({ uk: 'Готові уроки на 60 хв', ru: 'Готовые уроки на 60 мин', en: 'Ready 60-min lessons' })}</Link>
+            <a href="/murly-20-crosswords.pdf" download className="mu-btn">{t({ uk: '20 кросвордів у PDF', ru: '20 кроссвордов в PDF', en: '20 crosswords (PDF)' })}</a>
+          </div>
+        </section>
+      )}
+
       {realCount > 0 && <Onboarding onAddStudent={() => setOpen('student')} onAddLesson={() => setOpen('lesson')} />}
 
       <section className="t-card">
