@@ -1,7 +1,7 @@
 'use client';
 // «Напиши слово»: бачиш переклад, слухаєш вимову і пишеш англійське слово сам.
 import { useEffect, useRef, useState } from 'react';
-import { GameItem, mainAnswer, pick } from './engine';
+import { GameItem, mainAnswer, pick, itemsKey } from './engine';
 import GameDone from './GameDone';
 import Icon from '../Icon';
 import { useT } from '../LangProvider';
@@ -19,7 +19,7 @@ export default function SpellGame({ items, rounds = 8 }: { items: GameItem[]; ro
   const [score, setScore] = useState(0);
   const inp = useRef<HTMLInputElement>(null);
   const start = () => { const ok = items.filter((it) => latin(mainAnswer(it.a))); setList(pick(ok, Math.min(rounds, ok.length))); setI(0); setScore(0); setVal(''); setRes(null); };
-  useEffect(start, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(start, [itemsKey(items)]); // eslint-disable-line react-hooks/exhaustive-deps
   const word = list[i] ? mainAnswer(list[i].a) : '';
   useEffect(() => { if (word) { speakEn(word, 0.9); inp.current?.focus(); } }, [word]);
 

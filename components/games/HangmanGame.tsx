@@ -1,7 +1,7 @@
 'use client';
 // «Вгадай слово» (як шибениця, але по-доброму): котик тримає 6 кульок, за кожну неправильну літеру одна кулька лопається.
 import { useCallback, useEffect, useState } from 'react';
-import { GameItem, mainAnswer, pick } from './engine';
+import { GameItem, mainAnswer, pick, itemsKey } from './engine';
 import GameDone from './GameDone';
 import { useT } from '../LangProvider';
 
@@ -47,7 +47,7 @@ export default function HangmanGame({ items, rounds = 8 }: { items: GameItem[]; 
     const ok = items.filter((it) => { const w = mainAnswer(it.a).toLowerCase(); return w.replace(/[^a-z]/g, '').length >= 3 && /^[a-z\s'’\-.,!?]+$/.test(w); });
     setList(pick(ok, Math.min(rounds, ok.length))); setI(0); setScore(0); setGuessed([]);
   };
-  useEffect(start, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(start, [itemsKey(items)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const word = list[i] ? mainAnswer(list[i].a).toLowerCase() : '';
   const misses = guessed.filter((c) => !word.includes(c)).length;

@@ -1,7 +1,7 @@
 'use client';
 // «Слово на слух»: слухаєш англійське слово й обираєш правильний переклад.
 import { useEffect, useState } from 'react';
-import { GameItem, mainAnswer, pick, shuffle } from './engine';
+import { GameItem, mainAnswer, pick, shuffle, itemsKey } from './engine';
 import GameDone from './GameDone';
 import Icon from '../Icon';
 import { useT } from '../LangProvider';
@@ -21,7 +21,7 @@ export default function ListenGame({ items, rounds = 8 }: { items: GameItem[]; r
     setList(pick(ok, Math.min(rounds, ok.length)).map((item) => ({ item, options: shuffle([item.q, ...pick(Array.from(new Set(ok.map((x) => x.q))).filter((q) => q !== item.q), 3)]) })));
     setI(0); setChosen(null); setScore(0);
   };
-  useEffect(start, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(start, [itemsKey(items)]); // eslint-disable-line react-hooks/exhaustive-deps
   const word = list[i] ? mainAnswer(list[i].item.a) : '';
   useEffect(() => { if (word) speakEn(word, 0.9); }, [word]);
 

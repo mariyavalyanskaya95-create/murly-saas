@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { GameItem, distractors, pick, shuffle } from './engine';
+import { GameItem, distractors, pick, shuffle, itemsKey } from './engine';
 import GameDone from './GameDone';
 import { useT } from '../LangProvider';
 
@@ -18,7 +18,7 @@ export default function QuizGame({ items, rounds = 10, ordered = false }: { item
     setList((ordered ? items.slice(0, rounds) : pick(items, Math.min(rounds, items.length))).map((item) => ({ item, options: shuffle(item.options ?? [item.a, ...distractors(items, item)]) })));
     setI(0); setChosen(null); setScore(0); setStreak(0);
   };
-  useEffect(start, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(start, [itemsKey(items)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!list.length) return null;
   if (i >= list.length) return <GameDone score={score} total={list.length} onRestart={start} />;

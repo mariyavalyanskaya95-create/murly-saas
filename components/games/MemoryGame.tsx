@@ -1,7 +1,7 @@
 'use client';
 // «Знайди пару на час»: картки-мемори, слово й переклад. Перевертай по дві, шукай пари якнайшвидше.
 import { useEffect, useRef, useState } from 'react';
-import { GameItem, mainAnswer, pick, shuffle } from './engine';
+import { GameItem, mainAnswer, pick, shuffle, itemsKey } from './engine';
 import GameDone from './GameDone';
 import { useT } from '../LangProvider';
 
@@ -25,7 +25,7 @@ export default function MemoryGame({ items, pairs = 6 }: { items: GameItem[]; pa
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => setSec((s) => s + 1), 1000);
   };
-  useEffect(() => { start(); return () => { if (timer.current) clearInterval(timer.current); }; }, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { start(); return () => { if (timer.current) clearInterval(timer.current); }; }, [itemsKey(items)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const flip = (c: Card) => {
     if (done || open.includes(c.id) || found.includes(c.pair) || open.length === 2) return;

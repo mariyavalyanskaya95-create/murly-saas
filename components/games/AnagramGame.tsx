@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { GameItem, mainAnswer, pick, shuffle } from './engine';
+import { GameItem, mainAnswer, pick, shuffle, itemsKey } from './engine';
 import GameDone from './GameDone';
 import { useT } from '../LangProvider';
 
@@ -28,7 +28,7 @@ export default function AnagramGame({ items, rounds = 8 }: { items: GameItem[]; 
     setList(l); setI(0); setScore(0);
     if (l[0]) load(l[0]);
   };
-  useEffect(start, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(start, [itemsKey(items)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!list.length) return null;
   if (i >= list.length) return <GameDone score={score} total={list.length} onRestart={start} />;

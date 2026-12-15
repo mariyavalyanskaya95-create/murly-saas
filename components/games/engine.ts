@@ -39,3 +39,6 @@ export function distractors(items: GameItem[], correct: GameItem, n = 3): string
   const pool = Array.from(new Set(items.map((i) => i.a))).filter((a) => a !== correct.a);
   return pick(pool, n);
 }
+
+// Ключ вмісту набору: гра починається заново лише коли змінились самі слова, а не масив
+export const itemsKey = (items: GameItem[]) => items.map((i) => `${i.q}\u0001${i.a}`).join('\u0002');

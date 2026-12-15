@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { GameItem, shuffle } from './engine';
+import { GameItem, shuffle, itemsKey } from './engine';
 import GameDone from './GameDone';
 import { useT } from '../LangProvider';
 
@@ -17,7 +17,7 @@ export default function CardsGame({ items, size = 15 }: { items: GameItem[]; siz
     const d = shuffle(items).slice(0, Math.min(size, items.length));
     setDeck(d); setTotal(d.length); setFlipped(false); setFirstTry(0); setSeen(new Set());
   };
-  useEffect(start, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(start, [itemsKey(items)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!total) return null;
   if (!deck.length) return <GameDone score={firstTry} total={total} onRestart={start} label={{ uk: 'з першого разу', ru: 'с первого раза', en: 'on the first try' }} />;

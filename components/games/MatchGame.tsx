@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { GameItem, pick, shuffle } from './engine';
+import { GameItem, pick, shuffle, itemsKey } from './engine';
 import GameDone from './GameDone';
 import { useT } from '../LangProvider';
 
@@ -25,7 +25,7 @@ export default function MatchGame({ items, pairs = 6 }: { items: GameItem[]; pai
     setRight(shuffle(s.map((it, id) => ({ id, text: it.a }))));
     setSelL(null); setDone([]); setWrong(null); setMistakes(0);
   };
-  useEffect(start, [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(start, [itemsKey(items)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!set.length) return null;
   if (done.length === set.length) {
