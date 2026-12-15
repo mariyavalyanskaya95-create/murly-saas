@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen translator: 4 tenses and food idioms (A2-B1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="A2-B1 lesson: translate from Russian or Ukrainian with Present Simple, Present Continuous, Past Simple and Future Simple; kitchen verbs and food idioms; speed translator game.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/kitchen-translator-4-tenses.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1556911220-dabc1f02913a?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A2-B1 · grammar + words · translator game</div>
+  <h1>Kitchen <span>translator</span></h1>
+  <p>4 tenses · kitchen verbs · food idioms · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Find the signal and choose one of 4 tenses.</li><li>Revise kitchen verbs and food idioms.</li><li>Play the translator game: short sentences and a whole story.</li><li>Speed translator: 10 seconds for a sentence.</li><li>Talk about your day off in 4 tenses.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: the kitchen questions <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1556911220-dabc1f02913a?w=600&q=70&auto=format&fit=crop" alt="A cosy kitchen" loading="lazy"><figcaption>A cosy kitchen<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1495654794940-1c0cd2aeedc1?w=600&q=70&auto=format&fit=crop" alt="Cooking together" loading="lazy"><figcaption>Cooking together<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=70&auto=format&fit=crop" alt="A big burger" loading="lazy"><figcaption>A big burger<small>Photo: Unsplash</small></figcaption></figure></div><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;What can you whip up in ten minutes?&quot;, &quot;When did you last pig out?&quot;, &quot;What do you usually eat for breakfast?&quot;, &quot;What are you doing this week after school?&quot;, &quot;What food is not your cup of tea?&quot;, &quot;What will you cook for New Year?&quot;, &quot;What did you run out of at home last week?&quot;, &quot;Who brings home the bacon in your family?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Короткая разминка: Ева отвечает 1-2 предложениями. Слушайте, какие времена она уже ставит сама. Не исправляйте, запишите 2-3 ошибки и вернитесь к ним в разделе 2.">Короткая разминка: Ева отвечает 1-2 предложениями. Слушайте, какие времена она уже ставит сама. Не исправляйте, запишите 2-3 ошибки и вернитесь к ним в разделе 2.</p>
+</section>
+<section id="s2" data-stage="grammar" data-min="10">
+<h2><span class="lk-n">2</span>4 tenses, 4 signals <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Before you translate, find the <b>signal</b> in the Russian sentence. It tells you the tense.</p><div class="hwb"><div class="hwc"><h3>Present Simple</h3><p><b>обычно, всегда, каждый день, по субботам</b><br>I / you / we / they <u>cook</u> · he / she <u>cooks</u><br><i>I usually cook on Saturdays.</i></p></div><div class="hwc"><h3>Present Continuous</h3><p><b>сейчас, смотри!, в данный момент</b><br>am / is / are + <u>-ing</u><br><i>Look! Mum is stirring the soup.</i></p></div><div class="hwc"><h3>Past Simple</h3><p><b>вчера, в прошлую субботу, ... назад</b><br>V2 или <u>-ed</u>: cooked, ran, ate<br><i>We ran out of milk yesterday.</i></p></div><div class="hwc"><h3>Future Simple</h3><p><b>завтра, скоро, я думаю, наверное</b><br><u>will</u> + V<br><i>I will heat up the soup for you.</i></p></div></div><p class="lk-ins"><b>Лайфхак:</b> know, like, want, have (иметь) почти никогда не стоят с -ing. Даже «сейчас у меня много дел» будет <i>I have a lot on my plate.</i></p><h3 class="lk-sub">Choose the right form</h3><div class="ch" data-a="cooks"><span class="n">1</span><span class="s">My mum usually ___ dinner at seven.</span><span class="o"><button type="button">cooks</button><button type="button">cooked</button><button type="button">will cook</button><button type="button">is cooking</button></span></div>
+<div class="ch" data-a="is stirring"><span class="n">2</span><span class="s">Look! Dad ___ the soup.</span><span class="o"><button type="button">stirs</button><button type="button">will stir</button><button type="button">stirred</button><button type="button">is stirring</button></span></div>
+<div class="ch" data-a="ran"><span class="n">3</span><span class="s">Yesterday we ___ out of milk.</span><span class="o"><button type="button">will run</button><button type="button">ran</button><button type="button">are running</button><button type="button">run</button></span></div>
+<div class="ch" data-a="will whip"><span class="n">4</span><span class="s">Don’t worry, I ___ up some pasta for you.</span><span class="o"><button type="button">will whip</button><button type="button">whip</button><button type="button">whipped</button><button type="button">am whipping</button></span></div>
+<div class="ch" data-a="drinks"><span class="n">5</span><span class="s">She ___ coffee every morning.</span><span class="o"><button type="button">drank</button><button type="button">drinks</button><button type="button">will drink</button><button type="button">is drinking</button></span></div>
+<div class="ch" data-a="have"><span class="n">6</span><span class="s">I can’t help now, I ___ a lot on my plate.</span><span class="o"><button type="button">have</button><button type="button">will have</button><button type="button">am having</button><button type="button">had</button></span></div>
+<div class="ch" data-a="polished"><span class="n">7</span><span class="s">Last weekend the kids ___ off the whole pizza.</span><span class="o"><button type="button">polish</button><button type="button">polished</button><button type="button">will polish</button><button type="button">are polishing</button></span></div>
+<div class="ch" data-a="will have"><span class="n">8</span><span class="s">I’m so tired. I think I ___ a lie-in tomorrow.</span><span class="o"><button type="button">will have</button><button type="button">have</button><button type="button">am having</button><button type="button">had</button></span></div><p class="lk-tnote" data-ru="Ева сначала называет сигнал (обычно, сейчас, вчера, завтра), потом выбирает форму. В 6-м вопросе ловушка: have в значении «иметь» без -ing.&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; cooks · is stirring · ran · will whip · drinks · have · polished · will have.">Ева сначала называет сигнал (обычно, сейчас, вчера, завтра), потом выбирает форму. В 6-м вопросе ловушка: have в значении «иметь» без -ing.<br><b>Ответы:</b> cooks · is stirring · ran · will whip · drinks · have · polished · will have.</p>
+</section>
+<section id="s3" data-stage="vocabulary" data-min="8">
+<h2><span class="lk-n">3</span>Our words: kitchen verbs and food idioms <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click a word to hear it. Then match the words.</p><h3 class="lk-sub">In the kitchen</h3><div class="voc"><div data-say="to whip up. I can whip up a salad in ten minutes."><b>to whip up</b><span><span data-tr-uk="швидко приготувати" data-tr-ru="быстро приготовить">швидко приготувати</span></span><em>I can whip up a salad in ten minutes.</em></div>
+<div data-say="to stir. Stir the soup slowly."><b>to stir</b><span><span data-tr-uk="помішувати" data-tr-ru="помешивать">помішувати</span></span><em>Stir the soup slowly.</em></div>
+<div data-say="to grate. Grate some cheese on top."><b>to grate</b><span><span data-tr-uk="натерти (на тертці)" data-tr-ru="натереть (на тёрке)">натерти (на тертці)</span></span><em>Grate some cheese on top.</em></div>
+<div data-say="to peel. Peel the potatoes, please."><b>to peel</b><span><span data-tr-uk="чистити (шкірку)" data-tr-ru="чистить (кожуру)">чистити (шкірку)</span></span><em>Peel the potatoes, please.</em></div>
+<div data-say="to season. Season the meat with salt and pepper."><b>to season</b><span><span data-tr-uk="приправити" data-tr-ru="приправить">приправити</span></span><em>Season the meat with salt and pepper.</em></div>
+<div data-say="to heat up. I will heat up the soup for you."><b>to heat up</b><span><span data-tr-uk="розігріти" data-tr-ru="разогреть">розігріти</span></span><em>I will heat up the soup for you.</em></div>
+<div data-say="to run out of. We ran out of milk yesterday."><b>to run out of</b><span><span data-tr-uk="закінчитися (про продукт)" data-tr-ru="закончиться (о продукте)">закінчитися (про продукт)</span></span><em>We ran out of milk yesterday.</em></div>
+<div data-say="to polish off. The kids polished off the whole pizza."><b>to polish off</b><span><span data-tr-uk="з’їсти все до крихти" data-tr-ru="съесть всё подчистую">з’їсти все до крихти</span></span><em>The kids polished off the whole pizza.</em></div></div><h3 class="lk-sub">Food idioms</h3><div class="voc"><div data-say="to pig out. We always pig out at New Year."><b>to pig out</b><span><span data-tr-uk="об’їдатися" data-tr-ru="объедаться">об’їдатися</span></span><em>We always pig out at New Year.</em></div>
+<div data-say="to cut down on. I am cutting down on sugar this month."><b>to cut down on</b><span><span data-tr-uk="скоротити (солодке, каву)" data-tr-ru="сократить (сладкое, кофе)">скоротити (солодке, каву)</span></span><em>I am cutting down on sugar this month.</em></div>
+<div data-say="to have a lot on my plate. I can’t come today, I have a lot on my plate."><b>to have a lot on my plate</b><span><span data-tr-uk="мати купу справ" data-tr-ru="быть очень загруженным">мати купу справ</span></span><em>I can’t come today, I have a lot on my plate.</em></div>
+<div data-say="not my cup of tea. Horror films are not my cup of tea."><b>not my cup of tea</b><span><span data-tr-uk="не моє, не до смаку" data-tr-ru="не моё, не по вкусу">не моє, не до смаку</span></span><em>Horror films are not my cup of tea.</em></div>
+<div data-say="to go bananas. The dog went bananas when it saw the cat."><b>to go bananas</b><span><span data-tr-uk="збожеволіти, скаженіти" data-tr-ru="сойти с ума, взбеситься">збожеволіти, скаженіти</span></span><em>The dog went bananas when it saw the cat.</em></div>
+<div data-say="cool as a cucumber. She was cool as a cucumber before the exam."><b>cool as a cucumber</b><span><span data-tr-uk="спокійний як удав" data-tr-ru="спокойный как удав">спокійний як удав</span></span><em>She was cool as a cucumber before the exam.</em></div>
+<div data-say="to take it with a pinch of salt. He always exaggerates, so take it with a pinch of salt."><b>to take it with a pinch of salt</b><span><span data-tr-uk="не сприймати всерйоз" data-tr-ru="не принимать всерьёз">не сприймати всерйоз</span></span><em>He always exaggerates, so take it with a pinch of salt.</em></div>
+<div data-say="to bring home the bacon. My dad brings home the bacon in our family."><b>to bring home the bacon</b><span><span data-tr-uk="заробляти на життя" data-tr-ru="зарабатывать на жизнь">заробляти на життя</span></span><em>My dad brings home the bacon in our family.</em></div></div><h3 class="lk-sub">Match the words</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;to whip up&quot;, &quot;швидко приготувати&quot;], [&quot;to stir&quot;, &quot;помішувати&quot;], [&quot;to grate&quot;, &quot;натерти (на тертці)&quot;], [&quot;to peel&quot;, &quot;чистити (шкірку)&quot;], [&quot;to season&quot;, &quot;приправити&quot;], [&quot;to heat up&quot;, &quot;розігріти&quot;], [&quot;to run out of&quot;, &quot;закінчитися (про продукт)&quot;], [&quot;to polish off&quot;, &quot;з’їсти все до крихти&quot;]]" data-pairs-uk="[[&quot;to whip up&quot;, &quot;швидко приготувати&quot;], [&quot;to stir&quot;, &quot;помішувати&quot;], [&quot;to grate&quot;, &quot;натерти (на тертці)&quot;], [&quot;to peel&quot;, &quot;чистити (шкірку)&quot;], [&quot;to season&quot;, &quot;приправити&quot;], [&quot;to heat up&quot;, &quot;розігріти&quot;], [&quot;to run out of&quot;, &quot;закінчитися (про продукт)&quot;], [&quot;to polish off&quot;, &quot;з’їсти все до крихти&quot;]]" data-pairs-ru="[[&quot;to whip up&quot;, &quot;быстро приготовить&quot;], [&quot;to stir&quot;, &quot;помешивать&quot;], [&quot;to grate&quot;, &quot;натереть (на тёрке)&quot;], [&quot;to peel&quot;, &quot;чистить (кожуру)&quot;], [&quot;to season&quot;, &quot;приправить&quot;], [&quot;to heat up&quot;, &quot;разогреть&quot;], [&quot;to run out of&quot;, &quot;закончиться (о продукте)&quot;], [&quot;to polish off&quot;, &quot;съесть всё подчистую&quot;]]"></div><div class="score" data-mtres="m1"></div><div class="mt" data-mt="m2" data-pairs="[[&quot;to pig out&quot;, &quot;об’їдатися&quot;], [&quot;to cut down on&quot;, &quot;скоротити (солодке, каву)&quot;], [&quot;to have a lot on my plate&quot;, &quot;мати купу справ&quot;], [&quot;not my cup of tea&quot;, &quot;не моє, не до смаку&quot;], [&quot;to go bananas&quot;, &quot;збожеволіти, скаженіти&quot;], [&quot;cool as a cucumber&quot;, &quot;спокійний як удав&quot;], [&quot;to take it with a pinch of salt&quot;, &quot;не сприймати всерйоз&quot;], [&quot;to bring home the bacon&quot;, &quot;заробляти на життя&quot;]]" data-pairs-uk="[[&quot;to pig out&quot;, &quot;об’їдатися&quot;], [&quot;to cut down on&quot;, &quot;скоротити (солодке, каву)&quot;], [&quot;to have a lot on my plate&quot;, &quot;мати купу справ&quot;], [&quot;not my cup of tea&quot;, &quot;не моє, не до смаку&quot;], [&quot;to go bananas&quot;, &quot;збожеволіти, скаженіти&quot;], [&quot;cool as a cucumber&quot;, &quot;спокійний як удав&quot;], [&quot;to take it with a pinch of salt&quot;, &quot;не сприймати всерйоз&quot;], [&quot;to bring home the bacon&quot;, &quot;заробляти на життя&quot;]]" data-pairs-ru="[[&quot;to pig out&quot;, &quot;объедаться&quot;], [&quot;to cut down on&quot;, &quot;сократить (сладкое, кофе)&quot;], [&quot;to have a lot on my plate&quot;, &quot;быть очень загруженным&quot;], [&quot;not my cup of tea&quot;, &quot;не моё, не по вкусу&quot;], [&quot;to go bananas&quot;, &quot;сойти с ума, взбеситься&quot;], [&quot;cool as a cucumber&quot;, &quot;спокойный как удав&quot;], [&quot;to take it with a pinch of salt&quot;, &quot;не принимать всерьёз&quot;], [&quot;to bring home the bacon&quot;, &quot;зарабатывать на жизнь&quot;]]"></div><div class="score" data-mtres="m2"></div><p class="lk-tnote" data-ru="Это слова из словаря Евы. Пусть она закрывает перевод рукой и вспоминает сама. Потом 2 вопроса: What food do you want to cut down on? When do you have a lot on your plate?">Это слова из словаря Евы. Пусть она закрывает перевод рукой и вспоминает сама. Потом 2 вопроса: What food do you want to cut down on? When do you have a lot on your plate?</p>
+</section>
+<section id="s4" data-stage="translation" data-min="8">
+<h2><span class="lk-n">4</span>Translator game, level 1: short sentences <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">You are a translator! Find the signal, choose the tense and translate. Press <b>Check</b>.</p><div class="ty" data-a="I usually cook dinner at the weekend|I usually cook dinner on weekends|I usually cook dinner at weekends|I usually make dinner at the weekend|I usually make dinner on weekends"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Я зазвичай готую вечерю на вихідних." data-tr-ru="Я обычно готовлю ужин по выходным.">Я зазвичай готую вечерю на вихідних.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Mom is stirring the soup now|Mum is stirring the soup now|Now Mom is stirring the soup|Now Mum is stirring the soup|My Mom is stirring the soup now|My mum is stirring the soup now|Now my Mom is stirring the soup|Now my mum is stirring the soup|Mom is stirring the soup right now|Mum is stirring the soup right now"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Зараз мама помішує суп." data-tr-ru="Сейчас мама помешивает суп.">Зараз мама помішує суп.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="We ran out of milk yesterday|Yesterday we ran out of milk"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Вчора в нас закінчилося молоко." data-tr-ru="Вчера у нас закончилось молоко.">Вчора в нас закінчилося молоко.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I will whip up a salad tomorrow|I&#x27;ll whip up a salad tomorrow|Tomorrow I will whip up a salad|Tomorrow I&#x27;ll whip up a salad"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Завтра я швидко приготую салат." data-tr-ru="Завтра я быстро приготовлю салат.">Завтра я швидко приготую салат.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Horror films are not my cup of tea|Horror films aren&#x27;t my cup of tea|Horror movies are not my cup of tea|Horror movies aren&#x27;t my cup of tea"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Фільми жахів мені не до смаку." data-tr-ru="Ужастики мне не по вкусу.">Фільми жахів мені не до смаку.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I am cutting down on sweets now|I&#x27;m cutting down on sweets now|Now I am cutting down on sweets|Now I&#x27;m cutting down on sweets|I am cutting down on sweets|I&#x27;m cutting down on sweets|I am cutting down on sugar now|I&#x27;m cutting down on sugar now|I am cutting down on sugar|I&#x27;m cutting down on sugar"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Зараз я скорочую солодке." data-tr-ru="Сейчас я сокращаю сладкое.">Зараз я скорочую солодке.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="The kids polished off the whole pizza|The children polished off the whole pizza|The kids polished off all the pizza|The children polished off all the pizza"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Діти з’їли всю піцу до крихти." data-tr-ru="Дети съели всю пиццу подчистую.">Діти з’їли всю піцу до крихти.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I always have a lot on my plate"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="У мене завжди купа справ." data-tr-ru="У меня всегда куча дел.">У мене завжди купа справ.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Проверяется автоматически, сокращения тоже засчитываются (I am / I’m). Если не принимает, сравните с ответом:&lt;br&gt;1 I usually cook dinner at the weekend. 2 Mum is stirring the soup now. 3 We ran out of milk yesterday. 4 I will whip up a salad tomorrow. 5 Horror films are not my cup of tea. 6 I am cutting down on sweets now. 7 The kids polished off the whole pizza. 8 I always have a lot on my plate.">Проверяется автоматически, сокращения тоже засчитываются (I am / I’m). Если не принимает, сравните с ответом:<br>1 I usually cook dinner at the weekend. 2 Mum is stirring the soup now. 3 We ran out of milk yesterday. 4 I will whip up a salad tomorrow. 5 Horror films are not my cup of tea. 6 I am cutting down on sweets now. 7 The kids polished off the whole pizza. 8 I always have a lot on my plate.</p>
+</section>
+<section id="s5" data-stage="translation" data-min="12">
+<h2><span class="lk-n">5</span>Translator game, level 2: Kitchen chaos <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Read the whole story first. Find <b>4 tenses</b> in it. Then translate it sentence by sentence.</p><div class="hwc" style="margin:12px 0"><p style="font-size:18px;line-height:1.6"><span data-tr-uk="Зазвичай по суботах я довго сплю. Але минулої суботи я встала о сьомій. Моя подруга Емма попросила мене про послугу. Вона хотіла приготувати вечерю для своєї родини. Ми почистили картоплю й натерли сир. Потім у нас закінчилися яйця! Емма збожеволіла, але я була спокійна як удав. Зараз ми сидимо за столом і їмо. Її брат доїдає все до крихти. Наступної суботи я точно довго спатиму!" data-tr-ru="Обычно по субботам я сплю подольше. Но в прошлую субботу я встала в семь. Моя подруга Эмма попросила меня об одолжении. Она хотела приготовить ужин для своей семьи. Мы почистили картошку и натёрли сыр. Потом у нас закончились яйца! Эмма сошла с ума, но я была спокойна как удав. Сейчас мы сидим за столом и едим. Её брат доедает всё подчистую. В следующую субботу я точно посплю подольше!">Зазвичай по суботах я довго сплю. Але минулої суботи я встала о сьомій. Моя подруга Емма попросила мене про послугу. Вона хотіла приготувати вечерю для своєї родини. Ми почистили картоплю й натерли сир. Потім у нас закінчилися яйця! Емма збожеволіла, але я була спокійна як удав. Зараз ми сидимо за столом і їмо. Її брат доїдає все до крихти. Наступної суботи я точно довго спатиму!</span></p></div><p class="lk-ins">Useful: <i>to have a lie-in</i> = поспать подольше, <i>a favour</i> = одолжение.</p><div class="ty" data-a="I usually have a lie-in on Saturdays|On Saturdays I usually have a lie-in|I usually have a lie in on Saturdays|On Saturdays I usually have a lie in"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Зазвичай по суботах я довго сплю." data-tr-ru="Обычно по субботам я сплю подольше.">Зазвичай по суботах я довго сплю.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="But last Saturday I got up at seven|But I got up at seven last Saturday|But last Saturday I woke up at seven|But last Saturday I got up at 7|But I got up at 7 last Saturday"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Але минулої суботи я встала о сьомій." data-tr-ru="Но в прошлую субботу я встала в семь.">Але минулої суботи я встала о сьомій.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="My friend Emma asked me for a favor|My friend Emma asked me for a favour|My friend Emma asked me a favor|My friend Emma asked me a favour"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Моя подруга Емма попросила мене про послугу." data-tr-ru="Моя подруга Эмма попросила меня об одолжении.">Моя подруга Емма попросила мене про послугу.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="She wanted to cook dinner for her family|She wanted to make dinner for her family|She wanted to cook a dinner for her family|She wanted to make a dinner for her family"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Вона хотіла приготувати вечерю для своєї родини." data-tr-ru="Она хотела приготовить ужин для своей семьи.">Вона хотіла приготувати вечерю для своєї родини.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="We peeled the potatoes and grated the cheese|We peeled potatoes and grated cheese|We peeled the potatoes and grated cheese|We peeled potatoes and grated the cheese"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Ми почистили картоплю й натерли сир." data-tr-ru="Мы почистили картошку и натёрли сыр.">Ми почистили картоплю й натерли сир.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Then we ran out of eggs|After that we ran out of eggs"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Потім у нас закінчилися яйця!" data-tr-ru="Потом у нас закончились яйца!">Потім у нас закінчилися яйця!</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Emma went bananas but I was cool as a cucumber|Emma went bananas but I was as cool as a cucumber"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Емма збожеволіла, але я була спокійна як удав." data-tr-ru="Эмма сошла с ума, но я была спокойна как удав.">Емма збожеволіла, але я була спокійна як удав.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Now we are sitting at the table and eating|Now we&#x27;re sitting at the table and eating|We are sitting at the table and eating now|we&#x27;re sitting at the table and eating now|Now we are sitting at the table and we are eating|Now we&#x27;re sitting at the table and we&#x27;re eating|We are sitting at the table now and eating|we&#x27;re sitting at the table now and eating"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Зараз ми сидимо за столом і їмо." data-tr-ru="Сейчас мы сидим за столом и едим.">Зараз ми сидимо за столом і їмо.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Her brother is polishing off everything|Her brother is polishing everything off|Her brother is polishing off all the food"><span class="n" style="font-weight:800;color:var(--violet)">9</span><span style="flex:1 1 100%"><span data-tr-uk="Її брат доїдає все до крихти." data-tr-ru="Её брат доедает всё подчистую.">Її брат доїдає все до крихти.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Next Saturday I will definitely have a lie-in|Next Saturday I&#x27;ll definitely have a lie-in|I will definitely have a lie-in next Saturday|I&#x27;ll definitely have a lie-in next Saturday|Next Saturday I will definitely have a lie in|Next Saturday I&#x27;ll definitely have a lie in|I will definitely have a lie in next Saturday|I&#x27;ll definitely have a lie in next Saturday"><span class="n" style="font-weight:800;color:var(--violet)">10</span><span style="flex:1 1 100%"><span data-tr-uk="Наступної суботи я точно довго спатиму!" data-tr-ru="В следующую субботу я точно посплю подольше!">Наступної суботи я точно довго спатиму!</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Сначала Ева подчёркивает сигналы: обычно (Present Simple), в прошлую субботу и потом (Past Simple), сейчас (Present Continuous), в следующую субботу (will).&lt;br&gt;Ответы: 1 I usually have a lie-in on Saturdays. 2 But last Saturday I got up at seven. 3 My friend Emma asked me for a favour. 4 She wanted to cook dinner for her family. 5 We peeled the potatoes and grated the cheese. 6 Then we ran out of eggs! 7 Emma went bananas, but I was cool as a cucumber. 8 Now we are sitting at the table and eating. 9 Her brother is polishing off everything. 10 Next Saturday I will definitely have a lie-in!">Сначала Ева подчёркивает сигналы: обычно (Present Simple), в прошлую субботу и потом (Past Simple), сейчас (Present Continuous), в следующую субботу (will).<br>Ответы: 1 I usually have a lie-in on Saturdays. 2 But last Saturday I got up at seven. 3 My friend Emma asked me for a favour. 4 She wanted to cook dinner for her family. 5 We peeled the potatoes and grated the cheese. 6 Then we ran out of eggs! 7 Emma went bananas, but I was cool as a cucumber. 8 Now we are sitting at the table and eating. 9 Her brother is polishing off everything. 10 Next Saturday I will definitely have a lie-in!</p>
+</section>
+<section id="s6" data-stage="game" data-min="8">
+<h2><span class="lk-n">6</span>Speed translator: 10 seconds! <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click the button. Translate the sentence <b>out loud in 10 seconds</b>. Right answer = 1 point. Then the teacher plays too!</p><div class="spin"><div class="card" id="sCard">Click "Next sentence"</div><br><button class="btn" type="button" data-spin="[&quot;Я обычно пью чай утром.&quot;, &quot;Сейчас я помешиваю суп.&quot;, &quot;Вчера мы объелись.&quot;, &quot;Завтра я разогрею пиццу.&quot;, &quot;Он никогда не готовит.&quot;, &quot;Смотри! Кот сходит с ума!&quot;, &quot;У меня куча дел.&quot;, &quot;Я отменю доставку.&quot;, &quot;Мы приняли решение.&quot;, &quot;Я не могу разобраться в этом рецепте.&quot;, &quot;Честно говоря, это не моё.&quot;, &quot;Мой папа зарабатывает на жизнь.&quot;, &quot;Не принимай это всерьёз.&quot;, &quot;Она сейчас чистит яблоко.&quot;, &quot;Вчера мы съели всё подчистую.&quot;, &quot;Я сделаю тебе одолжение.&quot;]" data-target="sCard">Next sentence</button></div><p class="lk-tnote" data-ru="Ответы: I usually drink tea in the morning. · I am stirring the soup now. · We pigged out yesterday. · I will heat up the pizza tomorrow. · He never cooks. · Look! The cat is going bananas! · I have a lot on my plate. · I will cancel the delivery. · We made a decision. · I can’t figure out this recipe. · Honestly, it’s not my cup of tea. · My dad brings home the bacon. · Take it with a pinch of salt. · She is peeling an apple now. · We polished off everything yesterday. · I will do you a favour.&lt;br&gt;Играйте на очки: 10 секунд на ответ. Потом поменяйтесь, и Ева проверяет вас.">Ответы: I usually drink tea in the morning. · I am stirring the soup now. · We pigged out yesterday. · I will heat up the pizza tomorrow. · He never cooks. · Look! The cat is going bananas! · I have a lot on my plate. · I will cancel the delivery. · We made a decision. · I can’t figure out this recipe. · Honestly, it’s not my cup of tea. · My dad brings home the bacon. · Take it with a pinch of salt. · She is peeling an apple now. · We polished off everything yesterday. · I will do you a favour.<br>Играйте на очки: 10 секунд на ответ. Потом поменяйтесь, и Ева проверяет вас.</p>
+</section>
+<section id="s7" data-stage="speaking" data-min="6">
+<h2><span class="lk-n">7</span>My day off in 4 tenses <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Answer the questions. Every answer is a different tense!</p><div class="qs"><div>What do you usually do on your day off?</div><div>What are you doing this week?</div><div>What did you do last Sunday?</div><div>What will you do on your next day off?</div><div>What do you always pig out on?</div><div>What food will you whip up for New Year?</div></div><p class="lk-tnote" data-ru="Образец: «On my day off I usually have a lie-in and then I whip up pancakes. This week I am studying a lot, I have a lot on my plate. Last Sunday I went to the cinema with my friend. Next Sunday I will cook lunch for my family.» Следите, чтобы каждое время стояло на своём месте.">Образец: «On my day off I usually have a lie-in and then I whip up pancakes. This week I am studying a lot, I have a lot on my plate. Last Sunday I went to the cinema with my friend. Next Sunday I will cook lunch for my family.» Следите, чтобы каждое время стояло на своём месте.</p>
+</section>
+<section id="s8" data-stage="homework" data-min="0">
+<h2><span class="lk-n">8</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>1. Translate the text</h3><p><span data-tr-uk="Моя мама зазвичай готує по неділях. Але зараз вона дуже зайнята, у неї купа справ. Минулої неділі я сама приготувала обід. Я почистила картоплю й натерла сир. Наступної неділі ми приготуємо піцу разом!" data-tr-ru="Моя мама обычно готовит по воскресеньям. Но сейчас она очень занята, у неё куча дел. В прошлое воскресенье я сама приготовила обед. Я почистила картошку и натёрла сыр. В следующее воскресенье мы приготовим пиццу вместе!">Моя мама зазвичай готує по неділях. Але зараз вона дуже зайнята, у неї купа справ. Минулої неділі я сама приготувала обід. Я почистила картоплю й натерла сир. Наступної неділі ми приготуємо піцу разом!</span></p><textarea id="hwText" placeholder="My mum usually..."></textarea></div><div class="hwc"><h3>2. Your own sentences</h3><p>Write <b>4 sentences</b> about food in your family, one for each tense. Use <b>3 words</b> from our list.</p></div></div><p class="lk-tnote mk-hint" data-ru="Как проверять: в каждом предложении найдите сигнал и проверьте время. Главное: -s у she cooks, -ing у is cooking, V2 у peeled / grated, will у will cook.">Как проверять: в каждом предложении найдите сигнал и проверьте время. Главное: -s у she cooks, -ing у is cooking, V2 у peeled / grated, will у will cook.</p><p class="lk-tnote mk-model" data-ru="Образец перевода: My mum usually cooks on Sundays. But now she is very busy, she has a lot on her plate. Last Sunday I cooked lunch myself. I peeled the potatoes and grated the cheese. Next Sunday we will make pizza together!">Образец перевода: My mum usually cooks on Sundays. But now she is very busy, she has a lot on her plate. Last Sunday I cooked lunch myself. I peeled the potatoes and grated the cheese. Next Sunday we will make pizza together!</p>
+</section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "kitchen-translator-4-tenses", "title": "Kitchen translator: 4 tenses and food idioms", "homework": ["s2", "s8"], "hw": {"s2": [{"type": "choice", "instruction": "Choose the right form.", "text": "My mum usually {cooks|is cooking} dinner at seven.\nLook! Dad {is stirring|stirs} the soup.\nYesterday we {ran|run} out of milk.\nDon't worry, I {will whip|whipped} up some pasta for you."}, {"type": "gap", "instruction": "Put the verb in the right tense.", "text": "I usually [have] (have) a lie-in on Saturdays.\nLook! The cat [is going] (go) bananas.\nLast weekend we [polished] (polish) off the pizza.\nTomorrow I [will heat] (heat) up the soup."}], "s8": [{"type": "open", "instruction": "Translate into English: Моя мама обычно готовит по воскресеньям. Но сейчас она очень занята, у неё куча дел. В прошлое воскресенье я сама приготовила обед. Я почистила картошку и натёрла сыр. В следующее воскресенье мы приготовим пиццу вместе! Then write 4 sentences about food in your family, one for each tense.", "text": "My mum usually ..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
