@@ -34,7 +34,6 @@ export default function BookReader({ b }: { b: Book }) {
   const [state, setState] = useState<'' | 'saving' | 'ok' | 'dup' | 'err'>('');
   const [saved, setSaved] = useState<string[]>([]);
   const [ans, setAns] = useState<Record<number, number>>({});
-  const [done, setDone] = useState<'' | 'saving' | 'ok' | 'err'>('');
   // читання вголос по реченнях: поточне речення підсвічується
   const [reading, setReading] = useState<[number, number] | null>(null);
   const runId = useRef(0);
@@ -107,17 +106,7 @@ export default function BookReader({ b }: { b: Book }) {
     };
     setPop(null); next(0);
   };
-  // учитель відмічає, що книжку читали з учнем: запис у «Що було на уроці», книжка з'являється в кабінеті учня
-  const markDone = async () => {
-    if (!sid) return; setDone('saving');
-    const id = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Date.now());
-    const text = end
-      ? t({ uk: `Прочитали книжку «${b.title}» до кінця.`, ru: `Прочитали книжку «${b.title}» до конца.`, en: `We read the book “${b.title}” to the end.` })
-      : t({ uk: `Читали книжку «${b.title}»: зупинилися на сторінці ${page + 1} з ${total}.`, ru: `Читали книжку «${b.title}»: остановились на странице ${page + 1} из ${total}.`, en: `We read “${b.title}”: stopped at page ${page + 1} of ${total}.` });
-    const r = await fetch('/api/teacher', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'addNote', p: { id, studentId: sid, text, at: new Date().toISOString(), files: [{ url: `/books/${b.id}`, name: b.title }] } }) }).catch(() => null);
-    setDone(r?.ok ? 'ok' : 'err');
-  };
-  const go = (p: number) => { stopRead(); setPop(null); setDone(''); setPage(Math.max(0, Math.min(total, p))); };
+  const go = (p: number) => { stopRead(); setPop(null); setPage(Math.max(0, Math.min(total, p))); };
   const score = b.questions.reduce((n, q, i) => n + (ans[i] === q.answer ? 1 : 0), 0);
 
   return (
@@ -126,15 +115,7 @@ export default function BookReader({ b }: { b: Book }) {
         <span className="bk-prog" aria-label={t({ uk: 'Сторінка', ru: 'Страница', en: 'Page' })}>
           {Array.from({ length: total + 1 }, (_, i) => <button key={i} type="button" className={`bk-dot ${i === page ? 'is-on' : ''} ${i < page ? 'is-done' : ''}`} onClick={() => go(i)} aria-label={i < total ? `${i + 1}` : t({ uk: 'Питання', ru: 'Вопросы', en: 'Questions' })} />)}
         </span>
-        {!end && <button type="button" className="mu-btn t-btn-sm" onClick={readPage}>{reading ? t({ uk: 'Стоп', ru: 'Стоп', en: 'Stop' }) : t({ uk: 'Слухати сторінку', ru: 'Слушать страницу', en: 'Listen to the page' })}</button>}
-        {me?.role === 'teacher' && !!me.students?.length && (
-          <span className="bk-done" style={{ display: 'inline-flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            {me.students.length > 1 && <select value={sid} onChange={(e) => { setSid(e.target.value); setDone(''); try { localStorage.setItem(LAST, e.target.value); } catch { /* */ } }} aria-label={t({ uk: 'Учень', ru: 'Ученик', en: 'Student' })}>{me.students.map((s) => <option key={s.id} value={s.id}>{s.name || '…'}</option>)}</select>}
-            <button type="button" className={`mu-btn t-btn-sm ${done === 'ok' ? '' : 'mu-btn--lime'}`} disabled={done === 'saving' || !sid} onClick={markDone}>
-              {done === 'ok' ? t({ uk: 'Записано в кабінет', ru: 'Записано в кабинет', en: 'Saved to the account' }) : done === 'err' ? t({ uk: 'Ще раз', ru: 'Ещё раз', en: 'Try again' }) : t({ uk: '+ Прочитали з учнем', ru: '+ Прочитали с учеником', en: '+ Read with a student' })}
-            </button>
-          </span>
-        )}
+        {!end && <button type="button" className="mu-btn t-btn-sm" onClick={readPage}>{reading ? t({ uk: 'Стоп', ru: 'Стоп', en: 'Stop' }) : t({ uk: 'Прочитати вголос', ru: 'Прочитать вслух', en: 'Read aloud' })}</button>}
       </div>
 
       {!end ? (
