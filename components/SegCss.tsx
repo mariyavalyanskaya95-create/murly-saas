@@ -14,7 +14,7 @@ const MAP: Record<string, string> = {
   "challenge": "challenge.66d88b51.css",
   "cheatsheets": "cheatsheets.20d30254.css",
   "contact": "contact.f1b1e83c.css",
-  "crosswords": "crosswords.539fee84.css",
+  "crosswords": "crosswords.606f0196.css",
   "feed": "feed.67dd9b3e.css",
   "for-parents": "for-parents.5e230714.css",
   "for-teachers": "for-teachers.af28ae37.css",
@@ -30,7 +30,7 @@ const MAP: Record<string, string> = {
   "legal": "legal.58573748.css",
   "lessons": "lessons.145a8793.css",
   "level-test": "level-test.5507219b.css",
-  "nmt": "nmt.6f1d07dc.css",
+  "nmt": "nmt.d54628ff.css",
   "p": "p.bc90aa33.css",
   "play": "play.1260834e.css",
   "practice": "practice.dab55487.css",
@@ -50,11 +50,12 @@ const MAP: Record<string, string> = {
   "student": "student.aeb252d1.css",
   "t": "t.80f60bd0.css",
   "teach": "teach.ffd1bfe6.css",
-  "teacher": "teacher.3aeb2d12.css",
+  "teacher": "teacher.d89ffbd4.css",
   "teachers": "teachers.cdfbf5fc.css",
   "thanks": "thanks.e53254bc.css",
   "tongue-twisters": "tongue-twisters.7d5323d2.css",
   "welcome": "welcome.69ee6f6c.css",
+  "word-search": "word-search.539fee84.css",
   "worlds": "worlds.75a135f6.css"
 };
 
