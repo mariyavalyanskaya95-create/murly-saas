@@ -66,3 +66,43 @@ export async function welcomeEmails() {
   }
   return { sent };
 }
+
+// Лист одразу після реєстрації вчителя (текст погодила Марія 15.12): перші 3 дні + подарунок.
+// Шлемо один раз і ставимо welcomeMailed, щоб лист наступного дня не дублював.
+const WELCOME: Record<'uk' | 'ru' | 'en', { subject: string; hi: string; lead: string; d1: string; d2: string; d3: string; gift: string; ask: string; team: string }> = {
+  uk: { subject: 'Ваш кабінет у Murly готовий', hi: 'Вітаємо в Murly!', lead: 'Ваш кабінет учителя вже працює. Ось що варто зробити в перші 3 дні:', d1: 'День 1. Відкрийте готовий урок і подивіться пульт учителя: відповіді й підказки бачите тільки ви.', d2: 'День 2. Додайте першого учня: достатньо імені. Надішліть йому готове повідомлення з входом у Telegram чи Viber.', d3: 'День 3. Задайте домашку одним натисканням. Вона перевіряється сама, а ви бачите результат у кабінеті.', gift: 'Подарунок для уроку: 20 кросвордів у PDF від A1 до B2, з відповідями.', ask: 'Щось незрозуміло? Просто дайте відповідь на цей лист, допоможемо.', team: 'Команда Murly' },
+  ru: { subject: 'Ваш кабинет в Murly готов', hi: 'Добро пожаловать в Murly!', lead: 'Ваш кабинет учителя уже работает. Вот что стоит сделать в первые 3 дня:', d1: 'День 1. Откройте готовый урок и посмотрите пульт учителя: ответы и подсказки видите только вы.', d2: 'День 2. Добавьте первого ученика: достаточно имени. Отправьте ему готовое сообщение со входом в Telegram или Viber.', d3: 'День 3. Задайте домашку одним нажатием. Она проверяется сама, а вы видите результат в кабинете.', gift: 'Подарок для урока: 20 кроссвордов в PDF от A1 до B2, с ответами.', ask: 'Что-то непонятно? Просто ответьте на это письмо, поможем.', team: 'Команда Murly' },
+  en: { subject: 'Your Murly dashboard is ready', hi: 'Welcome to Murly!', lead: 'Your teacher dashboard is ready. Here is what to try in the first 3 days:', d1: 'Day 1. Open a ready lesson and look at the teacher panel: only you see the answers and tips.', d2: 'Day 2. Add your first student: a name is enough. Send them the ready login message in Telegram or Viber.', d3: 'Day 3. Assign homework in one click. It checks itself, and you see the result in your dashboard.', gift: 'A gift for your lessons: 20 crosswords in PDF, A1 to B2, with answers.', ask: 'Anything unclear? Just reply to this email and we will help.', team: 'The Murly team' },
+};
+
+export function teacherWelcomeHtml(l: 'uk' | 'ru' | 'en') {
+  const t = WELCOME[l];
+  const p = (x: string, m = '0 0 10px') => `<p style="margin:${m}">${x}</p>`;
+  const a = (href: string, text: string) => `<a href="${SITE}${href}" style="color:#534AB7;font-weight:bold">${text}</a>`;
+  return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1B2140;font-size:16px;line-height:1.5">
+<h2 style="color:#534AB7;margin:0 0 12px">Murly</h2>
+${p(`<b>${t.hi}</b>`)}${p(t.lead, '0 0 14px')}
+${p(t.d1, '0 0 4px')}${p(a('/lessons', 'murly.com.ua/lessons'), '0 0 12px')}
+${p(t.d2, '0 0 12px')}${p(t.d3, '0 0 16px')}
+${p(t.gift, '0 0 4px')}${p(a('/murly-20-crosswords.pdf', l === 'en' ? 'Download PDF' : l === 'ru' ? 'Скачать PDF' : 'Завантажити PDF'), '0 0 16px')}
+${p(t.ask)}
+${p(`${t.team}<br><a href="${SITE}" style="color:#8a90a8">murly.com.ua</a>`, '14px 0 0')}</div>`;
+}
+
+export async function teacherWelcomeNow(userId: string, lang: string) {
+  if (!mailReady()) return false;
+  const c = await clerkClient();
+  const u = await c.users.getUser(userId).catch(() => null);
+  if (!u || (u.privateMetadata as { welcomeMailed?: boolean } | undefined)?.welcomeMailed) return false;
+  const mail = (u.primaryEmailAddress?.emailAddress || u.emailAddresses?.[0]?.emailAddress || '').toLowerCase();
+  if (!mail || mail.endsWith('@pupil.murly.com.ua')) return false;
+  const l = (lang === 'ru' || lang === 'en' ? lang : 'uk') as 'uk' | 'ru' | 'en';
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: 'Murly <hello@murly.com.ua>', reply_to: 'hello@murly.com.ua', to: [mail], subject: WELCOME[l].subject, html: teacherWelcomeHtml(l) }),
+  }).catch(() => null);
+  if (!r?.ok) { console.error('teacher welcome failed', userId, r?.status); return false; }
+  await c.users.updateUserMetadata(userId, { privateMetadata: { welcomeMailed: true } }).catch(() => null);
+  return true;
+}
