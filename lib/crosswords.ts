@@ -306,7 +306,7 @@ seahorse|a small fish that looks like a horse|морський коник|мор
 shrimp|a small pink sea animal|креветка|креветка`) },
   { id: 'farm', title: 'On the farm', level: 'A1', age: 'kids', rows: parse(`
 cow|it gives us milk|корова|корова
-pig|a pink farm animal that says “oink”|свиня|свинья
+rooster|a male chicken that wakes everyone up in the morning|півень|петух
 horse|you can ride it|кінь|лошадь
 sheep|it gives us wool|вівця|овца
 goat|it has horns and a beard|коза|коза
@@ -494,8 +494,8 @@ laundry|clothes that need washing|прання|стирка
 iron|you make clothes smooth with it|праска|утюг
 vacuum|to clean the floor with a machine|пилососити|пылесосить
 dust|grey dirt on furniture|пил|пыль
-bin|you put rubbish in it|смітник|мусорное ведро
-mop|you wash the floor with it|швабра|швабра
+rubbish|things you throw away|сміття|мусор
+dishwasher|a machine that washes plates and cups|посудомийка|посудомойка
 tidy|to put things back in their places|наводити лад|наводить порядок
 sweep|to clean the floor with a brush|підмітати|подметать
 shopping|buying food and things for the house|покупки|покупки`) },
@@ -512,6 +512,318 @@ habit|something you do again and again, often without thinking|звичка|пр
 childhood|the time when you were a child|дитинство|детство
 grandma|I used to visit my ... in the village every summer|бабуся|бабушка
 memories|things you remember from the past|спогади|воспоминания`) },
+  { id: 'fruit', title: 'Fruit and vegetables', level: 'A1', age: 'kids', rows: parse(`
+banana|a long yellow fruit that monkeys love|банан|банан
+apple|a red or green fruit, one a day keeps the doctor away|яблуко|яблоко
+orange|a round fruit and also a colour|апельсин|апельсин
+grapes|small round fruits that grow in bunches|виноград|виноград
+lemon|a yellow fruit that tastes very sour|лимон|лимон
+cherry|a small red fruit with a stone inside|вишня|вишня
+carrot|an orange vegetable that rabbits love|морква|морковь
+potato|you make chips and fries from it|картопля|картофель
+tomato|a red vegetable for salad and ketchup|помідор|помидор
+cucumber|a long green vegetable for salad|огірок|огурец
+onion|a vegetable that can make you cry|цибуля|лук
+pear|a green or yellow fruit, wide at the bottom|груша|груша`) },
+  { id: 'pets', title: 'Pets', level: 'A1', age: 'kids', rows: parse(`
+kitten|a baby cat|кошеня|котёнок
+puppy|a baby dog|цуценя|щенок
+hamster|a small furry pet that runs on a wheel|хом’ячок|хомяк
+parrot|a colourful bird that can talk|папуга|попугай
+goldfish|a small orange fish in a bowl|золота рибка|золотая рыбка
+rabbit|a pet with long ears that hops|кролик|кролик
+turtle|a slow animal with a shell|черепаха|черепаха
+cage|a home with bars for a bird or a hamster|клітка|клетка
+lead|you put it on a dog for a walk|повідець|поводок
+bowl|a pet eats or drinks from it|миска|миска
+vet|a doctor for animals|ветеринар|ветеринар
+feed|to give food to an animal|годувати|кормить`) },
+  { id: 'kitchen', title: 'In the kitchen', level: 'A2', age: 'kids', rows: parse(`
+fridge|it keeps food cold|холодильник|холодильник
+oven|you bake a cake in it|духовка|духовка
+spoon|you eat soup with it|ложка|ложка
+fork|you eat pasta with it|виделка|вилка
+knife|you cut bread with it|ніж|нож
+plate|you put your food on it|тарілка|тарелка
+cup|you drink tea from it|чашка|чашка
+kettle|it boils water for tea|чайник|чайник
+pan|you fry eggs in it|сковорідка|сковорода
+sink|you wash the dishes in it|раковина|раковина
+recipe|instructions for cooking a dish|рецепт|рецепт
+apron|you wear it so your clothes stay clean when you cook|фартух|фартук`) },
+  { id: 'park', title: 'At the park', level: 'A1', age: 'kids', rows: parse(`
+slide|you go down it fast at the playground|гірка|горка
+bench|a long seat in the park|лавка|скамейка
+skateboard|a board with wheels that you ride|скейтборд|скейтборд
+grass|green plants on the ground|трава|трава
+pond|a small lake with ducks|ставок|пруд
+fountain|water that goes up into the air in a park|фонтан|фонтан
+kite|it flies in the wind on a string|повітряний змій|воздушный змей
+ball|you kick or throw it|м’яч|мяч
+picnic|a meal you eat outside on a blanket|пікнік|пикник
+squirrel|a small animal with a fluffy tail that eats nuts|білка|белка
+flowers|they are pretty and smell nice|квіти|цветы
+path|a narrow way to walk on|стежка|тропинка`) },
+  { id: 'fairy', title: 'Fairy tales', level: 'A2', age: 'kids', rows: parse(`
+castle|a big old building where a king lives|замок|замок
+princess|the daughter of a king and queen|принцеса|принцесса
+dragon|a big animal with wings that breathes fire|дракон|дракон
+witch|a woman with a broom and a black hat|відьма|ведьма
+wizard|a man who can do magic|чарівник|волшебник
+fairy|a tiny magic person with wings|фея|фея
+giant|a very, very big person in stories|велетень|великан
+crown|a king wears it on his head|корона|корона
+magic|wands and spells are full of it|магія|магия
+forest|a place with lots of trees|ліс|лес
+wolf|a wild animal like a dog, often bad in stories|вовк|волк
+spell|magic words that make something happen|закляття|заклинание`) },
+  { id: 'garden', title: 'In the garden', level: 'A2', age: 'kids', rows: parse(`
+seed|a plant grows from it|насінина|семечко
+soil|plants grow in it, it is brown|ґрунт|почва
+gardener|a person who looks after a garden|садівник|садовник
+rose|a red flower with thorns|троянда|роза
+sunflower|a tall yellow flower that turns to the sun|соняшник|подсолнух
+worm|a long thin animal that lives in the ground|черв’як|червяк
+ladybird|a small red insect with black spots|сонечко|божья коровка
+butterfly|an insect with beautiful wings|метелик|бабочка
+spade|a tool for digging|лопата|лопата
+leaf|a green part of a tree|листок|лист
+grow|to get bigger|рости|расти
+fence|it goes around the garden|паркан|забор`) },
+  { id: 'dinosaurs', title: 'Dinosaurs', level: 'A2', age: 'kids', rows: parse(`
+fossil|old bones or shapes kept in stone|скам’янілість|окаменелость
+bones|a skeleton is made of them|кістки|кости
+extinct|when an animal does not live on Earth any more|вимерлий|вымерший
+egg|baby dinosaurs came out of it|яйце|яйцо
+claws|sharp nails on feet|кігті|когти
+teeth|T-rex had big sharp ones in its mouth|зуби|зубы
+tail|it is at the end of the body|хвіст|хвост
+huge|very, very big|величезний|огромный
+museum|you can see dinosaur skeletons there|музей|музей
+herbivore|an animal that eats only plants|травоїдний|травоядный
+volcano|a mountain that can throw out hot lava|вулкан|вулкан
+scales|small hard pieces on a reptile’s skin|луска|чешуя`) },
+  { id: 'summer', title: 'Summer holidays', level: 'A1', age: 'kids', rows: parse(`
+beach|sand by the sea|пляж|пляж
+sand|you build castles with it|пісок|песок
+swim|to move in water|плавати|плавать
+sunglasses|you wear them to protect your eyes from the sun|сонцезахисні окуляри|солнечные очки
+shorts|short trousers for hot weather|шорти|шорты
+shell|you find it on the beach|мушля|ракушка
+wave|water that moves on the sea|хвиля|волна
+camp|a place where kids stay in summer|табір|лагерь
+holiday|time with no school|канікули|каникулы
+suncream|you put it on your skin so you don't burn|сонцезахисний крем|солнцезащитный крем
+hot|the opposite of cold|спекотний|жаркий
+towel|you dry yourself with it|рушник|полотенце`) },
+  { id: 'opposites', title: 'Opposites', level: 'A2', age: 'kids', rows: parse(`
+tall|the opposite of short|високий|высокий
+dangerous|the opposite of safe|небезпечний|опасный
+happy|the opposite of sad|щасливий|счастливый
+full|the opposite of empty|повний|полный
+heavy|the opposite of light|важкий|тяжёлый
+noisy|the opposite of quiet|галасливий|шумный
+young|the opposite of old (for people)|молодий|молодой
+easy|the opposite of difficult|легкий|лёгкий
+beautiful|the opposite of ugly|гарний|красивый
+strong|the opposite of weak|сильний|сильный
+interesting|the opposite of boring|цікавий|интересный
+cheap|the opposite of expensive|дешевий|дешёвый`) },
+  { id: 'shapes', title: 'Shapes and numbers', level: 'A1', age: 'kids', rows: parse(`
+circle|a round shape|коло|круг
+square|a shape with four equal sides|квадрат|квадрат
+triangle|a shape with three sides|трикутник|треугольник
+star|a shape that shines in the night sky|зірка|звезда
+heart|a shape that means love|серце|сердце
+twelve|ten plus two|дванадцять|двенадцать
+twenty|ten times two|двадцять|двадцать
+seven|days in a week|сім|семь
+hundred|ten times ten|сто|сто
+eleven|one more than ten|одинадцять|одиннадцать
+oval|the shape of an egg|овал|овал
+line|a long thin mark from one point to another|лінія|линия`) },
+  { id: 'subjects', title: 'School subjects', level: 'A2', age: 'teens', rows: parse(`
+maths|numbers and sums|математика|математика
+history|the subject about the past|історія|история
+geography|countries, maps and mountains|географія|география
+biology|the subject about living things|біологія|биология
+chemistry|the subject about substances and reactions|хімія|химия
+physics|the subject about energy, force and light|фізика|физика
+art|drawing and painting|малювання|рисование
+music|singing and instruments|музика|музыка
+literature|books and poems|література|литература
+timetable|it shows when each lesson is|розклад|расписание
+homework|tasks you do at home after school|домашнє завдання|домашнее задание
+exam|a big important test|іспит|экзамен`) },
+  { id: 'gaming', title: 'Video games', level: 'A2', age: 'teens', rows: parse(`
+level|a stage in a game|рівень|уровень
+player|a person who plays|гравець|игрок
+score|your points in a game|рахунок|счёт
+controller|you hold it to play on a console|контролер|контроллер
+online|playing with people on the internet|онлайн|онлайн
+lives|in a game you lose them, then it is game over|життя|жизни
+boss|a very strong enemy at the end of a level|бос|босс
+upgrade|to make something better or stronger|покращити|улучшить
+skin|a new look for your character|скін|скин
+team|players who play together|команда|команда
+save|to keep your progress in a game|зберегти|сохранить
+headset|headphones with a microphone|гарнітура|гарнитура`) },
+  { id: 'cooking', title: 'Cooking verbs', level: 'B1', age: 'teens', rows: parse(`
+boil|to cook in very hot water|варити|варить
+roast|to cook meat or vegetables in the oven|запікати|запекать
+bake|to cook a cake in the oven|пекти|печь
+slice|to cut into thin pieces|нарізати скибочками|нарезать ломтиками
+peel|to take the skin off fruit or vegetables|чистити|чистить
+grate|to rub cheese into small pieces|натерти|натереть
+stir|to mix soup with a spoon|помішувати|помешивать
+mix|to put things together|змішувати|смешивать
+pour|to make a liquid go from a jug into a cup|наливати|наливать
+melt|to make chocolate or butter liquid with heat|розтопити|растопить
+taste|to try food to see how it is|куштувати|пробовать
+season|to add salt and pepper|приправити|приправить`) },
+  { id: 'personality', title: 'Personality', level: 'B1', age: 'teens', rows: parse(`
+kind|nice and caring to others|добрий|добрый
+honest|always tells the truth|чесний|честный
+shy|feels nervous with new people|сором’язливий|стеснительный
+brave|not afraid of danger|сміливий|смелый
+lazy|does not want to work|лінивий|ленивый
+funny|makes people laugh|смішний|смешной
+patient|can wait calmly|терплячий|терпеливый
+generous|happy to give things to others|щедрий|щедрый
+bossy|always tells others what to do|владний|любит командовать
+creative|has lots of new ideas|творчий|творческий
+selfish|thinks only about himself or herself|егоїстичний|эгоистичный
+polite|has good manners, says please and thank you|ввічливий|вежливый`) },
+  { id: 'mystery', title: 'Mystery and detectives', level: 'B1', age: 'teens', rows: parse(`
+clue|a sign that helps to solve a mystery|підказка|улика
+detective|a person who solves mysteries|детектив|детектив
+secret|something nobody must know|таємниця|тайна
+witness|a person who saw what happened|свідок|свидетель
+suspect|a person who maybe did it|підозрюваний|подозреваемый
+footprint|a mark from a shoe on the ground|слід|след
+alibi|proof that you were somewhere else|алібі|алиби
+missing|lost, nobody can find it|зниклий|пропавший
+torch|a small light you carry|ліхтарик|фонарик
+evidence|facts that show what is true|докази|доказательства
+solve|to find the answer|розгадати|разгадать
+hidden|not easy to see or find|прихований|спрятанный`) },
+  { id: 'resolutions', title: 'New Year goals', level: 'B1', age: 'teens', rows: parse(`
+goal|something you want to do in the future|мета|цель
+habit|something you do often|звичка|привычка
+promise|to say you will really do something|обіцяти|обещать
+improve|to get better|покращити|улучшить
+healthy|good for your body|здоровий|здоровый
+plan|what you are going to do|план|план
+achieve|to reach a goal|досягти|достичь
+save|to keep money, not spend it|заощаджувати|копить
+practise|to do something again and again to get better|практикувати|практиковать
+fluent|speaking a language easily and well|вільно|свободно
+motivation|the reason you want to do something|мотивація|мотивация
+challenge|something new and difficult to try|виклик|вызов`) },
+  { id: 'friendship', title: 'Friends and friendship', level: 'B1', age: 'teens', rows: parse(`
+trust|to believe someone is honest|довіряти|доверять
+support|to help someone when it's hard|підтримувати|поддерживать
+argue|to have an angry talk with someone|сваритися|ссориться
+apologise|to say sorry|вибачатися|извиняться
+share|to give part of what you have to others|ділитися|делиться
+loyal|always on your side|вірний|верный
+secret|something you only tell a best friend|секрет|секрет
+classmate|a person in your class|однокласник|одноклассник
+gift|something you give a friend on their birthday|подарунок|подарок
+advice|ideas about what someone should do|порада|совет
+forgive|to stop being angry with someone|пробачити|простить
+together|with each other|разом|вместе`) },
+  { id: 'camping', title: 'Camping and hiking', level: 'B1', age: 'teens', rows: parse(`
+tent|you sleep in it when you camp|намет|палатка
+campfire|a fire you sit around in the evening|багаття|костёр
+backpack|a bag you carry on your back|рюкзак|рюкзак
+map|it shows you the way|карта|карта
+compass|it shows north|компас|компас
+hike|a long walk in nature|похід|поход
+river|water that flows to the sea|річка|река
+mountain|a very high hill|гора|гора
+torch|a small light you carry at night|ліхтарик|фонарик
+mosquito|a small insect that bites|комар|комар
+lake|a big area of water with land around it|озеро|озеро
+matches|you use them to light a fire|сірники|спички`) },
+  { id: 'hotel', title: 'At the hotel', level: 'B1', age: 'adults', rows: parse(`
+reception|the desk where you check in|рецепція|ресепшн
+booking|a reservation|бронювання|бронирование
+guest|a person who stays at a hotel|гість|гость
+key|it opens your room|ключ|ключ
+luggage|your bags and suitcases|багаж|багаж
+lift|it takes you up to your floor|ліфт|лифт
+breakfast|the morning meal|сніданок|завтрак
+single|a room for one person|одномісний|одноместный
+view|what you can see from the window|вид|вид
+checkout|when you leave the hotel and pay|виселення|выезд
+towels|you dry yourself with them|рушники|полотенца
+receptionist|the person at the front desk|адміністратор|администратор`) },
+  { id: 'doctor', title: 'At the doctor’s', level: 'B1', age: 'adults', rows: parse(`
+appointment|a time you agree to see the doctor|запис|запись
+symptoms|signs that you are ill|симптоми|симптомы
+fever|a high body temperature|температура|температура
+cough|you do it when your throat hurts|кашель|кашель
+prescription|a paper from the doctor for medicine|рецепт|рецепт
+pharmacy|a shop that sells medicine|аптека|аптека
+headache|pain in your head|головний біль|головная боль
+allergy|when your body reacts badly to something|алергія|аллергия
+rest|to relax and not work|відпочинок|отдых
+pills|small pieces of medicine you swallow|таблетки|таблетки
+nurse|a person who helps the doctor and looks after patients|медсестра|медсестра
+recover|to get well again|одужати|выздороветь`) },
+  { id: 'office', title: 'In the office', level: 'B1', age: 'adults', rows: parse(`
+meeting|people come together to talk about work|нарада|совещание
+deadline|the last day to finish a task|дедлайн|дедлайн
+colleague|a person you work with|колега|коллега
+manager|the person in charge of a team|керівник|руководитель
+printer|it puts documents on paper|принтер|принтер
+salary|money you get for your work every month|зарплата|зарплата
+schedule|a plan of times and dates|графік|график
+email|a message you send by computer|електронний лист|электронное письмо
+report|a document about results|звіт|отчёт
+project|a planned piece of work|проєкт|проект
+break|a short rest during work|перерва|перерыв
+promotion|getting a higher job|підвищення|повышение`) },
+  { id: 'renting', title: 'Renting a flat', level: 'B1', age: 'adults', rows: parse(`
+landlord|the owner of a flat you rent|орендодавець|арендодатель
+tenant|a person who rents a flat|орендар|арендатор
+rent|money you pay every month to live in a flat|орендна плата|арендная плата
+deposit|money you pay first, you get it back at the end|застава|залог
+contract|a document you both sign|договір|договор
+furnished|with furniture in it|мебльований|меблированный
+bills|money for electricity, water and gas|комунальні платежі|коммунальные платежи
+neighbours|people who live next door|сусіди|соседи
+balcony|a small area outside a flat with a railing|балкон|балкон
+repair|to fix something broken|ремонтувати|ремонтировать
+lease|a rental agreement for a long time|оренда|аренда
+move|to go to live in a new place|переїжджати|переезжать`) },
+  { id: 'falsefriends', title: 'False friends', level: 'B2', age: 'adults', rows: parse(`
+magazine|a thin book with news and photos, not a shop|журнал|журнал
+fabric|material for clothes, not a factory|тканина|ткань
+accurate|correct and exact, not neat|точний|точный
+sympathetic|kind to someone who is sad|співчутливий|сочувствующий
+actual|real, not modern|справжній|настоящий
+decade|ten years, not ten days|десятиліття|десятилетие
+novel|a long book story|роман|роман
+prospect|a chance for the future, not an avenue|перспектива|перспектива
+artist|a painter, not an actor|художник|художник
+complexion|the colour of the skin on your face|колір обличчя|цвет лица
+data|facts and numbers, not a date|дані|данные
+intelligent|clever and smart|розумний|умный`) },
+  { id: 'news', title: 'News and media', level: 'B1', age: 'adults', rows: parse(`
+headline|the title of a news story|заголовок|заголовок
+article|a piece of writing in a newspaper|стаття|статья
+journalist|a person who writes the news|журналіст|журналист
+interview|questions and answers with a person|інтерв’ю|интервью
+newspaper|news printed on paper every day|газета|газета
+report|to tell people about events|повідомляти|сообщать
+source|where information comes from|джерело|источник
+fake|not real, not true|фейковий|фейковый
+podcast|an audio show you can download|подкаст|подкаст
+channel|a TV or YouTube station|канал|канал
+weather|the forecast tells you about it|погода|погода
+audience|people who watch or listen|аудиторія|аудитория`) },
 ];
 
 export const cwItems = (s: CwSet, mode: 'def' | 'uk' | 'ru') => s.rows.map((r) => ({ q: mode === 'def' ? r.def : mode === 'uk' ? r.uk : r.ru, a: r.en }));
