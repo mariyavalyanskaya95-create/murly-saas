@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import WordPick from '@/components/WordPick';
 import LessonDict from '@/components/LessonDict';
 import SeasonalDecor from '@/components/SeasonalDecor';
+import DoneWithStudent from '@/components/DoneWithStudent';
 import SegCss from '@/components/SegCss';
 import { FULL_SITE_SCRIPT } from '@/lib/full-site';
 import { ClerkProvider } from '@clerk/nextjs';
@@ -113,7 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <script src="https://js-de.sentry-cdn.com/ab16a8689135769db5b55f83469560fd.min.js" crossOrigin="anonymous" async />
           <script dangerouslySetInnerHTML={{ __html: "try{if(window.self!==window.top)document.documentElement.classList.add('is-embed')}catch(e){document.documentElement.classList.add('is-embed')}" }} />
         </head>
-        <body><script dangerouslySetInnerHTML={{ __html: FULL_SITE_SCRIPT }} /><noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript><SegCss /><LangProvider lang={lang}>{children}<WordPick /><LessonDict /><SoftWall /><CookieBar /><SeasonalDecor /><SignupPing /></LangProvider></body>
+        <body><script dangerouslySetInnerHTML={{ __html: FULL_SITE_SCRIPT }} /><noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript><SegCss /><LangProvider lang={lang}>{children}<WordPick /><LessonDict /><SoftWall /><CookieBar /><SeasonalDecor /><DoneWithStudent /><SignupPing /></LangProvider></body>
       </html>
     </ClerkProvider>
   );
