@@ -6613,6 +6613,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
   .hr-head__txt { gap: 6px; }
   .hr-head__txt p { display: none; }
   .hr-head .bk-group { font-size: 19px; }
+  .hr-head .bk-title { font-size: 26px; line-height: 1.1; overflow-wrap: break-word; hyphens: auto; }
   .hr-row { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 2px 20px 10px; scrollbar-width: none; }
   .hr-row::-webkit-scrollbar { display: none; }
   .hr-row > * { flex: 0 0 74%; scroll-snap-align: start; }
