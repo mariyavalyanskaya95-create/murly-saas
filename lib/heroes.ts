@@ -41,6 +41,18 @@ export const HEROES: Hero[] = [
     who: { uk: 'Домашній робот, який розуміє все буквально. Кожна історія вчить кількох англійських ідіом.', ru: 'Домашний робот, который понимает всё буквально. Каждая история учит нескольким английским идиомам.', en: 'A home robot who takes every word literally. Each story teaches a few English idioms.' },
     story: { uk: 'Болт і ідіоми', ru: 'Болт и идиомы', en: 'Bolt and the idioms' },
   },
+  {
+    id: 'jake', prefix: 'jake-', img: '/books/jake-1.webp', color: '#D5CCF5', level: 'B1-B2', age: '14-99',
+    name: { uk: 'Джейк і повідомлення з завтра', ru: 'Джейк и сообщения из завтра', en: 'Jake and the messages from tomorrow' },
+    who: { uk: 'Джейку 15, і на його старий телефон приходять повідомлення із завтрашнього дня. Для підлітків: майбутній час і умовні речення.', ru: 'Джейку 15, и на его старый телефон приходят сообщения из завтрашнего дня. Для подростков: будущее время и условные предложения.', en: 'Jake is 15, and his old phone gets messages from tomorrow. For teens: future forms and conditionals.' },
+    story: { uk: 'Повідомлення з завтра', ru: 'Сообщения из завтра', en: 'Messages from tomorrow' },
+  },
+  {
+    id: 'clara', prefix: 'clara-', img: '/books/clara-2.webp', color: '#F2D3B8', level: 'B2-C1', age: '18-99',
+    name: { uk: 'Клара починає спочатку', ru: 'Клара начинает сначала', en: 'Clara starts over' },
+    who: { uk: 'Кларі 34. Вона кидає офіс у Лондоні й іде працювати в маленьку пекарню. Для дорослих: фразові дієслова, сталі вирази, ідіоми.', ru: 'Кларе 34. Она бросает офис в Лондоне и идёт работать в маленькую пекарню. Для взрослых: фразовые глаголы, устойчивые выражения, идиомы.', en: 'Clara is 34. She quits her London office job and starts working at a small bakery. For adults: phrasal verbs, collocations, idioms.' },
+    story: { uk: 'Клара починає спочатку', ru: 'Клара начинает сначала', en: 'Clara starts over' },
+  },
 ];
 
 export const heroById = (id: string) => HEROES.find((h) => h.id === id);
