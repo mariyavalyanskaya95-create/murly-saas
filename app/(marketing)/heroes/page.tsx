@@ -51,7 +51,7 @@ export default function HeroesPage() {
                 <div className="hr-head__txt">
                   <h2 className="bk-group">{t(h.story)}</h2>
                   <p>{t(h.who)}</p>
-                  <span className="bk-card__tags"><span className="gr-level">{h.level}</span><span className="le-tag">{h.age} {t({ uk: 'років', ru: 'лет', en: 'years' })}</span><span className="le-tag">{t({ uk: `${list.length} історій`, ru: `${list.length} историй`, en: `${list.length} stories` })}</span></span>
+                  <span className="bk-card__tags"><span className="gr-level">{h.level}</span><span className="le-tag">{h.age} {t({ uk: 'років', ru: 'лет', en: 'years' })}</span><span className="le-tag">{t(storiesN(list.length))}</span></span>
                   <Link href={`/heroes/${h.id}`} className="hr-head__more">{t({ uk: 'Уся збірка', ru: 'Весь сборник', en: 'Whole collection' })} →</Link>
                 </div>
               </div>
@@ -76,4 +76,11 @@ export default function HeroesPage() {
       <SiteFooter />
     </>
   );
+}
+
+// «3 історії», «5 історій», «21 історія»
+function storiesN(n: number) {
+  const a = n % 10, b = n % 100;
+  const i = a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2;
+  return { uk: `${n} ${['історія', 'історії', 'історій'][i]}`, ru: `${n} ${['история', 'истории', 'историй'][i]}`, en: `${n} ${n === 1 ? 'story' : 'stories'}` };
 }
