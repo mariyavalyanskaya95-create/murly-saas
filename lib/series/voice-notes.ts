@@ -658,7 +658,7 @@ export const VOICE_NOTES: Series = {
         { who: 'Grace', text: 'Hi, Mum. Merry Christmas. I miss you, and I’m sorry I couldn’t come home. But I wanted to tell you something.' },
         { who: 'Grace', text: 'Three months ago I arrived here with two suitcases and no idea what I was doing. And today I sat at a table with a nurse from Boston, a musician who can’t wash pans and a landlord with his late wife’s gravy recipe. And I realised I was at home.' },
         { who: 'Grace', text: 'Not instead of Whitby. As well as. I think you can have more than one. Anyway. I’ll be there on the twenty-seventh. I might bring an architect. Love you. Night.' },
-        { who: '', text: 'Two minutes later, her phone buzzed. A voice note from Mum. This time, it was only four words.' },
+        { who: '', text: 'Two minutes later, her phone buzzed. A voice note from Mum. This time, it was only five words long.' },
         { who: 'Mum', text: 'I know, love. Merry Christmas.' },
       ],
       words: [
@@ -698,9 +698,9 @@ export const VOICE_NOTES: Series = {
         },
         {
           q: 'What was special about Mum’s last voice note?',
-          options: ['It was very long', 'It was only four words', 'It was a song', 'It was sent by Ben'],
+          options: ['It was very long', 'It was only five words', 'It was a song', 'It was sent by Ben'],
           a: 1,
-          why: { uk: 'Цього разу мамине голосове було лише з чотирьох слів.', ru: 'На этот раз мамино голосовое было всего из четырёх слов.', en: 'This time, Mum’s voice note was only four words long.' },
+          why: { uk: 'Цього разу мамине голосове було лише з п’яти слів.', ru: 'На этот раз мамино голосовое было всего из пяти слов.', en: 'This time, Mum’s voice note was only five words long.' },
         },
       ],
     },
