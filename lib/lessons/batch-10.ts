@@ -2,6 +2,7 @@
 // Самі уроки: інтерактивні сторінки public/game-lessons/lib-*.html з пультом учителя.
 import type { Plan } from '../lesson';
 import { makeHelpers } from './helpers';
+import { BATCH_11 } from './batch-11';
 
 const { h, t } = makeHelpers('b10');
 
@@ -237,4 +238,5 @@ export const BATCH_10: Plan[] = [
       t("**Що в уроці (60 хв):**\n1. Warm-up і Look and talk: шеф готує млинці\n2. Vocabulary: на кухні\n3. Дієслова для готування\n4. Reading: рецепт млинців і переклад разом\n5. Grammar: як давати інструкції\n6. Listening: секрети бабусі Роуз\n7. Speaking: солодкі чи несолодкі?\n8. Game: Biscuit’s Snack Attack\n9. Wrap-up\n10. Translation practice\n11. Homework plus"),
     ],
   },
+  ...BATCH_11,
 ];
