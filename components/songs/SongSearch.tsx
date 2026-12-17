@@ -4,12 +4,13 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useT } from '@/components/LangProvider';
 import { XMAS_IDS } from '@/lib/songs-xmas-ids';
+import { isRetroSong } from '@/lib/songs-retro-ids';
 
 export type SongCard = { id: string; artist: string; title: string; yt: string; level: string; age: 'all' | 'teens'; year?: number };
 
 const XMAS = '__xmas';
 const RETRO = '__retro';
-const isRetro = (s: SongCard) => !!s.year && s.year >= 1980 && s.year < 2000 && !XMAS_IDS.includes(s.id);
+const isRetro = (s: SongCard) => isRetroSong(s);
 const norm = (s: string) => s.toLowerCase().replace(/[’'`.,!?()&-]/g, ' ').replace(/\s+/g, ' ').trim();
 // головний виконавець: «Lady Gaga, Bruno Mars» рахується і для Lady Gaga, і для Bruno Mars
 const artistsOf = (a: string) => a.split(/,|&| feat\.? | ft\.? | x /i).map((x) => x.trim()).filter(Boolean);
