@@ -9,6 +9,7 @@ import { welcomeEmails } from '@/lib/welcome-mail';
 import { helloTeachers } from '@/lib/hello-mail';
 import { nudgeTeachers, seriesTeachers } from '@/lib/nudge-mail';
 import { comebackMails } from '@/lib/comeback-mail';
+import { guideMails } from '@/lib/guide-mail';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,6 +24,8 @@ export async function GET(req: Request) {
   if (dbReady()) await helloTeachers().catch((e) => console.error(e));
   // разовий особистий лист від Марії тим, хто зареєструвався 7-11.12 і не почав (15.12)
   await comebackMails().catch((e) => console.error(e));
+  // разовий лист-інструкція тим, хто зареєструвався 12-17.12 (17.12)
+  if (dbReady()) await guideMails().catch((e) => console.error(e));
   if (dbReady()) await welcomeEmails().catch((e) => console.error(e));
   if (dbReady()) await nudgeTeachers().catch((e) => console.error(e));
   if (dbReady()) await seriesTeachers().catch((e) => console.error(e));
