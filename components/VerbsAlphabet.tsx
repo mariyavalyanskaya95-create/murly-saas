@@ -93,7 +93,7 @@ export default function VerbsAlphabet() {
                 <span data-label="Infinitive"><Word text={v.base} say={say} ok={ok} strong />{v.top && <span className="v-top" title={t({ uk: 'Одне з найчастіших', ru: 'Один из самых частых', en: 'One of the most common' })}>★</span>}</span>
                 <span data-label="Past Simple"><Word text={v.past} say={say} ok={ok} /></span>
                 <span data-label="Past Participle"><Word text={v.pp} say={say} ok={ok} /></span>
-                <span className="v-uk">{v.uk}</span>
+                <Link href={`/irregular-verbs/${v.base}`} className="v-uk">{v.uk}</Link>
                 <span>{ok && <button className="va-all" onClick={() => sayAll(v)} aria-label={`${t({ uk: 'Послухати всі три форми', ru: 'Послушать все три формы', en: 'Listen to all three forms of' })} ${v.base}`}><Icon id="e-head" /></button>}</span>
               </div>
             ))}
