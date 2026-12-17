@@ -5,6 +5,7 @@
 import { clerkClient } from '@clerk/nextjs/server';
 import { db } from './db';
 import { mailReady } from './shop-server';
+import { canMail, markMailed } from './mail-gate';
 
 const SITE = 'https://murly.com.ua';
 const CUTOFF = Date.parse('2026-11-29T00:00:00+02:00');
@@ -65,6 +66,7 @@ export async function helloTeachers() {
     if (meta.role === 'student') continue;
     const isPupil = (await db.query(`students?user_id=eq.${enc(u.id)}&select=id&limit=1`).catch(() => [])).length > 0;
     if (isPupil) continue;
+    if (!canMail(u)) continue; // не більше одного листа на добу
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
@@ -78,6 +80,7 @@ export async function helloTeachers() {
     }).catch(() => null);
     if (r?.ok) {
       sent++;
+      await markMailed(c, u.id);
       await c.users.updateUserMetadata(u.id, { privateMetadata: { helloMailed: true, welcomeMailed: true } }).catch(() => null);
     } else console.error('hello mail failed', u.id, r?.status);
     await sleep(600); // Resend: не більше 2 листів на секунду

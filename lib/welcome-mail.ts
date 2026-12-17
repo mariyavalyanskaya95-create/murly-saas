@@ -5,6 +5,7 @@
 import { clerkClient } from '@clerk/nextjs/server';
 import { db } from './db';
 import { mailReady } from './shop-server';
+import { canMail, markMailed } from './mail-gate';
 
 const SITE = 'https://murly.com.ua';
 const enc = encodeURIComponent;
@@ -57,12 +58,13 @@ export async function welcomeEmails() {
       if (has) { await c.users.updateUserMetadata(u.id, { privateMetadata: { welcomeMailed: true } }).catch(() => null); continue; }
       m = teacherMail(u.firstName || '', ru);
     }
+    if (!canMail(u)) continue; // не більше одного листа на добу
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: process.env.SHOP_FROM || 'Murly <hello@murly.com.ua>', to: [mail], subject: m.subject, html: m.html }),
     }).catch(() => null);
-    if (r?.ok) { sent++; await c.users.updateUserMetadata(u.id, { privateMetadata: { welcomeMailed: true } }).catch(() => null); }
+    if (r?.ok) { sent++; await markMailed(c, u.id); await c.users.updateUserMetadata(u.id, { privateMetadata: { welcomeMailed: true } }).catch(() => null); }
   }
   return { sent };
 }
@@ -97,6 +99,7 @@ export async function teacherWelcomeNow(userId: string, lang: string) {
   const mail = (u.primaryEmailAddress?.emailAddress || u.emailAddresses?.[0]?.emailAddress || '').toLowerCase();
   if (!mail || mail.endsWith('@pupil.murly.com.ua')) return false;
   const l = (lang === 'ru' || lang === 'en' ? lang : 'uk') as 'uk' | 'ru' | 'en';
+  if (!canMail(u)) return false;
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
@@ -104,5 +107,6 @@ export async function teacherWelcomeNow(userId: string, lang: string) {
   }).catch(() => null);
   if (!r?.ok) { console.error('teacher welcome failed', userId, r?.status); return false; }
   await c.users.updateUserMetadata(userId, { privateMetadata: { welcomeMailed: true } }).catch(() => null);
+  await markMailed(c, userId);
   return true;
 }

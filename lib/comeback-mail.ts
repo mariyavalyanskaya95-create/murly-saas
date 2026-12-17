@@ -2,6 +2,7 @@
 // Українською, з hello@murly.com.ua. Один раз на людину (privateMetadata.comebackMailed). Запускається з /api/cron/remind.
 import { clerkClient } from '@clerk/nextjs/server';
 import { mailReady } from './shop-server';
+import { canMail, markMailed } from './mail-gate';
 
 const SITE = 'https://murly.com.ua';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -55,6 +56,7 @@ export async function comebackMails() {
     const u = users?.data.find((x) => x.emailAddresses.some((e) => e.emailAddress.toLowerCase() === mail));
     if (!u) continue; // акаунт видалили: не пишемо
     if ((u.privateMetadata as { comebackMailed?: boolean })?.comebackMailed) continue;
+    if (!canMail(u)) continue; // не більше одного листа на добу
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
@@ -62,6 +64,7 @@ export async function comebackMails() {
     }).catch(() => null);
     if (r?.ok) {
       sent++;
+      await markMailed(c, u.id);
       await c.users.updateUserMetadata(u.id, { privateMetadata: { comebackMailed: true } }).catch(() => null);
     } else console.error('comeback mail failed', mail, r?.status);
     await sleep(600);

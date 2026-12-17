@@ -3,6 +3,7 @@
 import { clerkClient } from '@clerk/nextjs/server';
 import { db } from './db';
 import { mailReady } from './shop-server';
+import { canMail, markMailed } from './mail-gate';
 
 export const NUDGE_ON = true;
 
@@ -49,12 +50,13 @@ export async function nudgeTeachers() {
     if (!st) continue;
     const real = (st as { profile?: { demo?: boolean } | null }[]).filter((s) => !s.profile?.demo).length;
     if (real > 0) { await c.users.updateUserMetadata(u.id, { privateMetadata: { nudgeMailed: true } }).catch(() => null); continue; }
+    if (!canMail(u)) continue; // не більше одного листа на добу
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: process.env.SHOP_FROM || 'Murly <hello@murly.com.ua>', reply_to: 'hello@murly.com.ua', to: [mail], subject: NUDGE_SUBJECT, html: nudgeHtml(escName(u.firstName || '')) }),
     }).catch(() => null);
-    if (r?.ok) { sent++; await c.users.updateUserMetadata(u.id, { privateMetadata: { nudgeMailed: true } }).catch(() => null); }
+    if (r?.ok) { sent++; await markMailed(c, u.id); await c.users.updateUserMetadata(u.id, { privateMetadata: { nudgeMailed: true } }).catch(() => null); }
     else console.error('nudge mail failed', u.id, r?.status);
     await sleep(600);
   }
@@ -115,12 +117,13 @@ export async function seriesTeachers() {
     if (hw.length > 0) { await mark('d7'); continue; } // уже задає домашку: серія не потрібна
     if (want === 'd3' && !realIds.length) continue; // без учня: про це вже лист «Допомогти підключити першого учня?»
     const html = want === 'd3' ? d3Html(escName(u.firstName || '')) : d7Html(escName(u.firstName || ''));
+    if (!canMail(u)) continue; // не більше одного листа на добу
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: process.env.SHOP_FROM || 'Murly <hello@murly.com.ua>', reply_to: 'hello@murly.com.ua', to: [mail], subject: want === 'd3' ? D3_SUBJECT : D7_SUBJECT, html }),
     }).catch(() => null);
-    if (r?.ok) { sent++; await mark(want); } else console.error('series mail failed', u.id, r?.status);
+    if (r?.ok) { sent++; await markMailed(c, u.id); await mark(want); } else console.error('series mail failed', u.id, r?.status);
     await sleep(600);
   }
   return { sent };
