@@ -762,7 +762,7 @@
   --mu-blue: #7FB4D2;
   --mu-blue-soft: #DCEBF3;
   --mu-blue-ink: #0A1A22;
-}.mu-btn--blue{ background: var(--mu-blue); color: var(--mu-blue-ink); }.mu-btn--blue:hover{ background: #6FA8C9; }.mu-mq{ overflow: hidden; border-block: 1px solid rgba(255,255,255,.12); background: var(--mu-ink); color: var(--mu-blue); padding: 14px 0; margin: 0; }.mu-mq--blue{ background: var(--mu-blue); color: var(--mu-blue-ink); border-color: var(--mu-ink); }
+}.mu-mq{ overflow: hidden; border-block: 1px solid rgba(255,255,255,.12); background: var(--mu-ink); color: var(--mu-blue); padding: 14px 0; margin: 0; }.mu-mq--blue{ background: var(--mu-blue); color: var(--mu-blue-ink); border-color: var(--mu-ink); }
 @keyframes mu-mq { to { transform: translateX(-50%); } }
 /* короткі пункти замість абзаців */
 
@@ -791,7 +791,7 @@
 }
 /* виділене слово в заголовках: фіолетове замість томатного */.auth-page h1 em{ color: var(--mu-violet); }
 /* мітки над розділами: темні, як у варіанті */.mu-section__eyebrow--lime{ background: var(--mu-lime); color: var(--mu-lime-ink); }
-/* друга кнопка: ніжно-рожева */.mu-btn--blue{ background: var(--mu-pink); color: var(--mu-pink-ink); }.mu-btn--blue:hover{ background: #EFB0C4; }.mu-btn--lime{ color: var(--mu-lime-ink); }.mu-btn--lime:hover{ background: #9FB6EA; }
+/* друга кнопка: ніжно-рожева */.mu-btn--lime{ color: var(--mu-lime-ink); }.mu-btn--lime:hover{ background: #9FB6EA; }
 /* бігучий рядок: барвінкова смужка */
 /* правильні відповіді: зелені, щоб не плутати з кнопками */.q-option.right{ background: var(--mu-ok); }.g-option.is-right{ background: var(--mu-ok); }.g-tile.is-done{ background: var(--mu-ok); }.ex-input.is-right{ background: var(--mu-ok); }.ex-choice.is-on.is-right{ background: var(--mu-ok); }.hm-earn__steps .is-done{ background: var(--mu-ok); }.mk-opt.is-right{ background: var(--mu-ok); }.ex-choice.is-correct{ box-shadow: 0 0 0 3px var(--mu-ok); }.u-bg--lime{ background: var(--mu-lime); }.u-bg--stripes{ background: repeating-linear-gradient(135deg, var(--mu-lime) 0 18px, var(--mu-paper) 18px 36px); }.act--lime{ --act: #C9D6F5; }.sl--lime{ --act: #C9D6F5; }
 /* плашка cookies */.mu-cookie{ position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; background: var(--mu-ink); color: #FFFFFF; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: 0 6px 24px rgba(27, 33, 64, .25); max-width: calc(100vw - 24px); animation: mu-cookie-in .4s ease-out; }.mu-cookie__ic{ width: 34px; height: 34px; flex: none; }.mu-cookie span{ white-space: nowrap; }.mu-cookie button{ font: inherit; font-weight: 700; border-radius: 999px; padding: 7px 14px; cursor: pointer; }.mu-cookie__no{ background: transparent; color: rgba(255,255,255,.7); border: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600 !important; padding: 7px 6px !important; }.mu-cookie__yes{ background: var(--mu-lime); color: var(--mu-lime-ink); border: 1.5px solid var(--mu-lime); }.mu-cookie button:focus-visible{ outline: 2px solid var(--mu-lime); outline-offset: 2px; }
@@ -1273,6 +1273,8 @@
 /* Телефони: після натискання кнопка не «залипає» в стані наведення */
 @media (hover: none){.mu-btn:hover{ transform: none; box-shadow: var(--mu-shadow-stamp); }}
 @media (hover: none){.mu-btn--lime:hover{ background: var(--mu-lime); }}
-@media (hover: none){.mu-btn--blue:hover{ background: var(--mu-pink); }}
 
 /* Телефон: без плаваючої кнопки «Словник» і без підказки про режим уроку, лишається тільки банер cookies */
+
+/* Сторінка одного неправильного дієслова (/irregular-verbs/[verb]) */.vf-form .mu-ic{position:absolute;right:14px;top:14px;width:20px;height:20px}.vf-ex p.t-muted{font-size:15px}
+@media (max-width:640px){.vf-form .mu-ic{width:16px;height:16px;right:8px;top:8px}}
