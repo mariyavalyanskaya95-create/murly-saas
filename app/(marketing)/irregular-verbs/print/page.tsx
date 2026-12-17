@@ -28,6 +28,7 @@ export default function PrintVerbs({ searchParams }: { searchParams: { top?: str
           <Link href="/irregular-verbs/print" className={`g-chip ${top ? '' : 'is-on'}`}>{t({ uk: `Усі ${all.length}`, ru: `Все ${all.length}`, en: `All ${all.length}` })}</Link>
           <Link href="/irregular-verbs/print?top=1" className={`g-chip ${top ? 'is-on' : ''}`}>{t({ uk: 'Тільки найважливіші', ru: 'Только самые важные', en: 'Most common only' })}</Link>
         </span>
+        <a href="/irregular-verbs-table.pdf" download className="mu-btn mu-btn--lime">{t({ uk: 'Завантажити готовий PDF', ru: 'Скачать готовый PDF', en: 'Download the ready PDF' })}</a>
         <PrintButton label={t({ uk: 'Роздрукувати або зберегти PDF', ru: 'Распечатать или сохранить PDF', en: 'Print or save as PDF' })} />
         <p className="vp-hint">{t({ uk: 'У вікні друку обери «Зберегти як PDF», щоб отримати файл.', ru: 'В окне печати выбери «Сохранить как PDF», чтобы получить файл.', en: 'In the print dialog choose “Save as PDF” to get a file.' })}</p>
       </div>
