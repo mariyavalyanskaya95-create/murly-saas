@@ -12,7 +12,7 @@ export function generateMetadata(): Metadata {
   const t = tr();
   return {
     title: t({ uk: 'Плакат неправильних дієслів PDF для друку безкоштовно', ru: 'Плакат неправильных глаголов PDF для печати бесплатно', en: 'Irregular verbs poster: free printable PDF' }),
-    description: t({ uk: `Таблиця ${VERBS.length} неправильних дієслів англійської на одному аркуші A4 з перекладом. Кольори за групами форм. Безкоштовно: друкуй або зберігай як PDF.`, ru: `Таблица ${VERBS.length} неправильных глаголов английского на одном листе A4 с переводом. Цвета по группам форм. Бесплатно: печатай или сохраняй как PDF.`, en: `${VERBS.length} English irregular verbs on one A4 sheet with translations, colour-coded by pattern. Free to print or save as PDF.` }),
+    description: t({ uk: `Таблиця ${VERBS.filter((v) => !v.more).length} неправильних дієслів англійської на одному аркуші A4 з перекладом. Кольори за групами форм. Безкоштовно: друкуй або зберігай як PDF.`, ru: `Таблица ${VERBS.filter((v) => !v.more).length} неправильных глаголов английского на одном листе A4 с переводом. Цвета по группам форм. Бесплатно: печатай или сохраняй как PDF.`, en: `${VERBS.filter((v) => !v.more).length} English irregular verbs on one A4 sheet with translations, colour-coded by pattern. Free to print or save as PDF.` }),
     alternates: alt('/irregular-verbs/poster'),
   };
 }
@@ -29,12 +29,18 @@ export default function PosterPage({ searchParams }: { searchParams: { pages?: s
   const t = tr();
   const three = searchParams.pages === '3';
   const trLang: 'uk' | 'ru' = searchParams.tr === 'ru' ? 'ru' : searchParams.tr === 'uk' ? 'uk' : t.lang === 'ru' ? 'ru' : 'uk';
-  const verbs = [...(trLang === 'ru' ? localizeVerbs(VERBS, 'ru') : VERBS)].sort((a, b) => a.base.localeCompare(b.base));
+  // на одному аркуші основні дієслова, у версії з окремими сторінками всі
+  const src = three ? VERBS : VERBS.filter((v) => !v.more);
+  const verbs = [...(trLang === 'ru' ? localizeVerbs(src, 'ru') : src)].sort((a, b) => a.base.localeCompare(b.base));
+  // окремі сторінки A4: не більше 46 рядків на сторінку
+  const pagesN = Math.ceil(VERBS.length / 46);
+  const per = Math.ceil(verbs.length / pagesN);
+  const sheets = Array.from({ length: pagesN }, (_, i) => verbs.slice(i * per, (i + 1) * per));
   const cols = [0, 1, 2].map((i) => verbs.slice(Math.ceil((verbs.length / 3) * i), Math.ceil((verbs.length / 3) * (i + 1))));
   const href = (p: { pages?: string; tr?: string }) => { const q = new URLSearchParams(); const pg = p.pages ?? (three ? '3' : ''); const l = p.tr ?? trLang; if (pg) q.set('pages', pg); q.set('tr', l); return `/irregular-verbs/poster?${q.toString()}`; };
   const head = (n?: number) => (
     <header className="ivp-head">
-      <b>Irregular verbs{n ? ` · ${n}/3` : ''}</b>
+      <b>Irregular verbs{n ? ` · ${n}/${pagesN}` : ''}</b>
       <span className="ivp-legend">
         <i className="k-aaa">A-A-A</i><i className="k-aba">A-B-A</i><i className="k-abb">A-B-B</i><i className="k-abc">A-B-C</i>
       </span>
@@ -60,7 +66,7 @@ export default function PosterPage({ searchParams }: { searchParams: { pages?: s
               <div className="ivp-opts">
                 <span>{t({ uk: 'Формат:', ru: 'Формат:', en: 'Layout:' })}</span>
                 <Link href={href({ pages: '' })} className={`g-chip ${three ? '' : 'is-on'}`}>{t({ uk: 'Плакат, 1 аркуш', ru: 'Плакат, 1 лист', en: 'Poster, 1 sheet' })}</Link>
-                <Link href={href({ pages: '3' })} className={`g-chip ${three ? 'is-on' : ''}`}>{t({ uk: '3 окремі сторінки', ru: '3 отдельные страницы', en: '3 separate pages' })}</Link>
+                <Link href={href({ pages: '3' })} className={`g-chip ${three ? 'is-on' : ''}`}>{t({ uk: `${pagesN} ${pagesN < 5 ? 'окремі сторінки' : 'окремих сторінок'}`, ru: `${pagesN} ${pagesN < 5 ? 'отдельные страницы' : 'отдельных страниц'}`, en: `${pagesN} separate pages` })}</Link>
                 <span>{t({ uk: 'Переклад:', ru: 'Перевод:', en: 'Translation:' })}</span>
                 <Link href={href({ tr: 'uk' })} className={`g-chip ${trLang === 'uk' ? 'is-on' : ''}`}>УКР</Link>
                 <Link href={href({ tr: 'ru' })} className={`g-chip ${trLang === 'ru' ? 'is-on' : ''}`}>РУС</Link>
@@ -70,7 +76,7 @@ export default function PosterPage({ searchParams }: { searchParams: { pages?: s
           </div>
           {three ? (
             <div className="ivp-pages">
-              {cols.map((c, i) => (
+              {sheets.map((c, i) => (
                 <article key={i} className="pv-page ivp ivp--page">
                   {head(i + 1)}
                   {table(c, i)}
