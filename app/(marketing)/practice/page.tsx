@@ -7,6 +7,7 @@ import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import PracticeList from '@/components/practice/PracticeList';
 import { PRACTICE } from '@/lib/practice';
+import { toCard } from '@/lib/plan-card';
 import { localizeLesson } from '@/lib/content/lessons';
 import { tr } from '@/lib/i18n-server';
 import Kit from '@/components/Kit';
@@ -39,7 +40,7 @@ export default function PracticePage() {
         </div>
       </section>
       <section className="mu-section" style={{ paddingTop: 8 }}>
-        <div className="mu-container"><PracticeList items={localizeLesson(PRACTICE, t.lang)} /></div>
+        <div className="mu-container"><PracticeList items={localizeLesson(PRACTICE, t.lang).map(toCard)} /></div>
       </section>
       <SiteFooter />
       <Stickers />
