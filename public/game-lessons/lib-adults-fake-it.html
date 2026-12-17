@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;Fake It Till You Make It&quot; (B2) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="B2 adult lesson built around the LearnFree video &quot;Fake It Till You Make It&quot;: 12 words about confidence, 8 idioms, can, could, be able to and manage to, a story about a first day at work, translation, discussion and the game Confidence challenge.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-adults-fake-it.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1774094474808-904ab1ad8586?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B2 · adults · LearnFree video</div>
+  <h1>Fake it till you <span>make it</span></h1>
+  <p>confidence and imposter syndrome · LearnFree video · can, could, be able to, manage to · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Watch a LearnFree video: is it OK to fake it till you make it?</li><li>Talk about confidence, success and imposter syndrome.</li><li>Learn 12 words and 8 idioms about confidence.</li><li>Use can, could, be able to and manage to.</li><li>Read about a first day at a new job and play Confidence challenge.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: fake confidence <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=70&auto=format&fit=crop" alt="The microphone" loading="lazy"><figcaption>The microphone<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=600&q=70&auto=format&fit=crop" alt="The presentation" loading="lazy"><figcaption>The presentation<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=70&auto=format&fit=crop" alt="First day" loading="lazy"><figcaption>First day<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Look at the photos. Which situation makes you most nervous? Then click the button.</p><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;Have you ever pretended to be more confident than you were?&quot;, &quot;When did you last feel out of your comfort zone?&quot;, &quot;What does \&quot;fake it till you make it\&quot; mean to you?&quot;, &quot;Who is the most confident person you know? Is it real?&quot;, &quot;Have you ever said \&quot;yes\&quot; to a job or task you didn&#x27;t know how to do?&quot;, &quot;Do you feel nervous before speaking English?&quot;, &quot;Is it OK to lie on a CV a little?&quot;, &quot;What helps you feel confident?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Объясните выражение fake it till you make it: «притворяйся, пока не получится по-настоящему». Спросите, есть ли похожее выражение в родном языке. Тема может быть чувствительной: если ученик рассказывает о неуверенности, поддержите и не давите.">Поясніть вираз fake it till you make it: «вдавай, доки не вийде по-справжньому». Спитайте, чи є схожий вираз у рідній мові. Тема може бути чутливою: якщо учень розповідає про невпевненість, підтримайте й не тисніть.</p>
+</section>
+<section id="s2" data-stage="listening" data-min="8">
+<h2><span class="lk-n">2</span>Video: &quot;Fake It Till You Make It&quot; <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Watch the LearnFree video. Why do so many people feel they are "faking it"? Where is the line?</p><div class="vids" data-vids="[[&quot;x_Q_gtAbvuI&quot;, &quot;\&quot;Fake It Till You Make It\&quot;&quot;, &quot;LearnFree&quot;, [&quot;What does \&quot;fake it till you make it\&quot; mean?&quot;, &quot;Why do many people feel like they are faking it?&quot;, &quot;When can faking confidence help you?&quot;, &quot;When can it go too far?&quot;, &quot;How can your values help you decide how far to go?&quot;]]]"></div><h3 class="lk-sub">True or False?</h3><div class="ch" data-a="True"><span class="n">1</span><span class="s">Many people feel the need to fake it till they make it.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">2</span><span class="s">The video says that our values can help us decide how far we will go to succeed.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Ключевая идея:&lt;/b&gt; многие чувствуют, что «притворяются» (особенно на новой работе или в новой роли). Полезно подумать, что именно мы изображаем: уверенность (нормально) или умения, которых нет (опасно). Собственные ценности помогают понять, на что мы готовы пойти ради успеха. Примеры из видео ученик рассказывает сам.&lt;br&gt;&lt;b&gt;T/F:&lt;/b&gt; T, T.&lt;br&gt;Видео короткое: смотрите дважды, второй раз с английскими субтитрами. Перед просмотром прочитайте вопросы."><b>Ключова ідея:</b> багато хто відчуває, що «вдає» (особливо на новій роботі чи в новій ролі). Корисно подумати, що саме ми вдаємо: впевненість (нормально) чи вміння, яких немає (небезпечно). Власні цінності допомагають зрозуміти, на що ми готові піти заради успіху. Приклади з відео учень розповідає сам.<br><b>T/F:</b> T, T.<br>Відео коротке: дивіться двічі, вдруге з англійськими субтитрами. Перед переглядом прочитайте питання.</p>
+</section>
+<section id="s3" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">3</span>12 words from the topic <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click a card to hear it. Read the example aloud and translate it.</p><div class="voc"><div data-say="confident. She looks confident, but she&#x27;s nervous inside."><b>confident</b><span><span data-tr-uk="впевнений" data-tr-ru="уверенный">впевнений</span></span><em>She looks confident, but she&#x27;s nervous inside.</em></div>
+<div data-say="self-doubt. Self-doubt stopped me from applying for the job."><b>self-doubt</b><span><span data-tr-uk="невпевненість у собі" data-tr-ru="неуверенность в себе">невпевненість у собі</span></span><em>Self-doubt stopped me from applying for the job.</em></div>
+<div data-say="imposter syndrome. Even famous actors have imposter syndrome."><b>imposter syndrome</b><span><span data-tr-uk="синдром самозванця" data-tr-ru="синдром самозванца">синдром самозванця</span></span><em>Even famous actors have imposter syndrome.</em></div>
+<div data-say="to pretend. He pretended to understand the instructions."><b>to pretend</b><span><span data-tr-uk="вдавати" data-tr-ru="притворяться">вдавати</span></span><em>He pretended to understand the instructions.</em></div>
+<div data-say="to succeed. If you work hard, you will succeed."><b>to succeed</b><span><span data-tr-uk="досягти успіху" data-tr-ru="преуспеть">досягти успіху</span></span><em>If you work hard, you will succeed.</em></div>
+<div data-say="a skill. Public speaking is a skill you can learn."><b>a skill</b><span><span data-tr-uk="навичка" data-tr-ru="навык">навичка</span></span><em>Public speaking is a skill you can learn.</em></div>
+<div data-say="to fake. You can fake a smile, but not experience."><b>to fake</b><span><span data-tr-uk="підробляти, вдавати" data-tr-ru="подделывать, изображать">підробляти, вдавати</span></span><em>You can fake a smile, but not experience.</em></div>
+<div data-say="a fraud. I felt like a fraud on my first day."><b>a fraud</b><span><span data-tr-uk="шахрай, ошуканець" data-tr-ru="обманщик, мошенник">шахрай, ошуканець</span></span><em>I felt like a fraud on my first day.</em></div>
+<div data-say="to deserve. You worked hard. You deserve this promotion."><b>to deserve</b><span><span data-tr-uk="заслуговувати" data-tr-ru="заслуживать">заслуговувати</span></span><em>You worked hard. You deserve this promotion.</em></div>
+<div data-say="body language. Good body language makes you look confident."><b>body language</b><span><span data-tr-uk="мова тіла" data-tr-ru="язык тела">мова тіла</span></span><em>Good body language makes you look confident.</em></div>
+<div data-say="to admit. It&#x27;s OK to admit that you don&#x27;t know something."><b>to admit</b><span><span data-tr-uk="визнати" data-tr-ru="признать">визнати</span></span><em>It&#x27;s OK to admit that you don&#x27;t know something.</em></div>
+<div data-say="a role. I&#x27;m new in this role, so I&#x27;m still learning."><b>a role</b><span><span data-tr-uk="роль" data-tr-ru="роль">роль</span></span><em>I&#x27;m new in this role, so I&#x27;m still learning.</em></div></div><h3 class="lk-sub">Match</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;confident&quot;, &quot;впевнений&quot;], [&quot;self-doubt&quot;, &quot;невпевненість у собі&quot;], [&quot;imposter syndrome&quot;, &quot;синдром самозванця&quot;], [&quot;to pretend&quot;, &quot;вдавати&quot;], [&quot;to succeed&quot;, &quot;досягти успіху&quot;], [&quot;a skill&quot;, &quot;навичка&quot;]]" data-pairs-uk="[[&quot;confident&quot;, &quot;впевнений&quot;], [&quot;self-doubt&quot;, &quot;невпевненість у собі&quot;], [&quot;imposter syndrome&quot;, &quot;синдром самозванця&quot;], [&quot;to pretend&quot;, &quot;вдавати&quot;], [&quot;to succeed&quot;, &quot;досягти успіху&quot;], [&quot;a skill&quot;, &quot;навичка&quot;]]" data-pairs-ru="[[&quot;confident&quot;, &quot;уверенный&quot;], [&quot;self-doubt&quot;, &quot;неуверенность в себе&quot;], [&quot;imposter syndrome&quot;, &quot;синдром самозванца&quot;], [&quot;to pretend&quot;, &quot;притворяться&quot;], [&quot;to succeed&quot;, &quot;преуспеть&quot;], [&quot;a skill&quot;, &quot;навык&quot;]]"></div><div class="score" data-mtres="m1"></div><div class="mt" data-mt="m2" data-pairs="[[&quot;to fake&quot;, &quot;підробляти, вдавати&quot;], [&quot;a fraud&quot;, &quot;шахрай, ошуканець&quot;], [&quot;to deserve&quot;, &quot;заслуговувати&quot;], [&quot;body language&quot;, &quot;мова тіла&quot;], [&quot;to admit&quot;, &quot;визнати&quot;], [&quot;a role&quot;, &quot;роль&quot;]]" data-pairs-uk="[[&quot;to fake&quot;, &quot;підробляти, вдавати&quot;], [&quot;a fraud&quot;, &quot;шахрай, ошуканець&quot;], [&quot;to deserve&quot;, &quot;заслуговувати&quot;], [&quot;body language&quot;, &quot;мова тіла&quot;], [&quot;to admit&quot;, &quot;визнати&quot;], [&quot;a role&quot;, &quot;роль&quot;]]" data-pairs-ru="[[&quot;to fake&quot;, &quot;подделывать, изображать&quot;], [&quot;a fraud&quot;, &quot;обманщик, мошенник&quot;], [&quot;to deserve&quot;, &quot;заслуживать&quot;], [&quot;body language&quot;, &quot;язык тела&quot;], [&quot;to admit&quot;, &quot;признать&quot;], [&quot;a role&quot;, &quot;роль&quot;]]"></div><div class="score" data-mtres="m2"></div><h3 class="lk-sub">Choose the right word</h3><div class="ch" data-a="fraud"><span class="n">1</span><span class="s">Even after ten years in the job, she still feels like a ___.</span><span class="o"><button type="button">fraud</button><button type="button">skill</button></span></div>
+<div class="ch" data-a="pretended"><span class="n">2</span><span class="s">He ___ to be busy so nobody would ask him for help.</span><span class="o"><button type="button">deserved</button><button type="button">pretended</button></span></div>
+<div class="ch" data-a="body language"><span class="n">3</span><span class="s">Stand straight and smile: ___ matters.</span><span class="o"><button type="button">body language</button><button type="button">self-doubt</button></span></div>
+<div class="ch" data-a="deserve"><span class="n">4</span><span class="s">You worked so hard. You really ___ this!</span><span class="o"><button type="button">deserve</button><button type="button">fake</button></span></div>
+<div class="ch" data-a="skill"><span class="n">5</span><span class="s">Cooking is a ___. Anyone can learn it.</span><span class="o"><button type="button">skill</button><button type="button">role</button></span></div>
+<div class="ch" data-a="admit"><span class="n">6</span><span class="s">Don&#x27;t be afraid to ___ that you made a mistake.</span><span class="o"><button type="button">succeed</button><button type="button">admit</button></span></div>
+<div class="ch" data-a="self-doubt"><span class="n">7</span><span class="s">Her ___ stopped her from singing in public.</span><span class="o"><button type="button">imposter</button><button type="button">self-doubt</button></span></div>
+<div class="ch" data-a="role"><span class="n">8</span><span class="s">I&#x27;m still new in this ___, so please be patient.</span><span class="o"><button type="button">role</button><button type="button">fraud</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Главное:&lt;/b&gt; imposter syndrome = ощущение, что ты не заслуживаешь своего успеха и тебя вот-вот «разоблачат». A fraud = мошенник (здесь в шутку: «чувствую себя самозванкой»). Confident (уверенный) и confidence (уверенность).&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; fraud · pretended · body language · deserve · skill · admit · self-doubt · role."><b>Головне:</b> imposter syndrome = відчуття, що ти не заслуговуєш свого успіху й тебе от-от «викриють». A fraud = шахрай (тут жартома: «відчуваю себе самозванкою»). Confident (впевнений) і confidence (впевненість).<br><b>Відповіді:</b> fraud · pretended · body language · deserve · skill · admit · self-doubt · role.</p>
+</section>
+<section id="s4" data-stage="vocabulary" data-min="5">
+<h2><span class="lk-n">4</span>8 idioms <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="idi"><div data-say="out of your comfort zone. Speaking English on the phone takes me out of my comfort zone."><b>out of your comfort zone</b><span><span data-tr-uk="поза зоною комфорту" data-tr-ru="вне зоны комфорта">поза зоною комфорту</span></span><em>Speaking English on the phone takes me out of my comfort zone.</em></div><div data-say="to step up. When the manager left, Sarah stepped up."><b>to step up</b><span><span data-tr-uk="взяти на себе більше, проявити себе" data-tr-ru="взять на себя больше, проявить себя">взяти на себе більше, проявити себе</span></span><em>When the manager left, Sarah stepped up.</em></div><div data-say="to bite off more than you can chew. Three jobs at once? You&#x27;ve bitten off more than you can chew."><b>to bite off more than you can chew</b><span><span data-tr-uk="взятися за непосильне" data-tr-ru="взяться за непосильное">взятися за непосильне</span></span><em>Three jobs at once? You&#x27;ve bitten off more than you can chew.</em></div><div data-say="to be thrown in at the deep end. On my first day I was thrown in at the deep end."><b>to be thrown in at the deep end</b><span><span data-tr-uk="кинути одразу у вир" data-tr-ru="бросить сразу в омут">кинути одразу у вир</span></span><em>On my first day I was thrown in at the deep end.</em></div><div data-say="to learn the ropes. It took me a month to learn the ropes."><b>to learn the ropes</b><span><span data-tr-uk="увійти в курс справи" data-tr-ru="войти в курс дела">увійти в курс справи</span></span><em>It took me a month to learn the ropes.</em></div><div data-say="to hold your head up high. You did your best. Hold your head up high."><b>to hold your head up high</b><span><span data-tr-uk="тримати голову високо" data-tr-ru="держать голову высоко">тримати голову високо</span></span><em>You did your best. Hold your head up high.</em></div><div data-say="practice makes perfect. Keep speaking English. Practice makes perfect!"><b>practice makes perfect</b><span><span data-tr-uk="повторення мати навчання" data-tr-ru="повторение мать учения">повторення мати навчання</span></span><em>Keep speaking English. Practice makes perfect!</em></div><div data-say="to find your feet. Give her time to find her feet in the new team."><b>to find your feet</b><span><span data-tr-uk="освоїтися" data-tr-ru="освоиться">освоїтися</span></span><em>Give her time to find her feet in the new team.</em></div></div><h3 class="lk-sub">Choose the idiom</h3><div class="ch" data-a="out of my comfort zone"><span class="n">1</span><span class="s">Moving to London alone took me ___.</span><span class="o"><button type="button">learn the ropes</button><button type="button">out of my comfort zone</button></span></div>
+<div class="ch" data-a="thrown in at the deep end"><span class="n">2</span><span class="s">Nobody trained me. I was ___.</span><span class="o"><button type="button">thrown in at the deep end</button><button type="button">holding my head up high</button></span></div>
+<div class="ch" data-a="learning the ropes"><span class="n">3</span><span class="s">The new waiter is still ___.</span><span class="o"><button type="button">biting off</button><button type="button">learning the ropes</button></span></div>
+<div class="ch" data-a="bite off more than you can chew"><span class="n">4</span><span class="s">Don&#x27;t say yes to five projects. Don&#x27;t ___.</span><span class="o"><button type="button">bite off more than you can chew</button><button type="button">find your feet</button></span></div>
+<div class="ch" data-a="stepped up"><span class="n">5</span><span class="s">When the teacher was ill, my sister ___ and taught the class.</span><span class="o"><button type="button">stepped up</button><button type="button">found her feet</button></span></div>
+<div class="ch" data-a="Practice makes perfect"><span class="n">6</span><span class="s">Your English is getting better. ___!</span><span class="o"><button type="button">Hold your head up high</button><button type="button">Practice makes perfect</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; out of my comfort zone · thrown in at the deep end · learning the ropes · bite off more than you can chew · stepped up · Practice makes perfect.&lt;br&gt;Спросите: When were you thrown in at the deep end? How long did it take you to learn the ropes at your job?"><b>Відповіді:</b> out of my comfort zone · thrown in at the deep end · learning the ropes · bite off more than you can chew · stepped up · Practice makes perfect.<br>Спитайте: When were you thrown in at the deep end? How long did it take you to learn the ropes at your job?</p>
+</section>
+<section id="s5" data-stage="grammar" data-min="10">
+<h2><span class="lk-n">5</span>Grammar: can, could, be able to, manage to <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Now</h3><span class="f">can / can&#x27;t</span><p>I <b>can</b> speak three languages.</p></div><div class="gb g2"><h3>In the past (general)</h3><span class="f">could / couldn&#x27;t</span><p>I <b>could</b> swim when I was five.</p></div><div class="gb g3"><h3>Other tenses</h3><span class="f">be able to</span><p>I<b>'ll be able to</b> drive next year.<br>I<b>'ve never been able to</b> sing.</p></div><div class="gb g4"><h3>One difficult success</h3><span class="f">managed to / was able to</span><p>I was nervous, but I <b>managed to</b> finish my speech.<br>(One specific success: managed to.)</p></div></div><h3 class="lk-sub">A. Choose the right form</h3><div class="ty" data-a="can speak"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>I ___ (can / speak) in public now, but I was terrified before.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="couldn&#x27;t sleep|could not sleep"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>When I was a child, I ___ (could / not / sleep) without a light.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="will be able to present|&#x27;ll be able to present"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>After the course, you ___ (be able to / present) with confidence.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="managed to pass"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>The exam was hard, but I ___ (manage / pass) it.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="been able to"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>I&#x27;ve never ___ (be able to) say no to my boss.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="managed to finish"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>She was nervous, but she ___ (manage / finish) the interview.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="won&#x27;t be able to|will not be able to"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>I ___ (not / be able to) come tomorrow. Sorry!</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="could"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>My grandpa ___ (could) play the piano when he was young.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">B. Choose the right option</h3><div class="ch" data-a="managed to"><span class="n">1</span><span class="s">I ___ answer all the questions in the interview. I was so proud!</span><span class="o"><button type="button">could</button><button type="button">managed to</button></span></div>
+<div class="ch" data-a="be able to"><span class="n">2</span><span class="s">One day I&#x27;ll ___ speak English like a native.</span><span class="o"><button type="button">can</button><button type="button">be able to</button></span></div>
+<div class="ch" data-a="could"><span class="n">3</span><span class="s">When I was young, I ___ run very fast.</span><span class="o"><button type="button">could</button><button type="button">managed</button></span></div>
+<div class="ch" data-a="can&#x27;t"><span class="n">4</span><span class="s">Sorry, I ___ hear you. The music is too loud.</span><span class="o"><button type="button">can&#x27;t</button><button type="button">mustn&#x27;t</button></span></div>
+<div class="ch" data-a="be able to"><span class="n">5</span><span class="s">I&#x27;d love to ___ relax before presentations.</span><span class="o"><button type="button">be able to</button><button type="button">can</button></span></div>
+<div class="ch" data-a="manage to"><span class="n">6</span><span class="s">Did you ___ find the office?</span><span class="o"><button type="button">could</button><button type="button">manage to</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Просто:&lt;/b&gt; can (сейчас), could (общее умение в прошлом). В других временах у can нет форм, поэтому be able to: will be able to, have been able to, to be able to. Одна конкретная трудная победа в прошлом: managed to или was able to, не could (I managed to pass the exam).&lt;br&gt;&lt;b&gt;Ответы A:&lt;/b&gt; can speak · couldn&#x27;t sleep · will be able to present · managed to pass · been able to · managed to finish · won&#x27;t be able to · could.&lt;br&gt;&lt;b&gt;B:&lt;/b&gt; managed to · be able to · could · can&#x27;t · be able to · manage to."><b>Просто:</b> can (зараз), could (загальне вміння в минулому). В інших часах can не має форм, тому be able to: will be able to, have been able to, to be able to. Одна конкретна складна перемога в минулому: managed to або was able to, не could (I managed to pass the exam).<br><b>Відповіді A:</b> can speak · couldn't sleep · will be able to present · managed to pass · been able to · managed to finish · won't be able to · could.<br><b>B:</b> managed to · be able to · could · can't · be able to · manage to.</p>
+</section>
+<section id="s6" data-stage="reading" data-min="9">
+<h2><span class="lk-n">6</span>Reading: my first day as a manager <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<img class="photo" src="https://images.unsplash.com/photo-1698047682091-782b1e5c6536?w=900&q=70&auto=format&fit=crop" alt="How I faked my first week as a manager" loading="lazy" style="height:220px"><div class="cap">Photo: Unsplash</div><div class="text"><h3>How I faked my first week as a manager</h3><p>Last spring I got a promotion. On Monday morning I became the manager of a team of twelve people, most of them older and more experienced than me. I was <mark>thrown in at the deep end</mark>.</p><p>I had terrible <mark>imposter syndrome</mark>. In my first meeting everyone looked at me, waiting. My hands were shaking, but I remembered my mum's advice: stand straight, speak slowly, smile. Good <mark>body language</mark>. I <mark>pretended</mark> to be calm, and somehow I <mark>managed to</mark> finish the meeting.</p><p>On Wednesday a client asked me a question I couldn't answer. I wanted to <mark>fake</mark> it and invent something. Then I thought about my values: honesty first. So I <mark>admitted</mark>, "I don't know yet, but I'll find out by tomorrow." The client said thank you. Nobody thought I was a <mark>fraud</mark>.</p><p>By Friday I felt a little better. My mistake was to think that a manager must know everything. Now I know that I can fake confidence for a while, but not <mark>skills</mark>. Confidence comes later, after you <mark>learn the ropes</mark>. <i>Laura, 29, Boston</i></p></div><h3 class="lk-sub">True or False?</h3><div class="ch" data-a="False"><span class="n">1</span><span class="s">Laura&#x27;s new team was younger than her.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">2</span><span class="s">She used body language to look calm.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">3</span><span class="s">She invented an answer for the client.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">4</span><span class="s">The client was happy with her honest answer.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">5</span><span class="s">Laura thinks you can fake skills.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">6</span><span class="s">By Friday she felt a bit more confident.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><div class="qs"><div>Why did Laura feel like an imposter?</div><div>What did her mum advise her?</div><div>What did she do when she didn&#x27;t know the answer? Was it a good idea?</div><div>What is the difference between faking confidence and faking skills?</div><div>What would you do in Laura&#x27;s place?</div></div><p class="lk-tnote" data-ru="&lt;b&gt;T/F:&lt;/b&gt; F, T, F, T, F, T.&lt;br&gt;Главная мысль текста: изображать уверенность можно, изображать знания нельзя. Спросите, согласен ли ученик. &lt;b&gt;Перевод:&lt;/b&gt; «got a promotion» = получила повышение. «somehow» = как-то, сама не знаю как."><b>T/F:</b> F, T, F, T, F, T.<br>Головна думка тексту: вдавати впевненість можна, вдавати знання не можна. Спитайте, чи згоден учень. <b>Переклад:</b> «got a promotion» = отримала підвищення. «somehow» = якось, сама не знаю як.</p>
+</section>
+<section id="s7" data-stage="translation" data-min="5">
+<h2><span class="lk-n">7</span>Translate into English <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<div class="ty" data-a="I felt like a fraud|I felt like an imposter|I felt like an impostor"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Я відчувала себе самозванкою." data-tr-ru="Я чувствовала себя самозванкой.">Я відчувала себе самозванкою.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I managed to pass the exam|I was able to pass the exam"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Мені вдалося скласти іспит." data-tr-ru="Мне удалось сдать экзамен.">Мені вдалося скласти іспит.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Next year I will be able to drive|Next year I&#x27;ll be able to drive|I will be able to drive next year|I&#x27;ll be able to drive next year"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Наступного року я зможу водити машину." data-tr-ru="В следующем году я смогу водить машину.">Наступного року я зможу водити машину.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="You deserve this|You deserve it"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Ти заслуговуєш на це." data-tr-ru="Ты этого заслуживаешь.">Ти заслуговуєш на це.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Don&#x27;t be afraid to admit that you don&#x27;t know|Don&#x27;t be afraid to admit you don&#x27;t know"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Не бійся визнати, що ти не знаєш." data-tr-ru="Не бойся признать, что ты не знаешь.">Не бійся визнати, що ти не знаєш.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I was thrown in at the deep end"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Мене одразу кинули у вир." data-tr-ru="Меня сразу бросили в омут.">Мене одразу кинули у вир.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="She pretended to be calm|She pretended that she was calm|She pretended she was calm"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Вона вдавала, що спокійна." data-tr-ru="Она притворялась спокойной.">Вона вдавала, що спокійна.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Practice makes perfect"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Повторення мати навчання." data-tr-ru="Повторение мать учения.">Повторення мати навчання.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Ловушка в предложении 2: «удалось» = managed to, не could.">Пастка в реченні 2: «вдалося» = managed to, не could.</p>
+</section>
+<section id="s8" data-stage="speaking" data-min="6">
+<h2><span class="lk-n">8</span>Look and talk + discussion <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Useful phrases</h3><div class="voc"><div data-say="To be honest, I&#x27;m not sure I can.... To be honest, I&#x27;m not sure I can do this."><b>To be honest, I&#x27;m not sure I can...</b><span><span data-tr-uk="Чесно кажучи, не впевнена, що зможу..." data-tr-ru="Честно говоря, не уверена, что смогу...">Чесно кажучи, не впевнена, що зможу...</span></span><em>To be honest, I&#x27;m not sure I can do this.</em></div>
+<div data-say="I&#x27;ll give it a try.. A presentation in English? OK, I&#x27;ll give it a try."><b>I&#x27;ll give it a try.</b><span><span data-tr-uk="Спробую." data-tr-ru="Попробую.">Спробую.</span></span><em>A presentation in English? OK, I&#x27;ll give it a try.</em></div>
+<div data-say="It&#x27;s not my strong point.. Maths is not my strong point."><b>It&#x27;s not my strong point.</b><span><span data-tr-uk="Це не моя сильна сторона." data-tr-ru="Это не моя сильная сторона.">Це не моя сильна сторона.</span></span><em>Maths is not my strong point.</em></div>
+<div data-say="I&#x27;m getting better at.... I&#x27;m getting better at speaking up in meetings."><b>I&#x27;m getting better at...</b><span><span data-tr-uk="У мене все краще виходить..." data-tr-ru="У меня всё лучше получается...">У мене все краще виходить...</span></span><em>I&#x27;m getting better at speaking up in meetings.</em></div>
+<div data-say="Where do you draw the line?. Faking a smile is fine, but where do you draw the line?"><b>Where do you draw the line?</b><span><span data-tr-uk="Де межа?" data-tr-ru="Где проходит граница?">Де межа?</span></span><em>Faking a smile is fine, but where do you draw the line?</em></div>
+<div data-say="Fair point.. You can&#x27;t fake experience? Fair point."><b>Fair point.</b><span><span data-tr-uk="Слушно." data-tr-ru="Справедливо.">Слушно.</span></span><em>You can&#x27;t fake experience? Fair point.</em></div></div><div class="pics"><figure><img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=70&auto=format&fit=crop" alt="Photo 1" loading="lazy"><figcaption>Photo 1<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1715610258704-e8f9f5710fe0?w=600&q=70&auto=format&fit=crop" alt="Photo 2" loading="lazy"><figcaption>Photo 2<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1477281765962-ef34e8bb0967?w=600&q=70&auto=format&fit=crop" alt="Photo 3" loading="lazy"><figcaption>Photo 3<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Choose a photo. How confident is this person (1-10)? Is it real or faked? What helps them? Use <b>can, managed to, be able to</b>.</p><h3 class="lk-sub">Let's discuss</h3><div class="spin"><div class="card" id="dCard">Click "Question"</div><br><button class="btn" type="button" data-spin="[&quot;Is \&quot;fake it till you make it\&quot; good advice?&quot;, &quot;Where is the line between confidence and lying?&quot;, &quot;Is it OK to exaggerate on a CV?&quot;, &quot;Why do so many successful people have imposter syndrome?&quot;, &quot;Can you learn confidence like a skill?&quot;, &quot;Are confident people more successful?&quot;]" data-target="dCard">Question</button></div><p class="lk-tnote" data-ru="&lt;b&gt;Образец (фото 1):&lt;/b&gt; «He&#x27;s presenting to a big audience. He looks confident, maybe 8 out of 10. He must have practised a lot. Maybe he&#x27;s nervous inside, but he managed to look calm.»"><b>Зразок (фото 1):</b> «He's presenting to a big audience. He looks confident, maybe 8 out of 10. He must have practised a lot. Maybe he's nervous inside, but he managed to look calm.»</p>
+</section>
+<section id="s9" data-stage="game" data-min="5">
+<h2><span class="lk-n">9</span>Game: confidence challenge <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click the button. Speak for <b>30 seconds</b> about the topic with confident body language: stand or sit straight, look at the camera, smile. Your teacher gives you points for confidence!</p><div class="spin"><div class="card" id="gCard">Click "Next"</div><br><button class="btn" type="button" data-spin="[&quot;Sell me your phone.&quot;, &quot;Why you deserve a pay rise.&quot;, &quot;Your best skill.&quot;, &quot;Convince me to visit your city.&quot;, &quot;Why cats are better than dogs (or the opposite).&quot;, &quot;Introduce yourself at a job interview.&quot;, &quot;Give a toast at a wedding.&quot;, &quot;Explain your job to a 5-year-old.&quot;, &quot;Why everyone should learn English.&quot;, &quot;Complain about a cold soup in a restaurant.&quot;]" data-target="gCard">Next</button></div><p class="lk-tnote" data-ru="Это главная практика урока: ученик «изображает» уверенность на английском. Хвалите за голос и позу, а не за грамматику. Потом спросите: Did faking it help? How did you feel?">Це головна практика уроку: учень «вдає» впевненість англійською. Хваліть за голос і позу, а не за граматику. Потім спитайте: Did faking it help? How did you feel?</p>
+</section>
+<section id="s10" data-stage="homework" data-min="0">
+<h2><span class="lk-n">10</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>When I faked it</h3><p>Write <b>100-120 words</b> about a time you had to look more confident than you were. What happened? Did you make it? Use <b>could / managed to / be able to</b>, <b>2 idioms</b> and <b>4 words</b> from the lesson.</p><textarea id="hwText" placeholder="I was thrown in at the deep end when..."></textarea></div><div class="hwc"><h3>Out of your comfort zone</h3><p>Do one small thing this week that takes you out of your comfort zone. Tell me about it.</p></div></div><p class="lk-tnote mk-hint" data-ru="Проверьте managed to для конкретного успеха в прошлом. Похвалите идиомы.">Перевірте managed to для конкретного успіху в минулому. Похваліть ідіоми.</p><p class="lk-tnote mk-model" data-ru="Образец: I was thrown in at the deep end when I started my first job in a hotel. On my second day the manager was ill and I had to step up and talk to a group of fifty tourists. I had terrible self-doubt and I felt like a fraud. But I pretended to be confident: I smiled, used good body language and spoke slowly. Somehow I managed to answer all their questions. I couldn&#x27;t speak English well then, but I was able to explain everything. Now I know that practice makes perfect, and sometimes you need to leave your comfort zone.">Зразок: I was thrown in at the deep end when I started my first job in a hotel. On my second day the manager was ill and I had to step up and talk to a group of fifty tourists. I had terrible self-doubt and I felt like a fraud. But I pretended to be confident: I smiled, used good body language and spoke slowly. Somehow I managed to answer all their questions. I couldn't speak English well then, but I was able to explain everything. Now I know that practice makes perfect, and sometimes you need to leave your comfort zone.</p>
+</section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-adults-fake-it", "title": "\"Fake It Till You Make It\"", "homework": ["s3", "s4", "s5", "s10"], "hw": {"s3": [{"type": "choice", "instruction": "Choose the right word.", "text": "Even after ten years in the job, she still feels like a {fraud|skill}.\nHe {pretended|deserved} to be busy so nobody would ask him for help.\nStand straight and smile: {body language|self-doubt} matters.\nYou worked so hard. You really {deserve|fake} this!"}], "s4": [{"type": "choice", "instruction": "Choose the idiom.", "text": "Moving to London alone took me {out of my comfort zone|learn the ropes}.\nNobody trained me. I was {thrown in at the deep end|holding my head up high}.\nThe new waiter is still {learning the ropes|biting off}."}], "s5": [{"type": "gap", "instruction": "Choose the right form", "text": "I [can speak] (can / speak) in public now, but I was terrified before.\nWhen I was a child, I [couldn't sleep] (could / not / sleep) without a light.\nAfter the course, you [will be able to present] (be able to / present) with confidence.\nThe exam was hard, but I [managed to pass] (manage / pass) it."}], "s10": [{"type": "open", "instruction": "Write 100-120 words about a time you had to look more confident than you were. What happened? Did you make it? Use could / managed to / be able to, 2 idioms and 4 words from the lesson.", "text": "I was thrown in at the deep end when..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script src="kit.js" defer></script>
+</body>
+</html>

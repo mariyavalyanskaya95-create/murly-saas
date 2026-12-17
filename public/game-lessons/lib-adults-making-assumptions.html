@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Assumptions (B2) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="B2 adult lesson built around the LearnFree video Making Assumptions: 12 words, 8 idioms, modals of deduction (must, might, can&#x27;t, must have), a story about a job interview, translation, discussion and the game Detective.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-adults-making-assumptions.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1758518730162-09a142505bfd?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B2 · adults · LearnFree video</div>
+  <h1>Making <span>Assumptions</span></h1>
+  <p>don&#x27;t rush to judgment · LearnFree video · must be, might be, can&#x27;t be · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Watch a LearnFree video about why we make so many assumptions.</li><li>Learn 12 words and 8 idioms about judging people.</li><li>Guess like a detective with must, might, can&#x27;t and must have.</li><li>Read a job interview story with a surprise ending.</li><li>Play Detective: what can you guess from the clues?</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: who is this person? <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1599643959257-7f9f8fae5a3f?w=600&q=70&auto=format&fit=crop" alt="Who is he?" loading="lazy"><figcaption>Who is he?<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1758520144437-f068ecaf0d83?w=600&q=70&auto=format&fit=crop" alt="An interview" loading="lazy"><figcaption>An interview<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1543965860-82ed7d542cc4?w=600&q=70&auto=format&fit=crop" alt="What&#x27;s his job?" loading="lazy"><figcaption>What&#x27;s his job?<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Look at the photos. Guess: What are their jobs? How old are they? Are they happy? Then click the button.</p><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;What do people usually assume about you? Are they right?&quot;, &quot;Have you ever made a wrong assumption about someone?&quot;, &quot;What can you guess about a person from their car?&quot;, &quot;Do you trust your first impressions?&quot;, &quot;What assumptions do people make about your city or country?&quot;, &quot;What assumptions do people make about teachers? Doctors? Teenagers?&quot;, &quot;Is it rude to ask people about their job?&quot;, &quot;Who surprised you the most when you got to know them?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Игра на фото: ученик угадывает профессию, возраст, настроение каждого человека. Не говорите, правильно или нет: правильного ответа нет, и это главная идея урока. Запишите фразы типа «He is maybe a student», вернётесь к ним в грамматике (He might be a student).">Гра на фото: учень вгадує професію, вік, настрій кожної людини. Не кажіть, правильно чи ні: правильної відповіді немає, і це головна ідея уроку. Запишіть фрази типу «He is maybe a student», повернетеся до них у граматиці (He might be a student).</p>
+</section>
+<section id="s2" data-stage="listening" data-min="8">
+<h2><span class="lk-n">2</span>Video: Making Assumptions <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Watch the LearnFree video (2.5 min). Why do we make so many assumptions, and when are they wrong?</p><div class="vids" data-vids="[[&quot;gk9nxOkAxUM&quot;, &quot;Making Assumptions&quot;, &quot;LearnFree&quot;, [&quot;Why does our brain make assumptions so often?&quot;, &quot;When are assumptions useful in everyday life?&quot;, &quot;Why are assumptions about people often wrong?&quot;, &quot;What do we lose when we rush to judgment?&quot;, &quot;What assumption has someone made about you?&quot;]]]"></div><h3 class="lk-sub">True or False?</h3><div class="ch" data-a="True"><span class="n">1</span><span class="s">Our brains are wired to make assumptions.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">2</span><span class="s">Assumptions about people are always correct.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">We can gain a lot by not judging people too quickly.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Ключевая идея:&lt;/b&gt; мозг делает предположения постоянно, чтобы быстрее ориентироваться в жизни (это экономит силы). Но когда речь о людях, предположения часто ошибочны, а если не спешить с выводами, можно многое выиграть. Детали и примеры из видео ученик рассказывает сам.&lt;br&gt;&lt;b&gt;T/F:&lt;/b&gt; T, F, T.&lt;br&gt;Видео короткое: смотрите дважды, второй раз с английскими субтитрами. Перед просмотром прочитайте вопросы."><b>Ключова ідея:</b> мозок робить припущення постійно, щоб швидше орієнтуватися в житті (це економить сили). Але коли йдеться про людей, припущення часто хибні, а якщо не поспішати з висновками, можна багато виграти. Деталі й приклади з відео учень розповідає сам.<br><b>T/F:</b> T, F, T.<br>Відео коротке: дивіться двічі, вдруге з англійськими субтитрами. Перед переглядом прочитайте питання.</p>
+</section>
+<section id="s3" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">3</span>12 words from the topic <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click a card to hear it. Read the example aloud and translate it.</p><div class="voc"><div data-say="an assumption. That&#x27;s just an assumption. You don&#x27;t have any proof."><b>an assumption</b><span><span data-tr-uk="припущення" data-tr-ru="предположение, допущение">припущення</span></span><em>That&#x27;s just an assumption. You don&#x27;t have any proof.</em></div>
+<div data-say="to assume. I assumed she was the manager, but she was a client."><b>to assume</b><span><span data-tr-uk="припускати, вважати само собою" data-tr-ru="предполагать, считать само собой">припускати, вважати само собою</span></span><em>I assumed she was the manager, but she was a client.</em></div>
+<div data-say="evidence. There is no evidence that he took the money."><b>evidence</b><span><span data-tr-uk="докази" data-tr-ru="доказательства">докази</span></span><em>There is no evidence that he took the money.</em></div>
+<div data-say="a stereotype. Not all teenagers are lazy. That&#x27;s a stereotype."><b>a stereotype</b><span><span data-tr-uk="стереотип" data-tr-ru="стереотип">стереотип</span></span><em>Not all teenagers are lazy. That&#x27;s a stereotype.</em></div>
+<div data-say="to rush. Don&#x27;t rush to judgment."><b>to rush</b><span><span data-tr-uk="поспішати" data-tr-ru="спешить">поспішати</span></span><em>Don&#x27;t rush to judgment.</em></div>
+<div data-say="biased. The interviewer was biased against young people."><b>biased</b><span><span data-tr-uk="упереджений" data-tr-ru="предвзятый">упереджений</span></span><em>The interviewer was biased against young people.</em></div>
+<div data-say="a clue. Her suntan was a clue that she had been on holiday."><b>a clue</b><span><span data-tr-uk="підказка, доказ" data-tr-ru="подсказка, улика">підказка, доказ</span></span><em>Her suntan was a clue that she had been on holiday.</em></div>
+<div data-say="to get to know someone. Take time to get to know your new colleagues."><b>to get to know someone</b><span><span data-tr-uk="познайомитися ближче" data-tr-ru="узнать кого-то поближе">познайомитися ближче</span></span><em>Take time to get to know your new colleagues.</em></div>
+<div data-say="misleading. His serious face was misleading. He&#x27;s really funny."><b>misleading</b><span><span data-tr-uk="оманливий" data-tr-ru="вводящий в заблуждение">оманливий</span></span><em>His serious face was misleading. He&#x27;s really funny.</em></div>
+<div data-say="a misunderstanding. Sorry, it was a misunderstanding."><b>a misunderstanding</b><span><span data-tr-uk="непорозуміння" data-tr-ru="недоразумение">непорозуміння</span></span><em>Sorry, it was a misunderstanding.</em></div>
+<div data-say="open-minded. Be open-minded when you meet new people."><b>open-minded</b><span><span data-tr-uk="відкритий, неупереджений" data-tr-ru="непредвзятый, открытый">відкритий, неупереджений</span></span><em>Be open-minded when you meet new people.</em></div>
+<div data-say="to label. Don&#x27;t label people because of one mistake."><b>to label</b><span><span data-tr-uk="вішати ярлик" data-tr-ru="навешивать ярлык">вішати ярлик</span></span><em>Don&#x27;t label people because of one mistake.</em></div></div><h3 class="lk-sub">Match</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;an assumption&quot;, &quot;припущення&quot;], [&quot;to assume&quot;, &quot;припускати, вважати само собою&quot;], [&quot;evidence&quot;, &quot;докази&quot;], [&quot;a stereotype&quot;, &quot;стереотип&quot;], [&quot;to rush&quot;, &quot;поспішати&quot;], [&quot;biased&quot;, &quot;упереджений&quot;]]" data-pairs-uk="[[&quot;an assumption&quot;, &quot;припущення&quot;], [&quot;to assume&quot;, &quot;припускати, вважати само собою&quot;], [&quot;evidence&quot;, &quot;докази&quot;], [&quot;a stereotype&quot;, &quot;стереотип&quot;], [&quot;to rush&quot;, &quot;поспішати&quot;], [&quot;biased&quot;, &quot;упереджений&quot;]]" data-pairs-ru="[[&quot;an assumption&quot;, &quot;предположение, допущение&quot;], [&quot;to assume&quot;, &quot;предполагать, считать само собой&quot;], [&quot;evidence&quot;, &quot;доказательства&quot;], [&quot;a stereotype&quot;, &quot;стереотип&quot;], [&quot;to rush&quot;, &quot;спешить&quot;], [&quot;biased&quot;, &quot;предвзятый&quot;]]"></div><div class="score" data-mtres="m1"></div><div class="mt" data-mt="m2" data-pairs="[[&quot;a clue&quot;, &quot;підказка, доказ&quot;], [&quot;to get to know someone&quot;, &quot;познайомитися ближче&quot;], [&quot;misleading&quot;, &quot;оманливий&quot;], [&quot;a misunderstanding&quot;, &quot;непорозуміння&quot;], [&quot;open-minded&quot;, &quot;відкритий, неупереджений&quot;], [&quot;to label&quot;, &quot;вішати ярлик&quot;]]" data-pairs-uk="[[&quot;a clue&quot;, &quot;підказка, доказ&quot;], [&quot;to get to know someone&quot;, &quot;познайомитися ближче&quot;], [&quot;misleading&quot;, &quot;оманливий&quot;], [&quot;a misunderstanding&quot;, &quot;непорозуміння&quot;], [&quot;open-minded&quot;, &quot;відкритий, неупереджений&quot;], [&quot;to label&quot;, &quot;вішати ярлик&quot;]]" data-pairs-ru="[[&quot;a clue&quot;, &quot;подсказка, улика&quot;], [&quot;to get to know someone&quot;, &quot;узнать кого-то поближе&quot;], [&quot;misleading&quot;, &quot;вводящий в заблуждение&quot;], [&quot;a misunderstanding&quot;, &quot;недоразумение&quot;], [&quot;open-minded&quot;, &quot;непредвзятый, открытый&quot;], [&quot;to label&quot;, &quot;навешивать ярлык&quot;]]"></div><div class="score" data-mtres="m2"></div><h3 class="lk-sub">Choose the right word</h3><div class="ch" data-a="assumed"><span class="n">1</span><span class="s">I ___ the café was open on Sunday, but it was closed.</span><span class="o"><button type="button">labelled</button><button type="button">assumed</button></span></div>
+<div class="ch" data-a="evidence"><span class="n">2</span><span class="s">The police need more ___ before they can arrest him.</span><span class="o"><button type="button">evidence</button><button type="button">clue</button></span></div>
+<div class="ch" data-a="stereotype"><span class="n">3</span><span class="s">&quot;Women can&#x27;t drive&quot; is a silly ___.</span><span class="o"><button type="button">misunderstanding</button><button type="button">stereotype</button></span></div>
+<div class="ch" data-a="misunderstanding"><span class="n">4</span><span class="s">He thought I was angry, but it was just a ___.</span><span class="o"><button type="button">misunderstanding</button><button type="button">stereotype</button></span></div>
+<div class="ch" data-a="open-minded"><span class="n">5</span><span class="s">Try to be ___. Listen to their side of the story.</span><span class="o"><button type="button">open-minded</button><button type="button">biased</button></span></div>
+<div class="ch" data-a="misleading"><span class="n">6</span><span class="s">The photo was ___. The hotel was much smaller in real life.</span><span class="o"><button type="button">open-minded</button><button type="button">misleading</button></span></div>
+<div class="ch" data-a="label"><span class="n">7</span><span class="s">Don&#x27;t ___ him as &quot;the lazy one&quot;. He works hard.</span><span class="o"><button type="button">assume</button><button type="button">label</button></span></div>
+<div class="ch" data-a="clue"><span class="n">8</span><span class="s">The wet umbrella was a ___ that it was raining outside.</span><span class="o"><button type="button">clue</button><button type="button">evidence</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Главное:&lt;/b&gt; to assume = считать что-то правдой без доказательств. Evidence неисчисляемое: some evidence, a piece of evidence. A clue = отдельная подсказка, как в детективе. Biased (предвзятый) противоположно open-minded.&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; assumed · evidence · stereotype · misunderstanding · open-minded · misleading · label · clue."><b>Головне:</b> to assume = вважати щось правдою без доказів. Evidence незлічуване: some evidence, a piece of evidence. A clue = окрема підказка, як у детективі. Biased (упереджений) протилежне open-minded.<br><b>Відповіді:</b> assumed · evidence · stereotype · misunderstanding · open-minded · misleading · label · clue.</p>
+</section>
+<section id="s4" data-stage="vocabulary" data-min="5">
+<h2><span class="lk-n">4</span>8 idioms <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="idi"><div data-say="to jump to conclusions. Don&#x27;t jump to conclusions. Maybe his phone just died."><b>to jump to conclusions</b><span><span data-tr-uk="робити поспішні висновки" data-tr-ru="делать поспешные выводы">робити поспішні висновки</span></span><em>Don&#x27;t jump to conclusions. Maybe his phone just died.</em></div><div data-say="to give someone the benefit of the doubt. She&#x27;s late again, but let&#x27;s give her the benefit of the doubt."><b>to give someone the benefit of the doubt</b><span><span data-tr-uk="повірити на слово, не думати поганого" data-tr-ru="поверить на слово, не думать плохого">повірити на слово, не думати поганого</span></span><em>She&#x27;s late again, but let&#x27;s give her the benefit of the doubt.</em></div><div data-say="to put two and two together. I saw the ring and put two and two together: they got engaged!"><b>to put two and two together</b><span><span data-tr-uk="скласти два і два, здогадатися" data-tr-ru="сложить два и два, догадаться">скласти два і два, здогадатися</span></span><em>I saw the ring and put two and two together: they got engaged!</em></div><div data-say="to get the wrong end of the stick. You got the wrong end of the stick. I wasn&#x27;t angry with you."><b>to get the wrong end of the stick</b><span><span data-tr-uk="неправильно зрозуміти" data-tr-ru="неправильно понять">неправильно зрозуміти</span></span><em>You got the wrong end of the stick. I wasn&#x27;t angry with you.</em></div><div data-say="to give someone a chance. I didn&#x27;t like him at first, but I gave him a chance."><b>to give someone a chance</b><span><span data-tr-uk="дати шанс" data-tr-ru="дать шанс">дати шанс</span></span><em>I didn&#x27;t like him at first, but I gave him a chance.</em></div><div data-say="to be quick to judge. My grandma is quick to judge people by their tattoos."><b>to be quick to judge</b><span><span data-tr-uk="швидко засуджувати" data-tr-ru="быстро осуждать">швидко засуджувати</span></span><em>My grandma is quick to judge people by their tattoos.</em></div><div data-say="to see someone in a new light. After the trip I saw my boss in a new light."><b>to see someone in a new light</b><span><span data-tr-uk="побачити когось по-новому" data-tr-ru="увидеть кого-то по-новому">побачити когось по-новому</span></span><em>After the trip I saw my boss in a new light.</em></div><div data-say="not everything is black and white. He&#x27;s not a bad person. Not everything is black and white."><b>not everything is black and white</b><span><span data-tr-uk="не все так однозначно" data-tr-ru="не всё так однозначно">не все так однозначно</span></span><em>He&#x27;s not a bad person. Not everything is black and white.</em></div></div><h3 class="lk-sub">Choose the idiom</h3><div class="ch" data-a="jump to conclusions"><span class="n">1</span><span class="s">He hasn&#x27;t replied, but don&#x27;t ___. He might be busy.</span><span class="o"><button type="button">put two and two together</button><button type="button">jump to conclusions</button></span></div>
+<div class="ch" data-a="give her the benefit of the doubt"><span class="n">2</span><span class="s">She says the bus was late. Let&#x27;s ___.</span><span class="o"><button type="button">give her the benefit of the doubt</button><button type="button">get the wrong end of the stick</button></span></div>
+<div class="ch" data-a="put two and two together"><span class="n">3</span><span class="s">I saw the suitcases and ___: they were moving out.</span><span class="o"><button type="button">jumped to conclusions</button><button type="button">put two and two together</button></span></div>
+<div class="ch" data-a="got the wrong end of the stick"><span class="n">4</span><span class="s">No, I meant next Friday! You ___.</span><span class="o"><button type="button">gave me a chance</button><button type="button">got the wrong end of the stick</button></span></div>
+<div class="ch" data-a="saw him in a new light"><span class="n">5</span><span class="s">When I saw how he helped his neighbour, I ___.</span><span class="o"><button type="button">was quick to judge</button><button type="button">saw him in a new light</button></span></div>
+<div class="ch" data-a="Not everything is black and white"><span class="n">6</span><span class="s">Is he a hero or a villain? ___.</span><span class="o"><button type="button">Put two and two together</button><button type="button">Not everything is black and white</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; jump to conclusions · give her the benefit of the doubt · put two and two together · got the wrong end of the stick · saw him in a new light · Not everything is black and white.&lt;br&gt;Get the wrong end of the stick британское и очень разговорное. Спросите: Who in your family is quick to judge? When did you see someone in a new light?"><b>Відповіді:</b> jump to conclusions · give her the benefit of the doubt · put two and two together · got the wrong end of the stick · saw him in a new light · Not everything is black and white.<br>Get the wrong end of the stick британське й дуже розмовне. Спитайте: Who in your family is quick to judge? When did you see someone in a new light?</p>
+</section>
+<section id="s5" data-stage="grammar" data-min="10">
+<h2><span class="lk-n">5</span>Grammar: must, might, can&#x27;t (be / have been) <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Sure: yes</h3><span class="f">must + verb</span><p>He's wearing a uniform. He <b>must be</b> a pilot.</p></div><div class="gb g2"><h3>Maybe</h3><span class="f">might / may / could + verb</span><p>She <b>might be</b> a teacher.<br>They <b>could be</b> sisters.</p></div><div class="gb g3"><h3>Sure: no</h3><span class="f">can&#x27;t + verb</span><p>He <b>can't be</b> 50. He looks 30!</p></div><div class="gb g4"><h3>About the past</h3><span class="f">must / might / can&#x27;t + have + V3</span><p>The road is wet. It <b>must have rained</b>.<br>She <b>can't have seen</b> us.</p></div></div><h3 class="lk-sub">A. Make a guess</h3><div class="ty" data-a="must be"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>He&#x27;s carrying a guitar. He ___ (must) a musician.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="might be"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>I&#x27;m not sure. She ___ (might) at home.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="can&#x27;t be|cannot be"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>He ___ (can&#x27;t) her dad. He&#x27;s only 25!</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="must have gone"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>The lights are off. They ___ (must / go) to bed.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="might have worked"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>She looks tired. She ___ (might / work) late last night.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="can&#x27;t have eaten|cannot have eaten"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>He ___ (can&#x27;t / eat) all the cake. He&#x27;s on a diet!</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="must be"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>You ___ (must) hungry after the trip.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="might have left"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>I can&#x27;t find my keys. I ___ (might / leave) them at work.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">B. Choose the right option</h3><div class="ch" data-a="must"><span class="n">1</span><span class="s">She speaks perfect Spanish. She ___ have lived in Spain.</span><span class="o"><button type="button">can&#x27;t</button><button type="button">must</button></span></div>
+<div class="ch" data-a="can&#x27;t"><span class="n">2</span><span class="s">He ___ be the boss. He&#x27;s the new intern.</span><span class="o"><button type="button">must</button><button type="button">can&#x27;t</button></span></div>
+<div class="ch" data-a="might"><span class="n">3</span><span class="s">They ___ be on holiday. I&#x27;m not sure.</span><span class="o"><button type="button">must</button><button type="button">might</button></span></div>
+<div class="ch" data-a="eaten"><span class="n">4</span><span class="s">The cake is gone! The cat must have ___ it.</span><span class="o"><button type="button">eat</button><button type="button">eaten</button></span></div>
+<div class="ch" data-a="have read"><span class="n">5</span><span class="s">She can&#x27;t ___ the email. She hasn&#x27;t replied.</span><span class="o"><button type="button">read it</button><button type="button">have read</button></span></div>
+<div class="ch" data-a="must"><span class="n">6</span><span class="s">It ___ be his birthday: look at all the balloons!</span><span class="o"><button type="button">can&#x27;t</button><button type="button">must</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Просто:&lt;/b&gt; must = «наверняка» (90%), might/may/could = «возможно» (50%), can&#x27;t = «точно нет». Для прошлого добавляем have + V3: must have gone = наверное, ушли. Отрицание «точно нет» только can&#x27;t, не mustn&#x27;t (mustn&#x27;t = запрет).&lt;br&gt;&lt;b&gt;Ответы A:&lt;/b&gt; must be · might be · can&#x27;t be · must have gone · might have worked · can&#x27;t have eaten · must be · might have left.&lt;br&gt;&lt;b&gt;B:&lt;/b&gt; must · can&#x27;t · might · eaten · have read · must."><b>Просто:</b> must = «напевно, точно» (90%), might/may/could = «можливо» (50%), can't = «точно ні». Для минулого додаємо have + V3: must have gone = мабуть, пішли. Заперечення «точно ні» тільки can't, не mustn't (mustn't = заборона).<br><b>Відповіді A:</b> must be · might be · can't be · must have gone · might have worked · can't have eaten · must be · might have left.<br><b>B:</b> must · can't · might · eaten · have read · must.</p>
+</section>
+<section id="s6" data-stage="reading" data-min="9">
+<h2><span class="lk-n">6</span>Reading: the man in the hoodie <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<img class="photo" src="https://images.unsplash.com/photo-1686771416282-3888ddaf249b?w=900&q=70&auto=format&fit=crop" alt="The interview I almost ruined" loading="lazy" style="height:220px"><div class="cap">Photo: Unsplash</div><div class="text"><h3>The interview I almost ruined</h3><p>I was in a terrible hurry that morning. I was going to interview candidates for a job at our company, and the coffee machine was broken. In the lift, a young man in a hoodie and trainers was holding a skateboard. "He <mark>must be</mark> a courier," I thought, and asked him to hold the door for me. He smiled and did.</p><p>In the café downstairs he was in front of me in the queue and took ages to order. I sighed loudly. He turned round and said, "Sorry, I'm buying coffee for my whole team." I rolled my eyes. "He <mark>can't have</mark> a team," I thought. "He looks about twenty."</p><p>Ten minutes later my first candidate walked into the meeting room. You can probably <mark>put two and two together</mark>. It was the man in the hoodie. He was 31, he had built two apps and he had a team of eight people. My <mark>assumptions</mark> were completely <mark>misleading</mark>.</p><p>I felt my face go red. But he laughed and said, "Don't worry. Everyone <mark>jumps to conclusions</mark> about the skateboard." We hired him. He is now my boss. And every Monday he brings me a coffee, "for the woman who was <mark>quick to judge</mark>".</p></div><h3 class="lk-sub">True or False?</h3><div class="ch" data-a="True"><span class="n">1</span><span class="s">The writer thought the man was a courier.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">2</span><span class="s">The man was rude in the lift.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">The man was buying coffee for his team.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">The man was much younger than he looked.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">5</span><span class="s">The candidate was angry with the writer.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">6</span><span class="s">The man got the job.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><div class="qs"><div>What assumptions did the writer make? Why?</div><div>What clues did she ignore?</div><div>How did the man react? What does it tell us about him?</div><div>Is it fair to judge people by their clothes at work?</div><div>What would you wear to a job interview? Why?</div></div><p class="lk-tnote" data-ru="&lt;b&gt;T/F:&lt;/b&gt; T, F, T, F, F, T.&lt;br&gt;Попросите ученика пересказать историю через must have / can&#x27;t have: «She thought he must be a courier. She thought he couldn&#x27;t have a team.» &lt;b&gt;Перевод:&lt;/b&gt; «I rolled my eyes» = я закатила глаза. «took ages» = очень долго."><b>T/F:</b> T, F, T, F, F, T.<br>Попросіть учня переказати історію через must have / can't have: «She thought he must be a courier. She thought he couldn't have a team.» <b>Переклад:</b> «I rolled my eyes» = я закотила очі. «took ages» = дуже довго.</p>
+</section>
+<section id="s7" data-stage="translation" data-min="5">
+<h2><span class="lk-n">7</span>Translate into English <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<div class="ty" data-a="Don&#x27;t jump to conclusions"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Не роби поспішних висновків." data-tr-ru="Не делай поспешных выводов.">Не роби поспішних висновків.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="He must be a doctor"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Він, мабуть, лікар." data-tr-ru="Он, наверное, врач.">Він, мабуть, лікар.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="She can&#x27;t be his mother|She can&#x27;t be his mum|She cannot be his mother|She can&#x27;t be his mom"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Вона не може бути його мамою." data-tr-ru="Она не может быть его мамой.">Вона не може бути його мамою.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="They might be sisters|They may be sisters|They could be sisters"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Можливо, вони сестри." data-tr-ru="Возможно, они сёстры.">Можливо, вони сестри.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="He must have forgotten about the meeting|He must have forgotten the meeting"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Він, мабуть, забув про зустріч." data-tr-ru="Он, наверное, забыл о встрече.">Він, мабуть, забув про зустріч.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I got the wrong end of the stick|I misunderstood you"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Я неправильно тебе зрозуміла." data-tr-ru="Я неправильно тебя поняла.">Я неправильно тебе зрозуміла.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Let&#x27;s give him the benefit of the doubt"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Давай повіримо йому на слово." data-tr-ru="Давай поверим ему на слово.">Давай повіримо йому на слово.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="It&#x27;s just a stereotype|That&#x27;s just a stereotype|It is just a stereotype"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Це просто стереотип." data-tr-ru="Это просто стереотип.">Це просто стереотип.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Ловушка в предложениях 2 и 5: «наверное» здесь означает уверенное предположение, то есть must, а не maybe.">Пастка в реченнях 2 і 5: «мабуть» тут означає впевнене припущення, тобто must, а не maybe.</p>
+</section>
+<section id="s8" data-stage="speaking" data-min="6">
+<h2><span class="lk-n">8</span>Look and talk + discussion <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Useful phrases</h3><div class="voc"><div data-say="I&#x27;d say he&#x27;s.... I&#x27;d say he&#x27;s about forty."><b>I&#x27;d say he&#x27;s...</b><span><span data-tr-uk="Я б сказала, він..." data-tr-ru="Я бы сказала, он...">Я б сказала, він...</span></span><em>I&#x27;d say he&#x27;s about forty.</em></div>
+<div data-say="Judging by..., .... Judging by her bag, she&#x27;s going to the gym."><b>Judging by..., ...</b><span><span data-tr-uk="Судячи з..., ..." data-tr-ru="Судя по..., ...">Судячи з..., ...</span></span><em>Judging by her bag, she&#x27;s going to the gym.</em></div>
+<div data-say="It&#x27;s hard to tell.. Is he happy? It&#x27;s hard to tell."><b>It&#x27;s hard to tell.</b><span><span data-tr-uk="Важко сказати." data-tr-ru="Трудно сказать.">Важко сказати.</span></span><em>Is he happy? It&#x27;s hard to tell.</em></div>
+<div data-say="I could be wrong, but.... I could be wrong, but they look like brothers."><b>I could be wrong, but...</b><span><span data-tr-uk="Можливо, я помиляюся, але..." data-tr-ru="Может, я ошибаюсь, но...">Можливо, я помиляюся, але...</span></span><em>I could be wrong, but they look like brothers.</em></div>
+<div data-say="That&#x27;s a bit unfair.. Judging people by tattoos? That&#x27;s a bit unfair."><b>That&#x27;s a bit unfair.</b><span><span data-tr-uk="Це трохи несправедливо." data-tr-ru="Это немного несправедливо.">Це трохи несправедливо.</span></span><em>Judging people by tattoos? That&#x27;s a bit unfair.</em></div>
+<div data-say="Let&#x27;s not assume.... Let&#x27;s not assume the worst."><b>Let&#x27;s not assume...</b><span><span data-tr-uk="Давай не будемо думати, що..." data-tr-ru="Давай не будем думать, что...">Давай не будемо думати, що...</span></span><em>Let&#x27;s not assume the worst.</em></div></div><div class="pics"><figure><img src="https://images.unsplash.com/photo-1511376979163-f804dff7ad7b?w=600&q=70&auto=format&fit=crop" alt="Photo 1" loading="lazy"><figcaption>Photo 1<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1698047681432-006d2449c631?w=600&q=70&auto=format&fit=crop" alt="Photo 2" loading="lazy"><figcaption>Photo 2<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1758691737207-e75821e080cb?w=600&q=70&auto=format&fit=crop" alt="Photo 3" loading="lazy"><figcaption>Photo 3<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Choose a photo. Be a detective: who are these people, what is happening, what has just happened? Use <b>must, might, can't, must have</b>. Then think: which of your guesses are assumptions?</p><h3 class="lk-sub">Let's discuss</h3><div class="spin"><div class="card" id="dCard">Click "Question"</div><br><button class="btn" type="button" data-spin="[&quot;Are stereotypes ever useful?&quot;, &quot;Should job interviews be \&quot;blind\&quot; (no photos, no names, no age)?&quot;, &quot;What assumptions do people make about women and men at work?&quot;, &quot;Is it possible to never judge people?&quot;, &quot;Do assumptions about older people annoy you?&quot;, &quot;What is the most common assumption about people from your country?&quot;]" data-target="dCard">Question</button></div><p class="lk-tnote" data-ru="&lt;b&gt;Образец (фото 2):&lt;/b&gt; «A woman is reading a document. It must be a CV because she looks serious. She might be a manager. She can&#x27;t have met the candidate yet.» Потом: which of these are assumptions? (все!)."><b>Зразок (фото 2):</b> «A woman is reading a document. It must be a CV because she looks serious. She might be a manager. She can't have met the candidate yet.» Потім: which of these are assumptions? (усі!).</p>
+</section>
+<section id="s9" data-stage="game" data-min="5">
+<h2><span class="lk-n">9</span>Game: detective <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click the button. Read the clue and make 3 guesses: one with <b>must</b>, one with <b>might</b>, one with <b>can't</b>. Your teacher chooses the best one.</p><div class="spin"><div class="card" id="gCard">Click "Next"</div><br><button class="btn" type="button" data-spin="[&quot;Your neighbour has sand in her shoes.&quot;, &quot;A man in a suit is running with a cake.&quot;, &quot;Your colleague has started wearing a ring.&quot;, &quot;There are 12 empty pizza boxes outside your neighbour&#x27;s door.&quot;, &quot;Your friend is wearing sunglasses indoors.&quot;, &quot;A child is crying in a toy shop.&quot;, &quot;Your boss is smiling a lot today.&quot;, &quot;Your flatmate came home at 6 a.m. in a dress.&quot;, &quot;There is glitter all over the office.&quot;, &quot;Your dog is hiding under the bed.&quot;]" data-target="gCard">Next</button></div><p class="lk-tnote" data-ru="Самые смешные версии = балл. В конце: Which of your guesses were assumptions? How could you check them? (ask, look for evidence).">Найсмішніші версії = бал. Наприкінці: Which of your guesses were assumptions? How could you check them? (ask, look for evidence).</p>
+</section>
+<section id="s10" data-stage="homework" data-min="0">
+<h2><span class="lk-n">10</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>A wrong assumption</h3><p>Write <b>100-120 words</b> about a time when you (or someone you know) made a wrong assumption. Use <b>must / might / can't (have)</b>, <b>2 idioms</b> and <b>4 words</b> from the lesson.</p><textarea id="hwText" placeholder="When I first met..., I assumed..."></textarea></div><div class="hwc"><h3>Check yourself</h3><p>This week, catch yourself making one assumption about a stranger. Write it down. Was it fair?</p></div></div><p class="lk-tnote mk-hint" data-ru="Проверьте must / can&#x27;t + have + V3 для прошлого. Похвалите идиомы.">Перевірте must / can't + have + V3 для минулого. Похваліть ідіоми.</p><p class="lk-tnote mk-model" data-ru="Образец: When I first met my husband&#x27;s best friend, I assumed he didn&#x27;t like me. He never smiled and he hardly spoke. I thought, &quot;He must think I&#x27;m boring.&quot; I was quick to judge and I told my husband he was rude. Later I put two and two together: he wasn&#x27;t rude, he was just very shy. He must have been nervous because he didn&#x27;t know me. Now we are good friends, and I see him in a new light. I learned to give people the benefit of the doubt and not to jump to conclusions.">Зразок: When I first met my husband's best friend, I assumed he didn't like me. He never smiled and he hardly spoke. I thought, "He must think I'm boring." I was quick to judge and I told my husband he was rude. Later I put two and two together: he wasn't rude, he was just very shy. He must have been nervous because he didn't know me. Now we are good friends, and I see him in a new light. I learned to give people the benefit of the doubt and not to jump to conclusions.</p>
+</section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-adults-making-assumptions", "title": "Making Assumptions", "homework": ["s3", "s4", "s5", "s10"], "hw": {"s3": [{"type": "choice", "instruction": "Choose the right word.", "text": "I {assumed|labelled} the café was open on Sunday, but it was closed.\nThe police need more {evidence|clue} before they can arrest him.\n\"Women can't drive\" is a silly {stereotype|misunderstanding}.\nHe thought I was angry, but it was just a {misunderstanding|stereotype}."}], "s4": [{"type": "choice", "instruction": "Choose the idiom.", "text": "He hasn't replied, but don't {jump to conclusions|put two and two together}. He might be busy.\nShe says the bus was late. Let's {give her the benefit of the doubt|get the wrong end of the stick}.\nI saw the suitcases and {put two and two together|jumped to conclusions}: they were moving out."}], "s5": [{"type": "gap", "instruction": "Make a guess", "text": "He's carrying a guitar. He [must be] (must) a musician.\nI'm not sure. She [might be] (might) at home.\nHe [can't be] (can't) her dad. He's only 25!\nThe lights are off. They [must have gone] (must / go) to bed."}], "s10": [{"type": "open", "instruction": "Write 100-120 words about a time when you (or someone you know) made a wrong assumption. Use must / might / can't (have), 2 idioms and 4 words from the lesson.", "text": "When I first met..., I assumed..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script src="kit.js" defer></script>
+</body>
+</html>

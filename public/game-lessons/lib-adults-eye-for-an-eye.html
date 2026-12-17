@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;An Eye for an Eye&quot; (B2-C1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="B2-C1 adult lesson built around the LearnFree video &quot;An Eye for an Eye&quot;: 12 words about justice and revenge, 8 idioms, third and mixed conditionals, a funny story about a neighbour war, translation, debate and the game Revenge or forgive.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-adults-eye-for-an-eye.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1626447269096-f8665509589c?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B2-C1 · adults · LearnFree video</div>
+  <h1>An eye for <span>an eye</span></h1>
+  <p>revenge or forgiveness? · LearnFree video · third and mixed conditionals · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Watch a LearnFree video about a 4,000-year-old idea.</li><li>Discuss revenge, fairness and forgiveness.</li><li>Learn 12 words and 8 idioms: get even, bury the hatchet, turn the other cheek.</li><li>Talk about the past with third and mixed conditionals.</li><li>Read about a neighbour war and play Revenge or forgive?</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: would you get even? <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1713942590288-1468a2d88ee4?w=600&q=70&auto=format&fit=crop" alt="An argument" loading="lazy"><figcaption>An argument<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1758525227842-b6f801c6d30b?w=600&q=70&auto=format&fit=crop" alt="Making peace?" loading="lazy"><figcaption>Making peace?<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1714976694720-01c558074a80?w=600&q=70&auto=format&fit=crop" alt="Who is right?" loading="lazy"><figcaption>Who is right?<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Look at the photos. What happened? Who is right? Then click the button.</p><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;What does \&quot;an eye for an eye\&quot; mean to you?&quot;, &quot;Have you ever taken revenge on someone? (Small things count!)&quot;, &quot;Is it easy for you to forgive?&quot;, &quot;What is harder: to say sorry or to forgive?&quot;, &quot;Your colleague takes credit for your idea. What do you do?&quot;, &quot;Your friend shares your secret. Can you be friends again?&quot;, &quot;Is revenge ever sweet?&quot;, &quot;Do you have a \&quot;neighbour story\&quot;?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Держите тон лёгким: бытовые ситуации (соседи, коллеги, сёстры). Большие темы (войны, суды, смертная казнь) в этом уроке не берём. Запишите ошибки с условными предложениями для грамматики.">Тримайте тон легким: побутові ситуації (сусіди, колеги, сестри). Великі теми (війни, суди, смертна кара) у цьому уроці не беремо. Запишіть помилки з умовними реченнями для граматики.</p>
+</section>
+<section id="s2" data-stage="listening" data-min="8">
+<h2><span class="lk-n">2</span>Video: &quot;An Eye for an Eye&quot; <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Watch the LearnFree video. Where does the idea "an eye for an eye" come from? Is it a good rule for today?</p><div class="vids" data-vids="[[&quot;ufyMkpplzig&quot;, &quot;\&quot;An Eye for an Eye\&quot;&quot;, &quot;LearnFree&quot;, [&quot;How old is the idea \&quot;an eye for an eye\&quot;?&quot;, &quot;What did the idea mean at first? Why was it important?&quot;, &quot;How has it influenced history and different cultures?&quot;, &quot;Why do people still argue about it today?&quot;, &quot;Is it more important to punish people or to help them change?&quot;]]]"></div><h3 class="lk-sub">True or False?</h3><div class="ch" data-a="True"><span class="n">1</span><span class="s">The idea &quot;an eye for an eye&quot; is over 4,000 years old.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">2</span><span class="s">Today everyone agrees that &quot;an eye for an eye&quot; is a good rule.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Ключевая идея:&lt;/b&gt; «око за око» очень древняя идея (больше 4000 лет), повлиявшая на историю и разные культуры, но споры о её ценности продолжаются до сих пор. Исторические детали из видео ученик рассказывает сам. Главный вопрос для обсуждения: наказать или помочь человеку измениться (punish or rehabilitate)?&lt;br&gt;&lt;b&gt;T/F:&lt;/b&gt; T, F.&lt;br&gt;Видео короткое: смотрите дважды, второй раз с английскими субтитрами. Перед просмотром прочитайте вопросы."><b>Ключова ідея:</b> «око за око» дуже давня ідея (понад 4000 років), що вплинула на історію й різні культури, але суперечки про її цінність тривають і досі. Історичні деталі з відео учень розповідає сам. Головне питання для обговорення: покарати чи допомогти людині змінитися (punish or rehabilitate)?<br><b>T/F:</b> T, F.<br>Відео коротке: дивіться двічі, вдруге з англійськими субтитрами. Перед переглядом прочитайте питання.</p>
+</section>
+<section id="s3" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">3</span>12 words from the topic <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click a card to hear it. Read the example aloud and translate it.</p><div class="voc"><div data-say="revenge. He wanted revenge after she broke his heart."><b>revenge</b><span><span data-tr-uk="помста" data-tr-ru="месть">помста</span></span><em>He wanted revenge after she broke his heart.</em></div>
+<div data-say="to forgive. It took me a year to forgive him."><b>to forgive</b><span><span data-tr-uk="пробачати" data-tr-ru="прощать">пробачати</span></span><em>It took me a year to forgive him.</em></div>
+<div data-say="fair. It&#x27;s not fair! I did all the work."><b>fair</b><span><span data-tr-uk="справедливий, чесний" data-tr-ru="справедливый, честный">справедливий, чесний</span></span><em>It&#x27;s not fair! I did all the work.</em></div>
+<div data-say="to punish. Should parents punish children for bad grades?"><b>to punish</b><span><span data-tr-uk="карати" data-tr-ru="наказывать">карати</span></span><em>Should parents punish children for bad grades?</em></div>
+<div data-say="justice. People want justice, not revenge."><b>justice</b><span><span data-tr-uk="справедливість, правосуддя" data-tr-ru="справедливость, правосудие">справедливість, правосуддя</span></span><em>People want justice, not revenge.</em></div>
+<div data-say="to hold a grudge. She still holds a grudge against her sister."><b>to hold a grudge</b><span><span data-tr-uk="тримати образу" data-tr-ru="держать обиду">тримати образу</span></span><em>She still holds a grudge against her sister.</em></div>
+<div data-say="to apologise. He finally apologised for his mistake."><b>to apologise</b><span><span data-tr-uk="вибачатися" data-tr-ru="извиняться">вибачатися</span></span><em>He finally apologised for his mistake.</em></div>
+<div data-say="to retaliate. When he insulted her, she retaliated."><b>to retaliate</b><span><span data-tr-uk="помститися, відповісти тим самим" data-tr-ru="отомстить, ответить тем же">помститися, відповісти тим самим</span></span><em>When he insulted her, she retaliated.</em></div>
+<div data-say="to deserve. Everyone deserves a second chance."><b>to deserve</b><span><span data-tr-uk="заслуговувати" data-tr-ru="заслуживать">заслуговувати</span></span><em>Everyone deserves a second chance.</em></div>
+<div data-say="a conflict. The conflict between the neighbours lasted for years."><b>a conflict</b><span><span data-tr-uk="конфлікт" data-tr-ru="конфликт">конфлікт</span></span><em>The conflict between the neighbours lasted for years.</em></div>
+<div data-say="to escalate. A small argument escalated into a big fight."><b>to escalate</b><span><span data-tr-uk="загострюватися" data-tr-ru="обостряться, усиливаться">загострюватися</span></span><em>A small argument escalated into a big fight.</em></div>
+<div data-say="a second chance. I gave him a second chance, and he changed."><b>a second chance</b><span><span data-tr-uk="другий шанс" data-tr-ru="второй шанс">другий шанс</span></span><em>I gave him a second chance, and he changed.</em></div></div><h3 class="lk-sub">Match</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;revenge&quot;, &quot;помста&quot;], [&quot;to forgive&quot;, &quot;пробачати&quot;], [&quot;fair&quot;, &quot;справедливий, чесний&quot;], [&quot;to punish&quot;, &quot;карати&quot;], [&quot;justice&quot;, &quot;справедливість, правосуддя&quot;], [&quot;to hold a grudge&quot;, &quot;тримати образу&quot;]]" data-pairs-uk="[[&quot;revenge&quot;, &quot;помста&quot;], [&quot;to forgive&quot;, &quot;пробачати&quot;], [&quot;fair&quot;, &quot;справедливий, чесний&quot;], [&quot;to punish&quot;, &quot;карати&quot;], [&quot;justice&quot;, &quot;справедливість, правосуддя&quot;], [&quot;to hold a grudge&quot;, &quot;тримати образу&quot;]]" data-pairs-ru="[[&quot;revenge&quot;, &quot;месть&quot;], [&quot;to forgive&quot;, &quot;прощать&quot;], [&quot;fair&quot;, &quot;справедливый, честный&quot;], [&quot;to punish&quot;, &quot;наказывать&quot;], [&quot;justice&quot;, &quot;справедливость, правосудие&quot;], [&quot;to hold a grudge&quot;, &quot;держать обиду&quot;]]"></div><div class="score" data-mtres="m1"></div><div class="mt" data-mt="m2" data-pairs="[[&quot;to apologise&quot;, &quot;вибачатися&quot;], [&quot;to retaliate&quot;, &quot;помститися, відповісти тим самим&quot;], [&quot;to deserve&quot;, &quot;заслуговувати&quot;], [&quot;a conflict&quot;, &quot;конфлікт&quot;], [&quot;to escalate&quot;, &quot;загострюватися&quot;], [&quot;a second chance&quot;, &quot;другий шанс&quot;]]" data-pairs-uk="[[&quot;to apologise&quot;, &quot;вибачатися&quot;], [&quot;to retaliate&quot;, &quot;помститися, відповісти тим самим&quot;], [&quot;to deserve&quot;, &quot;заслуговувати&quot;], [&quot;a conflict&quot;, &quot;конфлікт&quot;], [&quot;to escalate&quot;, &quot;загострюватися&quot;], [&quot;a second chance&quot;, &quot;другий шанс&quot;]]" data-pairs-ru="[[&quot;to apologise&quot;, &quot;извиняться&quot;], [&quot;to retaliate&quot;, &quot;отомстить, ответить тем же&quot;], [&quot;to deserve&quot;, &quot;заслуживать&quot;], [&quot;a conflict&quot;, &quot;конфликт&quot;], [&quot;to escalate&quot;, &quot;обостряться, усиливаться&quot;], [&quot;a second chance&quot;, &quot;второй шанс&quot;]]"></div><div class="score" data-mtres="m2"></div><h3 class="lk-sub">Choose the right word</h3><div class="ch" data-a="forgive"><span class="n">1</span><span class="s">He was rude to me, but I decided to ___ him.</span><span class="o"><button type="button">punish</button><button type="button">forgive</button></span></div>
+<div class="ch" data-a="holds a grudge"><span class="n">2</span><span class="s">She still ___ against him after ten years.</span><span class="o"><button type="button">deserves</button><button type="button">holds a grudge</button></span></div>
+<div class="ch" data-a="fair"><span class="n">3</span><span class="s">It isn&#x27;t ___. Why do I always have to wash the dishes?</span><span class="o"><button type="button">fair</button><button type="button">justice</button></span></div>
+<div class="ch" data-a="apologised"><span class="n">4</span><span class="s">He never ___ for breaking my phone.</span><span class="o"><button type="button">apologised</button><button type="button">retaliated</button></span></div>
+<div class="ch" data-a="escalated"><span class="n">5</span><span class="s">The argument started with a parking space and ___ into a war.</span><span class="o"><button type="button">forgave</button><button type="button">escalated</button></span></div>
+<div class="ch" data-a="deserve"><span class="n">6</span><span class="s">Everyone makes mistakes. People ___ a second chance.</span><span class="o"><button type="button">deserve</button><button type="button">punish</button></span></div>
+<div class="ch" data-a="retaliated"><span class="n">7</span><span class="s">When his neighbour played loud music, he ___ with even louder music.</span><span class="o"><button type="button">apologised</button><button type="button">retaliated</button></span></div>
+<div class="ch" data-a="justice"><span class="n">8</span><span class="s">The family didn&#x27;t want revenge. They wanted ___.</span><span class="o"><button type="button">justice</button><button type="button">conflict</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Главное:&lt;/b&gt; revenge (месть) vs justice (справедливость, правосудие). To hold a grudge = долго держать обиду. Apologise по-британски, apologize по-американски. Apologise FOR something.&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; forgive · holds a grudge · fair · apologised · escalated · deserve · retaliated · justice."><b>Головне:</b> revenge (помста) vs justice (справедливість, правосуддя). To hold a grudge = довго тримати образу. Apologise британською, apologize американською. Apologise FOR something.<br><b>Відповіді:</b> forgive · holds a grudge · fair · apologised · escalated · deserve · retaliated · justice.</p>
+</section>
+<section id="s4" data-stage="vocabulary" data-min="5">
+<h2><span class="lk-n">4</span>8 idioms <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="idi"><div data-say="to get even. She ate my chocolate, so I got even and ate her cake."><b>to get even</b><span><span data-tr-uk="поквитатися" data-tr-ru="отомстить, поквитаться">поквитатися</span></span><em>She ate my chocolate, so I got even and ate her cake.</em></div><div data-say="to turn the other cheek. He insulted me, but I turned the other cheek."><b>to turn the other cheek</b><span><span data-tr-uk="підставити другу щоку" data-tr-ru="подставить другую щёку">підставити другу щоку</span></span><em>He insulted me, but I turned the other cheek.</em></div><div data-say="to bury the hatchet. After years of silence, the brothers buried the hatchet."><b>to bury the hatchet</b><span><span data-tr-uk="закопати сокиру війни" data-tr-ru="зарыть топор войны">закопати сокиру війни</span></span><em>After years of silence, the brothers buried the hatchet.</em></div><div data-say="to give someone a taste of their own medicine. He was always late, so I gave him a taste of his own medicine."><b>to give someone a taste of their own medicine</b><span><span data-tr-uk="відплатити тією ж монетою" data-tr-ru="отплатить той же монетой">відплатити тією ж монетою</span></span><em>He was always late, so I gave him a taste of his own medicine.</em></div><div data-say="two wrongs don&#x27;t make a right. I know he lied, but two wrongs don&#x27;t make a right."><b>two wrongs don&#x27;t make a right</b><span><span data-tr-uk="злом зло не виправиш" data-tr-ru="злом зло не исправишь">злом зло не виправиш</span></span><em>I know he lied, but two wrongs don&#x27;t make a right.</em></div><div data-say="revenge is a dish best served cold. She waited a year to answer. Revenge is a dish best served cold."><b>revenge is a dish best served cold</b><span><span data-tr-uk="помста це страва, яку подають холодною" data-tr-ru="месть это блюдо, которое подают холодным">помста це страва, яку подають холодною</span></span><em>She waited a year to answer. Revenge is a dish best served cold.</em></div><div data-say="to let bygones be bygones. Let&#x27;s let bygones be bygones and start again."><b>to let bygones be bygones</b><span><span data-tr-uk="що було, те минуло" data-tr-ru="кто старое помянет...">що було, те минуло</span></span><em>Let&#x27;s let bygones be bygones and start again.</em></div><div data-say="to settle a score. He came back to settle an old score."><b>to settle a score</b><span><span data-tr-uk="звести рахунки" data-tr-ru="свести счёты">звести рахунки</span></span><em>He came back to settle an old score.</em></div></div><h3 class="lk-sub">Choose the idiom</h3><div class="ch" data-a="buried the hatchet"><span class="n">1</span><span class="s">After ten years of arguments, they finally ___.</span><span class="o"><button type="button">buried the hatchet</button><button type="button">settled a score</button></span></div>
+<div class="ch" data-a="two wrongs don&#x27;t make a right"><span class="n">2</span><span class="s">He lied to you, but if you lie too... ___.</span><span class="o"><button type="button">revenge is a dish best served cold</button><button type="button">two wrongs don&#x27;t make a right</button></span></div>
+<div class="ch" data-a="got even"><span class="n">3</span><span class="s">She hid his phone because he always hides hers. She ___.</span><span class="o"><button type="button">got even</button><button type="button">turned the other cheek</button></span></div>
+<div class="ch" data-a="let bygones be bygones"><span class="n">4</span><span class="s">Forget the old fight. Let&#x27;s ___.</span><span class="o"><button type="button">get even</button><button type="button">let bygones be bygones</button></span></div>
+<div class="ch" data-a="a taste of his own medicine"><span class="n">5</span><span class="s">He always interrupts, so I interrupted him. I gave him ___.</span><span class="o"><button type="button">the other cheek</button><button type="button">a taste of his own medicine</button></span></div>
+<div class="ch" data-a="turned the other cheek"><span class="n">6</span><span class="s">Someone pushed him, but he ___ and walked away.</span><span class="o"><button type="button">settled a score</button><button type="button">turned the other cheek</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; buried the hatchet · two wrongs don&#x27;t make a right · got even · let bygones be bygones · a taste of his own medicine · turned the other cheek.&lt;br&gt;Turn the other cheek происходит из Библии и противоположно «око за око». Спросите: Which idiom describes you better: get even or bury the hatchet?"><b>Відповіді:</b> buried the hatchet · two wrongs don't make a right · got even · let bygones be bygones · a taste of his own medicine · turned the other cheek.<br>Turn the other cheek походить з Біблії й протилежне «око за око». Спитайте: Which idiom describes you better: get even or bury the hatchet?</p>
+</section>
+<section id="s5" data-stage="grammar" data-min="10">
+<h2><span class="lk-n">5</span>Grammar: third and mixed conditionals <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Third conditional</h3><span class="f">If + had + V3, would have + V3</span><p><b>If</b> he <b>had apologised</b>, I <b>would have forgiven</b> him.</p></div><div class="gb g2"><h3>Negative</h3><span class="f">If + hadn&#x27;t..., wouldn&#x27;t have...</span><p><b>If</b> she <b>hadn't shouted</b>, the fight <b>wouldn't have escalated</b>.</p></div><div class="gb g3"><h3>Mixed: past → now</h3><span class="f">If + had + V3, would + verb</span><p><b>If</b> I <b>had forgiven</b> him, we<b>'d be</b> friends now.</p></div><div class="gb g4"><h3>Mixed: now → past</h3><span class="f">If + Past Simple, would have + V3</span><p><b>If</b> I <b>were</b> more patient, I <b>wouldn't have shouted</b>.</p></div></div><h3 class="lk-sub">A. Complete the conditionals</h3><div class="ty" data-a="had apologised|had apologized"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>If he ___ (apologise), I would have forgiven him.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="wouldn&#x27;t have got|would not have got|wouldn&#x27;t have gotten"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>If you had told me the truth, I ___ (not / get) so angry.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="had talked"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>The fight wouldn&#x27;t have escalated if they ___ (talk) calmly.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="hadn&#x27;t read|had not read"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>If I ___ (not / read) her messages, we wouldn&#x27;t have argued.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="would be|&#x27;d be"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>If they had buried the hatchet, they ___ (be) friends now.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="were|was"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>If I ___ (be) a more patient person, I wouldn&#x27;t have shouted.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="wouldn&#x27;t hold|would not hold"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>She ___ (not / hold) a grudge now if he had said sorry.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="hadn&#x27;t taken|had not taken"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>If we ___ (not / take) revenge, the war would have ended earlier.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">B. Choose the right option</h3><div class="ch" data-a="would have forgiven"><span class="n">1</span><span class="s">If he had said sorry, I ___ him.</span><span class="o"><button type="button">would have forgiven</button><button type="button">will forgive</button></span></div>
+<div class="ch" data-a="had"><span class="n">2</span><span class="s">If I ___ known, I would have helped.</span><span class="o"><button type="button">had</button><button type="button">have</button></span></div>
+<div class="ch" data-a="would"><span class="n">3</span><span class="s">If she hadn&#x27;t moved, they ___ still be neighbours.</span><span class="o"><button type="button">will</button><button type="button">would</button></span></div>
+<div class="ch" data-a="hadn&#x27;t been"><span class="n">4</span><span class="s">We wouldn&#x27;t have argued if you ___ late.</span><span class="o"><button type="button">weren&#x27;t</button><button type="button">hadn&#x27;t been</button></span></div>
+<div class="ch" data-a="were"><span class="n">5</span><span class="s">If I ___ you, I would have walked away.</span><span class="o"><button type="button">had</button><button type="button">were</button></span></div>
+<div class="ch" data-a="wouldn&#x27;t have"><span class="n">6</span><span class="s">If they had talked, the conflict ___ escalated.</span><span class="o"><button type="button">didn&#x27;t</button><button type="button">wouldn&#x27;t have</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Просто:&lt;/b&gt; third conditional = сожаление о прошлом, которое уже не изменить (если бы тогда..., то тогда бы...). Mixed = прошлое влияет на настоящее (если бы тогда простил, сейчас были бы друзьями). В разговоре: I&#x27;d have forgiven, If I&#x27;d known.&lt;br&gt;&lt;b&gt;Ответы A:&lt;/b&gt; had apologised · wouldn&#x27;t have got · had talked · hadn&#x27;t read · would be · were · wouldn&#x27;t hold · hadn&#x27;t taken.&lt;br&gt;&lt;b&gt;B:&lt;/b&gt; would have forgiven · had · would · hadn&#x27;t been · were · wouldn&#x27;t have."><b>Просто:</b> third conditional = жаль про минуле, яке вже не змінити (якби тоді..., то тоді б...). Mixed = минуле впливає на теперішнє (якби тоді пробачив, зараз були б друзі). У розмові: I'd have forgiven, If I'd known.<br><b>Відповіді A:</b> had apologised · wouldn't have got · had talked · hadn't read · would be · were · wouldn't hold · hadn't taken.<br><b>B:</b> would have forgiven · had · would · hadn't been · were · wouldn't have.</p>
+</section>
+<section id="s6" data-stage="reading" data-min="9">
+<h2><span class="lk-n">6</span>Reading: the hedge war <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<img class="photo" src="https://images.unsplash.com/photo-1772723246375-23561ec8e26a?w=900&q=70&auto=format&fit=crop" alt="The great hedge war of Maple Street" loading="lazy" style="height:220px"><div class="cap">Photo: Unsplash</div><div class="text"><h3>The great hedge war of Maple Street</h3><p>For twelve years, Mr Parker and Mrs Hughes lived next to each other on Maple Street and never said more than "Good morning". Then, one summer, Mr Parker cut the hedge between their gardens. He cut it a little too short, and Mrs Hughes's roses were suddenly in the sun.</p><p>Mrs Hughes was furious. She didn't say anything, but the next morning she parked her car right in front of his garage. Mr Parker <mark>retaliated</mark>: he started playing loud opera music at 7 a.m. Mrs Hughes bought a dog. A big, loud dog. The <mark>conflict</mark> <mark>escalated</mark> every week. It was "<mark>an eye for an eye</mark>" on Maple Street, and the whole street was watching.</p><p>In September, Mr Parker fell off a ladder and broke his leg. For two days nobody saw him. On the third day, there was a knock on his door. It was Mrs Hughes, with soup and the big dog. "I thought you might need help," she said. "The dog needs a walk, and so do you."</p><p>They <mark>buried the hatchet</mark> over soup. Mr Parker <mark>apologised</mark> for the hedge; Mrs Hughes apologised for the car. "If you had just knocked on my door in June," he laughed, "we <mark>would have saved</mark> a whole summer." Now they have tea together every Sunday, and the hedge has grown back. The opera music? Mrs Hughes says she has started to like it.</p></div><h3 class="lk-sub">True or False?</h3><div class="ch" data-a="False"><span class="n">1</span><span class="s">Mr Parker and Mrs Hughes were good friends before the war.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">2</span><span class="s">The problem started because of the hedge.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">Mr Parker played loud music to get even.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">4</span><span class="s">Mrs Hughes helped Mr Parker when he was hurt.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">5</span><span class="s">Only Mrs Hughes apologised.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">6</span><span class="s">Now they still don&#x27;t talk to each other.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><div class="qs"><div>How did the war start? Who was right?</div><div>How did the conflict escalate?</div><div>What changed everything?</div><div>What would have happened if Mr Parker hadn&#x27;t broken his leg? (third conditional)</div><div>Do you know a real &quot;neighbour war&quot; story?</div></div><p class="lk-tnote" data-ru="&lt;b&gt;T/F:&lt;/b&gt; F, T, T, T, F, F.&lt;br&gt;Попросите ученика составить цепочку третьих условных: If he hadn&#x27;t cut the hedge, she wouldn&#x27;t have parked there. If she hadn&#x27;t parked there, he wouldn&#x27;t have played opera... &lt;b&gt;Перевод:&lt;/b&gt; «furious» = в ярости. «fell off a ladder» = упал с лестницы."><b>T/F:</b> F, T, T, T, F, F.<br>Попросіть учня скласти ланцюжок третіх умовних: If he hadn't cut the hedge, she wouldn't have parked there. If she hadn't parked there, he wouldn't have played opera... <b>Переклад:</b> «furious» = у люті. «fell off a ladder» = впав з драбини.</p>
+</section>
+<section id="s7" data-stage="translation" data-min="5">
+<h2><span class="lk-n">7</span>Translate into English <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<div class="ty" data-a="If he had apologised, I would have forgiven him|If he had apologized, I would have forgiven him|If he&#x27;d apologised, I&#x27;d have forgiven him|If he had said sorry, I would have forgiven him"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Якби він вибачився, я б його пробачила." data-tr-ru="Если бы он извинился, я бы его простила.">Якби він вибачився, я б його пробачила.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="She still holds a grudge against him"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Вона досі тримає на нього образу." data-tr-ru="Она до сих пор держит на него обиду.">Вона досі тримає на нього образу.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Two wrongs don&#x27;t make a right"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Злом зло не виправиш." data-tr-ru="Злом зло не исправишь.">Злом зло не виправиш.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Let&#x27;s bury the hatchet"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Давай закопаємо сокиру війни." data-tr-ru="Давай зароем топор войны.">Давай закопаємо сокиру війни.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Everyone deserves a second chance"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Кожен заслуговує на другий шанс." data-tr-ru="Каждый заслуживает второго шанса.">Кожен заслуговує на другий шанс.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="If we had made up then, we would be friends now|If we had buried the hatchet then, we would be friends now|If we&#x27;d made up then, we&#x27;d be friends now"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Якби ми тоді помирилися, ми б зараз були друзями." data-tr-ru="Если бы мы тогда помирились, мы бы сейчас были друзьями.">Якби ми тоді помирилися, ми б зараз були друзями.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="It&#x27;s not fair|That&#x27;s not fair|It isn&#x27;t fair|It is not fair"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Це несправедливо!" data-tr-ru="Это несправедливо!">Це несправедливо!</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="He wanted to get even|He wanted revenge"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Він хотів поквитатися." data-tr-ru="Он хотел поквитаться.">Він хотів поквитатися.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Предложение 6 смешанный условный: прошлое (had made up) → сейчас (would be).">Речення 6 змішаний умовний: минуле (had made up) → зараз (would be).</p>
+</section>
+<section id="s8" data-stage="speaking" data-min="6">
+<h2><span class="lk-n">8</span>Look and talk + discussion <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Useful phrases</h3><div class="voc"><div data-say="I see your point, but.... I see your point, but revenge never helps."><b>I see your point, but...</b><span><span data-tr-uk="Розумію тебе, але..." data-tr-ru="Понимаю тебя, но...">Розумію тебе, але...</span></span><em>I see your point, but revenge never helps.</em></div>
+<div data-say="It depends on how serious it is.. Should you forgive? It depends on how serious it is."><b>It depends on how serious it is.</b><span><span data-tr-uk="Залежить від того, наскільки це серйозно." data-tr-ru="Зависит от того, насколько это серьёзно.">Залежить від того, наскільки це серйозно.</span></span><em>Should you forgive? It depends on how serious it is.</em></div>
+<div data-say="In my view,.... In my view, everyone deserves a second chance."><b>In my view,...</b><span><span data-tr-uk="На мою думку,..." data-tr-ru="По моему мнению,...">На мою думку,...</span></span><em>In my view, everyone deserves a second chance.</em></div>
+<div data-say="Let&#x27;s be realistic.. Let&#x27;s be realistic: some people never change."><b>Let&#x27;s be realistic.</b><span><span data-tr-uk="Будьмо реалістами." data-tr-ru="Давай будем реалистами.">Будьмо реалістами.</span></span><em>Let&#x27;s be realistic: some people never change.</em></div>
+<div data-say="I&#x27;m in two minds about it.. Forgive him? I&#x27;m in two minds about it."><b>I&#x27;m in two minds about it.</b><span><span data-tr-uk="Я вагаюся." data-tr-ru="Я колеблюсь.">Я вагаюся.</span></span><em>Forgive him? I&#x27;m in two minds about it.</em></div>
+<div data-say="That&#x27;s a fair point.. Revenge makes it worse? That&#x27;s a fair point."><b>That&#x27;s a fair point.</b><span><span data-tr-uk="Слушне зауваження." data-tr-ru="Справедливое замечание.">Слушне зауваження.</span></span><em>Revenge makes it worse? That&#x27;s a fair point.</em></div></div><div class="pics"><figure><img src="https://images.unsplash.com/photo-1650304139825-1ec1fbb4906d?w=600&q=70&auto=format&fit=crop" alt="Photo 1" loading="lazy"><figcaption>Photo 1<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1709691927147-027aaaed9e8a?w=600&q=70&auto=format&fit=crop" alt="Photo 2" loading="lazy"><figcaption>Photo 2<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1713942590288-cd74f53b42d1?w=600&q=70&auto=format&fit=crop" alt="Photo 3" loading="lazy"><figcaption>Photo 3<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Choose a photo. What happened between these people? Invent the story and say what would have happened if one of them had acted differently. Use the <b>third conditional</b>.</p><h3 class="lk-sub">Let's discuss</h3><div class="spin"><div class="card" id="dCard">Click "Question"</div><br><button class="btn" type="button" data-spin="[&quot;Is revenge ever a good idea?&quot;, &quot;Is it more important to punish people or to help them change?&quot;, &quot;Can you forgive someone who never apologises?&quot;, &quot;Is \&quot;an eye for an eye\&quot; fair?&quot;, &quot;Should a second chance always be given?&quot;, &quot;Which is braver: to get even or to turn the other cheek?&quot;]" data-target="dCard">Question</button></div><p class="lk-tnote" data-ru="&lt;b&gt;Дебаты:&lt;/b&gt; ученик выбирает сторону («Revenge is sometimes necessary» / «Forgiveness is always better») и даёт 2 аргумента, вы защищаете противоположную. &lt;b&gt;Образец (фото 1):&lt;/b&gt; «They look angry. Maybe he forgot their anniversary. If he had remembered, they wouldn&#x27;t have argued.»"><b>Дебати:</b> учень обирає сторону («Revenge is sometimes necessary» / «Forgiveness is always better») і дає 2 аргументи, ви захищаєте протилежну. <b>Зразок (фото 1):</b> «They look angry. Maybe he forgot their anniversary. If he had remembered, they wouldn't have argued.»</p>
+</section>
+<section id="s9" data-stage="game" data-min="5">
+<h2><span class="lk-n">9</span>Game: revenge or forgive? <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click the button. Would you <b>get even</b>, <b>forgive</b> or <b>talk</b>? Explain, then say what would have happened with the other choice (third conditional).</p><div class="spin"><div class="card" id="gCard">Click "Next"</div><br><button class="btn" type="button" data-spin="[&quot;Your colleague took credit for your idea.&quot;, &quot;Your sister read your diary.&quot;, &quot;A friend forgot your birthday.&quot;, &quot;Your neighbour parks in your space every day.&quot;, &quot;Someone ate your lunch from the office fridge.&quot;, &quot;Your friend told your secret at a party.&quot;, &quot;Your flatmate never washes the dishes.&quot;, &quot;A friend borrowed your dress and spilled wine on it.&quot;, &quot;Your partner posted an ugly photo of you.&quot;, &quot;Your boss shouted at you in front of everyone.&quot;]" data-target="gCard">Next</button></div><p class="lk-tnote" data-ru="Самые смешные варианты мести = балл, но главное: вторая часть с third conditional. В конце: Which choice would you really make?">Найсмішніші помсти = бал, але головне: друга частина з third conditional. Наприкінці: Which choice would you really make?</p>
+</section>
+<section id="s10" data-stage="homework" data-min="0">
+<h2><span class="lk-n">10</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>A conflict I remember</h3><p>Write <b>100-120 words</b> about a conflict (small or funny) in your life. How did it end? What would have happened if you had acted differently? Use <b>2 third/mixed conditionals</b>, <b>2 idioms</b> and <b>4 words</b> from the lesson.</p><textarea id="hwText" placeholder="A few years ago I had a conflict with..."></textarea></div><div class="hwc"><h3>Bury a hatchet</h3><p>Is there someone you should send a friendly message to? Think about it. You don't have to tell me.</p></div></div><p class="lk-tnote mk-hint" data-ru="Проверьте had + V3 / would have + V3. Похвалите идиомы и честность истории.">Перевірте had + V3 / would have + V3. Похваліть ідіоми й чесність історії.</p><p class="lk-tnote mk-model" data-ru="Образец: A few years ago I had a conflict with my flatmate. She never washed the dishes, so one day I got even: I put all her dirty plates on her bed. She was furious and the conflict escalated. For a week we didn&#x27;t speak. In the end, she apologised and we buried the hatchet. Looking back, two wrongs don&#x27;t make a right. If I had talked to her calmly, we wouldn&#x27;t have wasted a whole week. And if we hadn&#x27;t made up, we wouldn&#x27;t be best friends now. She still doesn&#x27;t wash the dishes, but I don&#x27;t hold a grudge.">Зразок: A few years ago I had a conflict with my flatmate. She never washed the dishes, so one day I got even: I put all her dirty plates on her bed. She was furious and the conflict escalated. For a week we didn't speak. In the end, she apologised and we buried the hatchet. Looking back, two wrongs don't make a right. If I had talked to her calmly, we wouldn't have wasted a whole week. And if we hadn't made up, we wouldn't be best friends now. She still doesn't wash the dishes, but I don't hold a grudge.</p>
+</section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-adults-eye-for-an-eye", "title": "\"An Eye for an Eye\"", "homework": ["s3", "s4", "s5", "s10"], "hw": {"s3": [{"type": "choice", "instruction": "Choose the right word.", "text": "He was rude to me, but I decided to {forgive|punish} him.\nShe still {holds a grudge|deserves} against him after ten years.\nIt isn't {fair|justice}. Why do I always have to wash the dishes?\nHe never {apologised|retaliated} for breaking my phone."}], "s4": [{"type": "choice", "instruction": "Choose the idiom.", "text": "After ten years of arguments, they finally {buried the hatchet|settled a score}.\nHe lied to you, but if you lie too... {two wrongs don't make a right|revenge is a dish best served cold}.\nShe hid his phone because he always hides hers. She {got even|turned the other cheek}."}], "s5": [{"type": "gap", "instruction": "Complete the conditionals", "text": "If he [had apologised] (apologise), I would have forgiven him.\nIf you had told me the truth, I [wouldn't have got] (not / get) so angry.\nThe fight wouldn't have escalated if they [had talked] (talk) calmly.\nIf I [hadn't read] (not / read) her messages, we wouldn't have argued."}], "s10": [{"type": "open", "instruction": "Write 100-120 words about a conflict (small or funny) in your life. How did it end? What would have happened if you had acted differently? Use 2 third/mixed conditionals, 2 idioms and 4 words from the lesson.", "text": "A few years ago I had a conflict with..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script src="kit.js" defer></script>
+</body>
+</html>

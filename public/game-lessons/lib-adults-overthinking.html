@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My brain won&#x27;t shut up: overthinking, regrets and the butterfly effect (B2) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="B2 adult lesson built around a TEDx talk about overthinking: 12 words, 8 idioms, I wish and should have, a funny reading about a one-word email, translation, discussion and the game Worst case, best case.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-adults-overthinking.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1553180914-6915c142ba00?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">B2 · adults · video + speaking club</div>
+  <h1>My brain won't <span>shut up</span></h1>
+  <p>overthinking · TEDx video · 12 words · 8 idioms · I wish · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Watch a TEDx talk about how one idea helped a student stop overthinking.</li><li>Learn 12 words and 8 idioms for overthinkers.</li><li>Talk about regrets with I wish and should have.</li><li>Read the story of a scary one-word email.</li><li>Play Worst case, best case.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: 3 a.m. thoughts <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1610354878912-08f1ab8ae913?w=600&q=70&auto=format&fit=crop" alt="Thinking..." loading="lazy"><figcaption>Thinking...<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1655057011043-158c48f3809d?w=600&q=70&auto=format&fit=crop" alt="Should I send it?" loading="lazy"><figcaption>Should I send it?<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1595810515716-08609d59cd7c?w=600&q=70&auto=format&fit=crop" alt="What did she mean?" loading="lazy"><figcaption>What did she mean?<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Be honest: how many of these are you? Click the button and answer.</p><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;Do you replay conversations in your head at night?&quot;, &quot;How long does it take you to choose something from a menu?&quot;, &quot;Have you ever written a message and deleted it five times?&quot;, &quot;Do you read too much into short messages like \&quot;ok\&quot; or \&quot;fine\&quot;?&quot;, &quot;What do you overthink most: work, love, money or food?&quot;, &quot;Do you make decisions with your head or your gut?&quot;, &quot;What did you worry about last week that never happened?&quot;, &quot;Who is the most relaxed person you know? What is their secret?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Начните легко, с юмором: все мы иногда overthinkers. Пусть ученик оценит себя от 1 до 10. Запишите 2-3 ошибки для блока грамматики.">Почніть легко, з гумором: усі ми іноді overthinkers. Нехай учень оцінить себе від 1 до 10. Запишіть 2-3 помилки (часто: I think too much about it → правильно, але можна I overthink it).</p>
+</section>
+<section id="s2" data-stage="listening" data-min="10">
+<h2><span class="lk-n">2</span>Video: how I stopped being an overthinker <span class="tag">listening</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Watch the TEDx talk (6.5 min). A student tells how one idea from science changed the way she makes decisions. Answer the questions below the video.</p><div class="vids" data-vids="[[&quot;MttW2lFnhKw&quot;, &quot;How I stopped being an overthinker&quot;, &quot;TEDx Talks · Tally Feingold&quot;, [&quot;What did Tally love doing in her backyard as a child?&quot;, &quot;What is the butterfly effect? Who gave it its name?&quot;, &quot;How did Tally feel when she first learned about it? Why?&quot;, &quot;How did the idea change the way she makes decisions?&quot;, &quot;What does she feel now instead of fear?&quot;, &quot;Do you agree with her? Can one small choice change your life?&quot;]]]"></div><h3 class="lk-sub">True or False?</h3><div class="ch" data-a="False"><span class="n">1</span><span class="s">Tally is a scientist who studies insects.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">2</span><span class="s">As a child, she spent hours trying to catch butterflies.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">The butterfly effect says small actions can lead to big results.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">At first the idea made her feel calm.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">5</span><span class="s">In the end, accepting that she can&#x27;t control everything gave her freedom.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Перед просмотром:&lt;/b&gt; объясните butterfly effect (бабочка взмахнула крылом, а где-то через неделю торнадо) и спросите, слышал ли ученик это выражение.&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; 1) Catching butterflies. 2) A small action can lead to a huge result, like a butterfly&#x27;s wings and a tornado; the term comes from the scientist Edward Lorenz. 3) Scared and skeptical: if every small choice matters, every decision feels huge. 4) She accepted that she can&#x27;t predict all consequences, so she stopped trying to control everything. 5) Freedom, confidence, a quieter mind.&lt;br&gt;&lt;b&gt;T/F:&lt;/b&gt; F, T, T, F, T. Если ученик B1, включайте английские субтитры."><b>Перед переглядом:</b> поясніть butterfly effect (метелик змахнув крилом, а десь через тиждень торнадо) і спитайте, чи чув учень цей вираз.<br><b>Відповіді:</b> 1) Catching butterflies. 2) A small action can lead to a huge result, like a butterfly's wings and a tornado; the term comes from the scientist Edward Lorenz. 3) Scared and skeptical: if every small choice matters, every decision feels huge. 4) She accepted that she can't predict all consequences, so she stopped trying to control everything. 5) Freedom, confidence, a quieter mind.<br><b>T/F:</b> F, T, T, F, T. Якщо учень B1, вмикайте англійські субтитри.</p>
+</section>
+<section id="s3" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">3</span>12 words for overthinkers <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click a card to hear it. Which ones describe you?</p><div class="voc"><div data-say="to overthink. Don&#x27;t overthink it, just send the message."><b>to overthink</b><span><span data-tr-uk="надто багато думати, накручувати себе" data-tr-ru="слишком много думать, накручивать себя">надто багато думати, накручувати себе</span></span><em>Don&#x27;t overthink it, just send the message.</em></div>
+<div data-say="to second-guess yourself. I always second-guess myself after an exam."><b>to second-guess yourself</b><span><span data-tr-uk="сумніватися в собі, перепровіряти рішення" data-tr-ru="сомневаться в себе, перепроверять решения">сумніватися в собі, перепровіряти рішення</span></span><em>I always second-guess myself after an exam.</em></div>
+<div data-say="to replay something in your head. I keep replaying the conversation in my head."><b>to replay something in your head</b><span><span data-tr-uk="прокручувати в голові" data-tr-ru="прокручивать в голове">прокручувати в голові</span></span><em>I keep replaying the conversation in my head.</em></div>
+<div data-say="to dwell on something. Don&#x27;t dwell on your mistakes. Learn and move on."><b>to dwell on something</b><span><span data-tr-uk="зациклюватися на чомусь" data-tr-ru="зацикливаться на чём-то">зациклюватися на чомусь</span></span><em>Don&#x27;t dwell on your mistakes. Learn and move on.</em></div>
+<div data-say="the worst-case scenario. What&#x27;s the worst-case scenario? They say no."><b>the worst-case scenario</b><span><span data-tr-uk="найгірший сценарій" data-tr-ru="худший сценарий">найгірший сценарій</span></span><em>What&#x27;s the worst-case scenario? They say no.</em></div>
+<div data-say="to make up your mind. I can&#x27;t make up my mind: pizza or sushi?"><b>to make up your mind</b><span><span data-tr-uk="вирішити, наважитися" data-tr-ru="решиться, принять решение">вирішити, наважитися</span></span><em>I can&#x27;t make up my mind: pizza or sushi?</em></div>
+<div data-say="indecisive. I&#x27;m so indecisive, it takes me an hour to order food."><b>indecisive</b><span><span data-tr-uk="нерішучий" data-tr-ru="нерешительный">нерішучий</span></span><em>I&#x27;m so indecisive, it takes me an hour to order food.</em></div>
+<div data-say="to talk yourself out of something. I wanted to ask her out, but I talked myself out of it."><b>to talk yourself out of something</b><span><span data-tr-uk="відмовити себе від чогось" data-tr-ru="отговорить себя">відмовити себе від чогось</span></span><em>I wanted to ask her out, but I talked myself out of it.</em></div>
+<div data-say="a gut feeling. I had a gut feeling that something was wrong."><b>a gut feeling</b><span><span data-tr-uk="чуйка, внутрішнє відчуття" data-tr-ru="чутьё, внутреннее чувство">чуйка, внутрішнє відчуття</span></span><em>I had a gut feeling that something was wrong.</em></div>
+<div data-say="to let it go. It happened two years ago. Let it go!"><b>to let it go</b><span><span data-tr-uk="відпустити, не тримати в голові" data-tr-ru="отпустить, не держать в голове">відпустити, не тримати в голові</span></span><em>It happened two years ago. Let it go!</em></div>
+<div data-say="to read too much into something. He just said &quot;ok&quot;. Don&#x27;t read too much into it."><b>to read too much into something</b><span><span data-tr-uk="бачити в чомусь забагато сенсу" data-tr-ru="видеть в чём-то слишком много смысла">бачити в чомусь забагато сенсу</span></span><em>He just said &quot;ok&quot;. Don&#x27;t read too much into it.</em></div>
+<div data-say="a consequence. Every decision has consequences, big or small."><b>a consequence</b><span><span data-tr-uk="наслідок" data-tr-ru="последствие">наслідок</span></span><em>Every decision has consequences, big or small.</em></div></div><h3 class="lk-sub">Match</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;to overthink&quot;, &quot;надто багато думати, накручувати себе&quot;], [&quot;to second-guess yourself&quot;, &quot;сумніватися в собі, перепровіряти рішення&quot;], [&quot;to replay something in your head&quot;, &quot;прокручувати в голові&quot;], [&quot;to dwell on something&quot;, &quot;зациклюватися на чомусь&quot;], [&quot;the worst-case scenario&quot;, &quot;найгірший сценарій&quot;], [&quot;to make up your mind&quot;, &quot;вирішити, наважитися&quot;]]" data-pairs-uk="[[&quot;to overthink&quot;, &quot;надто багато думати, накручувати себе&quot;], [&quot;to second-guess yourself&quot;, &quot;сумніватися в собі, перепровіряти рішення&quot;], [&quot;to replay something in your head&quot;, &quot;прокручувати в голові&quot;], [&quot;to dwell on something&quot;, &quot;зациклюватися на чомусь&quot;], [&quot;the worst-case scenario&quot;, &quot;найгірший сценарій&quot;], [&quot;to make up your mind&quot;, &quot;вирішити, наважитися&quot;]]" data-pairs-ru="[[&quot;to overthink&quot;, &quot;слишком много думать, накручивать себя&quot;], [&quot;to second-guess yourself&quot;, &quot;сомневаться в себе, перепроверять решения&quot;], [&quot;to replay something in your head&quot;, &quot;прокручивать в голове&quot;], [&quot;to dwell on something&quot;, &quot;зацикливаться на чём-то&quot;], [&quot;the worst-case scenario&quot;, &quot;худший сценарий&quot;], [&quot;to make up your mind&quot;, &quot;решиться, принять решение&quot;]]"></div><div class="score" data-mtres="m1"></div><div class="mt" data-mt="m2" data-pairs="[[&quot;indecisive&quot;, &quot;нерішучий&quot;], [&quot;to talk yourself out of something&quot;, &quot;відмовити себе від чогось&quot;], [&quot;a gut feeling&quot;, &quot;чуйка, внутрішнє відчуття&quot;], [&quot;to let it go&quot;, &quot;відпустити, не тримати в голові&quot;], [&quot;to read too much into something&quot;, &quot;бачити в чомусь забагато сенсу&quot;], [&quot;a consequence&quot;, &quot;наслідок&quot;]]" data-pairs-uk="[[&quot;indecisive&quot;, &quot;нерішучий&quot;], [&quot;to talk yourself out of something&quot;, &quot;відмовити себе від чогось&quot;], [&quot;a gut feeling&quot;, &quot;чуйка, внутрішнє відчуття&quot;], [&quot;to let it go&quot;, &quot;відпустити, не тримати в голові&quot;], [&quot;to read too much into something&quot;, &quot;бачити в чомусь забагато сенсу&quot;], [&quot;a consequence&quot;, &quot;наслідок&quot;]]" data-pairs-ru="[[&quot;indecisive&quot;, &quot;нерешительный&quot;], [&quot;to talk yourself out of something&quot;, &quot;отговорить себя&quot;], [&quot;a gut feeling&quot;, &quot;чутьё, внутреннее чувство&quot;], [&quot;to let it go&quot;, &quot;отпустить, не держать в голове&quot;], [&quot;to read too much into something&quot;, &quot;видеть в чём-то слишком много смысла&quot;], [&quot;a consequence&quot;, &quot;последствие&quot;]]"></div><div class="score" data-mtres="m2"></div><h3 class="lk-sub">Choose the right word</h3><div class="ch" data-a="replaying"><span class="n">1</span><span class="s">I keep ___ the interview in my head. Did I say something stupid?</span><span class="o"><button type="button">letting</button><button type="button">replaying</button></span></div>
+<div class="ch" data-a="dwelling on"><span class="n">2</span><span class="s">It was ten years ago. Stop ___ it!</span><span class="o"><button type="button">dwelling on</button><button type="button">making up</button></span></div>
+<div class="ch" data-a="read too much into"><span class="n">3</span><span class="s">She just said &quot;fine&quot;. Don&#x27;t ___ it.</span><span class="o"><button type="button">second-guess</button><button type="button">read too much into</button></span></div>
+<div class="ch" data-a="make up"><span class="n">4</span><span class="s">I can&#x27;t ___ my mind. Both dresses are nice.</span><span class="o"><button type="button">let</button><button type="button">make up</button></span></div>
+<div class="ch" data-a="indecisive"><span class="n">5</span><span class="s">He&#x27;s so ___. It takes him a week to choose a sofa.</span><span class="o"><button type="button">indecisive</button><button type="button">a gut feeling</button></span></div>
+<div class="ch" data-a="talked myself out"><span class="n">6</span><span class="s">I wanted to apply, but I ___ of it.</span><span class="o"><button type="button">talked myself out</button><button type="button">replayed</button></span></div>
+<div class="ch" data-a="gut feeling"><span class="n">7</span><span class="s">I had a ___ that the plan wouldn&#x27;t work.</span><span class="o"><button type="button">consequence</button><button type="button">gut feeling</button></span></div>
+<div class="ch" data-a="worst-case scenario"><span class="n">8</span><span class="s">OK, what&#x27;s the ___? They say no. That&#x27;s all.</span><span class="o"><button type="button">gut feeling</button><button type="button">worst-case scenario</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Главное:&lt;/b&gt; to overthink одно слово. To dwell on = долго думать о плохом, зацикливаться. To read too much into = видеть скрытый смысл там, где его нет (классика: «ок» с точкой). A gut feeling буквально «ощущение в животе», наше «чуйка».&lt;br&gt;&lt;b&gt;Ответы:&lt;/b&gt; replaying · dwelling on · read too much into · make up · indecisive · talked myself out · gut feeling · worst-case scenario."><b>Головне:</b> to overthink одне слово. To dwell on = довго думати про погане, зациклюватися. To read too much into = бачити прихований сенс там, де його немає (класика: «ок» з крапкою). A gut feeling буквально «відчуття в животі», наше «чуйка».<br><b>Відповіді:</b> replaying · dwelling on · read too much into · make up · indecisive · talked myself out · gut feeling · worst-case scenario.</p>
+</section>
+<section id="s4" data-stage="vocabulary" data-min="5">
+<h2><span class="lk-n">4</span>8 idioms to calm your brain <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<div class="idi"><div data-say="to be in two minds. I&#x27;m in two minds about the new job."><b>to be in two minds</b><span><span data-tr-uk="вагатися, не знати, що обрати" data-tr-ru="колебаться, не знать, что выбрать">вагатися, не знати, що обрати</span></span><em>I&#x27;m in two minds about the new job.</em></div><div data-say="to sleep on it. Don&#x27;t answer now. Sleep on it."><b>to sleep on it</b><span><span data-tr-uk="відкласти рішення до ранку" data-tr-ru="отложить решение до утра">відкласти рішення до ранку</span></span><em>Don&#x27;t answer now. Sleep on it.</em></div><div data-say="to make a mountain out of a molehill. It&#x27;s just a typo. Don&#x27;t make a mountain out of a molehill."><b>to make a mountain out of a molehill</b><span><span data-tr-uk="робити з мухи слона" data-tr-ru="делать из мухи слона">робити з мухи слона</span></span><em>It&#x27;s just a typo. Don&#x27;t make a mountain out of a molehill.</em></div><div data-say="to go round in circles. We&#x27;ve been going round in circles for an hour."><b>to go round in circles</b><span><span data-tr-uk="ходити по колу" data-tr-ru="ходить по кругу">ходити по колу</span></span><em>We&#x27;ve been going round in circles for an hour.</em></div><div data-say="to cross that bridge when you come to it. What if it rains? We&#x27;ll cross that bridge when we come to it."><b>to cross that bridge when you come to it</b><span><span data-tr-uk="вирішувати проблеми, коли вони з’являться" data-tr-ru="решать проблемы по мере поступления">вирішувати проблеми, коли вони з’являться</span></span><em>What if it rains? We&#x27;ll cross that bridge when we come to it.</em></div><div data-say="it&#x27;s not the end of the world. You missed the bus. It&#x27;s not the end of the world."><b>it&#x27;s not the end of the world</b><span><span data-tr-uk="це не кінець світу" data-tr-ru="это не конец света">це не кінець світу</span></span><em>You missed the bus. It&#x27;s not the end of the world.</em></div><div data-say="to get out of your own head. Go for a walk and get out of your own head."><b>to get out of your own head</b><span><span data-tr-uk="перестати накручувати себе" data-tr-ru="перестать накручивать себя">перестати накручувати себе</span></span><em>Go for a walk and get out of your own head.</em></div><div data-say="my mind went blank. The teacher asked me a question and my mind went blank."><b>my mind went blank</b><span><span data-tr-uk="у мене все вилетіло з голови" data-tr-ru="у меня всё вылетело из головы">у мене все вилетіло з голови</span></span><em>The teacher asked me a question and my mind went blank.</em></div></div><h3 class="lk-sub">Choose the idiom</h3><div class="ch" data-a="in two minds"><span class="n">1</span><span class="s">I&#x27;m ___ about moving to London. It&#x27;s exciting but scary.</span><span class="o"><button type="button">in two minds</button><button type="button">out of my own head</button></span></div>
+<div class="ch" data-a="Sleep on it"><span class="n">2</span><span class="s">Don&#x27;t decide tonight. ___.</span><span class="o"><button type="button">Go round in circles</button><button type="button">Sleep on it</button></span></div>
+<div class="ch" data-a="It&#x27;s not the end of the world"><span class="n">3</span><span class="s">You spilled coffee on your shirt. ___!</span><span class="o"><button type="button">My mind went blank</button><button type="button">It&#x27;s not the end of the world</button></span></div>
+<div class="ch" data-a="going round in circles"><span class="n">4</span><span class="s">We keep talking about the same problem. We&#x27;re ___.</span><span class="o"><button type="button">in two minds</button><button type="button">going round in circles</button></span></div>
+<div class="ch" data-a="My mind went blank"><span class="n">5</span><span class="s">On stage I forgot everything. ___.</span><span class="o"><button type="button">I slept on it</button><button type="button">My mind went blank</button></span></div>
+<div class="ch" data-a="make a mountain out of a molehill"><span class="n">6</span><span class="s">It&#x27;s one bad review. Don&#x27;t ___.</span><span class="o"><button type="button">cross that bridge</button><button type="button">make a mountain out of a molehill</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Ответы:&lt;/b&gt; in two minds · Sleep on it · It&#x27;s not the end of the world · going round in circles · My mind went blank · make a mountain out of a molehill.&lt;br&gt;Спросите: Which idiom would you say to a friend who overthinks? Which one do you need to hear?"><b>Відповіді:</b> in two minds · Sleep on it · It's not the end of the world · going round in circles · My mind went blank · make a mountain out of a molehill.<br>Спитайте: Which idiom would you say to a friend who overthinks? Which one do you need to hear?</p>
+</section>
+<section id="s5" data-stage="grammar" data-min="9">
+<h2><span class="lk-n">5</span>Grammar: I wish... and should have... <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Wish about now</h3><span class="f">I wish + Past Simple</span><p>I <b>wish</b> I <b>didn't</b> worry so much.<br>I <b>wish</b> I <b>were</b> more relaxed.</p></div><div class="gb g2"><h3>Regret about the past</h3><span class="f">I wish + Past Perfect</span><p>I <b>wish</b> I <b>hadn't sent</b> that message.<br><b>If only</b> I <b>had said</b> yes!</p></div><div class="gb g3"><h3>Should have</h3><span class="f">should(n&#x27;t) have + V3</span><p>I <b>should have slept</b> on it.<br>You <b>shouldn't have read</b> his old messages.</p></div><div class="gb g4"><h3>What if...?</h3><span class="f">What if + present / past</span><p><b>What if</b> she <b>says</b> no? (real worry)<br><b>What if</b> I <b>had</b> a different job? (imagining)</p></div></div><h3 class="lk-sub">A. Put the verbs in the right form</h3><div class="ty" data-a="didn&#x27;t overthink|did not overthink"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>I wish I ___ (not / overthink) everything.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="hadn&#x27;t sent|had not sent"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>I wish I ___ (not / send) that email to my boss yesterday.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="had known"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>If only I ___ (know) the answer in the exam!</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="were|was"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>I wish I ___ (be) more decisive.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="have slept"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>You should ___ (sleep) on it before you said yes.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="have read"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>We shouldn&#x27;t ___ (read) so much into his reply.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="could"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>I wish I ___ (can) stop replaying that conversation.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="had gone"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>She wishes she ___ (go) to the party last Saturday.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">B. Choose the right form</h3><div class="ch" data-a="had"><span class="n">1</span><span class="s">I wish I ___ a better memory.</span><span class="o"><button type="button">had</button><button type="button">have had</button></span></div>
+<div class="ch" data-a="hadn&#x27;t said"><span class="n">2</span><span class="s">I wish I ___ that. It was so embarrassing!</span><span class="o"><button type="button">hadn&#x27;t said</button><button type="button">didn&#x27;t say</button></span></div>
+<div class="ch" data-a="told"><span class="n">3</span><span class="s">You should have ___ me earlier!</span><span class="o"><button type="button">told</button><button type="button">tell</button></span></div>
+<div class="ch" data-a="were"><span class="n">4</span><span class="s">If only it ___ Friday today!</span><span class="o"><button type="button">is</button><button type="button">were</button></span></div>
+<div class="ch" data-a="choose"><span class="n">5</span><span class="s">What if they ___ me? I&#x27;ll be so happy!</span><span class="o"><button type="button">choose</button><button type="button">chose</button></span></div>
+<div class="ch" data-a="shouldn&#x27;t"><span class="n">6</span><span class="s">I ___ have worried. Everything was fine.</span><span class="o"><button type="button">shouldn&#x27;t</button><button type="button">wouldn&#x27;t</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Просто:&lt;/b&gt; wish о настоящем = «жаль, что сейчас так» → прошедшее время (I wish I had more time). Wish о прошлом = «жаль, что так случилось» → Past Perfect (I wish I had gone). Should have + V3 = «надо было», это тоже сожаление о прошлом. If only = эмоциональнее, чем I wish.&lt;br&gt;&lt;b&gt;Ответы A:&lt;/b&gt; didn&#x27;t overthink · hadn&#x27;t sent · had known · were · have slept · have read · could · had gone.&lt;br&gt;&lt;b&gt;B:&lt;/b&gt; had · hadn&#x27;t said · told · were · choose · shouldn&#x27;t."><b>Просто:</b> wish про теперішнє = «шкода, що зараз так» → минулий час (I wish I had more time). Wish про минуле = «шкода, що так сталося» → Past Perfect (I wish I had gone). Should have + V3 = «треба було», це теж жаль про минуле. If only = емоційніше I wish.<br><b>Відповіді A:</b> didn't overthink · hadn't sent · had known · were · have slept · have read · could · had gone.<br><b>B:</b> had · hadn't said · told · were · choose · shouldn't.</p>
+</section>
+<section id="s6" data-stage="reading" data-min="8">
+<h2><span class="lk-n">6</span>Reading: &quot;ok.&quot; <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<img class="photo" src="https://images.unsplash.com/photo-1789724920007-1eed51c760e6?w=900&q=70&auto=format&fit=crop" alt="The message that ruined my weekend" loading="lazy" style="height:220px"><div class="cap">Photo: Unsplash</div><div class="text"><h3>The message that ruined my weekend</h3><p>On Friday at 6 p.m. I sent my boss, Mr Collins, a long email with my new project idea. Ten minutes later he replied with one word: <mark>"ok."</mark> With a full stop. No smiley. Nothing.</p><p>I started to <mark>overthink</mark> immediately. Was it a bad "ok"? An angry "ok"? Maybe he hated the idea. I <mark>replayed</mark> every meeting from the last month <mark>in my head</mark>. By Saturday morning I had imagined the <mark>worst-case scenario</mark>: he was going to fire me on Monday. I even updated my CV. I wished I <mark>hadn't sent</mark> the email at all.</p><p>My flatmate Zoe laughed at me. "You're <mark>making a mountain out of a molehill</mark>," she said. "He was probably on the train. Go for a run and <mark>get out of your own head</mark>." I tried, but I spent the whole run <mark>second-guessing</mark> myself.</p><p>On Monday, Mr Collins called me into his office. My heart was racing. "Great idea," he said. "Let's start next week. Sorry for the short reply, I was at my son's football match." I felt so stupid. I should have <mark>slept on it</mark> and <mark>let it go</mark>. Now, when I get a short message, I remember: "ok" usually just means "ok".</p></div><h3 class="lk-sub">True or False?</h3><div class="ch" data-a="False"><span class="n">1</span><span class="s">The boss sent a long reply.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">2</span><span class="s">The writer thought she might lose her job.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">3</span><span class="s">Zoe was also very worried.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">The run helped her stop worrying.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">5</span><span class="s">The boss liked the idea.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">6</span><span class="s">The boss replied briefly because he was busy.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><div class="qs"><div>Why did the short reply worry the writer so much?</div><div>What did she do on Saturday? Was it a good idea?</div><div>What advice did Zoe give? Would you give the same advice?</div><div>What should she have done? Use should have.</div><div>Have you ever read too much into a short message?</div></div><p class="lk-tnote" data-ru="&lt;b&gt;T/F:&lt;/b&gt; F, T, F, F, T, T.&lt;br&gt;&lt;b&gt;Как работать:&lt;/b&gt; ученик читает по абзацу и называет выделенные фразы из урока. В конце пересказ от лица босса: «I just wrote &quot;ok&quot; because I was at my son&#x27;s match...».&lt;br&gt;&lt;b&gt;Перевод:&lt;/b&gt; «My heart was racing» = сердце колотилось. «I felt so stupid» = чувствовала себя дурой. «&quot;ok&quot; usually just means &quot;ok&quot;» = «ок» обычно значит просто «ок»."><b>T/F:</b> F, T, F, F, T, T.<br><b>Як працювати:</b> учень читає по абзацу й називає виділені фрази з уроку. Наприкінці переказ від імені боса: «I just wrote "ok" because I was at my son's match...».<br><b>Переклад:</b> «My heart was racing» = серце калатало. «I felt so stupid» = відчувала себе дурепою. «"ok" usually just means "ok"» = «ок» зазвичай означає просто «ок».</p>
+</section>
+<section id="s7" data-stage="translation" data-min="5">
+<h2><span class="lk-n">7</span>Translate into English <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<div class="ty" data-a="Don&#x27;t overthink it, just send the message|Don&#x27;t overthink, just send the message"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Не накручуй себе, просто надішли повідомлення." data-tr-ru="Не накручивай себя, просто отправь сообщение.">Не накручуй себе, просто надішли повідомлення.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I wish I had told him the truth|If only I had told him the truth"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Шкода, що я не сказала йому правду." data-tr-ru="Жаль, что я не сказала ему правду.">Шкода, що я не сказала йому правду.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I should have slept on it"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Мені треба було відкласти рішення до ранку." data-tr-ru="Мне надо было отложить решение до утра.">Мені треба було відкласти рішення до ранку.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Don&#x27;t make a mountain out of a molehill"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Не роби з мухи слона." data-tr-ru="Не делай из мухи слона.">Не роби з мухи слона.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I can&#x27;t make up my mind|I just can&#x27;t make up my mind"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Я ніяк не можу вирішити." data-tr-ru="Я никак не могу решить.">Я ніяк не можу вирішити.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="It&#x27;s not the end of the world|It is not the end of the world"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Це не кінець світу." data-tr-ru="Это не конец света.">Це не кінець світу.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I wish I weren&#x27;t so indecisive|I wish I wasn&#x27;t so indecisive"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Шкода, що я не така нерішуча." data-tr-ru="Жаль, что я такая нерешительная.">Шкода, що я не така нерішуча.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I replayed the conversation in my head all evening|I was replaying the conversation in my head all evening|I kept replaying the conversation in my head all evening"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Я весь вечер прокручувала цю розмову в голові." data-tr-ru="Я весь вечер прокручивала этот разговор в голове.">Я весь вечер прокручувала цю розмову в голові.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Обратите внимание на 7: «жаль, что я такая» по-английски превращается в отрицание: I wish I weren&#x27;t so...">Зверніть увагу на 7: українською «шкода, що я така», англійською заперечення переходить у wish: I wish I weren't so...</p>
+</section>
+<section id="s8" data-stage="speaking" data-min="5">
+<h2><span class="lk-n">8</span>Look and talk + tips <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Useful phrases</h3><div class="voc"><div data-say="What if...?. What if they don&#x27;t like me?"><b>What if...?</b><span><span data-tr-uk="А що як...?" data-tr-ru="А что если...?">А що як...?</span></span><em>What if they don&#x27;t like me?</em></div>
+<div data-say="I tend to.... I tend to overthink small things."><b>I tend to...</b><span><span data-tr-uk="Я схильна..." data-tr-ru="Я склонна...">Я схильна...</span></span><em>I tend to overthink small things.</em></div>
+<div data-say="It&#x27;s not a big deal.. You forgot to reply? It&#x27;s not a big deal."><b>It&#x27;s not a big deal.</b><span><span data-tr-uk="Це не страшно, дрібниця." data-tr-ru="Это не страшно, ерунда.">Це не страшно, дрібниця.</span></span><em>You forgot to reply? It&#x27;s not a big deal.</em></div>
+<div data-say="Looking back,.... Looking back, I worried for nothing."><b>Looking back,...</b><span><span data-tr-uk="Озираючись назад,..." data-tr-ru="Оглядываясь назад,...">Озираючись назад,...</span></span><em>Looking back, I worried for nothing.</em></div>
+<div data-say="The thing that helps me is.... The thing that helps me is going for a run."><b>The thing that helps me is...</b><span><span data-tr-uk="Мені допомагає..." data-tr-ru="Мне помогает...">Мені допомагає...</span></span><em>The thing that helps me is going for a run.</em></div>
+<div data-say="I can relate to that.. Replaying conversations at night? I can relate to that."><b>I can relate to that.</b><span><span data-tr-uk="Мені це знайомо." data-tr-ru="Мне это знакомо.">Мені це знайомо.</span></span><em>Replaying conversations at night? I can relate to that.</em></div></div><div class="pics"><figure><img src="https://images.unsplash.com/photo-1575646205821-33cb8ff90c75?w=600&q=70&auto=format&fit=crop" alt="Photo 1" loading="lazy"><figcaption>Photo 1<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1522587750645-7e0e798b2b59?w=600&q=70&auto=format&fit=crop" alt="Photo 2" loading="lazy"><figcaption>Photo 2<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1553180914-6915c142ba00?w=600&q=70&auto=format&fit=crop" alt="Photo 3" loading="lazy"><figcaption>Photo 3<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Choose a photo. What is this person overthinking about? Invent the story and use <b>I wish..., What if...?</b> Then give them 2 pieces of advice.</p><div class="spin"><div class="card" id="dCard">Click "Question"</div><br><button class="btn" type="button" data-spin="[&quot;Is overthinking always bad? Can it be useful?&quot;, &quot;Do phones and social media make us overthink more?&quot;, &quot;What helps you stop overthinking: sport, music, talking, sleep?&quot;, &quot;Is it better to follow your head or your gut?&quot;, &quot;Why do we remember one bad comment and forget ten nice ones?&quot;, &quot;Who overthinks more: teenagers or adults? Why?&quot;]" data-target="dCard">Question</button></div><p class="lk-tnote" data-ru="&lt;b&gt;Образец (фото 1):&lt;/b&gt; «She&#x27;s lying in bed at 2 a.m. and replaying an argument with her sister. She&#x27;s thinking: I wish I hadn&#x27;t shouted. What if she never calls me again? My advice: sleep on it and call her tomorrow.»"><b>Зразок (фото 1):</b> «She's lying in bed at 2 a.m. and replaying an argument with her sister. She's thinking: I wish I hadn't shouted. What if she never calls me again? My advice: sleep on it and call her tomorrow.»</p>
+</section>
+<section id="s9" data-stage="game" data-min="5">
+<h2><span class="lk-n">9</span>Game: worst case, best case <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click the button. You tell the <b>worst-case scenario</b> (be dramatic!). Your teacher tells the <b>best-case scenario</b>. Then swap roles.</p><div class="spin"><div class="card" id="gCard">Click "Next situation"</div><br><button class="btn" type="button" data-spin="[&quot;Your friend hasn&#x27;t replied for 6 hours.&quot;, &quot;Your boss wants to \&quot;have a quick chat\&quot; tomorrow.&quot;, &quot;You waved at someone, but they were waving at the person behind you.&quot;, &quot;You sent a message to the wrong group chat.&quot;, &quot;Your date said \&quot;Let&#x27;s see\&quot; when you asked about a second date.&quot;, &quot;You forgot a colleague&#x27;s name in a meeting.&quot;, &quot;You said \&quot;You too!\&quot; when the waiter said \&quot;Enjoy your meal\&quot;.&quot;, &quot;Your neighbour didn&#x27;t say hello this morning.&quot;]" data-target="gCard">Next situation</button></div><p class="lk-tnote" data-ru="Преувеличение здесь приветствуется: «What if she&#x27;s angry? What if she never talks to me again? What if...». Потом вы: «Maybe her phone died. It&#x27;s not the end of the world.» Балл за каждое what if, идиому и wish.">Перебільшення тут вітається: «What if she's angry? What if she never talks to me again? What if...». Потім ви: «Maybe her phone died. It's not the end of the world.» Бал за кожне what if, ідіому і wish.</p>
+</section>
+<section id="s10" data-stage="homework" data-min="0">
+<h2><span class="lk-n">10</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>Dear overthinker</h3><p>Write <b>100-120 words</b>: a letter to yourself 5 years ago. What did you worry about too much? Use <b>I wish..., should have..., 2 idioms</b> and <b>4 words</b> from the lesson.</p><textarea id="hwText" placeholder="Dear me, I know you are worried about..."></textarea></div><div class="hwc"><h3>Try it</h3><p>This week, when you start to overthink, ask: <b>"Will this matter in 5 years?"</b> Tell me next lesson if it worked.</p></div></div><p class="lk-tnote mk-hint" data-ru="Проверьте wish + Past Perfect для прошлого и should have + V3. Похвалите идиомы.">Перевірте wish + Past Perfect для минулого і should have + V3. Похваліть ідіоми.</p><p class="lk-tnote mk-model" data-ru="Образец: Dear me, I know you are worried about your first job interview. You keep replaying every question in your head. Stop it! It&#x27;s not the end of the world. Looking back, I wish I hadn&#x27;t spent so many nights worrying. I should have slept more and talked to my friends instead. You will get the job, and the worst-case scenario never happens. So don&#x27;t make a mountain out of a molehill. Trust your gut feeling and let it go. Love, me.">Зразок: Dear me, I know you are worried about your first job interview. You keep replaying every question in your head. Stop it! It's not the end of the world. Looking back, I wish I hadn't spent so many nights worrying. I should have slept more and talked to my friends instead. You will get the job, and the worst-case scenario never happens. So don't make a mountain out of a molehill. Trust your gut feeling and let it go. Love, me.</p>
+</section>
+  <section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-adults-overthinking", "title": "My brain won't shut up: overthinking", "homework": ["s3", "s4", "s5", "s10"], "hw": {"s3": [{"type": "choice", "instruction": "Choose the right word.", "text": "I keep {replaying|letting} the interview in my head.\nStop {dwelling on|making up} it!\nI can't {make up|let} my mind."}], "s4": [{"type": "choice", "instruction": "Choose the idiom.", "text": "Don't decide tonight. {Sleep on it|Go round in circles}.\nOn stage {my mind went blank|I slept on it}.\nDon't {make a mountain out of a molehill|cross that bridge}."}], "s5": [{"type": "gap", "instruction": "I wish / should have.", "text": "I wish I [hadn't sent] (not / send) that email yesterday.\nI wish I [were] (be) more decisive.\nYou should [have slept] (sleep) on it."}], "s10": [{"type": "open", "instruction": "Write 100-120 words: a letter to yourself 5 years ago. Use I wish, should have, 2 idioms and 4 words from the lesson.", "text": "Dear me, I know you are worried about..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
