@@ -17,6 +17,7 @@ import { SONGS_EXTRA8 } from './songs-extra8';
 import { SONGS_GAGA } from './songs-gaga';
 import { SONGS_XMAS } from './songs-xmas';
 import { SONGS_RETRO } from './songs-retro';
+import { SONGS_RETRO2 } from './songs-retro2';
 const BASE: Song[] = [
   {
     id: 'shake-it-off', artist: 'Taylor Swift', title: 'Shake It Off', yt: 'nfWlot6h_JM', year: 2014, level: 'A2', age: 'all',
@@ -150,5 +151,5 @@ const BASE: Song[] = [
   },
 ];
 
-export const SONGS: Song[] = [...SONGS_XMAS, ...BASE, ...SONGS_EXTRA2, ...SONGS_EXTRA3, ...SONGS_EXTRA4, ...SONGS_EXTRA6.filter((x) => x.id !== 'perfect-night'), ...SONGS_EXTRA5, ...SONGS_GAGA, ...SONGS_EXTRA, ...SONGS_EXTRA7, ...SONGS_EXTRA8, ...SONGS_RETRO];
+export const SONGS: Song[] = [...SONGS_XMAS, ...BASE, ...SONGS_EXTRA2, ...SONGS_EXTRA3, ...SONGS_EXTRA4, ...SONGS_EXTRA6.filter((x) => x.id !== 'perfect-night'), ...SONGS_EXTRA5, ...SONGS_GAGA, ...SONGS_EXTRA, ...SONGS_EXTRA7, ...SONGS_EXTRA8, ...SONGS_RETRO, ...SONGS_RETRO2];
 export const songById = (id: string) => SONGS.find((s) => s.id === id);
