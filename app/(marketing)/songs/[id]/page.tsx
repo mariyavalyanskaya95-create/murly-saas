@@ -19,6 +19,7 @@ import { MEANING_B } from '@/lib/songs-meaning-b';
 import { MEANING_C } from '@/lib/songs-meaning-c';
 import { MEANING_D } from '@/lib/songs-extra7';
 import { MEANING_E } from '@/lib/songs-extra8';
+import { MEANING_RETRO } from '@/lib/songs-retro';
 import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
 import Faq from '@/components/Faq';
 import PdSongView, { pdSongMetadata } from '@/components/songs/PdSongView';
@@ -63,7 +64,7 @@ export default function SongPage({ params }: { params: { id: string } }) {
   const next = SONGS[(i + 1) % SONGS.length];
   const L = SONG_LESSONS[s.id];
   const D = SONG_DEEP[s.id];
-  const M = MEANING[s.id] ?? MEANING_XMAS[s.id] ?? MEANING_A[s.id] ?? MEANING_B[s.id] ?? MEANING_C[s.id] ?? MEANING_D[s.id] ?? MEANING_E[s.id];
+  const M = MEANING[s.id] ?? MEANING_XMAS[s.id] ?? MEANING_A[s.id] ?? MEANING_B[s.id] ?? MEANING_C[s.id] ?? MEANING_D[s.id] ?? MEANING_E[s.id] ?? MEANING_RETRO[s.id];
   const url = `https://murly.com.ua/songs/${s.id}`;
   const ld = {
     '@context': 'https://schema.org',
