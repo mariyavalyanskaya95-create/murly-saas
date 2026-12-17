@@ -32,7 +32,7 @@ export default function SongsPage() {
       </section>
       <section className="mu-section" style={{ paddingTop: 8 }}>
         <div className="mu-container">
-          <p style={{ margin: '0 0 16px' }}><Link href="/songs/lyrics" className="mu-btn mu-btn--lime">{t({ uk: 'Різдвяні й дитячі пісні з текстом і перекладом', ru: 'Рождественские и детские песни с текстом и переводом', en: 'Christmas carols and nursery rhymes with lyrics' })}</Link></p>
+          <p style={{ margin: '0 0 16px' }}><Link href="/songs/lyrics" className="mu-btn mu-btn--lime">{t({ uk: 'Різдвяні й дитячі пісні з текстом і перекладом', ru: 'Рождественские и детские песни с текстом и переводом', en: 'Christmas carols and nursery rhymes with lyrics' })}</Link> <Link href="/songs/hits-80s-90s" className="mu-btn mu-btn--blue">{t({ uk: 'Хіти 80-х і 90-х', ru: 'Хиты 80-х и 90-х', en: '80s and 90s hits' })}</Link></p>
           <SongSearch songs={SONGS.map(({ id, artist, title, yt, level, age, year }) => ({ id, artist, title, yt, level, age, year }))} />
         </div>
       </section>
