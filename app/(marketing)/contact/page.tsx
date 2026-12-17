@@ -14,9 +14,9 @@ export function generateMetadata(): Metadata {
   return {
     title: t({ uk: 'Контакти Murly', ru: 'Контакты Murly', en: 'Contact Murly' }),
     description: t({
-      uk: 'Пошта Murly і відповіді на часті питання.',
-      ru: 'Почта Murly и ответы на частые вопросы.',
-      en: 'Murly email and answers to common questions.',
+      uk: 'Як зв’язатися з Murly: пошта для питань і пропозицій, відповіді на часті питання про кабінет учителя, учнів, оплату й навчальні матеріали.',
+      ru: 'Как связаться с Murly: почта для вопросов и предложений, ответы на частые вопросы о кабинете учителя, учениках, оплате и учебных материалах.',
+      en: 'How to contact Murly: email for questions and ideas, and answers to common questions about the teacher room, students, payments and materials.',
     }),
   };
 }
