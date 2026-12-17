@@ -20,6 +20,8 @@ import { MEANING_C } from '@/lib/songs-meaning-c';
 import { MEANING_D } from '@/lib/songs-extra7';
 import { MEANING_E } from '@/lib/songs-extra8';
 import { MEANING_RETRO } from '@/lib/songs-retro';
+import { MEANING_RETRO2 } from '@/lib/songs-retro2';
+import { isRetroSong } from '@/lib/songs-retro-ids';
 import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
 import Faq from '@/components/Faq';
 import PdSongView, { pdSongMetadata } from '@/components/songs/PdSongView';
@@ -48,7 +50,8 @@ function rawMetadata({ params }: { params: { id: string } }): Metadata {
     description: (() => {
       const first = (t(s.about).match(/^[^.!?]+[.!?]/) || [t(s.about)])[0].trim();
       const ph = s.phrases.slice(0, 3).map((p) => p.en).join(', ');
-      return `${s.artist}, «${s.title}». ${t({ uk: `Про що пісня:`, ru: `О чём песня:`, en: `What it is about:` })} ${first} ${t({ uk: 'Переклад фраз:', ru: 'Перевод фраз:', en: 'Phrases explained:' })} ${ph}.`;
+      const hit = isRetroSong(s) ? ` ${t({ uk: `Хіт ${s.year} року.`, ru: `Хит ${s.year} года.`, en: `A ${s.year} hit.` })}` : '';
+      return `${s.artist}, «${s.title}».${hit} ${t({ uk: `Про що пісня:`, ru: `О чём песня:`, en: `What it is about:` })} ${first} ${t({ uk: 'Переклад фраз:', ru: 'Перевод фраз:', en: 'Phrases explained:' })} ${ph}.`;
     })(),
     alternates: alt(`/songs/${s.id}`),
   };
@@ -64,7 +67,8 @@ export default function SongPage({ params }: { params: { id: string } }) {
   const next = SONGS[(i + 1) % SONGS.length];
   const L = SONG_LESSONS[s.id];
   const D = SONG_DEEP[s.id];
-  const M = MEANING[s.id] ?? MEANING_XMAS[s.id] ?? MEANING_A[s.id] ?? MEANING_B[s.id] ?? MEANING_C[s.id] ?? MEANING_D[s.id] ?? MEANING_E[s.id] ?? MEANING_RETRO[s.id];
+  const M = MEANING[s.id] ?? MEANING_XMAS[s.id] ?? MEANING_A[s.id] ?? MEANING_B[s.id] ?? MEANING_C[s.id] ?? MEANING_D[s.id] ?? MEANING_E[s.id] ?? MEANING_RETRO[s.id] ?? MEANING_RETRO2[s.id];
+  const retro = isRetroSong(s);
   const url = `https://murly.com.ua/songs/${s.id}`;
   const ld = {
     '@context': 'https://schema.org',
@@ -73,7 +77,8 @@ export default function SongPage({ params }: { params: { id: string } }) {
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Murly', item: 'https://murly.com.ua' },
         { '@type': 'ListItem', position: 2, name: t({ uk: 'Англійська через пісні', ru: 'Английский по песням', en: 'English through songs' }), item: 'https://murly.com.ua/songs' },
-        { '@type': 'ListItem', position: 3, name: `${s.title} (${s.artist})`, item: url },
+        ...(retro ? [{ '@type': 'ListItem', position: 3, name: t({ uk: 'Хіти 80-х і 90-х', ru: 'Хиты 80-х и 90-х', en: '80s and 90s hits' }), item: 'https://murly.com.ua/songs/hits-80s-90s' }] : []),
+        { '@type': 'ListItem', position: retro ? 4 : 3, name: `${s.title} (${s.artist})`, item: url },
       ] },
     ],
   };
@@ -84,7 +89,7 @@ export default function SongPage({ params }: { params: { id: string } }) {
       <section className="mu-page-hero" style={{ paddingBottom: 8 }}>
         <div className="mu-container sg-head">
           <Link href="/songs" className="t-back">← {t({ uk: 'Усі пісні', ru: 'Все песни', en: 'All songs' })}</Link>
-          <p className="sg-head__artist">{s.artist} · {s.year}</p>
+          <p className="sg-head__artist">{s.artist} · {s.year}{retro && <> · <Link href="/songs/hits-80s-90s">{t({ uk: 'Хіти 80-х і 90-х', ru: 'Хиты 80-х и 90-х', en: '80s and 90s hits' })}</Link></>}</p>
           <h1>{s.title}</h1>
           <p><span className="gr-level">{s.level}</span> <span className="le-tag">{s.age === 'all' ? t({ uk: 'Для всіх', ru: 'Для всех', en: 'For everyone' }) : t({ uk: 'Підлітки й дорослі', ru: 'Подростки и взрослые', en: 'Teens and adults' })}</span></p>
         </div>
