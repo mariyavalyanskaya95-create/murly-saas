@@ -42,7 +42,7 @@ function put(g: Cell[][], w: string, r: number, c: number, dir: 'across' | 'down
   for (let i = 0; i < w.length; i++) g[r + (dir === 'down' ? i : 0)][c + (dir === 'across' ? i : 0)] = w[i];
 }
 
-function attempt(list: CwWord[]) {
+function attempt(list: CwWord[], rnd: () => number) {
   const g: Cell[][] = Array.from({ length: SIZE }, () => Array<Cell>(SIZE).fill(undefined));
   const placed: Omit<CwPlaced, 'n'>[] = [];
   const skipped: string[] = [];
@@ -63,7 +63,7 @@ function attempt(list: CwWord[]) {
           const s = fits(g, w, r, c, dir);
           if (s > 0) {
             // більше перетинів і ближче до центру = краще (компактніше)
-            const score = s * 10 - (Math.abs(r - SIZE / 2) + Math.abs(c - SIZE / 2)) * 0.1 + Math.random();
+            const score = s * 10 - (Math.abs(r - SIZE / 2) + Math.abs(c - SIZE / 2)) * 0.1 + rnd();
             if (!best || score > best.score) best = { r, c, dir, score };
           }
         }
@@ -75,7 +75,7 @@ function attempt(list: CwWord[]) {
   return { placed, skipped };
 }
 
-export function buildCrossword(input: CwWord[], max = 14): Crossword {
+export function buildCrossword(input: CwWord[], max = 14, rnd: () => number = Math.random): Crossword {
   const seen = new Set<string>();
   const words = input
     .map((w) => ({ clue: w.clue.trim(), answer: cleanAnswer(w.answer) }))
@@ -84,8 +84,8 @@ export function buildCrossword(input: CwWord[], max = 14): Crossword {
   let best: ReturnType<typeof attempt> | null = null;
   for (let k = 0; k < 40; k++) {
     // перше слово найдовше, далі трохи перемішуємо, щоб знайти кращу розкладку
-    const order = [...words].sort((a, b) => b.answer.length - a.answer.length + (k ? (Math.random() - 0.5) * 6 : 0));
-    const res = attempt(order.slice(0, Math.max(max + 4, 18)));
+    const order = [...words].sort((a, b) => b.answer.length - a.answer.length + (k ? (rnd() - 0.5) * 6 : 0));
+    const res = attempt(order.slice(0, Math.max(max + 4, 18)), rnd);
     res.placed = res.placed.slice(0, max);
     if (!best || res.placed.length > best.placed.length) best = res;
     if (best.placed.length >= Math.min(max, words.length)) break;
