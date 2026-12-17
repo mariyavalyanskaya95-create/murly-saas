@@ -9,7 +9,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import CoinsBox from './CoinsBox';
 import MockResults from '../mock/MockResults';
-import { MOCKS } from '@/lib/mock';
+import { MOCK_IDS } from '@/lib/mock/ids';
 import { QUEST_LIST } from '@/lib/quest-list';
 import Icon from '../Icon';
 import Avatar from '../Avatar';
@@ -161,7 +161,7 @@ export default function StudentCard({ id }: { id: string }) {
             ) : null;
           })()}
           {!s.adult && <CoinsBox studentId={s.id} joined={s.joined} />}
-          {s.joined && s.nmt && <MockResults student={s.id} all={MOCKS.map((m) => m.id)} />}
+          {s.joined && s.nmt && <MockResults student={s.id} all={MOCK_IDS} />}
           {!s.song && !s.about && !s.selfSong && !s.selfAbout && !data.notes.some((n) => n.studentId === s.id) && s.adult && !s.joined && <p className="t-muted">{tt({ uk: 'Тут з’являться останній урок і нотатки про учня.', ru: 'Здесь появятся последний урок и заметки об ученике.', en: 'The last lesson and notes about the student will appear here.' })}</p>}
         </div>
       )}
@@ -804,7 +804,7 @@ export function HomeworkForm({ studentIds, groupId, onDone }: { studentIds: stri
   const words = studentIds.length ? Math.min(...studentIds.map((sid) => data.words.filter((w) => w.studentId === sid).length)) : 0;
   const wordsRu = plural(words, 'ru', { uk: ['слово', 'слова', 'слів'], ru: ['слово', 'слова', 'слов'], en: ['word', 'words'] });
   const [kind, setKind] = useState<'game' | 'text' | 'exercise' | 'mock' | 'quest'>('exercise');
-  const [mock, setMock] = useState(MOCKS[0].id);
+  const [mock, setMock] = useState(MOCK_IDS[0]);
   const [quest, setQuest] = useState(QUEST_LIST[0].id);
   const [sections, setSections] = useState<Section[]>([]);
   const [game, setGame] = useState<'quiz' | 'match' | 'anagram' | 'cards' | 'hangman' | 'spell' | 'listen' | 'memory' | 'crossword' | 'any'>('any');
@@ -869,7 +869,7 @@ export function HomeworkForm({ studentIds, groupId, onDone }: { studentIds: stri
       )}
       {kind === 'mock' && (
         <div className="t-form">
-          <label>{t({ uk: 'Варіант', ru: 'Вариант', en: 'Variant' })}<select value={mock} onChange={(e) => setMock(e.target.value)}>{MOCKS.map((m) => <option key={m.id} value={m.id}>{t({ uk: `Пробний НМТ №${m.id}`, ru: `Пробный НМТ №${m.id}`, en: `NMT mock test #${m.id}` })}</option>)}</select></label>
+          <label>{t({ uk: 'Варіант', ru: 'Вариант', en: 'Variant' })}<select value={mock} onChange={(e) => setMock(e.target.value)}>{MOCK_IDS.map((id) => <option key={id} value={id}>{t({ uk: `Пробний НМТ №${id}`, ru: `Пробный НМТ №${id}`, en: `NMT mock test #${id}` })}</option>)}</select></label>
           <p className="t-muted t-form__wide">{t({ uk: 'Бал збережеться в домашці сам.', ru: 'Балл сохранится в домашке сам.', en: 'The score is saved to the homework automatically.' })}</p>
         </div>
       )}

@@ -11,7 +11,6 @@ import type { Lang, T } from '@/lib/i18n';
 import { plural } from '@/lib/teacher-store';
 import { toCard, type PlanCardData } from '@/lib/plan-card';
 import MockCards, { mockFits } from '@/components/mock/MockCards';
-import { MOCKS } from '@/lib/mock';
 import { coverOf } from '@/lib/lesson-covers';
 import GameLessonCards from '@/components/game-lessons/GameLessonCards';
 import AuthorLessonCards from '@/components/game-lessons/AuthorLessonCards';
