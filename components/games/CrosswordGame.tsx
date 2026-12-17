@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { GameItem } from './engine';
 import GameDone from './GameDone';
 import { buildCrossword, type CwPlaced } from '@/lib/crossword';
+import { seeded } from '@/lib/seeded';
 import { useT } from '../LangProvider';
 
 type Dir = 'across' | 'down';
@@ -12,7 +13,7 @@ const key = (r: number, c: number) => `${r},${c}`;
 export default function CrosswordGame({ items, max = 12, title }: { items: GameItem[]; max?: number; title?: string }) {
   const t = useT();
   const [seed, setSeed] = useState(0);
-  const cw = useMemo(() => buildCrossword(items.map((i) => ({ clue: i.q, answer: i.a })), max), [items, max, seed]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cw = useMemo(() => buildCrossword(items.map((i) => ({ clue: i.q, answer: i.a })), max, seeded(items.map((i) => i.a).join('|') + ':' + seed)), [items, max, seed]); // eslint-disable-line react-hooks/exhaustive-deps
   const cells = useMemo(() => {
     const m = new Map<string, { ch: string; n?: number; words: CwPlaced[] }>();
     for (const w of cw.words) {

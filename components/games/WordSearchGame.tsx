@@ -2,6 +2,7 @@
 // Пошук слів: англійські слова сховані в сітці літер. Тягни пальцем або мишкою від першої до останньої літери
 // (або натисни першу, потім останню). Знайдене слово світиться зеленим. Можна роздрукувати.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { seeded } from '@/lib/seeded';
 import { GameItem, itemsKey } from './engine';
 import GameDone from './GameDone';
 import { useT } from '../LangProvider';
@@ -10,7 +11,7 @@ type Placed = { word: string; clue: string; r: number; c: number; dr: number; dc
 type Cell = [number, number];
 const ABC = 'abcdefghijklmnopqrstuvwxyz';
 
-function build(items: GameItem[], diag: boolean, max: number) {
+function build(items: GameItem[], diag: boolean, max: number, rnd: () => number) {
   const list = items
     .map((i) => ({ word: i.a.trim().toLowerCase(), clue: i.q }))
     .filter((w, k, a) => /^[a-z]{2,14}$/.test(w.word) && a.findIndex((x) => x.word === w.word) === k)
@@ -24,13 +25,13 @@ function build(items: GameItem[], diag: boolean, max: number) {
   for (const w of sorted) {
     let ok = false;
     for (let tries = 0; tries < 300 && !ok; tries++) {
-      const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+      const [dr, dc] = dirs[Math.floor(rnd() * dirs.length)];
       const L = w.word.length;
       const rMin = dr < 0 ? L - 1 : 0, rMax = dr > 0 ? n - L : n - 1;
       const cMax = dc > 0 ? n - L : n - 1;
       if (rMax < rMin || cMax < 0) continue;
-      const r = rMin + Math.floor(Math.random() * (rMax - rMin + 1));
-      const c = Math.floor(Math.random() * (cMax + 1));
+      const r = rMin + Math.floor(rnd() * (rMax - rMin + 1));
+      const c = Math.floor(rnd() * (cMax + 1));
       let fits = true;
       for (let i = 0; i < L && fits; i++) { const ch = grid[r + dr * i][c + dc * i]; if (ch && ch !== w.word[i]) fits = false; }
       if (!fits) continue;
@@ -39,7 +40,7 @@ function build(items: GameItem[], diag: boolean, max: number) {
       ok = true;
     }
   }
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!grid[r][c]) grid[r][c] = ABC[Math.floor(Math.random() * 26)];
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!grid[r][c]) grid[r][c] = ABC[Math.floor(rnd() * 26)];
   // у списку порядок як у темі, а не за довжиною
   placed.sort((a, b) => list.findIndex((x) => x.word === a.word) - list.findIndex((x) => x.word === b.word));
   return { n, grid, placed };
@@ -57,7 +58,7 @@ export default function WordSearchGame({ items, title, diag = true, max = 12 }: 
   const t = useT();
   const [seed, setSeed] = useState(0);
   const [ready, setReady] = useState(false); // сітку будуємо лише в браузері (випадкові літери)
-  const data = useMemo(() => build(items, diag, max), [itemsKey(items), diag, max, seed]); // eslint-disable-line react-hooks/exhaustive-deps
+  const data = useMemo(() => build(items, diag, max, seeded(itemsKey(items) + ':' + seed)), [itemsKey(items), diag, max, seed]); // eslint-disable-line react-hooks/exhaustive-deps
   const [found, setFound] = useState<string[]>([]);
   const [start, setStart] = useState<Cell | null>(null);
   const [end, setEnd] = useState<Cell | null>(null);
