@@ -1,5 +1,13 @@
 // Як шукають виконавців кирилицею (ru / uk): для заголовків сторінок пісень у Google
 export const ARTIST_CYR: Record<string, { ru: string; uk: string }> = {
+  'Michael Jackson': { ru: 'Майкл Джексон', uk: 'Майкл Джексон' },
+  'Cyndi Lauper': { ru: 'Синди Лопер', uk: 'Сінді Лопер' },
+  'Bon Jovi': { ru: 'Бон Джови', uk: 'Бон Джові' },
+  'Rick Astley': { ru: 'Рик Эстли', uk: 'Рік Естлі' },
+  'Tears for Fears': { ru: 'Tears for Fears', uk: 'Tears for Fears' },
+  'Oasis': { ru: 'Oasis', uk: 'Oasis' },
+  'Spice Girls': { ru: 'Spice Girls', uk: 'Spice Girls' },
+  'Alanis Morissette': { ru: 'Аланис Мориссетт', uk: 'Аланіс Моріссетт' },
   'Mariah Carey': { ru: 'Мэрайя Кэри', uk: 'Мерайя Кері' },
   'Wham!': { ru: 'Wham!', uk: 'Wham!' },
   'Ariana Grande': { ru: 'Ариана Гранде', uk: 'Аріана Ґранде' },
