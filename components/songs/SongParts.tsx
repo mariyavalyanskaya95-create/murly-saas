@@ -1,6 +1,7 @@
 'use client';
 // Пісні: відео за кліком, картки виразів з озвучкою, міні-квіз «що означає вираз»
 import { useMemo, useState } from 'react';
+import { seeded } from '@/lib/seeded';
 import { useT } from '../LangProvider';
 import { say } from '@/lib/speak';
 import type { Song } from '@/lib/songs';
@@ -33,11 +34,12 @@ export function SongPhrases({ song }: { song: Song }) {
 
 export function SongQuiz({ song }: { song: Song }) {
   const t = useT();
-  const qs = useMemo(() => song.phrases.map((p, i) => {
-    const others = song.phrases.filter((_, k) => k !== i).sort(() => Math.random() - 0.5).slice(0, 2);
-    const opts = [p, ...others].sort(() => Math.random() - 0.5);
+  // перемішування з фіксованим зерном: однаково на сервері й у браузері
+  const qs = useMemo(() => { const rnd = seeded(song.id); return song.phrases.map((p, i) => {
+    const others = song.phrases.filter((_, k) => k !== i).map((x) => [rnd(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, 2);
+    const opts = [p, ...others].map((x) => [rnd(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     return { p, opts };
-  }), [song]);
+  }); }, [song]);
   const [ans, setAns] = useState<Record<number, string>>({});
   const right = qs.filter((q, i) => ans[i] === q.p.en).length;
   const done = Object.keys(ans).length === qs.length;
