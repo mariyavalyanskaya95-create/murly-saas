@@ -1,17 +1,17 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { AGES, LEVELS, ageLabel, type Age, type Plan } from '@/lib/lesson';
+import { AGES, LEVELS, ageLabel, type Age } from '@/lib/lesson';
 import { useT } from '@/components/LangProvider';
 import MockCards, { mockFits } from '@/components/mock/MockCards';
 import LessonCard from '@/components/lesson/LessonCard';
-import { toCard } from '@/lib/plan-card';
+import type { PlanCardData } from '@/lib/plan-card';
 import GameLessonCards from '@/components/game-lessons/GameLessonCards';
 import AuthorLessonCards from '@/components/game-lessons/AuthorLessonCards';
 
 
 // Каталог уроків або практики з фільтрами (base: куди веде картка, skills: фільтр навичок)
-export default function PracticeList({ items, base = '/practice', skills = ['Listening', 'Reading'], mocks = false }: { items: Plan[]; base?: string; skills?: string[]; mocks?: boolean }) {
+export default function PracticeList({ items, base = '/practice', skills = ['Listening', 'Reading'], mocks = false }: { items: PlanCardData[]; base?: string; skills?: string[]; mocks?: boolean }) {
   const t = useT();
   const [skill, setSkill] = useState('');
   const [age, setAge] = useState<Age | ''>('');
@@ -42,7 +42,7 @@ export default function PracticeList({ items, base = '/practice', skills = ['Lis
       <div className={`lc-grid ${all ? '' : 'is-short'}`} style={{ marginTop: 20 }}>
         {mocks && <AuthorLessonCards level={level} age={age} focus={skill} />}
         {mocks && <GameLessonCards />}
-        {list.map((p) => <LessonCard key={p.id} p={toCard(p)} href={`${base}/${p.id.replace(/^lib-/, '')}`} />)}
+        {list.map((p) => <LessonCard key={p.id} p={p} href={`${base}/${p.id.replace(/^lib-/, '')}`} />)}
         {showMocks && <MockCards />}
       </div>
       {!all && <button type="button" className="lc-more mu-btn" onClick={() => setAll(true)}>{t({ uk: 'Показати ще', ru: 'Показать ещё', en: 'Show more' })}</button>}
