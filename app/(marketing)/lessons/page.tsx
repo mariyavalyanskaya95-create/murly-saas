@@ -16,6 +16,7 @@ import { BATCH_8 } from '@/lib/lessons/batch-8';
 import { BATCH_9 } from '@/lib/lessons/batch-9';
 import { BATCH_10 } from '@/lib/lessons/batch-10';
 import { localizeLesson } from '@/lib/content/lessons';
+import { toCard } from '@/lib/plan-card';
 import { tr } from '@/lib/i18n-server';
 import Kit from '@/components/Kit';
 
@@ -53,7 +54,7 @@ export default function LessonsPage() {
         </div>
       </section>
       <section className="mu-section" style={{ paddingTop: 0 }}>
-        <div className="mu-container"><h2 className="sr-only">{t({ uk: 'Бібліотека уроків', ru: 'Библиотека уроков', en: 'Lesson library' })}</h2><PracticeList items={localizeLesson(LESSONS, t.lang)} base="/lessons" skills={['Vocabulary', 'Grammar', 'Reading', 'Listening', 'Speaking', 'Writing', 'НМТ']} mocks /></div>
+        <div className="mu-container"><h2 className="sr-only">{t({ uk: 'Бібліотека уроків', ru: 'Библиотека уроков', en: 'Lesson library' })}</h2><PracticeList items={localizeLesson(LESSONS, t.lang).map(toCard)} base="/lessons" skills={['Vocabulary', 'Grammar', 'Reading', 'Listening', 'Speaking', 'Writing', 'НМТ']} mocks /></div>
       </section>
       <SiteFooter />
       <Stickers />
