@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...MOCKS.map((m) => [`/nmt/mock/${m.id}`, 0.8] as [string, number]),
     ...SONGS.map((x) => [`/songs/${x.id}`, 0.6] as [string, number]),
     ['/songs/lyrics', 0.8] as [string, number],
+    ['/songs/hits-80s-90s', 0.8] as [string, number],
     ...PD_SONGS.map((x) => [`/songs/${x.id}`, 0.7] as [string, number]),
     ...PRODUCTS.map((x) => [`/shop/${x.id}`, 0.7] as [string, number]),
     ...QUEST_LIST.map((q) => [`/play/quest/${q.id}`, 0.5] as [string, number]),
