@@ -21,7 +21,7 @@ export default function BuyForm({ product, price }: { product: string; price: nu
       setSt(j.ok ? 'soon' : 'err');
     } catch { setSt('err'); }
   };
-  if (man) return <PayBox {...man} />;
+  if (man) return <PayBox {...man} placed />;
   if (st === 'soon') return <p className="shop-ok">{t({ uk: 'Готово! Онлайн-оплату ми саме підключаємо. Щойно вона запрацює, надішлемо на твою пошту посилання на оплату, а після неї одразу всі матеріали.', ru: 'Готово! Онлайн-оплату мы как раз подключаем. Как только она заработает, пришлём на твою почту ссылку на оплату, а после неё сразу все материалы.', en: 'Done! We are connecting online payments right now. As soon as they work, we will email you a payment link, and right after it all the materials.' })}</p>;
   return (
     <form className="shop-buy" onSubmit={go}>

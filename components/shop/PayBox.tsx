@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useT } from '../LangProvider';
 
-export default function PayBox({ details, amount, code, token, auto }: { details: string; amount: number; code: string; token: string; auto?: boolean }) {
+export default function PayBox({ details, amount, code, token, auto, placed }: { details: string; amount: number; code: string; token: string; auto?: boolean; placed?: boolean }) {
   const t = useT();
   const [st, setSt] = useState<'idle' | 'busy' | 'done'>('idle');
   const [copied, setCopied] = useState('');
@@ -17,7 +17,12 @@ export default function PayBox({ details, amount, code, token, auto }: { details
   const cp = (k: string, v: string) => <button type="button" className="mu-textlink" onClick={() => copy(k, v)}>{copied === k ? t({ uk: 'Скопійовано', ru: 'Скопировано', en: 'Copied' }) : t({ uk: 'Копіювати', ru: 'Копировать', en: 'Copy' })}</button>;
   return (
     <div className="shop-pay">
-      <p><b>{t({ uk: 'Оплата переказом на картку', ru: 'Оплата переводом на карту', en: 'Pay by card transfer' })}</b></p>
+      {placed ? (
+        <>
+          <p className="shop-pay__done"><b>{t({ uk: `Замовлення ${code} оформлено`, ru: `Заказ ${code} оформлен`, en: `Order ${code} placed` })}</b></p>
+          <p className="t-muted">{t({ uk: 'Ці дані ми також надіслали тобі на пошту. Залишилось оплатити:', ru: 'Эти данные мы также отправили тебе на почту. Осталось оплатить:', en: 'We have also emailed you these details. All that is left is to pay:' })}</p>
+        </>
+      ) : <p><b>{t({ uk: 'Оплата переказом на картку', ru: 'Оплата переводом на карту', en: 'Pay by card transfer' })}</b></p>}
       <div className="shop-pay__row"><span>{t({ uk: 'Сума', ru: 'Сумма', en: 'Amount' })}</span><b>{amount} ₴</b>{cp('a', String(amount))}</div>
       <div className="shop-pay__row"><span>{t({ uk: 'Реквізити', ru: 'Реквизиты', en: 'Payment details' })}</span><b className="shop-pay__det">{details}</b>{cp('d', details.replace(/[^\d]/g, '').length >= 16 ? details.replace(/[^\d]/g, '').slice(0, 16) : details)}</div>
       <div className="shop-pay__row"><span>{t({ uk: 'Коментар до переказу', ru: 'Комментарий к переводу', en: 'Payment reference' })}</span><b>{code}</b>{cp('c', code)}</div>
