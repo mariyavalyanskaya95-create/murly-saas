@@ -13,6 +13,7 @@ import { alt } from '@/lib/seo';
 import SeoGuide from './SeoGuide';
 import { guideFor } from '@/lib/seo-guides';
 import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
+import { VerbLinks, LinkChips } from '@/components/seo/LinkChips';
 
 const low = (x: string) => (/^[A-Z]{2}/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1));
 
@@ -126,6 +127,7 @@ export default function GrammarTopicPage({ slug }: { slug: string }) {
         </div>
       </section>
 
+      <VerbLinks seed={`g:${slug}`} />
       <SiteFooter />
       <Stickers />
     </>
