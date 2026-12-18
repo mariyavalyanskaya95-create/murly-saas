@@ -25,12 +25,17 @@ function rawMetadata({ params }: { params: { book: string; unit: string } }): Me
       title: { uk: 'Am, is, are: правило з таблицею, приклади і вправи онлайн', ru: 'Am, is, are: правило с таблицей, примеры и упражнения онлайн', en: 'Am, is, are: rule, table, examples and exercises | Murly' },
       desc: { uk: 'Коли вживати am, is, are: просте правило з таблицею, заперечення і питання, 20 речень з перекладом, лайфхаки та вправи з відповідями. Безкоштовно.', ru: 'Когда употреблять am, is, are: простое правило с таблицей, отрицание и вопросы, 20 предложений с переводом, лайфхаки и упражнения с ответами. Бесплатно.', en: 'When to use am, is, are: a simple rule with a table, negatives and questions, 20 examples, tips and exercises with answers.' },
     },
+    'have-and-have-got': {
+      title: { uk: 'Have got / I’ve got: правило, приклади і вправи онлайн', ru: 'Have got / I’ve got: правило, примеры и упражнения онлайн', en: 'Have got / I’ve got: rule, examples and exercises | Murly' },
+      desc: { uk: 'Коли казати I have, а коли I’ve got: таблиця, заперечення і питання (Have you got...?), приклади з перекладом і вправи з відповідями.', ru: 'Когда говорить I have, а когда I’ve got: таблица, отрицание и вопросы (Have you got...?), примеры с переводом и упражнения с ответами.', en: 'When to say I have and when I’ve got: a table, negatives and questions (Have you got...?), examples and exercises with answers.' },
+    },
   };
   const o = SEO[u.slug];
   if (o) return { title: t(o.title), description: t(o.desc), alternates: alt(`/grammar-book/${params.book}/${u.slug}`) };
+  // решта юнітів: коротка назва під запит «тема + правило / вправи», щоб не обрізалась у видачі
   return {
-    title: `${u.title}: ${t(u.topic)} | ${t({ uk: 'Граматика простими словами', ru: 'Грамматика простыми словами', en: 'Grammar made simple' })} | Murly`,
-    description: `${t(u.story).slice(0, 150)}…`,
+    title: t({ uk: `${u.title}: правило, приклади і вправи онлайн`, ru: `${u.title}: правило, примеры и упражнения онлайн`, en: `${u.title}: rule, examples and exercises | Murly` }),
+    description: t({ uk: `${t(u.topic)}. Пояснення простими словами з картинками, приклади з перекладом і вправи з відповідями.`, ru: `${t(u.topic)}. Объяснение простыми словами с картинками, примеры с переводом и упражнения с ответами.`, en: `${t(u.topic)}. A simple explanation with pictures, examples with translation and exercises with answers.` }),
     alternates: alt(`/grammar-book/${params.book}/${u.slug}`),
   };
 }
