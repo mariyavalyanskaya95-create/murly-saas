@@ -5757,6 +5757,7 @@ span.rt-dot { cursor: default; }
 @media (max-width: 900px) { body:has(.t-side) .sw-toast { bottom: 84px; } }
 .shop-pay { display: grid; gap: 10px; padding: 16px; border: 2px solid var(--mu-ink); border-radius: 18px; background: #fff; }
 .shop-pay p { margin: 0; }
+.shop-pay__done { font-size: 1.15em; color: var(--mu-violet, #534AB7); }
 .shop-pay__row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
 .shop-pay__row > span { min-width: 150px; color: var(--mu-ink-soft, #555); }
 .shop-pay__det { white-space: pre-wrap; overflow-wrap: anywhere; }
