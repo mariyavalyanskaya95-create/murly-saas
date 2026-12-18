@@ -11,6 +11,7 @@ import SeoGuide from '@/components/SeoGuide';
 import { guideFor } from '@/lib/seo-guides';
 import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
 import { alt } from '@/lib/seo';
+import { VerbLinks, LinkChips } from '@/components/seo/LinkChips';
 
 export function generateStaticParams() {
   return (Object.keys(BOOK_UNITS) as BookId[]).flatMap((book) => BOOK_UNITS[book].map((u) => ({ book, unit: u.slug })));
@@ -57,6 +58,7 @@ export default function BookUnitPage({ params }: { params: { book: string; unit:
         </div>
       </section>
       <div className="no-print"><ShopPromo id={promoFor('book', u!.slug)} /></div>
+      <VerbLinks seed={`b:${params.unit}`} />
       <SiteFooter />
     </>
   );
