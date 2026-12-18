@@ -17,6 +17,7 @@ import { localizeDrill } from '@/lib/content/drills';
 import { guideFor } from '@/lib/seo-guides';
 import SeoGuide from '@/components/SeoGuide';
 import ShopPromo, { promoFor } from '@/components/shop/ShopPromo';
+import { VerbLinks, LinkChips } from '@/components/seo/LinkChips';
 
 export const dynamicParams = false;
 
@@ -170,6 +171,7 @@ export default function DrillPage({ params }: { params: { slug: string } }) {
           {next ? <Link href={`/grammar/trainer/${next.slug}`} className="mu-btn mu-btn--lime">{next.title} →</Link> : <span />}
         </div>
       </section>
+      <VerbLinks seed={`t:${params.slug}`} />
       <SiteFooter />
       <Stickers />
     </>
