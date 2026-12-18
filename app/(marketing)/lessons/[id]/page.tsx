@@ -22,6 +22,7 @@ import { getLang } from '@/lib/i18n-server';
 import { isTeacher } from '@/lib/student-data';
 import SeoGuide from '@/components/SeoGuide';
 import { guideFor } from '@/lib/seo-guides';
+import { VerbLinks, LinkChips } from '@/components/seo/LinkChips';
 
 export const dynamic = 'force-dynamic';
 const LESSONS = [...BATCH_1, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7, ...BATCH_8, ...BATCH_9, ...BATCH_10];
@@ -76,7 +77,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
   const plan = find(params.id);
   if (!plan) {
     // старі адреси «…-vocabulary» ведуть на сам урок
-    const base = params.id.replace(/-vocabulary$/, '');
+    const base = params.id.replace(/-(vocabulary|reading)$/, '');
     if (base !== params.id && find(base)) permanentRedirect(`/lessons/${base}`);
     notFound();
   }
@@ -90,6 +91,17 @@ export default async function LessonPage({ params }: { params: { id: string } })
     <>
       <SiteNav />
       <div className="mu-container lp-wrap mk-inner">{SEO[params.id] && <p className="lp-seo-intro">{(() => { const l = getLang(); const x = SEO[params.id].intro; return l === 'ru' ? x.ru : l === 'en' ? x.en : x.uk; })()}</p>}<LessonPublic plan={plan} isTeacher={teacher} signedIn={!!userId} />{(() => { const l = getLang(); const g = guideFor(`lesson:${params.id}`, l); return g ? <SeoGuide g={g} lang={l} /> : null; })()}</div>
+      {(() => {
+        // схожі уроки: той самий вік, спершу той самий рівень; зсув від позиції уроку, щоб посилання отримали всі
+        const l = getLang();
+        const pool = LESSONS.filter((x) => x.id !== plan.id && x.age === plan.age);
+        const same = pool.filter((x) => x.level === plan.level);
+        const other = pool.filter((x) => x.level !== plan.level);
+        const off = Math.max(0, LESSONS.findIndex((x) => x.id === plan.id));
+        const rot = <T,>(a: T[]) => a.length ? [...a.slice(off % a.length), ...a.slice(0, off % a.length)] : a;
+        const items = [...rot(same), ...rot(other)].slice(0, 10).map((x) => ({ href: `/lessons/${x.id.replace(/^lib-/, '')}`, label: `${x.title} · ${x.level}` }));
+        return <LinkChips title={l === 'ru' ? 'Похожие уроки' : l === 'en' ? 'Similar lessons' : 'Схожі уроки'} items={items} more={{ href: '/lessons', label: l === 'ru' ? 'Все уроки' : l === 'en' ? 'All lessons' : 'Усі уроки' }} />;
+      })()}
       <SiteFooter />
       <Stickers />
     </>
