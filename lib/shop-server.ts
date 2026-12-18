@@ -113,3 +113,26 @@ export async function sendPayMail(o: Order) {
   await db.patchWhere(`shop_orders?id=eq.${enc(o.id)}`, { status: 'pending', provider: 'transfer' });
   return { ok: true } as const;
 }
+
+// Лист одразу після оформлення замовлення: сума, картка, код і посилання, щоб покупець не загубив реквізити
+export async function sendPlacedMail(o: Order, details: string) {
+  if (!mailReady()) return { error: 'no_mail_key' } as const;
+  const p = getProduct(o.product);
+  if (!p) return { error: 'no_product' } as const;
+  const link = `${SITE}/get/${o.token}`;
+  const code = orderCode(o.id);
+  const card = details.replace(/[^\d]/g, '').length >= 16 ? details.replace(/[^\d]/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ') : details;
+  const hi = L(o.lang, { uk: `Замовлення ${code} оформлено`, ru: `Заказ ${code} оформлен`, en: `Order ${code} placed` });
+  const steps = [
+    L(o.lang, { uk: `Переказ <b>${o.amount} ₴</b> на картку <b>${card}</b>`, ru: `Перевод <b>${o.amount} ₴</b> на карту <b>${card}</b>`, en: `Transfer <b>${o.amount} ₴</b> to card <b>${card}</b>` }),
+    L(o.lang, { uk: `У коментарі до переказу код <b>${code}</b>`, ru: `В комментарии к переводу код <b>${code}</b>`, en: `Put the code <b>${code}</b> in the payment comment` }),
+    L(o.lang, { uk: 'Матеріали прийдуть на цю пошту за кілька хвилин після оплати', ru: 'Материалы придут на эту почту через несколько минут после оплаты', en: 'The materials arrive in this inbox a few minutes after payment' }),
+  ].map((s) => `<li style="margin-bottom:6px">${s}</li>`).join('');
+  const btn = L(o.lang, { uk: 'Сторінка замовлення', ru: 'Страница заказа', en: 'Order page' });
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1B2140"><h2 style="color:#534AB7">Murly</h2><p><b>${hi}</b></p><p>${L(o.lang, p.name)}, ${o.amount} ₴</p><ol>${steps}</ol><p><a href="${link}" style="display:inline-block;background:#534AB7;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${btn}</a></p><p style="font-size:13px;color:#5a607a">${L(o.lang, { uk: 'Якщо щось не так, просто відповідай на цей лист.', ru: 'Если что-то не так, просто ответь на это письмо.', en: 'If something is wrong, just reply to this email.' })}</p></div>`;
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: process.env.SHOP_FROM || 'Murly <hello@murly.com.ua>', to: [o.email], subject: `Murly: ${hi}`, html }),
+  });
+  return r.ok ? ({ ok: true } as const) : ({ error: `resend_${r.status}` } as const);
+}
