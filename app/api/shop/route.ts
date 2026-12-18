@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { isOwnerTeacher } from '@/lib/ai-check';
 import { setMonoWebhook, monoReady } from '@/lib/mono';
-import { createOrder, getPayDetails, sendPayMail, listOrders, markPaid, orderByToken, orderCode, payReady, sendOrderMail, setPayDetails, type Order } from '@/lib/shop-server';
+import { createOrder, getPayDetails, sendPlacedMail, sendPayMail, listOrders, markPaid, orderByToken, orderCode, payReady, sendOrderMail, setPayDetails, type Order } from '@/lib/shop-server';
 import { getProduct } from '@/lib/shop';
 import { esc, notifyTeacher } from '@/lib/telegram';
 import { db } from '@/lib/db';
@@ -23,6 +23,16 @@ export async function POST(req: Request) {
     const o = await createOrder(String(b.product || ''), email, String(b.name || ''), ['uk', 'ru', 'en'].includes(String(b.lang)) ? String(b.lang) : 'uk', Boolean(details)).catch(() => null);
     if (!o) return NextResponse.json({ error: 'not_created' }, { status: 400 });
     // оплата переказом за реквізитами (поки немає ФОП)
+    if (details) {
+      // одразу: лист покупцю з реквізитами і сповіщення власниці
+      await sendPlacedMail(o, details).catch(() => null);
+      const owners = await db.query('teacher_settings?is_owner=eq.true&select=teacher_id').catch(() => []);
+      const p = getProduct(o.product);
+      for (const w of owners) {
+        await notifyTeacher(String(w.teacher_id), () => `Нове замовлення: <b>${esc(p?.name.uk || o.product)}</b>, ${o.amount} ₴\nКод: <b>${orderCode(o.id)}</b>\nПошта: ${esc(o.email)}\n\nЧекаємо оплату. Якщо переказ прийде з кодом, лист піде сам.`,
+          () => ({ text: 'Відкрити замовлення', url: 'https://murly.com.ua/teacher/shop' })).catch(() => null);
+      }
+    }
     if (details) return NextResponse.json({ ok: true, manual: true, details, amount: o.amount, code: orderCode(o.id), token: o.token, auto: monoReady() });
     // TODO: коли буде ФОП і провайдер (WayForPay / monobank) — тут повертаємо посилання на оплату
     return NextResponse.json({ ok: true, soon: !payReady() });
@@ -52,6 +62,11 @@ export async function POST(req: Request) {
     if (!(await getPayDetails())) return NextResponse.json({ error: 'no_details' }, { status: 400 });
     const r = await db.query(`shop_orders?id=eq.${encodeURIComponent(b.id)}&select=*&limit=1`);
     return r[0] ? NextResponse.json(await sendPayMail(r[0] as Order)) : NextResponse.json({ error: 'not_found' }, { status: 404 });
+  }
+  if (b.op === 'placedMail' && b.id) {
+    const details = await getPayDetails();
+    const r = await db.query(`shop_orders?id=eq.${encodeURIComponent(b.id)}&select=*&limit=1`);
+    return r[0] && details ? NextResponse.json(await sendPlacedMail(r[0] as Order, details)) : NextResponse.json({ error: 'not_found' }, { status: 404 });
   }
   if (b.op === 'monoHook') return NextResponse.json(await setMonoWebhook(new URL(req.url).origin));
   if (b.op === 'setJar') {
