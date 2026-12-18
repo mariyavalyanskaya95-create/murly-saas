@@ -27,6 +27,7 @@ import Faq from '@/components/Faq';
 import PdSongView, { pdSongMetadata } from '@/components/songs/PdSongView';
 import PdListView, { pdListMetadata } from '@/components/songs/PdListView';
 import { PD_SONGS, pdById } from '@/lib/songs-pd';
+import { VerbLinks, LinkChips } from '@/components/seo/LinkChips';
 
 // старі пісні з повним текстом (public domain) і їх список /songs/lyrics живуть у тому ж маршруті
 export function generateStaticParams() { return [...SONGS.map((s) => ({ id: s.id })), { id: 'lyrics' }, ...PD_SONGS.map((s) => ({ id: s.id }))]; }
@@ -177,6 +178,18 @@ export default function SongPage({ params }: { params: { id: string } }) {
           <p className="sg-next"><Link href={`/songs/${next.id}`} className="mu-btn mu-btn--lime">{t({ uk: 'Наступна пісня', ru: 'Следующая песня', en: 'Next song' })}: {next.title}</Link></p>
         </div>
       </section>
+      {(() => {
+        const same = SONGS.filter((x) => x.id !== s.id && x.artist === s.artist).slice(0, 8);
+        const lvl = s.level.split('-');
+        const near = SONGS.filter((x) => x.id !== s.id && x.artist !== s.artist && x.level.split('-').some((y) => lvl.includes(y)));
+        const lv = near.length >= 10 ? near : [...near, ...SONGS.filter((x) => x.id !== s.id && x.artist !== s.artist && !near.includes(x))];
+        const off = i % Math.max(1, lv.length);
+        const like = [...lv.slice(off), ...lv.slice(0, off)].slice(0, 10);
+        return (<>
+          {same.length > 0 && <LinkChips title={t({ uk: `Ще пісні ${s.artist} з перекладом`, ru: `Ещё песни ${s.artist} с переводом`, en: `More songs by ${s.artist}` })} items={same.map((x) => ({ href: `/songs/${x.id}`, label: x.title }))} />}
+          <LinkChips title={t({ uk: 'Ще пісні з перекладом і розбором', ru: 'Ещё песни с переводом и разбором', en: 'More songs explained' })} items={like.map((x) => ({ href: `/songs/${x.id}`, label: `${x.title} · ${x.artist}` }))} more={{ href: '/songs', label: t({ uk: 'Усі пісні', ru: 'Все песни', en: 'All songs' }) }} />
+        </>);
+      })()}
       <ShopPromo id={promoFor('song')} />
       <SiteFooter />
     </>
