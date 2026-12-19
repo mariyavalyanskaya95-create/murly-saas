@@ -8,6 +8,7 @@ import SectionTabs from '@/components/SectionTabs';
 import Faq from '@/components/Faq';
 import { VerbCheck, VerbForms } from '@/components/VerbForms';
 import { tr } from '@/lib/i18n-server';
+import { ipaOf } from '@/lib/verb-ipa';
 import { VERBS, VERBS_AZ, type Verb } from '@/lib/irregular-verbs';
 import { localizeVerbs } from '@/lib/content/verbs';
 import { VERB_EX_1 } from '@/lib/verb-examples-1';
@@ -49,8 +50,8 @@ export function generateMetadata({ params }: { params: { verb: string } }): Meta
       en: `${cap(v.base)}: verb forms (${v.base}, ${v.past}, ${v.pp}) with examples`,
     }),
     description: t({
-      uk: `Неправильне дієслово ${v.base} (${v.uk}): друга форма ${v.past}, третя форма ${v.pp}. Вимова кожної форми, приклади речень з перекладом і коротка вправа.`,
-      ru: `Неправильный глагол ${v.base} (${v.uk}): вторая форма ${v.past}, третья форма ${v.pp}. Произношение каждой формы, примеры предложений с переводом и короткое упражнение.`,
+      uk: `Неправильне дієслово ${v.base} (${v.uk}): друга форма ${v.past}, третя форма ${v.pp}. Транскрипція і вимова кожної форми, приклади речень з перекладом і коротка вправа.`,
+      ru: `Неправильный глагол ${v.base} (${v.uk}): вторая форма ${v.past}, третья форма ${v.pp}. Транскрипция и произношение каждой формы, примеры предложений с переводом и короткое упражнение.`,
       en: `Irregular verb ${v.base} (${v.uk}): past simple ${v.past}, past participle ${v.pp}. Audio for each form, example sentences and a short exercise.`,
     }),
     alternates: alt(`/irregular-verbs/${v.base}`),
@@ -108,7 +109,7 @@ export default function VerbPage({ params }: { params: { verb: string } }) {
       </section>
       <section className="mu-section" style={{ paddingTop: 8 }}>
         <div className="mu-container vf">
-          <VerbForms forms={[{ label: 'V1 · Infinitive', text: v.base }, { label: 'V2 · Past Simple', text: v.past }, { label: 'V3 · Past Participle', text: v.pp }]} />
+          <VerbForms forms={[{ label: 'V1 · Infinitive', text: v.base, ipa: ipaOf(v.base, 0) }, { label: 'V2 · Past Simple', text: v.past, ipa: ipaOf(v.past, 1) }, { label: 'V3 · Past Participle', text: v.pp, ipa: ipaOf(v.pp, 2) }]} />
           <p className="vf-kind"><b>{k.toUpperCase().split('').join('-')}</b> {t(KIND)}</p>
 
           {ex && <>
