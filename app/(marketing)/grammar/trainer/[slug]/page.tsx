@@ -46,12 +46,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!getDrill(params.slug)) return {};
   const d = localizeDrill(getDrill(params.slug)!, L.lang);
   return {
-    title: params.slug === 'prepositions-place' ? L({ uk: 'Prepositions of place: прийменники місця, таблиця і вправи', ru: 'Prepositions of place: предлоги места, таблица и упражнения', en: 'In, on, under, next to, behind: prepositions of place | Murly' }) : pickTitle([
+    title: params.slug === 'comparatives' ? L({ uk: 'Ступені порівняння прикметників англійською: 100 вправ з відповідями', ru: 'Степени сравнения прилагательных в английском: 100 упражнений с ответами', en: 'Comparatives and superlatives: 100 exercises with answers | Murly' }) : params.slug === 'prepositions-place' ? L({ uk: 'Prepositions of place: прийменники місця, таблиця і вправи', ru: 'Prepositions of place: предлоги места, таблица и упражнения', en: 'In, on, under, next to, behind: prepositions of place | Murly' }) : pickTitle([
       L({ uk: `${d.title}: тренажер на 100 завдань | Murly`, ru: `${d.title}: тренажёр на 100 заданий | Murly`, en: `${d.title}: 100-task grammar trainer | Murly` }),
       L({ uk: `${d.title}: тренажер | Murly`, ru: `${d.title}: тренажёр | Murly`, en: `${d.title}: grammar trainer | Murly` }),
       L({ uk: `${d.title}: тренажер`, ru: `${d.title}: тренажёр`, en: `${d.title}: trainer` }),
     ]),
-    description: L({ uk: `${d.uk}: коротка теорія, головні пастки і 100 завдань з поясненням кожної відповіді.`, ru: `${d.title}: короткая теория, главные ловушки и 100 заданий с объяснением каждого ответа.`, en: `${d.title}: short theory, the main traps and 100 tasks with an explanation for every answer.` }),
+    description: params.slug === 'comparatives' ? L({ uk: 'Ступені порівняння прикметників в англійській: bigger, the biggest, more interesting, better. Коротке правило, головні пастки і 100 вправ онлайн з поясненням кожної відповіді.', ru: 'Степени сравнения прилагательных в английском: bigger, the biggest, more interesting, better. Короткое правило, главные ловушки и 100 упражнений онлайн с объяснением каждого ответа.', en: 'Comparatives and superlatives: bigger, the biggest, more interesting, better. Short rule, main traps and 100 online exercises with explanations.' }) : L({ uk: `${d.uk}: коротка теорія, головні пастки і 100 завдань з поясненням кожної відповіді.`, ru: `${d.title}: короткая теория, главные ловушки и 100 заданий с объяснением каждого ответа.`, en: `${d.title}: short theory, the main traps and 100 tasks with an explanation for every answer.` }),
     alternates: alt(`/grammar/trainer/${d.slug}`),
   };
 }
