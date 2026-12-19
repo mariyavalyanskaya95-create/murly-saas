@@ -9,7 +9,8 @@ export type GBlock =
   | { t: 'ul'; items: string[] }
   | { t: 'table'; head: string[]; rows: string[][] }
   | { t: 'ex'; items: [string, string][] } // англійський приклад + переклад
-  | { t: 'quiz'; title: string; items: [string, string][] }; // завдання + відповідь (розгортається)
+  | { t: 'quiz'; title: string; items: [string, string][] } // завдання + відповідь (розгортається)
+  | { t: 'img'; src: string; w: number; h: number; alt: string; cap: string }; // картинка-шпаргалка (для Google Картинок)
 export type Guide = { title: string; blocks: GBlock[]; faq: { q: string; a: string }[]; links: { href: string; label: string }[] };
 type Both = { uk: Guide; ru: Guide };
 
@@ -130,6 +131,7 @@ const be = (L: 'uk' | 'ru'): Guide => {
         ['he / she / it', 'is', 'he’s, she’s, it’s', 'She is my sister.'],
         ['you / we / they', 'are', 'you’re, we’re, they’re', 'They are friends.'],
       ] },
+      { t: 'img', src: u ? '/img/grammar/am-is-are-tablytsia.webp' : '/img/grammar/am-is-are-tablitsa.webp', w: 1200, h: 1500, alt: u ? 'Таблиця am, is, are: дієслово to be в теперішньому часі, коротка форма, заперечення і питання з прикладами' : 'Таблица am, is, are: глагол to be в настоящем времени, краткая форма, отрицание и вопрос с примерами', cap: u ? 'Am, is, are: шпаргалка-таблиця' : 'Am, is, are: шпаргалка-таблица' },
       { t: 'p', text: u ? 'Просте правило для запам’ятовування: **I** завжди з **am**, **один** (he, she, it, my cat, Tom) з **is**, **багато** (we, they, my friends) і **you** з **are**. Навіть коли you це одна людина, все одно **you are**.' : 'Простое правило для запоминания: **I** всегда с **am**, **один** (he, she, it, my cat, Tom) с **is**, **много** (we, they, my friends) и **you** с **are**. Даже если you это один человек, всё равно **you are**.' },
       { t: 'h2', text: u ? 'Заперечення: am not, isn’t, aren’t' : 'Отрицание: am not, isn’t, aren’t' },
       { t: 'table', head: u ? ['Повна форма', 'Коротка форма', 'Приклад'] : ['Полная форма', 'Краткая форма', 'Пример'], rows: [
@@ -177,11 +179,15 @@ const be = (L: 'uk' | 'ru'): Guide => {
       { q: 'Чому you are, а не you is?', a: 'Так склалося історично: з you дієслово завжди у формі are, навіть коли ми говоримо до однієї людини.' },
       { q: 'Як сказати «я не» з am?', a: 'I am not або коротко I’m not. Форми amn’t немає. У питанні-хвостику кажуть aren’t I?: I’m late, aren’t I?' },
       { q: 'Чим відрізняється is і are у реченнях з there?', a: 'There is для одного предмета (There is a cat), there are для кількох (There are two cats).' },
+      { q: 'Що таке дієслово to be?', a: 'To be означає «бути, знаходитися». У теперішньому часі воно має три форми: am, is, are. У минулому: was і were.' },
+      { q: 'Як перекладаються am, is, are?', a: 'Зазвичай ніяк: «Я учень» це I am a student. Українською «є» пропускаємо, а англійською to be обов’язкове.' },
     ] : [
       { q: 'Когда употреблять am, is, are?', a: 'Am только с I (I am). Is с he, she, it и с одним предметом или человеком (my cat is). Are с you, we, they и с несколькими (my friends are).' },
       { q: 'Почему you are, а не you is?', a: 'Так сложилось исторически: с you глагол всегда в форме are, даже когда мы говорим с одним человеком.' },
       { q: 'Как сказать «я не» с am?', a: 'I am not или кратко I’m not. Формы amn’t нет. В вопросе-хвостике говорят aren’t I?: I’m late, aren’t I?' },
       { q: 'Чем отличается is и are в предложениях с there?', a: 'There is для одного предмета (There is a cat), there are для нескольких (There are two cats).' },
+      { q: 'Что такое глагол to be?', a: 'To be значит «быть, находиться». В настоящем времени у него три формы: am, is, are. В прошедшем: was и were.' },
+      { q: 'Как переводятся am, is, are?', a: 'Обычно никак: «Я ученик» это I am a student. По-русски «есть» пропускаем, а в английском to be обязателен.' },
     ],
     links: [
       { href: '/grammar-book/beginner/am-is-are-questions', label: u ? 'Am, is, are у питаннях' : 'Am, is, are в вопросах' },
