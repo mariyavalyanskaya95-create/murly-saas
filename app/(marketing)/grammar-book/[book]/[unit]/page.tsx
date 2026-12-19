@@ -23,8 +23,8 @@ function rawMetadata({ params }: { params: { book: string; unit: string } }): Me
   // сторінки з показами в Google: заголовок і опис під реальні запити
   const SEO: Record<string, { title: { uk: string; ru: string; en: string }; desc: { uk: string; ru: string; en: string } }> = {
     'am-is-are': {
-      title: { uk: 'Am, is, are: правило з таблицею, приклади і вправи онлайн', ru: 'Am, is, are: правило с таблицей, примеры и упражнения онлайн', en: 'Am, is, are: rule, table, examples and exercises | Murly' },
-      desc: { uk: 'Коли вживати am, is, are: просте правило з таблицею, заперечення і питання, 20 речень з перекладом, лайфхаки та вправи з відповідями. Безкоштовно.', ru: 'Когда употреблять am, is, are: простое правило с таблицей, отрицание и вопросы, 20 предложений с переводом, лайфхаки и упражнения с ответами. Бесплатно.', en: 'When to use am, is, are: a simple rule with a table, negatives and questions, 20 examples, tips and exercises with answers.' },
+      title: { uk: 'Am, is, are (дієслово to be): правило, таблиця і вправи онлайн', ru: 'Am, is, are (глагол to be): правило, таблица и упражнения онлайн', en: 'Am, is, are: rule, table, examples and exercises | Murly' },
+      desc: { uk: 'Дієслово to be в теперішньому часі: коли вживати am, is, are. Таблиця-шпаргалка, заперечення і питання, 20 речень з перекладом і вправи з відповідями.', ru: 'Глагол to be в настоящем времени: когда употреблять am, is, are. Таблица-шпаргалка, отрицание и вопросы, 20 предложений с переводом и упражнения с ответами.', en: 'When to use am, is, are: a simple rule with a table, negatives and questions, 20 examples, tips and exercises with answers.' },
     },
     'have-and-have-got': {
       title: { uk: 'Have got / I’ve got: правило, приклади і вправи онлайн', ru: 'Have got / I’ve got: правило, примеры и упражнения онлайн', en: 'Have got / I’ve got: rule, examples and exercises | Murly' },
