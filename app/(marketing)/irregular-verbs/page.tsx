@@ -15,17 +15,20 @@ import Faq from '@/components/Faq';
 import SeoGuide from '@/components/SeoGuide';
 import { guideFor } from '@/lib/seo-guides';
 import { getLang } from '@/lib/i18n-server';
+import { verbImages, verbOgImage } from '@/lib/verb-images';
+import { SITE_URL } from '@/lib/seo';
 
 export function generateMetadata(): Metadata {
   const t = tr();
   return {
-    title: t({ uk: 'Таблиця неправильних дієслів: 3 форми дієслова з перекладом і вимовою (PDF)', ru: 'Таблица неправильных глаголов: 3 формы глагола с переводом и произношением (PDF)', en: 'English irregular verbs table: 3 forms, translation and audio' }),
+    title: t({ uk: 'Таблиця неправильних дієслів англійської мови: переклад, транскрипція, PDF', ru: 'Таблица неправильных глаголов английского языка: перевод, транскрипция, PDF', en: 'English irregular verbs table: 3 forms, translation and audio' }),
     description: t({
-      uk: 'Таблиця неправильних дієслів англійської мови: 200 дієслів за алфавітом, 3 форми дієслова (V1, V2, V3), переклад українською, вимова кожної форми, ігри та версія для друку в PDF. Безкоштовно.',
-      ru: 'Таблица неправильных глаголов английского языка: 200 глаголов по алфавиту, 3 формы глагола (V1, V2, V3), перевод, произношение каждой формы, игры и версия для печати в PDF. Бесплатно.',
+      uk: 'Таблиця неправильних дієслів англійської мови: 200 дієслів за алфавітом, 3 форми дієслова (V1, V2, V3), переклад українською, транскрипція і вимова кожної форми, ігри та версія для друку в PDF. Безкоштовно.',
+      ru: 'Таблица неправильных глаголов английского языка: 200 глаголов по алфавиту, 3 формы глагола (V1, V2, V3), перевод, транскрипция и произношение каждой формы, игры и версия для печати в PDF. Бесплатно.',
       en: 'English irregular verbs from A to Z: all three forms, translation, audio for every form and games. Free, no sign-up.',
     }),
     alternates: alt('/irregular-verbs'),
+    openGraph: { images: [{ url: verbOgImage(getLang()), width: 1600, height: 1765, alt: t({ uk: 'Таблиця неправильних дієслів англійської мови з перекладом', ru: 'Таблица неправильных глаголов английского языка с переводом', en: 'English irregular verbs table' }) }] },
   };
 }
 
@@ -46,6 +49,7 @@ export default function IrregularVerbsPage() {
         <div className="mu-container">
           <Kit id="st-cat-cool" className="kit-hero" />
           <h1>{t({ uk: 'Таблиця неправильних дієслів', ru: 'Таблица неправильных глаголов', en: 'Irregular verbs table' })} <em>{t({ uk: 'з перекладом.', ru: 'с переводом.', en: 'with translation.' })}</em></h1>
+          <p className="va-sub">{t({ uk: 'Усі 200 неправильних дієслів англійської мови: три форми V1, V2, V3, транскрипція, переклад і вимова.', ru: 'Все 200 неправильных глаголов английского языка: три формы V1, V2, V3, транскрипция, перевод и произношение.', en: '200 verbs from A to Z: all three forms, translation and audio for every form.' })}</p>
           <div className="va-print">
             <a href="/irregular-verbs-table.pdf" download className="mu-btn mu-btn--lime">{t({ uk: 'Завантажити PDF', ru: 'Скачать PDF', en: 'Download PDF' })}</a>
             <Link href="/irregular-verbs/poster?pages=3" className="mu-btn">{t({ uk: 'Роздрукувати таблицю / PDF', ru: 'Распечатать таблицу / PDF', en: 'Print the table / PDF' })}</Link>
@@ -60,6 +64,31 @@ export default function IrregularVerbsPage() {
         </div>
       </section>
 
+
+      {(() => {
+        const lang = getLang();
+        const imgs = verbImages(lang);
+        const ld = { '@context': 'https://schema.org', '@graph': imgs.map((im) => ({ '@type': 'ImageObject', contentUrl: SITE_URL + im.src, name: im.title, description: im.alt, width: im.w, height: im.h, encodingFormat: 'image/webp', creditText: 'Murly', creator: { '@type': 'Organization', name: 'Murly', url: SITE_URL }, copyrightNotice: 'Murly, murly.com.ua' })) };
+        return (
+          <section className="mu-section" style={{ paddingTop: 0 }}>
+            <div className="mu-container">
+              <h2 className="mu-section__title">{t({ uk: 'Таблиця неправильних дієслів', ru: 'Таблица неправильных глаголов', en: 'Irregular verbs table' })} <em>{t({ uk: 'картинками.', ru: 'в картинках.', en: 'as pictures.' })}</em></h2>
+              <div className="va-imgs">
+                {imgs.map((im) => (
+                  <figure key={im.src} className="va-img">
+                    <a href={im.src} target="_blank" rel="noopener">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={im.src} alt={im.alt} title={im.title} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                    </a>
+                    <figcaption>{im.cap}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+          </section>
+        );
+      })()}
       <div className="mu-scallop" style={{ backgroundColor: 'var(--mu-tomato)' }} />
       <section className="mu-section mu-section--tomato" data-stickers="4">
         <div className="mu-container">
