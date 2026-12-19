@@ -1,4 +1,5 @@
 'use client';
+import { ipaOf } from '@/lib/verb-ipa';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Icon from './Icon';
@@ -90,9 +91,9 @@ export default function VerbsAlphabet() {
             <h2 className="va-letter">{L}</h2>
             {verbs.map((v) => (
               <div key={v.base} className="va-row">
-                <span data-label="Infinitive"><Word text={v.base} say={say} ok={ok} strong />{v.top && <span className="v-top" title={t({ uk: 'Одне з найчастіших', ru: 'Один из самых частых', en: 'One of the most common' })}>★</span>}</span>
-                <span data-label="Past Simple"><Word text={v.past} say={say} ok={ok} /></span>
-                <span data-label="Past Participle"><Word text={v.pp} say={say} ok={ok} /></span>
+                <span data-label="Infinitive"><Word text={v.base} say={say} ok={ok} strong />{v.top && <span className="v-top" title={t({ uk: 'Одне з найчастіших', ru: 'Один из самых частых', en: 'One of the most common' })}>★</span>}<i className="va-ipa">[{ipaOf(v.base, 0)}]</i></span>
+                <span data-label="Past Simple"><Word text={v.past} say={say} ok={ok} /><i className="va-ipa">[{ipaOf(v.past, 1)}]</i></span>
+                <span data-label="Past Participle"><Word text={v.pp} say={say} ok={ok} /><i className="va-ipa">[{ipaOf(v.pp, 2)}]</i></span>
                 <Link href={`/irregular-verbs/${v.base}`} className="v-uk">{v.uk}</Link>
                 <span>{ok && <button className="va-all" onClick={() => sayAll(v)} aria-label={`${t({ uk: 'Послухати всі три форми', ru: 'Послушать все три формы', en: 'Listen to all three forms of' })} ${v.base}`}><Icon id="e-head" /></button>}</span>
               </div>

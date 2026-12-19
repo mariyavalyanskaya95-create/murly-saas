@@ -12,6 +12,16 @@ function B({ b }: { b: GBlock }) {
     case 'ul': return <ul>{b.items.map((x, i) => <li key={i} lang="en"><Md text={x} /></li>)}</ul>;
     case 'table': return <div className="bl-table"><table><thead><tr>{b.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{b.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
     case 'ex': return <>{b.items.map(([en, tr], i) => <p key={i} className="bl-ex"><span lang="en">{en}</span><small>{tr}</small></p>)}</>;
+    case 'img': return (
+      <figure className="sg-img">
+        <a href={b.src} target="_blank" rel="noopener">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={b.src} alt={b.alt} title={b.cap} width={b.w} height={b.h} loading="lazy" decoding="async" />
+        </a>
+        <figcaption>{b.cap}</figcaption>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'ImageObject', contentUrl: 'https://murly.com.ua' + b.src, name: b.cap, description: b.alt, width: b.w, height: b.h, creditText: 'Murly', creator: { '@type': 'Organization', name: 'Murly', url: 'https://murly.com.ua' }, copyrightNotice: 'Murly, murly.com.ua' }) }} />
+      </figure>
+    );
     case 'quiz': return (
       <div className="sg-quiz"><h3>{b.title}</h3>
         <ol>{b.items.map(([q, a], i) => <li key={i}><span lang="en">{q}</span> <details><summary>✓</summary><b lang="en">{a}</b></details></li>)}</ol>

@@ -5,7 +5,7 @@ import { useT } from './LangProvider';
 import { say } from '@/lib/speak';
 
 // Три форми дієслова з озвучкою
-export function VerbForms({ forms }: { forms: { label: string; text: string }[] }) {
+export function VerbForms({ forms }: { forms: { label: string; text: string; ipa?: string }[] }) {
   const t = useT();
   const play = (s: string) => say(s.replace(/ \/ /g, ', '), { voice: 'narrator' });
   return (
@@ -14,6 +14,7 @@ export function VerbForms({ forms }: { forms: { label: string; text: string }[] 
         <button key={f.label} type="button" className="vf-form" onClick={() => play(f.text)} aria-label={`${t({ uk: 'Послухати', ru: 'Послушать', en: 'Listen' })}: ${f.text}`}>
           <small>{f.label}</small>
           <b>{f.text}</b>
+          {f.ipa && <i className="vf-ipa">[{f.ipa}]</i>}
           <Icon id="e-head" className="mu-ic" />
         </button>
       ))}
