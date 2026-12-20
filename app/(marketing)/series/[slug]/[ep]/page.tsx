@@ -11,7 +11,9 @@ import type { VoicePreset } from '@/lib/voices';
 export function generateMetadata({ params }: { params: { slug: string; ep: string } }): Metadata {
   const s = getSeries(params.slug);
   const e = s?.episodes.find((x) => String(x.n) === params.ep);
-  return s && e ? { title: `${s.title}, ${e.n}: ${e.title} | Murly` } : {};
+  if (!s || !e) return {};
+  const t = tr();
+  return { title: `${s.title}, ${e.n}: ${e.title} | Murly`, description: `${t(e.teaser)} ${t({ uk: 'Аудіосеріал англійською', ru: 'Аудиосериал на английском', en: 'English audio series' })} ${s.level}.` };
 }
 
 export default function EpisodePage({ params }: { params: { slug: string; ep: string } }) {
