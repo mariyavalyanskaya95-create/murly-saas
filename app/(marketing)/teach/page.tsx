@@ -14,9 +14,9 @@ export function generateMetadata(): Metadata {
   return {
     title: t({ uk: 'Кабінет для вчителя англійської: готові уроки й домашка | Murly', ru: 'Кабинет для учителя английского: готовые уроки и домашка | Murly', en: 'A dashboard for English teachers: ready lessons and homework | Murly' }),
     description: t({
-      uk: '140+ готових інтерактивних уроків, пульт учителя з відповідями, домашка з автоперевіркою, учні й розклад.',
-      ru: '140+ готовых интерактивных уроков, пульт учителя с ответами, домашка с автопроверкой, ученики и расписание.',
-      en: '140+ ready interactive lessons, a teacher panel with answers, auto-checked homework, students and schedule.',
+      uk: '100+ готових інтерактивних уроків, пульт учителя з відповідями, домашка з автоперевіркою, учні й розклад.',
+      ru: '100+ готовых интерактивных уроков, пульт учителя с ответами, домашка с автопроверкой, ученики и расписание.',
+      en: '100+ ready interactive lessons, a teacher panel with answers, auto-checked homework, students and schedule.',
     }),
     robots: { index: false, follow: true },
   };
@@ -63,7 +63,7 @@ const FEATURES: { img: string; w: number; h: number; tag: T; title: T; text: T; 
       { uk: 'Розклад з посиланням на Zoom або Meet', ru: 'Расписание со ссылкой на Zoom или Meet', en: 'Schedule with a Zoom or Meet link' },
       { uk: 'Оплати без таблиць', ru: 'Оплаты без таблиц', en: 'Payments without spreadsheets' },
       { uk: 'Переїзд з іншої платформи за 5 хвилин: учні одним списком', ru: 'Переезд с другой платформы за 5 минут: ученики одним списком', en: 'Move from another platform in 5 minutes: add students as one list' },
-      { uk: 'Telegram-бот для вас, учнів і батьків', ru: 'Telegram-бот для вас, учеников и родителей', en: 'A Telegram bot for you, students and parents' },
+      { uk: 'Telegram-бот для тебе, учнів і батьків', ru: 'Telegram-бот для тебя, учеников и родителей', en: 'A Telegram bot for you, students and parents' },
     ],
   },
 ];
