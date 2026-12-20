@@ -30,7 +30,7 @@ const GROUPS: { id: string; icon: string; title: T; pts: T[] }[] = [
     { uk: 'Картка учня, нотатки, дні народження', ru: 'Карточка ученика, заметки, дни рождения', en: 'Student card, notes, birthdays' },
     { uk: 'Розклад і посилання на Zoom або Meet', ru: 'Расписание и ссылки на Zoom или Meet', en: 'Schedule with Zoom or Meet links' },
     { uk: 'Оплати без таблиць', ru: 'Оплаты без таблиц', en: 'Payments without spreadsheets' },
-    { uk: 'Telegram-бот для вас, учнів і батьків', ru: 'Telegram-бот для вас, учеников и родителей', en: 'Telegram bot for you, students and parents' },
+    { uk: 'Telegram-бот для тебе, учнів і батьків', ru: 'Telegram-бот для тебя, учеников и родителей', en: 'Telegram bot for you, students and parents' },
   ] },
   { id: 'lessons', icon: 'e-board', title: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' }, pts: [
     { uk: 'Готові уроки на 60 хвилин, A1-C1', ru: 'Готовые уроки на 60 минут, A1-C1', en: 'Ready 60-minute lessons, A1-C1' },
