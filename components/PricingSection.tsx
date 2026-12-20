@@ -21,18 +21,19 @@ type Plan = {
   paid?: boolean;
 };
 
-const FREE_NOTE: T = { uk: 'Зараз усе безкоштовно', ru: 'Сейчас всё бесплатно', en: 'Everything is free right now' };
+const FREE_NOTE: T = { uk: 'Для тих, хто веде учнів', ru: 'Для тех, кто ведёт учеников', en: 'For teachers with students' };
+const PLUS_NOTE: T = { uk: 'Для тих, хто вчиться сам', ru: 'Для тех, кто учится сам', en: 'For self-learners' };
 const TEACHER: Plan[] = [
   {
     more: 'start', icon: 'd-smile', name: { uk: 'Старт', ru: 'Старт', en: 'Start' }, month: 0,
-    note: { uk: 'Назавжди безкоштовно', ru: 'Навсегда бесплатно', en: 'Free forever' },
+    note: { uk: 'Назавжди, без картки', ru: 'Навсегда, без карты', en: 'Forever, no card' },
     items: [
       { uk: 'До 3 учнів', ru: 'До 3 учеников', en: 'Up to 3 students' },
       { uk: 'Розклад, домашка, словник учня', ru: 'Расписание, домашка, словарь ученика', en: 'Schedule, homework, student dictionary' },
       { uk: 'Частина уроків і activities', ru: 'Часть уроков и activities', en: 'Some lessons and activities' },
       { uk: 'Дані не зникають ніколи', ru: 'Данные не пропадают никогда', en: 'Your data never disappears' },
     ],
-    cta: { uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' }, href: '/sign-up?role=teacher',
+    cta: { uk: 'Почати', ru: 'Начать', en: 'Start' }, href: '/sign-up?role=teacher',
   },
   {
     more: 'pro', icon: 'd-rocket', name: { uk: 'Вчитель Pro', ru: 'Учитель Pro', en: 'Teacher Pro' }, month: PRICES.teacherPro, year: PRICES.teacherProYear, hit: true, paid: true,
@@ -53,7 +54,6 @@ const TEACHER: Plan[] = [
       { uk: 'Pro для кожного вчителя', ru: 'Pro для каждого учителя', en: 'Pro for every teacher' },
       { uk: 'Спільний список учнів і груп', ru: 'Общий список учеников и групп', en: 'Shared students and groups' },
       { uk: 'Оплати й борги всієї школи', ru: 'Оплаты и долги всей школы', en: 'Payments for the whole school' },
-      { uk: 'Зараз усе безкоштовно', ru: 'Сейчас всё бесплатно', en: 'Everything is free right now' },
     ],
     cta: { uk: 'Написати нам', ru: 'Написать нам', en: 'Contact us' }, href: '/contact',
   },
@@ -61,7 +61,7 @@ const TEACHER: Plan[] = [
 
 const STUDENT: Plan[] = [
   {
-    icon: 'd-smile', name: { uk: 'Безкоштовно', ru: 'Бесплатно', en: 'Free' }, month: 0,
+    icon: 'd-smile', name: { uk: 'Старт', ru: 'Старт', en: 'Start' }, month: 0,
     note: { uk: 'Назавжди', ru: 'Навсегда', en: 'Forever' },
     items: [
       { uk: 'Граматика і неправильні дієслова', ru: 'Грамматика и неправильные глаголы', en: 'Grammar and irregular verbs' },
@@ -73,7 +73,7 @@ const STUDENT: Plan[] = [
   },
   {
     more: 'plus', icon: 'd-rocket', name: { uk: 'Учень Плюс', ru: 'Ученик Плюс', en: 'Student Plus' }, month: PRICES.studentPlus, year: PRICES.studentPlusYear, hit: true, paid: true,
-    note: FREE_NOTE,
+    note: PLUS_NOTE,
     items: [
       { uk: 'Усі тренажери на 100 завдань', ru: 'Все тренажёры на 100 заданий', en: 'All 100-task trainers' },
       { uk: 'Усі пробні НМТ з розбором', ru: 'Все пробные НМТ с разбором', en: 'All NMT mock tests explained' },
@@ -106,6 +106,7 @@ export default function PricingSection({ firstQuiz = '/sign-up?role=student', st
 
   return (
     <div className="pr">
+      {!PAID_ENABLED && <p className="pr-free"><Icon id="c-cat-glass" className="mu-ic" />{t({ uk: 'Зараз усе безкоштовно. Тарифи запрацюють пізніше, ми попередимо заздалегідь.', ru: 'Сейчас всё бесплатно. Тарифы заработают позже, мы предупредим заранее.', en: 'Everything is free right now. Plans start later, and we will tell you in advance.' })}</p>}
       <div className="pr-switches">
         <div className="lp-switch" role="tablist" aria-label={t({ uk: 'Для кого', ru: 'Для кого', en: 'Who is it for' })}>
           <button role="tab" aria-selected={who === 'teacher'} className={who === 'teacher' ? 'is-on' : ''} onClick={() => setWho('teacher')}><Icon id="d-team" />{t({ uk: 'Вчителям', ru: 'Учителям', en: 'Teachers' })}</button>
@@ -135,7 +136,7 @@ export default function PricingSection({ firstQuiz = '/sign-up?role=student', st
               <ul className="mu-price__list">{p.items.map((it) => <li key={it.uk}>{t(it)}</li>)}</ul>
               {p.more && <Link href={`/pricing/${p.more}`} className="mu-price__more">{t({ uk: 'Детальніше про тариф', ru: 'Подробнее о тарифе', en: 'More about this plan' })}<Icon id="e-arrow" /></Link>}
               <Link href={href} className={`mu-btn ${p.hit ? 'mu-btn--tomato' : ''}`}>
-                {p.paid && !PAID_ENABLED ? t({ uk: 'Зараз безкоштовно', ru: 'Сейчас бесплатно', en: 'Free right now' }) : t(p.cta)}
+                {p.paid && !PAID_ENABLED ? t({ uk: 'Почати', ru: 'Начать', en: 'Start' }) : t(p.cta)}
                 {p.hit && <span className="mu-btn__arrow mu-btn__arrow--lime"><Icon id="e-arrow" /></span>}
               </Link>
             </div>
@@ -146,9 +147,9 @@ export default function PricingSection({ firstQuiz = '/sign-up?role=student', st
       <div className="pr-rule">
         <Icon id="c-cat-glass" className="mu-ic pr-rule__ic" />
         <p>{t({
-          uk: 'Якщо твій вчитель на платному тарифі, усе потрібне для навчання в нього для тебе безкоштовно.',
-          ru: 'Если твой учитель на платном тарифе, всё нужное для учёбы у него для тебя бесплатно.',
-          en: 'If your teacher is on a paid plan, everything you need for their lessons is free for you.',
+          uk: 'Якщо твій вчитель на платному тарифі, усе для навчання з ним у тебе вже є.',
+          ru: 'Если твой учитель на платном тарифе, всё для учёбы с ним у тебя уже есть.',
+          en: 'If your teacher is on a paid plan, you already have everything for their lessons.',
         })}</p>
       </div>
     </div>
