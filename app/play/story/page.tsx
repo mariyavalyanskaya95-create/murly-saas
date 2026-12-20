@@ -1,4 +1,13 @@
-export const metadata = { title: "My Story Book | Murly" };
+import type { Metadata } from 'next';
+import { tr } from '@/lib/i18n-server';
+
+export function generateMetadata(): Metadata {
+  const t = tr();
+  return {
+    title: 'My Story Book | Murly',
+    description: t({ uk: 'Склади смішну історію англійською з картинок і слів. Гра для дітей A1-A2.', ru: 'Составь смешную историю на английском из картинок и слов. Игра для детей A1-A2.', en: 'Build a funny English story from pictures and words. A game for kids, A1-A2.' }),
+  };
+}
 
 export default function StoryPage() {
   return (
