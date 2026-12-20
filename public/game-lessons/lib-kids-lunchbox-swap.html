@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunchbox swap: food words and like, don’t like for kids (A1) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="A1 lesson for kids 6-11: 14 food words, I like and I don’t like, Do you like...?, a funny lunchbox story, a yummy or yucky game and making your own lunchbox.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-kids-lunchbox-swap.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+<style>
+.bz-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bz-team{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:800}
+.bz-team input{font:inherit;font-weight:800;border:0;width:110px;background:transparent}
+.bz-team b{font-size:24px;min-width:40px;text-align:right}
+.bz-team.on{background:#DDEED7;box-shadow:0 0 0 3px #3d8b37}
+.bz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bz-grid button{font:inherit;font-size:22px;font-weight:900;aspect-ratio:1.3;border:2px solid var(--ink);border-radius:14px;background:var(--violet);color:#fff;cursor:pointer}
+.bz-grid button.used{background:#E7E3DA;color:#9a9a9a;cursor:default}
+.bz-ov{position:fixed;inset:0;background:rgba(10,10,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.bz-ov.on{display:flex}
+.bz-card{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:26px;text-align:center;border:3px solid var(--ink)}
+.bz-card .bz-q{font-size:24px;font-weight:700;margin:6px 0 14px}
+.bz-card .bz-a{font-size:20px;color:#2d6a2a;font-weight:700;min-height:28px;margin-bottom:14px}
+.bz-card .bz-pts{font-size:14px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.bz-card .bz-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.bz-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A1 · kids 6-11 · food</div>
+  <h1>Lunchbox <span>swap</span></h1>
+  <p>14 food words · I like, I don’t like · yummy or yucky? · 45-60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Say yummy or yucky.</li><li>Learn 14 food words.</li><li>Say I like and I don’t like.</li><li>Read about a lunchbox swap.</li><li>Make your dream lunchbox.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: yummy or yucky? <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=600&q=70&auto=format&fit=crop" alt="Yummy or yucky?" loading="lazy"><figcaption>Yummy or yucky?<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1762565594570-f525e80765f4?w=600&q=70&auto=format&fit=crop" alt="Yummy or yucky?" loading="lazy"><figcaption>Yummy or yucky?<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1607482369189-a53b6e71fa48?w=600&q=70&auto=format&fit=crop" alt="Yummy or yucky?" loading="lazy"><figcaption>Yummy or yucky?<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Look at the food. Is it yummy or yucky for you? Say: <i>Yummy!</i> or <i>Yucky!</i></p><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;What is your favourite food?&quot;, &quot;What do you eat for breakfast?&quot;, &quot;Pizza or pasta?&quot;, &quot;Do you like vegetables?&quot;, &quot;What is in your lunchbox at school?&quot;, &quot;Apple or banana?&quot;, &quot;Juice or milk?&quot;, &quot;What food is yucky for you?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Весёлая разминка: ребёнок кричит «Yummy!» или «Yucky!» на каждое фото, вы тоже играете эмоции. Вопросы задавайте простые, ответы одним словом нормально.">Весела розминка: дитина кричить «Yummy!» чи «Yucky!» на кожне фото, ви теж граєте емоції. Питання ставте прості, відповіді одним словом нормально.</p>
+
+</section>
+<section id="s2" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">2</span>14 food words <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click a card to hear it. Read the example aloud and translate it.</p><div class="voc"><div data-say="an apple. I like red apples."><b>an apple</b><span><span data-tr-uk="яблуко" data-tr-ru="яблоко">яблуко</span></span><em>I like red apples.</em></div>
+<div data-say="a banana. Monkeys like bananas."><b>a banana</b><span><span data-tr-uk="банан" data-tr-ru="банан">банан</span></span><em>Monkeys like bananas.</em></div>
+<div data-say="a sandwich. I have a cheese sandwich."><b>a sandwich</b><span><span data-tr-uk="сендвіч, бутерброд" data-tr-ru="бутерброд">сендвіч, бутерброд</span></span><em>I have a cheese sandwich.</em></div>
+<div data-say="cheese. Mice like cheese."><b>cheese</b><span><span data-tr-uk="сир" data-tr-ru="сыр">сир</span></span><em>Mice like cheese.</em></div>
+<div data-say="pizza. Pizza is yummy!"><b>pizza</b><span><span data-tr-uk="піца" data-tr-ru="пицца">піца</span></span><em>Pizza is yummy!</em></div>
+<div data-say="pasta. I like pasta with tomatoes."><b>pasta</b><span><span data-tr-uk="макарони, паста" data-tr-ru="макароны, паста">макарони, паста</span></span><em>I like pasta with tomatoes.</em></div>
+<div data-say="broccoli. Broccoli is green."><b>broccoli</b><span><span data-tr-uk="броколі" data-tr-ru="брокколи">броколі</span></span><em>Broccoli is green.</em></div>
+<div data-say="carrots. Rabbits like carrots."><b>carrots</b><span><span data-tr-uk="морква" data-tr-ru="морковь">морква</span></span><em>Rabbits like carrots.</em></div>
+<div data-say="chocolate. Chocolate is sweet."><b>chocolate</b><span><span data-tr-uk="шоколад" data-tr-ru="шоколад">шоколад</span></span><em>Chocolate is sweet.</em></div>
+<div data-say="a cookie. Can I have a cookie?"><b>a cookie</b><span><span data-tr-uk="печиво" data-tr-ru="печенье">печиво</span></span><em>Can I have a cookie?</em></div>
+<div data-say="juice. Orange juice, please."><b>juice</b><span><span data-tr-uk="сік" data-tr-ru="сок">сік</span></span><em>Orange juice, please.</em></div>
+<div data-say="milk. Cats like milk."><b>milk</b><span><span data-tr-uk="молоко" data-tr-ru="молоко">молоко</span></span><em>Cats like milk.</em></div>
+<div data-say="yummy. Mmm, yummy!"><b>yummy</b><span><span data-tr-uk="смачно" data-tr-ru="вкусно">смачно</span></span><em>Mmm, yummy!</em></div>
+<div data-say="yucky. Yucky! I don’t like it."><b>yucky</b><span><span data-tr-uk="фу, несмачно" data-tr-ru="фу, невкусно">фу, несмачно</span></span><em>Yucky! I don’t like it.</em></div></div><h3 class="lk-sub">Match</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;an apple&quot;, &quot;яблуко&quot;], [&quot;a banana&quot;, &quot;банан&quot;], [&quot;a sandwich&quot;, &quot;сендвіч, бутерброд&quot;], [&quot;cheese&quot;, &quot;сир&quot;], [&quot;pizza&quot;, &quot;піца&quot;], [&quot;pasta&quot;, &quot;макарони, паста&quot;], [&quot;broccoli&quot;, &quot;броколі&quot;]]" data-pairs-uk="[[&quot;an apple&quot;, &quot;яблуко&quot;], [&quot;a banana&quot;, &quot;банан&quot;], [&quot;a sandwich&quot;, &quot;сендвіч, бутерброд&quot;], [&quot;cheese&quot;, &quot;сир&quot;], [&quot;pizza&quot;, &quot;піца&quot;], [&quot;pasta&quot;, &quot;макарони, паста&quot;], [&quot;broccoli&quot;, &quot;броколі&quot;]]" data-pairs-ru="[[&quot;an apple&quot;, &quot;яблоко&quot;], [&quot;a banana&quot;, &quot;банан&quot;], [&quot;a sandwich&quot;, &quot;бутерброд&quot;], [&quot;cheese&quot;, &quot;сыр&quot;], [&quot;pizza&quot;, &quot;пицца&quot;], [&quot;pasta&quot;, &quot;макароны, паста&quot;], [&quot;broccoli&quot;, &quot;брокколи&quot;]]"></div><div class="score" data-mtres="m1"></div><div class="mt" data-mt="m2" data-pairs="[[&quot;carrots&quot;, &quot;морква&quot;], [&quot;chocolate&quot;, &quot;шоколад&quot;], [&quot;a cookie&quot;, &quot;печиво&quot;], [&quot;juice&quot;, &quot;сік&quot;], [&quot;milk&quot;, &quot;молоко&quot;], [&quot;yummy&quot;, &quot;смачно&quot;], [&quot;yucky&quot;, &quot;фу, несмачно&quot;]]" data-pairs-uk="[[&quot;carrots&quot;, &quot;морква&quot;], [&quot;chocolate&quot;, &quot;шоколад&quot;], [&quot;a cookie&quot;, &quot;печиво&quot;], [&quot;juice&quot;, &quot;сік&quot;], [&quot;milk&quot;, &quot;молоко&quot;], [&quot;yummy&quot;, &quot;смачно&quot;], [&quot;yucky&quot;, &quot;фу, несмачно&quot;]]" data-pairs-ru="[[&quot;carrots&quot;, &quot;морковь&quot;], [&quot;chocolate&quot;, &quot;шоколад&quot;], [&quot;a cookie&quot;, &quot;печенье&quot;], [&quot;juice&quot;, &quot;сок&quot;], [&quot;milk&quot;, &quot;молоко&quot;], [&quot;yummy&quot;, &quot;вкусно&quot;], [&quot;yucky&quot;, &quot;фу, невкусно&quot;]]"></div><div class="score" data-mtres="m2"></div><h3 class="lk-sub">Choose the right word</h3><div class="ch" data-a="carrots"><span class="n">1</span><span class="s">Rabbits like ___.</span><span class="o"><button type="button">carrots</button><button type="button">pizza</button><button type="button">chocolate</button></span></div>
+<div class="ch" data-a="cheese"><span class="n">2</span><span class="s">Mice like ___.</span><span class="o"><button type="button">cheese</button><button type="button">juice</button><button type="button">broccoli</button></span></div>
+<div class="ch" data-a="Broccoli"><span class="n">3</span><span class="s">___ is green.</span><span class="o"><button type="button">Broccoli</button><button type="button">Milk</button><button type="button">Chocolate</button></span></div>
+<div class="ch" data-a="bananas"><span class="n">4</span><span class="s">Monkeys like ___.</span><span class="o"><button type="button">bananas</button><button type="button">milk</button><button type="button">pasta</button></span></div>
+<div class="ch" data-a="juice"><span class="n">5</span><span class="s">Orange ___, please!</span><span class="o"><button type="button">juice</button><button type="button">cheese</button><button type="button">cookie</button></span></div>
+<div class="ch" data-a="yummy"><span class="n">6</span><span class="s">Chocolate is ___!</span><span class="o"><button type="button">yummy</button><button type="button">green</button><button type="button">yucky</button></span></div><p class="lk-tnote" data-ru="Ребёнок кликает карточку, слушает и повторяет. Потом «Show me»: вы говорите слово, ребёнок показывает на карточку на экране. Yummy и yucky говорим с эмоцией.">Дитина клікає картку, слухає й повторює. Потім «Show me»: ви кажете слово, дитина показує на картку на екрані. Yummy й yucky кажемо з емоцією.</p>
+
+</section>
+<section id="s3" data-stage="grammar" data-min="12">
+<h2><span class="lk-n">3</span>Grammar: I like, I don’t like <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Yes!</h3><span class="f">I like...</span><p>I <b>like</b> pizza.<br>I <b>like</b> apples.</p></div><div class="gb g2"><h3>No!</h3><span class="f">I don’t like...</span><p>I <b>don’t like</b> broccoli.<br>I <b>don’t like</b> milk.</p></div><div class="gb g3"><h3>Questions</h3><span class="f">Do you like...?</span><p><b>Do you like</b> cheese?<br>Yes, I <b>do</b>. / No, I <b>don’t</b>.</p></div><div class="gb g4"><h3>Many</h3><span class="f">apples, carrots, cookies</span><p>I like <b>apples</b>. (not: I like apple)</p></div></div><h3 class="lk-sub">A. Write like or don’t like</h3><div class="ty" data-a="like"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Yummy! I ___ chocolate.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="don&#x27;t like|do not like"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>Yucky! I ___ broccoli.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="like"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>Mmm! I ___ pizza.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="don&#x27;t like|do not like"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>Bleh! I ___ milk.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Do"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>___ you like cookies?</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="do"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>Do you like cheese? Yes, I ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="don&#x27;t|do not"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>Do you like carrots? No, I ___.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="like"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>Yummy! I ___ bananas.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">B. Choose the answer</h3><div class="ch" data-a="apples"><span class="n">1</span><span class="s">I like ___.</span><span class="o"><button type="button">apples</button><button type="button">apple</button><button type="button">a apples</button></span></div>
+<div class="ch" data-a="Do"><span class="n">2</span><span class="s">___ you like juice?</span><span class="o"><button type="button">Do</button><button type="button">Are</button><button type="button">Can</button></span></div>
+<div class="ch" data-a="don’t"><span class="n">3</span><span class="s">No, I ___.</span><span class="o"><button type="button">don’t</button><button type="button">not</button><button type="button">doesn’t</button></span></div>
+<div class="ch" data-a="don’t"><span class="n">4</span><span class="s">I ___ like pasta.</span><span class="o"><button type="button">don’t</button><button type="button">not</button><button type="button">no</button></span></div>
+<div class="ch" data-a="do"><span class="n">5</span><span class="s">Do you like pizza? Yes, I ___!</span><span class="o"><button type="button">do</button><button type="button">like</button><button type="button">am</button></span></div>
+<div class="ch" data-a="cookies"><span class="n">6</span><span class="s">I like ___.</span><span class="o"><button type="button">cookies</button><button type="button">cookie</button><button type="button">a cookies</button></span></div><p class="lk-tnote" data-ru="Для детей: I like = я люблю, I don’t like = не люблю. Исчисляемые слова во множественном: I like apples (не apple). Игра «большой палец»: вы называете еду, ребёнок показывает палец вверх и говорит I like или вниз I don’t like. Ответы A: like, don’t like, like, don’t like, Do, do, don’t, like.">Для дітей: I like = я люблю, I don’t like = не люблю. Злічувані слова в множині: I like apples (не apple). Гра «великий палець»: ви називаєте їжу, дитина показує палець вгору й каже I like або вниз I don’t like. Відповіді A: like, don’t like, like, don’t like, Do, do, don’t, like.</p>
+
+</section>
+<section id="s4" data-stage="reading" data-min="10">
+<h2><span class="lk-n">4</span>Reading: the lunchbox swap <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<img class="photo" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=70&auto=format&fit=crop" alt="The lunchbox swap" loading="lazy" style="height:220px"><div class="cap">Photo: Unsplash</div><div class="text"><h3>The lunchbox swap</h3><p>Tom and Mia are friends. Every day they have lunch at school.</p><p>Tom opens his lunchbox. Oh no! Broccoli and carrots. Tom doesn’t like broccoli. He doesn’t like carrots.</p><p>Mia opens her lunchbox. A cheese sandwich and a cookie. Mia doesn’t like cheese! But she likes <mark>vegetables</mark>.</p><p>«Let’s swap!» says Mia. Now Tom has a cheese sandwich and a cookie. Mia has broccoli and carrots. Tom is happy. Mia is happy. Yummy!</p></div><h3 class="lk-sub">True or false?</h3><div class="ch" data-a="True"><span class="n">1</span><span class="s">Tom and Mia are friends.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">2</span><span class="s">Tom likes broccoli.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">Mia has a cheese sandwich.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">Mia likes cheese.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">5</span><span class="s">Mia likes vegetables.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">6</span><span class="s">Tom is sad at the end.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><div class="qs"><div>What is in Tom’s lunchbox?</div><div>What is in Mia’s lunchbox?</div><div>What does Mia like?</div><div>Do you want to swap with Tom or Mia?</div></div><p class="lk-tnote" data-ru="&lt;b&gt;Как работать:&lt;/b&gt; читайте по очереди, ребёнок показывает «yummy» или «yucky» лицом на каждую еду. Swap = поменяться.&lt;br&gt;&lt;b&gt;T/F:&lt;/b&gt; T, F, T, F, T, F."><b>Як працювати:</b> читайте по черзі, дитина показує «yummy» чи «yucky» обличчям на кожну їжу. Swap = помінятися.<br><b>T/F:</b> T, F, T, F, T, F.</p>
+
+</section>
+<section id="s5" data-stage="translation" data-min="6">
+<h2><span class="lk-n">5</span>Translate into English <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Translate into English. Then check.</p><div class="ty" data-a="I like pizza"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Я люблю піцу." data-tr-ru="Я люблю пиццу.">Я люблю піцу.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I don&#x27;t like broccoli|I do not like broccoli"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Я не люблю броколі." data-tr-ru="Я не люблю брокколи.">Я не люблю броколі.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Do you like apples"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Ти любиш яблука?" data-tr-ru="Ты любишь яблоки?">Ти любиш яблука?</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Yes, I do"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Так, люблю." data-tr-ru="Да, люблю.">Так, люблю.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Chocolate is yummy|Chocolate is tasty|Chocolate is delicious"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Шоколад смачний!" data-tr-ru="Шоколад вкусный!">Шоколад смачний!</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Orange juice, please|Orange juice please"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Апельсиновий сік, будь ласка." data-tr-ru="Апельсиновый сок, пожалуйста.">Апельсиновий сік, будь ласка.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Можно сначала устно. Проверяется автоматически. Напомните: «Да, люблю» = Yes, I do (не Yes, I like).">Можна спершу усно. Перевіряється автоматично. Нагадайте: «Так, люблю» = Yes, I do (не Yes, I like).</p>
+
+</section>
+<section id="s6" data-stage="speaking" data-min="10">
+<h2><span class="lk-n">6</span>Speaking: my dream lunchbox <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Make your dream lunchbox! Click the button: is it yummy or yucky for you? Then draw your lunchbox and say: <i>In my lunchbox there is... I like...</i></p><div class="pics"><figure><img src="https://images.unsplash.com/photo-1683314573422-649a3c6ad784?w=600&q=70&auto=format&fit=crop" alt="Cheese" loading="lazy"><figcaption>Cheese<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1641659735894-45046caad624?w=600&q=70&auto=format&fit=crop" alt="Juice" loading="lazy"><figcaption>Juice<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1605666807892-8c11d020bede?w=600&q=70&auto=format&fit=crop" alt="A banana" loading="lazy"><figcaption>A banana<small>Photo: Unsplash</small></figcaption></figure></div><div class="spin"><div class="card" id="sCard">Click "Crazy food"</div><br><button class="btn" type="button" data-spin="[&quot;Broccoli and chocolate&quot;, &quot;Pizza with bananas&quot;, &quot;Cheese and cookies&quot;, &quot;Carrots with milk&quot;, &quot;Pasta with apples&quot;, &quot;Chocolate pizza&quot;, &quot;Juice and broccoli&quot;, &quot;A banana sandwich&quot;]" data-target="sCard">Crazy food</button></div><p class="lk-tnote" data-ru="Кнопка даёт смешные сочетания, ребёнок говорит «I like it!» или «I don’t like it! Yucky!». Потом рисует свой ланчбокс и презентует 3-4 предложениями. Спросите: «Do you like...? Can I swap?»">Кнопка дає смішні поєднання, дитина каже «I like it!» або «I don’t like it! Yucky!». Потім малює свій ланчбокс і презентує 3-4 реченнями. Спитайте: «Do you like...? Can I swap?»</p>
+
+</section>
+<section id="s7" data-stage="game" data-min="7">
+<h2><span class="lk-n">7</span>Game: the food quiz <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Play in two teams: you and your teacher. Choose a number, answer the question and win points. Watch out for the bonus cards!</p><div class="bz" data-bz="[[&quot;Say it in English: сир&quot;, &quot;cheese&quot;], [&quot;What colour is broccoli?&quot;, &quot;green&quot;], [&quot;Do you like pizza? Answer!&quot;, &quot;Yes, I do. / No, I don’t.&quot;], [&quot;Rabbits like...&quot;, &quot;carrots&quot;], [&quot;Say it in English: печиво&quot;, &quot;a cookie&quot;], [&quot;Correct it: I like apple.&quot;, &quot;I like apples.&quot;], [&quot;Yummy or yucky: chocolate?&quot;, &quot;yummy (for most people!)&quot;], [&quot;Say it in English: молоко&quot;, &quot;milk&quot;], [&quot;Ask your teacher about juice.&quot;, &quot;Do you like juice?&quot;], [&quot;Name 3 fruits.&quot;, &quot;an apple, a banana, an orange&quot;], [&quot;Make it NO: I like milk.&quot;, &quot;I don’t like milk.&quot;], [&quot;What is your favourite food?&quot;, &quot;My favourite food is...&quot;]]" data-t1="Student" data-t2="Teacher"></div><p class="lk-tnote" data-ru="Командная игра: ребёнок против учителя. Подсказывайте первой буквой, если ребёнок забыл слово. Хвалите каждый ответ.">Командна гра: дитина проти вчителя. Підказуйте першою буквою, якщо дитина забула слово. Хваліть кожну відповідь.</p>
+
+</section>
+<section id="s8" data-stage="homework" data-min="0">
+<h2><span class="lk-n">8</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>My food</h3><p>Write <b>5 sentences</b>: 3 things you like and 2 things you don’t like.</p><textarea id="hwText" placeholder="I like... I don’t like..."></textarea></div><div class="hwc"><h3>Ask your family</h3><p>Ask mum or dad in English: <i>Do you like broccoli?</i> Write their answers.</p></div></div><p class="lk-tnote mk-hint" data-ru="Как проверять: like / don’t like, множественное число (apples, carrots). Для детей исправляйте 1-2 ошибки и обязательно хвалите.">Як перевіряти: like / don’t like, множина (apples, carrots). Для дітей виправляйте 1-2 помилки й обов’язково хваліть.</p><p class="lk-tnote mk-model" data-ru="Образец ответа: I like pizza. I like bananas. I like chocolate cookies. I don’t like broccoli. I don’t like milk.">Зразок відповіді: I like pizza. I like bananas. I like chocolate cookies. I don’t like broccoli. I don’t like milk.</p>
+</section>
+<section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-kids-lunchbox-swap", "title": "Lunchbox swap: I like, I don’t like", "homework": ["s2", "s3", "s5", "s8"], "hw": {"s2": [{"type": "choice", "instruction": "Choose the right word.", "text": "Rabbits like {carrots|pizza|chocolate}.\nMice like {cheese|juice|broccoli}.\n{Broccoli|Milk|Chocolate} is green.\nMonkeys like {bananas|milk|pasta}.\nOrange {juice|cheese|cookie}, please!\nChocolate is {yummy|green|yucky}!"}], "s3": [{"type": "gap", "instruction": "Write like or don’t like.", "text": "Yummy! I [like] chocolate.\nYucky! I [don't like/do not like] broccoli.\nMmm! I [like] pizza.\nBleh! I [don't like/do not like] milk.\n[Do] you like cookies?\nDo you like cheese? Yes, I [do].\nDo you like carrots? No, I [don't/do not].\nYummy! I [like] bananas."}, {"type": "choice", "instruction": "Choose the right option.", "text": "I like {apples|apple|a apples}.\n{Do|Are|Can} you like juice?\nNo, I {don’t|not|doesn’t}.\nI {don’t|not|no} like pasta.\nDo you like pizza? Yes, I {do|like|am}!\nI like {cookies|cookie|a cookies}."}], "s5": [{"type": "translate", "instruction": "Translate into English.", "text": "Я люблю піцу. = I like pizza\nЯ не люблю броколі. = I don't like broccoli / I do not like broccoli\nТи любиш яблука? = Do you like apples\nТак, люблю. = Yes, I do\nШоколад смачний! = Chocolate is yummy / Chocolate is tasty\nАпельсиновий сік, будь ласка. = Orange juice, please / Orange juice please"}], "s8": [{"type": "open", "instruction": "Write 5 sentences: 3 things you like and 2 things you don’t like to eat.", "text": "I like... I don’t like..."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script>
+document.querySelectorAll('[data-bz]').forEach(function(box){
+  var Q=JSON.parse(box.dataset.bz), pts=[5,10,10,15,15,20,20,25], bonus=['SWAP the scores!','STEAL 10 points from the other team!','DOUBLE: x2 for this question!','OOPS: minus 5 points'];
+  var tiles=Q.map(function(q,i){return {q:q[0],a:q[1],p:pts[Math.floor(Math.random()*pts.length)],b:(i%6===4&&Math.random()<.7)?bonus[Math.floor(Math.random()*bonus.length)]:null}});
+  tiles.sort(function(){return Math.random()-.5});
+  var sc=[0,0],turn=0,cur=null;
+  box.innerHTML='<div class="bz-top"><div class="bz-team on" data-t="0"><input value="'+(box.dataset.t1||'Student')+'"><b>0</b></div><div class="bz-team" data-t="1"><input value="'+(box.dataset.t2||'Teacher')+'"><b>0</b></div><button type="button" class="btn alt" data-bzr>New game</button></div><div class="bz-grid">'+tiles.map(function(t,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><div class="bz-ov"><div class="bz-card"><div class="bz-pts"></div><div class="bz-q"></div><div class="bz-a"></div><div class="bz-row"><button type="button" class="btn alt" data-x="ans">Show answer</button><button type="button" class="btn" data-x="ok">Correct</button><button type="button" class="btn alt" data-x="no">Wrong</button><button type="button" class="btn alt" data-x="say">Listen</button></div></div></div>';
+  var T=box.querySelectorAll('.bz-team'),ov=box.querySelector('.bz-ov');
+  function upd(){T.forEach(function(t,k){t.querySelector('b').textContent=sc[k];t.classList.toggle('on',k===turn)})}
+  function next(){turn=1-turn;upd()}
+  box.querySelector('[data-bzr]').onclick=function(){location.hash='';sc=[0,0];turn=0;upd();box.querySelectorAll('.bz-grid button').forEach(function(b){b.classList.remove('used')})};
+  box.querySelectorAll('.bz-grid button').forEach(function(b){b.onclick=function(){if(b.classList.contains('used'))return;cur=tiles[+b.dataset.i];b.classList.add('used');ov.querySelector('.bz-pts').textContent=cur.p+' points'+(cur.b?' · '+cur.b:'');ov.querySelector('.bz-q').textContent=cur.q;ov.querySelector('.bz-a').textContent='';ov.classList.add('on')}});
+  ov.querySelector('[data-x=ans]').onclick=function(){ov.querySelector('.bz-a').textContent=cur.a};
+  ov.querySelector('[data-x=say]').onclick=function(){if(window.say)say(cur.q.replace(/^[^:]*: /,''))};
+  ov.querySelector('[data-x=ok]').onclick=function(){var p=cur.p;if(cur.b&&/DOUBLE/.test(cur.b))p*=2;sc[turn]+=p;if(cur.b&&/SWAP/.test(cur.b)){sc=[sc[1],sc[0]]}if(cur.b&&/STEAL/.test(cur.b)){sc[1-turn]-=10;sc[turn]+=10}if(cur.b&&/OOPS/.test(cur.b))sc[turn]-=5;ov.classList.remove('on');next()};
+  ov.querySelector('[data-x=no]').onclick=function(){ov.classList.remove('on');next()};
+  ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
+  upd();
+});
+</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
