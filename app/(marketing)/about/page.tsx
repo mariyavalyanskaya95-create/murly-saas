@@ -98,9 +98,9 @@ export default function AboutPage() {
           <Kit id="st-cat-box" className="kit-hero" />
           <h1>{t({ uk: 'Уся англійська', ru: 'Весь английский', en: 'All your English' })} <em>{t({ uk: 'в одному місці.', ru: 'в одном месте.', en: 'in one place.' })}</em></h1>
           <p className="ab-lead">{t({
-            uk: 'Murly це безкоштовна платформа з величезною кількістю матеріалів для вивчення й викладання англійської. Не потрібен мільйон різних сервісів: розклад, кабінети учнів, домашка, дошка, Telegram-бот, оплати й підготовка до НМТ зібрані разом.',
-            ru: 'Murly это бесплатная платформа с огромным количеством материалов для изучения и преподавания английского. Не нужен миллион разных сервисов: расписание, кабинеты учеников, домашка, доска, Telegram-бот, оплаты и подготовка к НМТ собраны вместе.',
-            en: 'Murly is a free platform with a huge library of materials to learn and teach English. No need for a dozen tools: schedule, student dashboards, homework, a whiteboard, a Telegram bot, payments and NMT prep all live together.',
+            uk: 'Murly замінює пів десятка сервісів: розклад, кабінети учнів, домашка, дошка, Telegram-бот, оплати й підготовка до НМТ зібрані разом.',
+            ru: 'Murly заменяет полдесятка сервисов: расписание, кабинеты учеников, домашка, доска, Telegram-бот, оплаты и подготовка к НМТ собраны вместе.',
+            en: 'Murly replaces half a dozen tools: schedule, student dashboards, homework, a whiteboard, a Telegram bot, payments and NMT prep all live together.',
           })}</p>
           <div className="mu-hero__cta" style={{ justifyContent: 'center' }}>
             <Link href="/sign-up?role=teacher" className="mu-btn mu-btn--lime mu-btn--lg">{t({ uk: 'Я вчитель', ru: 'Я учитель', en: 'I teach' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
