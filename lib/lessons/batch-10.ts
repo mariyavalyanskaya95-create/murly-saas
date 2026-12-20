@@ -3,6 +3,7 @@
 import type { Plan } from '../lesson';
 import { makeHelpers } from './helpers';
 import { BATCH_11 } from './batch-11';
+import { BATCH_12 } from './batch-12';
 
 const { h, t } = makeHelpers('b10');
 
@@ -239,4 +240,5 @@ export const BATCH_10: Plan[] = [
     ],
   },
   ...BATCH_11,
+  ...BATCH_12,
 ];
