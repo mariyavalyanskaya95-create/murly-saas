@@ -3,7 +3,7 @@
 // Перемикач «Версія учня / Версія вчителя»: у вчителя нотатки до етапів і всі відповіді.
 import Link from 'next/link';
 import { kitUrl } from '@/lib/kit-lessons';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Icon from '@/components/Icon';
 import LessonView from './LessonView';
 import { useT } from '@/components/LangProvider';
@@ -13,6 +13,8 @@ import { coverOf } from '@/lib/lesson-covers';
 
 export default function LessonPublic({ plan, isTeacher, signedIn }: { plan: Plan; isTeacher: boolean; signedIn: boolean }) {
   const t = useT();
+  // для «Перших кроків» учителя: урок уже відкривали
+  useEffect(() => { try { localStorage.setItem('murly:lesson-opened', '1'); } catch { /* */ } }, []);
   const [ver, setVer] = useState<'student' | 'teacher'>('student');
   const [slides, setSlides] = useState(false);
   const aims = (plan.aims ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
