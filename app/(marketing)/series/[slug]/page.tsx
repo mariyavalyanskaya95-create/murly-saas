@@ -10,7 +10,9 @@ import { tr } from '@/lib/i18n-server';
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const s = getSeries(params.slug);
-  return s ? { title: `${s.title}: аудіосеріал англійською ${s.level} | Murly`, alternates: alt(`/series/${s.slug}`) } : {};
+  if (!s) return {};
+  const t = tr();
+  return { title: `${s.title}: ${t({ uk: 'аудіосеріал англійською', ru: 'аудиосериал на английском', en: 'English audio series' })} ${s.level} | Murly`, description: t(s.about), alternates: alt(`/series/${s.slug}`) };
 }
 
 export default function SeriesPage({ params }: { params: { slug: string } }) {
