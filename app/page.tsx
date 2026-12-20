@@ -64,10 +64,10 @@ const HOW: { img: string; title: T; text: T }[] = [
 ];
 
 const NUMS: { n: string; label: T }[] = [
-  { n: '140+', label: { uk: 'готових уроків', ru: 'готовых уроков', en: 'ready lessons' } },
+  { n: '100+', label: { uk: 'готових уроків', ru: 'готовых уроков', en: 'ready lessons' } },
   { n: '67', label: { uk: 'тем граматики', ru: 'тем грамматики', en: 'grammar topics' } },
   { n: '20', label: { uk: 'пробних НМТ', ru: 'пробных НМТ', en: 'NMT mock tests' } },
-  { n: '23', label: { uk: 'книжки з перекладом', ru: 'книжки с переводом', en: 'books with translation' } },
+  { n: '80', label: { uk: 'книжок та історій з перекладом', ru: 'книг и историй с переводом', en: 'books and stories with translation' } },
 ];
 
 export default function HomePage() {
@@ -85,7 +85,7 @@ export default function HomePage() {
               <em>{t({ uk: 'хочеться', ru: 'хочется', en: 'actually want' })}</em>
               {t({ uk: ' вчити', ru: ' учить', en: ' to learn' })}
             </h1>
-            <p className="hp-hero__lead">{t({ uk: 'Платформа англійської для всіх: для вчителів, учнів і батьків і для тих, хто вчиться сам. Уроки, домашка-гра, граматика й НМТ в одному місці.', ru: 'Платформа английского для всех: для учителей, учеников и родителей и для тех, кто учится сам. Уроки, домашка-игра, грамматика и НМТ в одном месте.', en: 'An English platform for everyone: teachers, students, parents and self-learners. Lessons, homework games, grammar and NMT prep in one place.' })}</p>
+            <p className="hp-hero__lead">{t({ uk: 'Для вчителів, учнів, батьків і тих, хто вчиться сам. Уроки, домашка-гра, граматика й НМТ в одному місці.', ru: 'Для учителей, учеников, родителей и тех, кто учится сам. Уроки, домашка-игра, грамматика и НМТ в одном месте.', en: 'An English platform for everyone: teachers, students, parents and self-learners. Lessons, homework games, grammar and NMT prep in one place.' })}</p>
             <div className="hp-hero__cta">
               <Link href="/sign-up" className="mu-btn mu-btn--ink mu-btn--lg">{t({ uk: 'Почати безкоштовно', ru: 'Начать бесплатно', en: 'Start for free' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
               <Link href="/#code" className="mu-textlink">{t({ uk: 'Я учень, маю код', ru: 'Я ученик, есть код', en: 'I’m a student with a code' })}</Link>
