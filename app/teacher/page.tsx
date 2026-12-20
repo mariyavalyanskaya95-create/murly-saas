@@ -60,30 +60,8 @@ export default function TeacherToday() {
       {open === 'student' && <div className="t-card"><h2>{t({ uk: 'Новий учень', ru: 'Новый ученик', en: 'New student' })}</h2><StudentForm onDone={() => setOpen(null)} /></div>}
       {open === 'lesson' && <div className="t-card"><h2>{t({ uk: 'Нове заняття', ru: 'Новое занятие', en: 'New lesson' })}</h2><LessonForm onDone={() => setOpen(null)} /></div>}
 
-      {realCount === 0 && open !== 'student' && (
-        <section className="t-card t-first">
-          <h2>{t({ uk: 'Крок 1: додайте учнів', ru: 'Шаг 1: добавьте учеников', en: 'Step 1: add your students' })}</h2>
-          <p>{t({ uk: 'Оберіть зручний спосіб. Учень одразу отримає свій кабінет з домашкою, словником та іграми, а у вас з’являться розклад, оплати й статистика.', ru: 'Выберите удобный способ. Ученик сразу получит свой кабинет с домашкой, словарём и играми, а у вас появятся расписание, оплаты и статистика.', en: 'Pick the easiest way. Each student gets their own space with homework, words and games, and you get a schedule, payments and progress.' })}</p>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <button type="button" className="mu-btn mu-btn--lime t-first__go" onClick={() => setOpen('student')}>{t({ uk: '+ Додати одного учня', ru: '+ Добавить одного ученика', en: '+ Add one student' })}</button>
-            <Link href="/teacher/students?import=1" className="mu-btn">{t({ uk: 'Вставити список учнів', ru: 'Вставить список учеников', en: 'Paste a list of students' })}</Link>
-          </div>
-          {demo && <p className="t-first__demo">{t({ uk: 'Хочете спершу подивитися, як це виглядає? ', ru: 'Хотите сначала посмотреть, как это выглядит? ', en: 'Want to see how it looks first? ' })}<Link href={`/teacher/students/${demo.id}?tab=hw`}>{t({ uk: 'Відкрийте домашку демо-учня', ru: 'Откройте домашку демо-ученика', en: 'Open the demo student’s homework' })}</Link>.</p>}
-        </section>
-      )}
-      {realCount === 0 && open !== 'student' && <JoinLinkCard big />}
-      {realCount === 0 && open !== 'student' && (
-        <section className="t-card" style={{ background: 'var(--mu-lime)' }}>
-          <h2><Icon id="e-book" />{t({ uk: 'Ваші подарунки', ru: 'Ваши подарки', en: 'Your gifts' })}</h2>
-          <p style={{ margin: '0 0 12px' }}>{t({ uk: 'Можна почати вже сьогодні: готовий урок без підготовки й кросворди для друку.', ru: 'Можно начать уже сегодня: готовый урок без подготовки и кроссворды для печати.', en: 'Start today: a ready lesson with no prep and printable crosswords.' })}</p>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <Link href="/lessons" className="mu-btn">{t({ uk: 'Готові уроки на 60 хв', ru: 'Готовые уроки на 60 мин', en: 'Ready 60-min lessons' })}</Link>
-            <a href="/murly-20-crosswords.pdf" download className="mu-btn">{t({ uk: '20 кросвордів у PDF', ru: '20 кроссвордов в PDF', en: '20 crosswords (PDF)' })}</a>
-          </div>
-        </section>
-      )}
-
-      {realCount > 0 && <Onboarding onAddStudent={() => setOpen('student')} onAddLesson={() => setOpen('lesson')} />}
+      <Onboarding onAddStudent={() => setOpen('student')} onAddLesson={() => setOpen('lesson')} />
+      {realCount === 0 && open !== 'student' && <JoinLinkCard />}
 
       <section className="t-card">
         <h2><Icon id="e-cal" />{t({ uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' })}</h2>
