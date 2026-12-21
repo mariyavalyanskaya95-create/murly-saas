@@ -235,8 +235,20 @@
   }
 
   // ---------- картки слів: кнопка «+ у словник» (учитель обирає учня, учень додає собі) ----------
+  // варіанти в «обери слово»: правильний не завжди першим (True / False не чіпаємо)
+  function mixChoices() {
+    document.querySelectorAll('.ch .o').forEach((o, k) => {
+      const bs = [...o.querySelectorAll('button')];
+      if (bs.length < 3 && bs.every((b) => /^(true|false)$/i.test(b.textContent.trim()))) return;
+      if (o.dataset.mixed) return; o.dataset.mixed = '1';
+      const r = (k * 2 + 1) % bs.length;
+      bs.slice(r).concat(bs.slice(0, r)).forEach((b) => o.appendChild(b));
+    });
+  }
+  try { mixChoices(); } catch (e) { /* */ }
+
   function vocabAdd() {
-    const cards = [...document.querySelectorAll('.voc > div, [data-word]')].filter((c) => c.querySelector('b'));
+    const cards = [...document.querySelectorAll('.voc > div, .idi > div, [data-word]')].filter((c) => c.querySelector('b'));
     if (!cards.length) return;
     const teacher = document.body.classList.contains('mk-teacher');
     let pop = null;
@@ -276,7 +288,7 @@
       c.appendChild(b);
     });
     // кнопка «усі слова в словник» над кожним блоком слів
-    document.querySelectorAll('.voc').forEach((v) => {
+    document.querySelectorAll('.voc, .idi').forEach((v) => {
       if (v.previousElementSibling && v.previousElementSibling.classList.contains('mk-vall')) return;
       const own = [...v.children].filter((c) => c.querySelector('b'));
       if (own.length < 2) return;
