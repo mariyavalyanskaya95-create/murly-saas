@@ -6783,3 +6783,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
   .auth-split .mu-role h3{font-size:20px;margin:0}
   .auth-split .mu-role>span:last-child{font-size:14px;line-height:1.35}
 }
+
+/* Сторінка уроку: «Збережи цей урок у свій кабінет» для вчителів без акаунта */
+.lp-save{display:flex;gap:18px;align-items:center;margin-top:26px;padding:22px 26px;border:2px solid var(--mu-ink);border-radius:var(--mu-radius-lg);background:var(--mu-lime);box-shadow:var(--mu-shadow-stamp)}
+.lp-save h2{margin:0 0 6px;font-size:22px;line-height:1.2}
+.lp-save p{margin:0;line-height:1.45;max-width:600px}
+.lp-save>div{flex:1;min-width:0}
+.lp-save__ic{flex-shrink:0;width:56px;height:56px;padding:12px;border-radius:50%;background:var(--mu-ink);color:var(--mu-lime)}
+.lp-save .mu-btn{flex-shrink:0}
+@media (max-width:760px){.lp-save{flex-direction:column;align-items:flex-start;padding:18px}.lp-save h2{font-size:19px}.lp-save .mu-btn{width:100%;justify-content:center}}
+@media print{.lp-save{display:none}}
