@@ -54,6 +54,7 @@ export default function SiteFooter({ note = true, fullToggle = true }: { note?: 
             <h4 aria-level={2}>{t({ uk: 'Для уроку', ru: 'Для урока', en: 'For lessons' })}</h4>
             <ul>
               <li><Link href="/lessons">{t({ uk: 'Готові уроки', ru: 'Готовые уроки', en: 'Ready lessons' })}</Link></li>
+              <li><Link href="/christmas">{t({ uk: 'Різдво й Новий рік', ru: 'Рождество и Новый год', en: 'Christmas and New Year' })}</Link></li>
               <li><Link href="/activities">{t({ uk: 'Розмовні activities', ru: 'Разговорные activities', en: 'Speaking activities' })}</Link></li>
               <li><Link href="/blog/temy-dlya-rozmovy-anglijskoyu">{t({ uk: 'Розмовні теми', ru: 'Темы для разговора', en: 'Speaking topics' })}</Link></li>
               <li><Link href="/tongue-twisters">{t({ uk: 'Скоромовки', ru: 'Скороговорки', en: 'Tongue twisters' })}</Link></li>

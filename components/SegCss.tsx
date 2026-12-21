@@ -13,6 +13,7 @@ const MAP: Record<string, string> = {
   "cartoons": "cartoons.f2b1745c.css",
   "challenge": "challenge.66d88b51.css",
   "cheatsheets": "cheatsheets.20d30254.css",
+  "christmas": "christmas.d9a2fd3b.css",
   "contact": "contact.f1b1e83c.css",
   "crosswords": "crosswords.12cb7742.css",
   "feed": "feed.67dd9b3e.css",
