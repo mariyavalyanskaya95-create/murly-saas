@@ -2,7 +2,7 @@ import { SignUp } from '@clerk/nextjs';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
-import AuthShell, { clerkLook } from '@/components/AuthShell';
+import AuthShell, { AuthWait, clerkLook } from '@/components/AuthShell';
 import { tr } from '@/lib/i18n-server';
 
 const safe = (u?: string) => (u && u.startsWith('/') && !u.startsWith('//') ? u : undefined);
@@ -68,6 +68,7 @@ export default function SignUpPage({ params, searchParams }: { params: { 'sign-u
       pinLink={role === 'student'}
       aside={role === 'teacher' ? <p className="auth-free">{t({ uk: 'Зараз усе безкоштовно. Картка не потрібна.', ru: 'Сейчас всё бесплатно. Карта не нужна.', en: 'Everything is free right now. No card needed.' })}</p> : undefined}
     >
+      <AuthWait label={t({ uk: 'Завантажуємо форму…', ru: 'Загружаем форму…', en: 'Loading the form…' })} />
       <SignUp appearance={clerkLook} signInUrl={signIn} forceRedirectUrl={back} fallbackRedirectUrl={role === 'teacher' ? '/teacher' : '/dashboard'}
         unsafeMetadata={{ role, plan: searchParams.plan }} />
       <p className="auth-alt"><Link href={keep(role === 'student' ? 'teacher' : 'student')}>{role === 'student'
