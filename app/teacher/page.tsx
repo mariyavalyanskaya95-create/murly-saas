@@ -7,6 +7,7 @@ import { LessonForm, StudentForm } from '@/components/teacher/forms';
 import { balanceOf, balanceText, fmtMoney, localeOf, plural, sameDay, useTeacher , isBilled, isDemo } from '@/lib/teacher-store';
 import { useT } from '@/components/LangProvider';
 import Onboarding from '@/components/teacher/Onboarding';
+import FirstLesson from '@/components/teacher/FirstLesson';
 import JoinLinkCard from '@/components/teacher/JoinLinkCard';
 import InstallNudge from '@/components/teacher/InstallNudge';
 import TSkeleton from '@/components/teacher/Skeleton';
@@ -55,6 +56,7 @@ export default function TeacherToday() {
         </div>
       </div>
 
+      <FirstLesson fresh={realCount === 0} />
       <InstallNudge />
 
       {open === 'student' && <div className="t-card"><h2>{t({ uk: 'Новий учень', ru: 'Новый ученик', en: 'New student' })}</h2><StudentForm onDone={() => setOpen(null)} /></div>}
