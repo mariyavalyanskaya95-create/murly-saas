@@ -31,9 +31,9 @@ export function generateMetadata(): Metadata {
 }
 
 const LESSON_IDS: Record<'kids' | 'teens' | 'adults', string[]> = {
-  kids: ['lib-kids-decorate-tree', 'lib-kids-santa-night', 'lib-kids-dear-santa', 'lib-kids-snowman-sea'],
+  kids: ['lib-kids-christmas-with-muffin', 'lib-kids-decorate-tree', 'lib-kids-santa-night', 'lib-kids-dear-santa', 'lib-kids-snowman-sea'],
   teens: ['lib-teens-pony-christmas', 'lib-teens-weird-traditions', 'lib-teens-worst-present', 'lib-teens-snowed-in', 'lib-teens-resolutions'],
-  adults: ['lib-adults-secret-santa', 'lib-adults-hygge-home', 'lib-adults-holiday-survival', 'lib-adults-new-year-new-me'],
+  adults: ['lib-adults-christmas-back-in-the-day', 'lib-adults-secret-santa', 'lib-adults-hygge-home', 'lib-adults-holiday-survival', 'lib-adults-new-year-new-me'],
 };
 const AGE: Record<string, T> = { kids: { uk: 'Дітям', ru: 'Детям', en: 'Kids' }, teens: { uk: 'Підліткам', ru: 'Подросткам', en: 'Teens' }, adults: { uk: 'Дорослим', ru: 'Взрослым', en: 'Adults' } };
 
