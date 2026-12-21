@@ -6812,3 +6812,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .xm-item span{display:flex;flex-direction:column;min-width:0}
 .xm-item small{opacity:.7}
 @media (max-width:480px){.xw-grid,.xm-list{grid-template-columns:minmax(0,1fr)}}
+
+/* Головна у свята (1.12-7.01): гірлянда, плашка на /christmas, котики в шапках */
+.hp-garland { position: absolute; top: 0; left: 0; width: 100%; height: 44px; pointer-events: none; z-index: 0; }
+.hp-garland__bulb { animation: hp-twinkle 2.8s ease-in-out infinite; }
+@keyframes hp-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.hp-xmas { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 7px 14px; background: #fff; border: 2px solid var(--mu-ink); border-radius: 999px; color: var(--mu-ink); font-weight: 700; font-size: 15px; line-height: 1.25; text-decoration: none; box-shadow: 0 3px 0 var(--mu-ink); transition: transform .15s, background .15s; }
+.hp-xmas:hover { background: var(--mu-lime); transform: translateY(-1px); }
+.hp-xmas svg { width: 18px; height: 18px; flex-shrink: 0; }
+.hp-mcat { position: absolute; z-index: 3; }
+.hp-mcat.mcat { width: 150px; }
+.hp-mcat--a { left: -46px; top: -118px; }
+.hp-mcat--b { right: -28px; bottom: -46px; }
+.hp-mcat--b.mcat { width: 130px; }
+@media (max-width: 1100px) { .hp-mcat.mcat { width: 120px; } .hp-mcat--a { top: -96px; left: -16px; } .hp-mcat--b { right: -8px; } }
+@media (max-width: 900px) { .hp-garland { width: 1200px; left: 50%; transform: translateX(-50%); } }
+@media (max-width: 640px) { .hp-hero:has(.hp-garland) { padding-top: 56px; } .hp-xmas { font-size: 14px; margin-bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { .hp-garland__bulb { animation: none; } }
