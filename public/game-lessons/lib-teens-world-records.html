@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bigger, faster, crazier: world records (A2, teens) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="A2 lesson for teens: comparatives and superlatives with world records, 14 adjectives, a reading about crazy records, a record challenge and homework.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-teens-world-records.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+<style>
+.bz-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bz-team{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:800}
+.bz-team input{font:inherit;font-weight:800;border:0;width:110px;background:transparent}
+.bz-team b{font-size:24px;min-width:40px;text-align:right}
+.bz-team.on{background:#DDEED7;box-shadow:0 0 0 3px #3d8b37}
+.bz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bz-grid button{font:inherit;font-size:22px;font-weight:900;aspect-ratio:1.3;border:2px solid var(--ink);border-radius:14px;background:var(--violet);color:#fff;cursor:pointer}
+.bz-grid button.used{background:#E7E3DA;color:#9a9a9a;cursor:default}
+.bz-ov{position:fixed;inset:0;background:rgba(10,10,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.bz-ov.on{display:flex}
+.bz-card{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:26px;text-align:center;border:3px solid var(--ink)}
+.bz-card .bz-q{font-size:24px;font-weight:700;margin:6px 0 14px}
+.bz-card .bz-a{font-size:20px;color:#2d6a2a;font-weight:700;min-height:28px;margin-bottom:14px}
+.bz-card .bz-pts{font-size:14px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.bz-card .bz-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.bz-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A2 · teens · comparatives</div>
+  <h1>World <span>records</span></h1>
+  <p>bigger · the biggest · the most amazing · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Learn 14 adjectives.</li><li>Make comparatives and superlatives.</li><li>Read about crazy records.</li><li>Guess which record is real.</li><li>Set a class record!</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: the biggest, the fastest <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=70&auto=format&fit=crop" alt="Our planet" loading="lazy"><figcaption>Our planet<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&q=70&auto=format&fit=crop" alt="A huge concert" loading="lazy"><figcaption>A huge concert<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1596921368667-58ca20ac44dc?w=600&q=70&auto=format&fit=crop" alt="A fast car" loading="lazy"><figcaption>A fast car<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Guess: What is the tallest building in the world? The fastest animal? The biggest concert?</p><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;What is the biggest city you have visited?&quot;, &quot;Who is the fastest person in your class?&quot;, &quot;What is the most boring subject at school?&quot;, &quot;What is the most expensive thing you have?&quot;, &quot;What is the scariest film you have watched?&quot;, &quot;Who is older: you or your best friend?&quot;, &quot;Is a cat smarter than a dog?&quot;, &quot;Would you like to be in a book of records? For what?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Не объясняйте грамматику, просто слушайте, как ученик сравнивает. Заметные слабые места запишите.">Не пояснюйте граматику, просто слухайте, як учень порівнює. Помітні слабкі місця запишіть.</p>
+
+</section>
+<section id="s2" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">2</span>14 record words <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click a card to hear it. Read the example aloud and translate it.</p><div class="voc"><div data-say="a record. She broke the world record."><b>a record</b><span><span data-tr-uk="рекорд" data-tr-ru="рекорд">рекорд</span></span><em>She broke the world record.</em></div>
+<div data-say="to break a record. He wants to break the record for the longest jump."><b>to break a record</b><span><span data-tr-uk="побити рекорд" data-tr-ru="побить рекорд">побити рекорд</span></span><em>He wants to break the record for the longest jump.</em></div>
+<div data-say="tall. This is the tallest tower in Europe."><b>tall</b><span><span data-tr-uk="високий" data-tr-ru="высокий">високий</span></span><em>This is the tallest tower in Europe.</em></div>
+<div data-say="huge. They made a huge pizza."><b>huge</b><span><span data-tr-uk="величезний" data-tr-ru="огромный">величезний</span></span><em>They made a huge pizza.</em></div>
+<div data-say="tiny. The tiniest dog in the world is called Pearl."><b>tiny</b><span><span data-tr-uk="крихітний" data-tr-ru="крошечный">крихітний</span></span><em>The tiniest dog in the world is called Pearl.</em></div>
+<div data-say="heavy. The heaviest pumpkin weighed over 1,000 kg."><b>heavy</b><span><span data-tr-uk="важкий" data-tr-ru="тяжёлый">важкий</span></span><em>The heaviest pumpkin weighed over 1,000 kg.</em></div>
+<div data-say="long. He has the longest beard in the world."><b>long</b><span><span data-tr-uk="довгий" data-tr-ru="длинный">довгий</span></span><em>He has the longest beard in the world.</em></div>
+<div data-say="fast. The cheetah is the fastest animal."><b>fast</b><span><span data-tr-uk="швидкий" data-tr-ru="быстрый">швидкий</span></span><em>The cheetah is the fastest animal.</em></div>
+<div data-say="expensive. It’s the most expensive phone in the shop."><b>expensive</b><span><span data-tr-uk="дорогий" data-tr-ru="дорогой">дорогий</span></span><em>It’s the most expensive phone in the shop.</em></div>
+<div data-say="amazing. That record is amazing!"><b>amazing</b><span><span data-tr-uk="неймовірний" data-tr-ru="потрясающий">неймовірний</span></span><em>That record is amazing!</em></div>
+<div data-say="weird. What a weird record!"><b>weird</b><span><span data-tr-uk="дивний" data-tr-ru="странный">дивний</span></span><em>What a weird record!</em></div>
+<div data-say="to weigh. The cake weighed 500 kilos."><b>to weigh</b><span><span data-tr-uk="важити" data-tr-ru="весить">важити</span></span><em>The cake weighed 500 kilos.</em></div>
+<div data-say="a height. What is his height?"><b>a height</b><span><span data-tr-uk="висота, зріст" data-tr-ru="высота, рост">висота, зріст</span></span><em>What is his height?</em></div>
+<div data-say="at the same time. He juggled 5 balls at the same time."><b>at the same time</b><span><span data-tr-uk="одночасно" data-tr-ru="одновременно">одночасно</span></span><em>He juggled 5 balls at the same time.</em></div></div><h3 class="lk-sub">Match</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;a record&quot;, &quot;рекорд&quot;], [&quot;to break a record&quot;, &quot;побити рекорд&quot;], [&quot;tall&quot;, &quot;високий&quot;], [&quot;huge&quot;, &quot;величезний&quot;], [&quot;tiny&quot;, &quot;крихітний&quot;], [&quot;heavy&quot;, &quot;важкий&quot;], [&quot;long&quot;, &quot;довгий&quot;]]" data-pairs-uk="[[&quot;a record&quot;, &quot;рекорд&quot;], [&quot;to break a record&quot;, &quot;побити рекорд&quot;], [&quot;tall&quot;, &quot;високий&quot;], [&quot;huge&quot;, &quot;величезний&quot;], [&quot;tiny&quot;, &quot;крихітний&quot;], [&quot;heavy&quot;, &quot;важкий&quot;], [&quot;long&quot;, &quot;довгий&quot;]]" data-pairs-ru="[[&quot;a record&quot;, &quot;рекорд&quot;], [&quot;to break a record&quot;, &quot;побить рекорд&quot;], [&quot;tall&quot;, &quot;высокий&quot;], [&quot;huge&quot;, &quot;огромный&quot;], [&quot;tiny&quot;, &quot;крошечный&quot;], [&quot;heavy&quot;, &quot;тяжёлый&quot;], [&quot;long&quot;, &quot;длинный&quot;]]"></div><div class="score" data-mtres="m1"></div><div class="mt" data-mt="m2" data-pairs="[[&quot;fast&quot;, &quot;швидкий&quot;], [&quot;expensive&quot;, &quot;дорогий&quot;], [&quot;amazing&quot;, &quot;неймовірний&quot;], [&quot;weird&quot;, &quot;дивний&quot;], [&quot;to weigh&quot;, &quot;важити&quot;], [&quot;a height&quot;, &quot;висота, зріст&quot;], [&quot;at the same time&quot;, &quot;одночасно&quot;]]" data-pairs-uk="[[&quot;fast&quot;, &quot;швидкий&quot;], [&quot;expensive&quot;, &quot;дорогий&quot;], [&quot;amazing&quot;, &quot;неймовірний&quot;], [&quot;weird&quot;, &quot;дивний&quot;], [&quot;to weigh&quot;, &quot;важити&quot;], [&quot;a height&quot;, &quot;висота, зріст&quot;], [&quot;at the same time&quot;, &quot;одночасно&quot;]]" data-pairs-ru="[[&quot;fast&quot;, &quot;быстрый&quot;], [&quot;expensive&quot;, &quot;дорогой&quot;], [&quot;amazing&quot;, &quot;потрясающий&quot;], [&quot;weird&quot;, &quot;странный&quot;], [&quot;to weigh&quot;, &quot;весить&quot;], [&quot;a height&quot;, &quot;высота, рост&quot;], [&quot;at the same time&quot;, &quot;одновременно&quot;]]"></div><div class="score" data-mtres="m2"></div><h3 class="lk-sub">Choose the right word</h3><div class="ch" data-a="huge"><span class="n">1</span><span class="s">Very, very big:</span><span class="o"><button type="button">huge</button><button type="button">tiny</button><button type="button">weird</button></span></div>
+<div class="ch" data-a="tiny"><span class="n">2</span><span class="s">Very, very small:</span><span class="o"><button type="button">tiny</button><button type="button">heavy</button><button type="button">long</button></span></div>
+<div class="ch" data-a="weird"><span class="n">3</span><span class="s">Strange, unusual:</span><span class="o"><button type="button">weird</button><button type="button">fast</button><button type="button">tall</button></span></div>
+<div class="ch" data-a="break"><span class="n">4</span><span class="s">Do better than the old record = ___ a record.</span><span class="o"><button type="button">break</button><button type="button">weigh</button><button type="button">win</button></span></div>
+<div class="ch" data-a="weigh"><span class="n">5</span><span class="s">How many kilos? How much does it ___?</span><span class="o"><button type="button">weigh</button><button type="button">height</button><button type="button">break</button></span></div>
+<div class="ch" data-a="expensive"><span class="n">6</span><span class="s">Costs a lot of money:</span><span class="o"><button type="button">expensive</button><button type="button">amazing</button><button type="button">tiny</button></span></div><p class="lk-tnote" data-ru="Противоположности легче запомнить парами: huge / tiny, heavy / light, fast / slow, cheap / expensive.">Протилежності легше запам’ятати парами: huge / tiny, heavy / light, fast / slow, cheap / expensive.</p>
+
+</section>
+<section id="s3" data-stage="grammar" data-min="12">
+<h2><span class="lk-n">3</span>Grammar: comparatives and superlatives <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Short words</h3><span class="f">fast → faster → the fastest</span><p>A cheetah is <b>faster than</b> a horse.<br>It’s <b>the fastest</b> animal in the world.<br>big → bi<b>gg</b>er → the bi<b>gg</b>est</p></div><div class="gb g2"><h3>-y words</h3><span class="f">heavy → heavier → the heaviest</span><p>My bag is <b>heavier than</b> yours.<br>funny → funnier → the funniest</p></div><div class="gb g3"><h3>Long words</h3><span class="f">more / the most + adjective</span><p>This record is <b>more amazing than</b> that one.<br>It’s <b>the most expensive</b> pizza in the world.</p></div><div class="gb g4"><h3>Special ones</h3><span class="f">good → better → the best · bad → worse → the worst · far → further → the furthest</span><p>This is <b>the best</b> day ever!<br>My cooking is <b>worse than</b> my brother’s.</p></div></div><h3 class="lk-sub">A. Write the comparative or superlative</h3><div class="ty" data-a="faster"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>A plane is ___ (fast) than a train.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="the fastest"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>The cheetah is ___ (fast) animal in the world.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="bigger"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>This pizza is ___ (big) than my table!</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="the best"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>That was ___ (good) concert of my life.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="heavier"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>My bag is ___ (heavy) than yours.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="the most expensive"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>It’s ___ (expensive) phone in the shop.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="scarier"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>Spiders are ___ (scary) than snakes for me.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="more amazing"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>This record is ___ (amazing) than that one.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="the worst"><span class="n" style="font-weight:800;color:var(--violet)">9</span><span>Today is ___ (bad) day of the week!</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="the tallest"><span class="n" style="font-weight:800;color:var(--violet)">10</span><span>Who is ___ (tall) person in your family?</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="more difficult"><span class="n" style="font-weight:800;color:var(--violet)">11</span><span>Maths is ___ (difficult) than art.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="the highest"><span class="n" style="font-weight:800;color:var(--violet)">12</span><span>Mount Everest is ___ (high) mountain in the world.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">B. Choose the right option</h3><div class="ch" data-a="smaller"><span class="n">1</span><span class="s">A mouse is ___ than a cat.</span><span class="o"><button type="button">smaller</button><button type="button">more small</button><button type="button">the smallest</button></span></div>
+<div class="ch" data-a="the funniest"><span class="n">2</span><span class="s">It’s ___ film I’ve ever seen!</span><span class="o"><button type="button">the funniest</button><button type="button">funnier</button><button type="button">the most funny</button></span></div>
+<div class="ch" data-a="more expensive"><span class="n">3</span><span class="s">Is gold ___ than silver?</span><span class="o"><button type="button">more expensive</button><button type="button">expensiver</button><button type="button">the most expensive</button></span></div>
+<div class="ch" data-a="better"><span class="n">4</span><span class="s">My score is ___ than yours.</span><span class="o"><button type="button">better</button><button type="button">gooder</button><button type="button">best</button></span></div>
+<div class="ch" data-a="the longest"><span class="n">5</span><span class="s">He has ___ beard in the world.</span><span class="o"><button type="button">the longest</button><button type="button">longer</button><button type="button">the most long</button></span></div>
+<div class="ch" data-a="heavier"><span class="n">6</span><span class="s">A car is ___ than a bike.</span><span class="o"><button type="button">heavier</button><button type="button">heavyer</button><button type="button">more heavy</button></span></div>
+<div class="ch" data-a="the biggest"><span class="n">7</span><span class="s">The blue whale is ___ animal on Earth.</span><span class="o"><button type="button">the biggest</button><button type="button">the bigest</button><button type="button">bigger</button></span></div>
+<div class="ch" data-a="worse"><span class="n">8</span><span class="s">The weather today is ___ than yesterday.</span><span class="o"><button type="button">worse</button><button type="button">badder</button><button type="button">the worst</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Лайфхак:&lt;/b&gt; короткие слова получают -er / -est, длинные (3+ слога) more / the most. После comparative всегда than, перед superlative всегда the.&lt;br&gt;&lt;b&gt;Ответы A:&lt;/b&gt; faster, the fastest, bigger, the best, heavier, the most expensive, scarier, more amazing, the worst, the tallest, more difficult, the highest."><b>Лайфхак:</b> короткі слова отримують -er / -est, довгі (3+ склади) more / the most. Після comparative завжди than, перед superlative завжди the.<br><b>Відповіді A:</b> faster, the fastest, bigger, the best, heavier, the most expensive, scarier, more amazing, the worst, the tallest, more difficult, the highest.</p>
+
+</section>
+<section id="s4" data-stage="reading" data-min="10">
+<h2><span class="lk-n">4</span>Reading: the craziest records ever <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<img class="photo" src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=900&q=70&auto=format&fit=crop" alt="Can you believe it?" loading="lazy" style="height:220px"><div class="cap">Photo: Unsplash</div><div class="text"><h3>Can you believe it?</h3><p>Every year, thousands of people try to break world records. Some records are amazing. Some are just weird. Here are our favourites.</p><p><b>The longest fingernails.</b> One woman didn’t cut her nails for almost 30 years. Together, they were longer than a car!</p><p><b>The fastest 100 metres on a space hopper.</b> A man in England jumped 100 metres on a big rubber ball in about 30 seconds. It was faster than many people can walk.</p><p><b>The biggest pillow fight.</b> More than 6,000 people hit each other with pillows at the same time at a baseball stadium in the USA. It was the softest fight ever.</p><p><b>The most T-shirts worn at the same time.</b> A man put on over 250 T-shirts, one on top of another. After that, he could hardly move his arms!</p><p>Which record is the weirdest? And which one is the easiest to break? Maybe you can be the next record breaker!</p></div><h3 class="lk-sub">True or false?</h3><div class="ch" data-a="True"><span class="n">1</span><span class="s">The woman didn’t cut her nails for almost 30 years.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">2</span><span class="s">Her nails were shorter than a pencil.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">The space hopper is a big rubber ball.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">The pillow fight was in a school.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">5</span><span class="s">The man wore more than 250 T-shirts.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">6</span><span class="s">The text says all records are serious.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><div class="qs"><div>Which record is the weirdest for you?</div><div>Why do people want to break records?</div><div>Which record is the most difficult?</div><div>Which record is the easiest to break?</div><div>What record would you like to break?</div></div><p class="lk-tnote" data-ru="Перед чтением пусть ученик угадает: «Is it real or fake?» Все рекорды реальные, числа округлены. После чтения спрашивайте со сравнениями: «Which is weirder: the nails or the T-shirts?»&lt;br&gt;&lt;b&gt;T/F:&lt;/b&gt; T, F, T, F, T, F.">Перед читанням нехай учень вгадає: «Is it real or fake?» Усі рекорди реальні, числа округлені. Після читання питайте з порівняннями: «Which is weirder: the nails or the T-shirts?»<br><b>T/F:</b> T, F, T, F, T, F.</p>
+
+</section>
+<section id="s5" data-stage="translation" data-min="6">
+<h2><span class="lk-n">5</span>Translate into English <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Translate into English. Then check.</p><div class="ty" data-a="The cheetah is the fastest animal in the world|A cheetah is the fastest animal in the world|Cheetah is the fastest animal in the world"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Гепард найшвидша тварина у світі." data-tr-ru="Гепард самое быстрое животное в мире.">Гепард найшвидша тварина у світі.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="My brother is taller than me|My brother is taller than I am"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Мій брат вищий за мене." data-tr-ru="Мой брат выше меня.">Мій брат вищий за мене.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="It is the most expensive pizza in the world|It’s the most expensive pizza in the world|This is the most expensive pizza in the world"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Це найдорожча піца у світі." data-tr-ru="Это самая дорогая пицца в мире.">Це найдорожча піца у світі.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Today is worse than yesterday|It is worse today than yesterday|It’s worse today than yesterday"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Сьогодні гірше, ніж учора." data-tr-ru="Сегодня хуже, чем вчера.">Сьогодні гірше, ніж учора.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="This is the best day of my life|It is the best day of my life|It’s the best day of my life|This is the best day in my life"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Це найкращий день у моєму житті!" data-tr-ru="Это лучший день в моей жизни!">Це найкращий день у моєму житті!</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Maths is more difficult than art|Math is more difficult than art|Maths is harder than art|Math is harder than art"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Математика складніша за мистецтво." data-tr-ru="Математика сложнее искусства.">Математика складніша за мистецтво.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="He wants to break the world record|He wants to break a world record"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Він хоче побити світовий рекорд." data-tr-ru="Он хочет побить мировой рекорд.">Він хоче побити світовий рекорд.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="What is the weirdest record|What’s the weirdest record|Which is the weirdest record|What is the strangest record"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Який найдивніший рекорд?" data-tr-ru="Какой самый странный рекорд?">Який найдивніший рекорд?</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Проверяется автоматически. «Чем» = than, «самый» = the + -est или the most.">Перевіряється автоматично. «Ніж / чем» = than, «най- / самый» = the + -est або the most.</p>
+
+</section>
+<section id="s6" data-stage="speaking" data-min="10">
+<h2><span class="lk-n">6</span>Speaking: the class record <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Useful phrases</h3><div class="voc"><div data-say="I bet I can.... I bet I can say the alphabet in 10 seconds."><b>I bet I can...</b><span><span data-tr-uk="Б’юся об заклад, я можу..." data-tr-ru="Спорим, я могу...">Б’юся об заклад, я можу...</span></span><em>I bet I can say the alphabet in 10 seconds.</em></div>
+<div data-say="That’s impossible!. Ten pancakes in a minute? That’s impossible!"><b>That’s impossible!</b><span><span data-tr-uk="Це неможливо!" data-tr-ru="Это невозможно!">Це неможливо!</span></span><em>Ten pancakes in a minute? That’s impossible!</em></div>
+<div data-say="It’s way harder than.... It’s way harder than it looks!"><b>It’s way harder than...</b><span><span data-tr-uk="Це набагато складніше, ніж..." data-tr-ru="Это намного сложнее, чем...">Це набагато складніше, ніж...</span></span><em>It’s way harder than it looks!</em></div>
+<div data-say="Let’s try!. Let’s try! Ready, steady, go!"><b>Let’s try!</b><span><span data-tr-uk="Спробуймо!" data-tr-ru="Давай попробуем!">Спробуймо!</span></span><em>Let’s try! Ready, steady, go!</em></div>
+<div data-say="A new record!. 15 words! A new record!"><b>A new record!</b><span><span data-tr-uk="Новий рекорд!" data-tr-ru="Новый рекорд!">Новий рекорд!</span></span><em>15 words! A new record!</em></div>
+<div data-say="No way!. No way! You did it!"><b>No way!</b><span><span data-tr-uk="Та ну!" data-tr-ru="Да ладно!">Та ну!</span></span><em>No way! You did it!</em></div></div><p class="lk-ins">Record time! Click the button, try the challenge (the teacher has a timer) and then compare: Who was faster? Who did more?</p><div class="spin"><div class="card" id="sCard">Click "Challenge"</div><br><button class="btn" type="button" data-spin="[&quot;Say the English alphabet as fast as you can.&quot;, &quot;Name as many animals as you can in 30 seconds.&quot;, &quot;Say 10 colours. How fast?&quot;, &quot;Count from 20 to 1 in English.&quot;, &quot;Name the longest English word you know.&quot;, &quot;Make the longest sentence you can.&quot;, &quot;Name 8 jobs in 20 seconds.&quot;, &quot;Spell your name backwards.&quot;, &quot;Say 5 comparatives in 10 seconds.&quot;, &quot;Name as many fruits as you can in 30 seconds.&quot;, &quot;Say a tongue twister 3 times fast.&quot;, &quot;Name 10 things in your room in 30 seconds.&quot;]" data-target="sCard">Challenge</button></div><p class="lk-tnote" data-ru="Засекайте время. После каждого челленджа сравнивайте: «You were faster than me! That was your best result!» Ученик тоже должен сравнивать результаты полными предложениями.">Засікайте час. Після кожного челенджу порівнюйте: «You were faster than me! That was your best result!» Учень теж має порівнювати результати повними реченнями.</p>
+
+</section>
+<section id="s7" data-stage="game" data-min="7">
+<h2><span class="lk-n">7</span>Game: the record quiz <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Play in two teams: you and your teacher. Choose a number, answer the question and win points. Watch out for the bonus cards!</p><div class="bz" data-bz="[[&quot;Comparative of big?&quot;, &quot;bigger&quot;], [&quot;Superlative of good?&quot;, &quot;the best&quot;], [&quot;Comparative of expensive?&quot;, &quot;more expensive&quot;], [&quot;Very, very small?&quot;, &quot;tiny&quot;], [&quot;Superlative of heavy?&quot;, &quot;the heaviest&quot;], [&quot;Comparative of bad?&quot;, &quot;worse&quot;], [&quot;Do better than the old record?&quot;, &quot;break a record&quot;], [&quot;Finish: A plane is faster ___ a car.&quot;, &quot;than&quot;], [&quot;Superlative of funny?&quot;, &quot;the funniest&quot;], [&quot;The fastest animal on Earth?&quot;, &quot;the cheetah&quot;], [&quot;Strange, unusual?&quot;, &quot;weird&quot;], [&quot;Compare yourself and a friend.&quot;, &quot;Any correct comparative sentence&quot;]]" data-t1="Student" data-t2="Teacher"></div><p class="lk-tnote" data-ru="Командная игра. Бонусный балл за предложение с than или the + -est.">Командна гра. Бонусний бал за речення з than або the + -est.</p>
+
+</section>
+<section id="s8" data-stage="homework" data-min="0">
+<h2><span class="lk-n">8</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>My family records</h3><p>Write <b>6 sentences</b> about your family: Who is the tallest? Who is the funniest? Who is the best cook?</p><textarea id="hwText" placeholder="My dad is the tallest in my family."></textarea></div><div class="hwc"><h3>A new record</h3><p>Invent a crazy world record (<b>50-70 words</b>). What is it? Who broke it? Compare it with other records.</p><textarea id="hwText" placeholder="The weirdest record of 2026..."></textarea></div></div><p class="lk-tnote mk-hint" data-ru="Как проверять: the перед superlative, than после comparative, правильное написание bigger / heavier.">Як перевіряти: the перед superlative, than після comparative, правильне написання bigger / heavier.</p><p class="lk-tnote mk-model" data-ru="Образец ответа: My dad is the tallest person in my family. He is taller than my uncle. My mum is the best cook. My little brother is the funniest, but he is also the noisiest! My grandma is the oldest and the wisest. I think I am the laziest on Sundays!">Зразок відповіді: My dad is the tallest person in my family. He is taller than my uncle. My mum is the best cook. My little brother is the funniest, but he is also the noisiest! My grandma is the oldest and the wisest. I think I am the laziest on Sundays!</p>
+</section>
+<section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-teens-world-records", "title": "Bigger, faster, crazier: world records", "homework": ["s2", "s3", "s5", "s8"], "hw": {"s2": [{"type": "choice", "instruction": "Choose the right word.", "text": "Do better than the old record = {break|weigh|win} a record.\nHow many kilos? How much does it {weigh|height|break}?"}], "s3": [{"type": "gap", "instruction": "Write the comparative or superlative.", "text": "A plane is [faster] (fast) than a train.\nThe cheetah is [the fastest] (fast) animal in the world.\nThis pizza is [bigger] (big) than my table!\nThat was [the best] (good) concert of my life.\nMy bag is [heavier] (heavy) than yours.\nIt’s [the most expensive] (expensive) phone in the shop.\nSpiders are [scarier] (scary) than snakes for me.\nThis record is [more amazing] (amazing) than that one.\nToday is [the worst] (bad) day of the week!\nWho is [the tallest] (tall) person in your family?\nMaths is [more difficult] (difficult) than art.\nMount Everest is [the highest] (high) mountain in the world."}, {"type": "choice", "instruction": "Choose the right option.", "text": "A mouse is {smaller|more small|the smallest} than a cat.\nIt’s {the funniest|funnier|the most funny} film I’ve ever seen!\nIs gold {more expensive|expensiver|the most expensive} than silver?\nMy score is {better|gooder|best} than yours.\nHe has {the longest|longer|the most long} beard in the world.\nA car is {heavier|heavyer|more heavy} than a bike.\nThe blue whale is {the biggest|the bigest|bigger} animal on Earth.\nThe weather today is {worse|badder|the worst} than yesterday."}], "s5": [{"type": "translate", "instruction": "Translate into English.", "text": "Гепард найшвидша тварина у світі. = The cheetah is the fastest animal in the world / A cheetah is the fastest animal in the world\nМій брат вищий за мене. = My brother is taller than me / My brother is taller than I am\nЦе найдорожча піца у світі. = It is the most expensive pizza in the world / It’s the most expensive pizza in the world\nСьогодні гірше, ніж учора. = Today is worse than yesterday / It is worse today than yesterday\nЦе найкращий день у моєму житті! = This is the best day of my life / It is the best day of my life\nМатематика складніша за мистецтво. = Maths is more difficult than art / Math is more difficult than art\nВін хоче побити світовий рекорд. = He wants to break the world record / He wants to break a world record\nЯкий найдивніший рекорд? = What is the weirdest record / What’s the weirdest record"}], "s8": [{"type": "open", "instruction": "Write 6 sentences about your family records: who is the tallest, the funniest, the best cook... Use comparatives too.", "text": "My dad is the tallest in my family."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script>
+document.querySelectorAll('[data-bz]').forEach(function(box){
+  var Q=JSON.parse(box.dataset.bz), pts=[5,10,10,15,15,20,20,25], bonus=['SWAP the scores!','STEAL 10 points from the other team!','DOUBLE: x2 for this question!','OOPS: minus 5 points'];
+  var tiles=Q.map(function(q,i){return {q:q[0],a:q[1],p:pts[Math.floor(Math.random()*pts.length)],b:(i%6===4&&Math.random()<.7)?bonus[Math.floor(Math.random()*bonus.length)]:null}});
+  tiles.sort(function(){return Math.random()-.5});
+  var sc=[0,0],turn=0,cur=null;
+  box.innerHTML='<div class="bz-top"><div class="bz-team on" data-t="0"><input value="'+(box.dataset.t1||'Student')+'"><b>0</b></div><div class="bz-team" data-t="1"><input value="'+(box.dataset.t2||'Teacher')+'"><b>0</b></div><button type="button" class="btn alt" data-bzr>New game</button></div><div class="bz-grid">'+tiles.map(function(t,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><div class="bz-ov"><div class="bz-card"><div class="bz-pts"></div><div class="bz-q"></div><div class="bz-a"></div><div class="bz-row"><button type="button" class="btn alt" data-x="ans">Show answer</button><button type="button" class="btn" data-x="ok">Correct</button><button type="button" class="btn alt" data-x="no">Wrong</button><button type="button" class="btn alt" data-x="say">Listen</button></div></div></div>';
+  var T=box.querySelectorAll('.bz-team'),ov=box.querySelector('.bz-ov');
+  function upd(){T.forEach(function(t,k){t.querySelector('b').textContent=sc[k];t.classList.toggle('on',k===turn)})}
+  function next(){turn=1-turn;upd()}
+  box.querySelector('[data-bzr]').onclick=function(){location.hash='';sc=[0,0];turn=0;upd();box.querySelectorAll('.bz-grid button').forEach(function(b){b.classList.remove('used')})};
+  box.querySelectorAll('.bz-grid button').forEach(function(b){b.onclick=function(){if(b.classList.contains('used'))return;cur=tiles[+b.dataset.i];b.classList.add('used');ov.querySelector('.bz-pts').textContent=cur.p+' points'+(cur.b?' · '+cur.b:'');ov.querySelector('.bz-q').textContent=cur.q;ov.querySelector('.bz-a').textContent='';ov.classList.add('on')}});
+  ov.querySelector('[data-x=ans]').onclick=function(){ov.querySelector('.bz-a').textContent=cur.a};
+  ov.querySelector('[data-x=say]').onclick=function(){if(window.say)say(cur.q.replace(/^[^:]*: /,''))};
+  ov.querySelector('[data-x=ok]').onclick=function(){var p=cur.p;if(cur.b&&/DOUBLE/.test(cur.b))p*=2;sc[turn]+=p;if(cur.b&&/SWAP/.test(cur.b)){sc=[sc[1],sc[0]]}if(cur.b&&/STEAL/.test(cur.b)){sc[1-turn]-=10;sc[turn]+=10}if(cur.b&&/OOPS/.test(cur.b))sc[turn]-=5;ov.classList.remove('on');next()};
+  ov.querySelector('[data-x=no]').onclick=function(){ov.classList.remove('on');next()};
+  ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
+  upd();
+});
+</script>
+<script src="kit.js" defer></script>
+</body>
+</html>

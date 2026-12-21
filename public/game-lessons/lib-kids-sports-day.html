@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports day: what are they doing? (A1, kids) | Murly</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="A1 lesson for kids: 14 sports words, Present Continuous, a story about a school sports day, a miming game, translation and homework.">
+<link rel="canonical" href="https://murly.com.ua/game-lessons/lib-kids-sports-day.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#F3F0EA;--ink:#17181C;--violet:#3D4A7A;--lav:#D9D3C7;--pink:#E9C9BC;--green:#D4E2CF;--white:#fff;--muted:#62646B;--accent:#B5482F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+/* hero */
+.hero{background:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1400&q=70&auto=format&fit=crop");color:#fff;padding:70px 18px 56px;text-align:center;position:relative;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#E9C9BC;font-weight:700}
+.hero .cr{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.6)}
+.hero h1{margin:8px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,6vw,64px);letter-spacing:-.5px;font-weight:700}
+.hero h1 span{color:var(--pink);font-style:italic}
+.hero p{margin:12px 0 0;font-size:17px;color:#e6e2da}
+.hero .flags{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .flags svg{width:40px;height:26px;border-radius:3px;opacity:.9}
+/* sections */
+section{margin-top:30px;background:var(--white);border-radius:18px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+section h2{margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.lk-n{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--violet);color:#fff;border-radius:50%;font-size:21px;flex:none}
+.lk-mode{font-size:13px;font-weight:700;border:2px dashed var(--lav);color:var(--muted);padding:2px 10px;border-radius:999px}
+.lk-ins{font-size:17px;background:var(--paper);border-radius:12px;padding:10px 14px;margin:6px 0 18px}
+.lk-sub{margin:24px 0 10px;font-size:19px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:10px 20px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+/* teacher */
+.lk-tbtn{position:fixed;right:16px;top:70px;z-index:45;font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--pink);padding:8px 14px;border-radius:12px;cursor:pointer}
+body.teacher .lk-tbtn{background:var(--green)}
+.lk-ans,.lk-tnote{display:none}
+body.teacher .lk-ans{display:block;margin-top:8px;font-weight:700;color:#1d5a12;background:var(--green);border-left:5px solid #5aa845;padding:6px 10px;font-size:15px;border-radius:6px}
+body.teacher .lk-tnote{display:block;margin-top:14px;background:#fff3f7;border-left:5px solid #d9789a;padding:8px 12px;font-size:15px;border-radius:6px}
+/* overview */
+.lk-overview ul{font-size:17px;line-height:1.7;margin:6px 0 16px}
+.lk-stages{display:flex;flex-wrap:wrap;gap:8px}
+.lk-stages a{display:grid;border-radius:14px;padding:8px 12px;text-decoration:none;color:var(--ink);background:var(--paper);font-weight:700;min-width:100px}
+.lk-stages a span{text-transform:capitalize}
+.lk-stages a b{font-size:20px;color:var(--violet)}
+.lk-stages a small{font-weight:600;color:var(--muted)}
+/* warm-up */
+.taxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tax{background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.tax svg{width:56px;height:56px}
+.tax b{display:block;font-size:17px}
+.tax small{color:var(--muted);font-size:14px}
+.qs{display:grid;gap:10px;margin-top:18px}
+.qs div{background:var(--green);border-radius:14px;padding:10px 16px;font-size:18px;font-weight:600}
+.phr{background:#fff7e8;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px}
+.phr ul{margin:6px 0 0;padding-left:18px}
+.fic{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.fic .c{background:#fff;border:2px solid #1B2140;border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 #1B2140}
+.fic .c b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+.fic .c .k{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fic .c .k span{font-size:13px;background:#eef1fb;border-radius:999px;padding:3px 10px}
+.fic .c details{margin-top:8px;font-size:15px;color:#3b4160}
+.fic .c summary{cursor:pointer;font-weight:700;color:#534AB7}
+.fi-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#2F4BA0;color:#fff;align-items:center;justify-content:center;font-size:14px;margin-right:6px}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}
+.vc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.vc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.vc b{font-size:18px;display:flex;align-items:center;gap:8px}
+.vc b svg{width:20px;height:20px;flex:none;color:var(--violet)}
+.vc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vc em{display:block;margin-top:6px;font-size:14px;color:var(--violet);font-style:normal;font-weight:600}
+.vc.played{background:#e6ecfb}
+/* grammar */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gb{border-radius:18px;padding:16px}
+.gb h3{margin:0 0 6px;font-size:19px}
+.gb .f{display:inline-block;background:#fff;border-radius:8px;padding:3px 10px;font-weight:800;margin:4px 0;font-family:Consolas,monospace;font-size:15px}
+.gb p{margin:6px 0 0;font-size:15px}
+.g1{background:var(--pink)}.g2{background:var(--lav)}.g3{background:var(--green)}.g4{background:#fbe7c6}
+.warn{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px}
+.warn b{color:var(--pink)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px dashed var(--paper);font-size:18px}
+.q:last-child{border-bottom:0}
+.q .n{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;font-weight:800;font-size:15px}
+.opt{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;margin:0 2px}
+.opt.ok{background:var(--green);border-color:#5aa845}
+.opt.bad{background:var(--pink);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.law{border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.law .pic{height:150px;display:grid;place-items:center;position:relative}
+.law .pic svg.ill{width:130px;height:130px}
+.law .pic svg.fl{position:absolute;left:14px;top:14px;width:46px;height:30px;border-radius:5px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.law .pic .no{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:2px 10px;font-size:13px}
+.law .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.law h3{margin:0;font-size:20px}
+.law .where{font-size:13px;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:1px}
+.law p{margin:0;font-size:16px}
+.law .why{font-size:14px;color:var(--muted)}
+.law .dq{margin-top:auto;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.law .lsn{font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--violet);cursor:pointer;padding:0;text-align:left}
+/* game */
+.game{max-width:720px;margin:0 auto;text-align:center}
+.score{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score span{background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:800}
+.stmt{background:var(--ink);color:#fff;border-radius:22px;padding:28px 24px;min-height:150px;display:grid;place-items:center;font-size:23px;font-weight:700;position:relative}
+.stmt small{position:absolute;top:12px;left:18px;font-size:13px;color:var(--lav);font-weight:700}
+.choose{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.choose button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;cursor:pointer}
+.choose .bl{background:var(--green)}.choose .bm{background:var(--pink)}
+.choose button:disabled{opacity:.5;cursor:default}
+.verdict{min-height:70px;font-size:17px;background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left}
+.verdict b.r{color:#2d7a1d}.verdict b.w{color:#b23a62}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.dots i.r{background:#7cc663}.dots i.w{background:#e47b9f}.dots i.c{outline:3px solid var(--violet)}
+.final{font-size:22px;font-weight:800;color:var(--violet)}
+/* invent */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.frames{display:grid;gap:10px}
+.frames label{font-size:14px;font-weight:700;color:var(--muted)}
+.frames select,.frames input{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--lav);border-radius:10px;background:#fff}
+.poster{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.poster .seal{width:70px;height:70px;margin:0 auto}
+.poster h3{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--violet)}
+.poster .rule{font-size:22px;font-weight:800}
+.poster .pen{font-size:16px;color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas span{background:var(--pink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+/* roleplay */
+.rp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:20px;padding:18px}
+.role h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.role h3 svg{width:42px;height:42px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.r1{background:var(--lav)}.r2{background:var(--green)}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.sc{background:var(--paper);border-radius:16px;padding:14px;cursor:pointer;border:3px solid transparent}
+.sc.on{border-color:var(--violet);background:#fff}
+.sc b{display:block;font-size:17px;margin-bottom:4px}
+.sc p{margin:0;font-size:15px}
+.timer{font-size:40px;font-weight:800;text-align:center;margin:14px 0 6px;color:var(--violet)}
+.ctr{text-align:center}
+/* homework */
+.hwb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hwc{background:var(--paper);border-radius:18px;padding:18px}
+.hwc h3{margin:0 0 8px}
+.hwc ol,.hwc ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.hwc textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--lav);border-radius:12px;padding:10px;margin-top:10px}
+.end{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
+.end h2{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;transition:transform .3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* photos */
+.ph{margin:0}
+.ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--paper)}
+.ph figcaption{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tax{grid-template-columns:1fr !important;padding:12px !important}
+.law .pic{height:auto !important;display:block !important;padding:0;position:relative}
+.law .pic .ph img{border-radius:0;aspect-ratio:16/10;transition:filter .5s}
+.law .pic .ph figcaption{padding:4px 12px 0}
+.law.hide .pic .ph img{filter:blur(10px) grayscale(.6)}
+.law.hide .reveal-body,.law.hide .fl,.law.hide .where{visibility:hidden}
+.law .clue{font-size:15px;font-style:italic;color:var(--ink)}
+.law .gc{display:flex;flex-wrap:wrap;gap:6px}
+.law .gc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.law .gc button.ok{background:var(--green)}.law .gc button.bad{background:var(--pink)}
+.law:not(.hide) .guess{display:none}
+.fair{display:grid;gap:4px;background:#fff;border-radius:12px;padding:8px 12px}
+.fair .ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.fair input{width:100%;accent-color:var(--accent)}
+.fair output{font-size:14px;font-weight:700;color:var(--accent)}
+.gph{max-width:720px;margin:0 auto 12px}
+.gph img{aspect-ratio:21/9}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fq{background:var(--paper);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fq h3{margin:0;font-size:18px}
+.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.fq .opts button.ok{background:var(--green)}.fq .opts button.bad{background:var(--pink)}
+.fq .res{font-size:15px;min-height:22px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;cursor:pointer;background:#111 center/cover;display:grid;place-items:center}
+.vid .play span{background:rgba(0,0,0,.7);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px;letter-spacing:1px}
+.vid .info{padding:14px 16px}
+.vid .info h3{margin:0 0 2px;font-size:18px}
+.vid .info small{color:var(--muted)}
+.vid .info ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+@media(max-width:760px){.inv,.rp,.hwb{grid-template-columns:1fr}.lk-tbtn{top:auto;bottom:70px}}
+
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pb{border-radius:18px;padding:16px 18px}
+.pb h3{margin:0;font-family:Georgia,serif;font-size:30px}
+.pb .m{font-size:15px;color:var(--muted);margin:2px 0 8px}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb .chips span{background:#fff;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.pb ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.p-in{background:#DCE6F5}.p-at{background:#F3D9CF}.p-on{background:#D4E2CF}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-top:10px}
+.ex div{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ex b{color:var(--accent)}
+.q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.q .n{font-weight:800;color:var(--violet);min-width:24px}
+.q .gap{display:inline-block;min-width:44px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800}
+.q .opts{margin-left:auto;display:flex;gap:6px}
+.q .opts button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer}
+.q.ok{background:#DDEED7}.q.ok .gap{color:#2F7A3B}
+.q.bad{background:#F6DAD3}
+.score{font-weight:800;margin-top:12px}
+.text{font-size:18px;line-height:1.75;background:var(--paper);border-radius:16px;padding:18px 22px}
+.text h3{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.text p{margin:0 0 12px}
+.text.hl mark{background:#F3D9CF;border-radius:4px;padding:0 3px;font-weight:700}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px}
+.tf .opts{margin-left:auto;display:flex;gap:6px}
+.tf button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.tf.ok{background:#DDEED7}.tf.bad{background:#F6DAD3}
+.disc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:6px}
+.disc div{background:var(--green);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600}
+.disc div i{font-style:normal;color:var(--violet);margin-right:6px}
+.spin{text-align:center;margin-top:16px}
+.spin .card{display:inline-block;min-height:80px;min-width:min(560px,100%);background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:22px;font-weight:700;margin-bottom:12px}
+@media(max-width:700px){.ex{grid-template-columns:1fr}}
+
+.hero{background-size:cover!important;background-position:center!important}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.voc div{background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;border:2px solid transparent}
+.voc div:hover{border-color:var(--violet)}
+.voc b{display:block;font-size:18px}.voc span{display:block;color:var(--accent);font-weight:700;font-size:15px}.voc em{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px}
+.mt button{font:inherit;font-size:16px;text-align:left;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer}
+.mt button.sel{background:#FFE7A8}.mt button.done{background:#CDE8C6;border-color:#4C9A5B;cursor:default}
+.ch{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ch .n{font-weight:800;color:var(--violet);min-width:24px}
+.ch .o{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ch .o button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.ch.ok{background:#DDEED7}.ch.bad{background:#F6DAD3}
+.ty{padding:10px 12px;border-radius:12px;background:var(--paper);margin-top:8px;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ty input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;width:220px}
+.ty.ok{background:#DDEED7}.ty.bad{background:#F6DAD3}
+.ty small{color:var(--muted)}
+.photo{width:100%;height:300px;object-fit:cover;border-radius:16px;display:block}
+.cap{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.pics figure{margin:0;background:var(--paper);border-radius:16px;overflow:hidden}
+.pics img{width:100%;height:170px;object-fit:cover;display:block}
+.pics figcaption{padding:8px 12px;font-weight:700}
+.pics small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.lis{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vid{background:var(--paper);border-radius:16px;overflow:hidden}
+.vid .frame{aspect-ratio:16/9;background:#000;position:relative}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;border:0;background-size:cover;background-position:center;cursor:pointer;display:grid;place-items:center}
+.vid .play span{background:#E5484D;color:#fff;font-weight:800;border-radius:12px;padding:10px 20px}
+.vid .info{padding:12px 16px}.vid h3{margin:0;font-size:18px}.vid small{color:var(--muted)}
+.vid ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--paper)}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
+</style>
+
+<style>.hero{background-image:linear-gradient(rgba(16,17,22,.5),rgba(16,17,22,.72)),url("https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1400&q=70&auto=format&fit=crop")!important}
+.vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.vt div{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:16px}.vt b{color:var(--violet)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.idi div{background:#fff7e8;border-radius:16px;padding:14px 16px;cursor:pointer;border:2px solid transparent}.idi div:hover{border-color:var(--violet)}.idi b{display:block;font-size:19px}.idi span{display:block;color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}.idi em{display:block;font-size:15px;color:var(--muted);margin-top:4px}</style>
+<link rel="stylesheet" href="kit.css">
+<style>
+.bz-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bz-team{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:800}
+.bz-team input{font:inherit;font-weight:800;border:0;width:110px;background:transparent}
+.bz-team b{font-size:24px;min-width:40px;text-align:right}
+.bz-team.on{background:#DDEED7;box-shadow:0 0 0 3px #3d8b37}
+.bz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bz-grid button{font:inherit;font-size:22px;font-weight:900;aspect-ratio:1.3;border:2px solid var(--ink);border-radius:14px;background:var(--violet);color:#fff;cursor:pointer}
+.bz-grid button.used{background:#E7E3DA;color:#9a9a9a;cursor:default}
+.bz-ov{position:fixed;inset:0;background:rgba(10,10,20,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.bz-ov.on{display:flex}
+.bz-card{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:26px;text-align:center;border:3px solid var(--ink)}
+.bz-card .bz-q{font-size:24px;font-weight:700;margin:6px 0 14px}
+.bz-card .bz-a{font-size:20px;color:#2d6a2a;font-weight:700;min-height:28px;margin-bottom:14px}
+.bz-card .bz-pts{font-size:14px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.bz-card .bz-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){.bz-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A1 · kids · Present Continuous</div>
+  <h1>Sports <span>day</span></h1>
+  <p>run, jump, throw · Present Continuous · 60 min</p>
+  <span class="cr">Photo: Unsplash</span>
+</header>
+<button class="lk-tbtn" id="teacherBtn" type="button">Teacher version</button>
+<div class="wrap">
+  <section class="lk-overview">
+    <h2>In this lesson you will:</h2>
+    <ul><li>Learn 14 sports words.</li><li>Say what people are doing now.</li><li>Read about a sports day.</li><li>Play a miming game.</li><li>Do the homework.</li></ul>
+    <div class="lk-stages" id="stages"></div>
+  </section>
+<section id="s1" data-stage="warm-up" data-min="5">
+<h2><span class="lk-n">1</span>Warm-up: let’s move! <span class="tag">warm-up</span><span class="lk-mode">teacher + student</span></h2>
+<div class="pics"><figure><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=70&auto=format&fit=crop" alt="basketball" loading="lazy"><figcaption>basketball<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1486286701208-1d58e9338013?w=600&q=70&auto=format&fit=crop" alt="football" loading="lazy"><figcaption>football<small>Photo: Unsplash</small></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=70&auto=format&fit=crop" alt="exercise" loading="lazy"><figcaption>exercise<small>Photo: Unsplash</small></figcaption></figure></div><p class="lk-ins">Look at the photos. Which sport do you like? Stand up and show it!</p><div class="spin"><div class="card" id="wCard">Click "Random question"</div><br><button class="btn" type="button" data-spin="[&quot;Do you like sport?&quot;, &quot;What is your favourite sport?&quot;, &quot;Can you swim?&quot;, &quot;Can you ride a bike?&quot;, &quot;Do you play football?&quot;, &quot;Have you got a sports day at school?&quot;, &quot;Are you fast?&quot;, &quot;What sport is boring for you?&quot;]" data-target="wCard">Random question</button></div><p class="lk-tnote" data-ru="Пусть ребёнок встанет и покажет движения: run, jump, kick. Движение помогает запомнить слова.">Нехай дитина встане й покаже рухи: run, jump, kick. Рух допомагає запам’ятати слова.</p>
+
+</section>
+<section id="s2" data-stage="vocabulary" data-min="10">
+<h2><span class="lk-n">2</span>14 sports words <span class="tag">vocabulary</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Click a card to hear it. Read the example aloud and translate it.</p><div class="voc"><div data-say="to run. Tom is running very fast."><b>to run</b><span><span data-tr-uk="бігти" data-tr-ru="бежать">бігти</span></span><em>Tom is running very fast.</em></div>
+<div data-say="to jump. The girl is jumping high."><b>to jump</b><span><span data-tr-uk="стрибати" data-tr-ru="прыгать">стрибати</span></span><em>The girl is jumping high.</em></div>
+<div data-say="to throw. He is throwing the ball."><b>to throw</b><span><span data-tr-uk="кидати" data-tr-ru="бросать">кидати</span></span><em>He is throwing the ball.</em></div>
+<div data-say="to catch. She is catching the ball."><b>to catch</b><span><span data-tr-uk="ловити" data-tr-ru="ловить">ловити</span></span><em>She is catching the ball.</em></div>
+<div data-say="to kick. Max is kicking the ball."><b>to kick</b><span><span data-tr-uk="бити ногою" data-tr-ru="бить ногой">бити ногою</span></span><em>Max is kicking the ball.</em></div>
+<div data-say="to swim. We are swimming in the pool."><b>to swim</b><span><span data-tr-uk="плавати" data-tr-ru="плавать">плавати</span></span><em>We are swimming in the pool.</em></div>
+<div data-say="to climb. The boy is climbing a rope."><b>to climb</b><span><span data-tr-uk="лазити, підніматися" data-tr-ru="лазить, подниматься">лазити, підніматися</span></span><em>The boy is climbing a rope.</em></div>
+<div data-say="a race. The race is starting!"><b>a race</b><span><span data-tr-uk="забіг, перегони" data-tr-ru="забег, гонка">забіг, перегони</span></span><em>The race is starting!</em></div>
+<div data-say="a team. Our team is red."><b>a team</b><span><span data-tr-uk="команда" data-tr-ru="команда">команда</span></span><em>Our team is red.</em></div>
+<div data-say="a medal. She is wearing a gold medal."><b>a medal</b><span><span data-tr-uk="медаль" data-tr-ru="медаль">медаль</span></span><em>She is wearing a gold medal.</em></div>
+<div data-say="the winner. Who is the winner?"><b>the winner</b><span><span data-tr-uk="переможець" data-tr-ru="победитель">переможець</span></span><em>Who is the winner?</em></div>
+<div data-say="fast. Lily is very fast."><b>fast</b><span><span data-tr-uk="швидкий" data-tr-ru="быстрый">швидкий</span></span><em>Lily is very fast.</em></div>
+<div data-say="tired. I’m tired after the race."><b>tired</b><span><span data-tr-uk="втомлений" data-tr-ru="уставший">втомлений</span></span><em>I’m tired after the race.</em></div>
+<div data-say="to cheer. Parents are cheering: Go, go, go!"><b>to cheer</b><span><span data-tr-uk="вболівати, підбадьорювати" data-tr-ru="болеть, подбадривать">вболівати, підбадьорювати</span></span><em>Parents are cheering: Go, go, go!</em></div></div><h3 class="lk-sub">Match</h3><div class="mt" data-mt="m1" data-pairs="[[&quot;to run&quot;, &quot;бігти&quot;], [&quot;to jump&quot;, &quot;стрибати&quot;], [&quot;to throw&quot;, &quot;кидати&quot;], [&quot;to catch&quot;, &quot;ловити&quot;], [&quot;to kick&quot;, &quot;бити ногою&quot;], [&quot;to swim&quot;, &quot;плавати&quot;], [&quot;to climb&quot;, &quot;лазити, підніматися&quot;]]" data-pairs-uk="[[&quot;to run&quot;, &quot;бігти&quot;], [&quot;to jump&quot;, &quot;стрибати&quot;], [&quot;to throw&quot;, &quot;кидати&quot;], [&quot;to catch&quot;, &quot;ловити&quot;], [&quot;to kick&quot;, &quot;бити ногою&quot;], [&quot;to swim&quot;, &quot;плавати&quot;], [&quot;to climb&quot;, &quot;лазити, підніматися&quot;]]" data-pairs-ru="[[&quot;to run&quot;, &quot;бежать&quot;], [&quot;to jump&quot;, &quot;прыгать&quot;], [&quot;to throw&quot;, &quot;бросать&quot;], [&quot;to catch&quot;, &quot;ловить&quot;], [&quot;to kick&quot;, &quot;бить ногой&quot;], [&quot;to swim&quot;, &quot;плавать&quot;], [&quot;to climb&quot;, &quot;лазить, подниматься&quot;]]"></div><div class="score" data-mtres="m1"></div><div class="mt" data-mt="m2" data-pairs="[[&quot;a race&quot;, &quot;забіг, перегони&quot;], [&quot;a team&quot;, &quot;команда&quot;], [&quot;a medal&quot;, &quot;медаль&quot;], [&quot;the winner&quot;, &quot;переможець&quot;], [&quot;fast&quot;, &quot;швидкий&quot;], [&quot;tired&quot;, &quot;втомлений&quot;], [&quot;to cheer&quot;, &quot;вболівати, підбадьорювати&quot;]]" data-pairs-uk="[[&quot;a race&quot;, &quot;забіг, перегони&quot;], [&quot;a team&quot;, &quot;команда&quot;], [&quot;a medal&quot;, &quot;медаль&quot;], [&quot;the winner&quot;, &quot;переможець&quot;], [&quot;fast&quot;, &quot;швидкий&quot;], [&quot;tired&quot;, &quot;втомлений&quot;], [&quot;to cheer&quot;, &quot;вболівати, підбадьорювати&quot;]]" data-pairs-ru="[[&quot;a race&quot;, &quot;забег, гонка&quot;], [&quot;a team&quot;, &quot;команда&quot;], [&quot;a medal&quot;, &quot;медаль&quot;], [&quot;the winner&quot;, &quot;победитель&quot;], [&quot;fast&quot;, &quot;быстрый&quot;], [&quot;tired&quot;, &quot;уставший&quot;], [&quot;to cheer&quot;, &quot;болеть, подбадривать&quot;]]"></div><div class="score" data-mtres="m2"></div><h3 class="lk-sub">Choose the right word</h3><div class="ch" data-a="kick"><span class="n">1</span><span class="s">You do this with a ball and your foot:</span><span class="o"><button type="button">kick</button><button type="button">swim</button><button type="button">climb</button></span></div>
+<div class="ch" data-a="swim"><span class="n">2</span><span class="s">You do this in water:</span><span class="o"><button type="button">swim</button><button type="button">run</button><button type="button">throw</button></span></div>
+<div class="ch" data-a="winner"><span class="n">3</span><span class="s">The first in the race is the ___.</span><span class="o"><button type="button">winner</button><button type="button">team</button><button type="button">medal</button></span></div>
+<div class="ch" data-a="medal"><span class="n">4</span><span class="s">A gold, silver or bronze prize:</span><span class="o"><button type="button">medal</button><button type="button">race</button><button type="button">team</button></span></div>
+<div class="ch" data-a="tired"><span class="n">5</span><span class="s">After a long race I am ___.</span><span class="o"><button type="button">tired</button><button type="button">fast</button><button type="button">winner</button></span></div>
+<div class="ch" data-a="cheering"><span class="n">6</span><span class="s">Parents shout «Go, go!». They are ___.</span><span class="o"><button type="button">cheering</button><button type="button">climbing</button><button type="button">catching</button></span></div><p class="lk-tnote" data-ru="Игра «Simon says»: Simon says jump! Ребёнок выполняет только команды с Simon says. Так глаголы запоминаются быстро.">Гра «Simon says»: Simon says jump! Дитина виконує тільки команди з Simon says. Так дієслова запам’ятовуються швидко.</p>
+
+</section>
+<section id="s3" data-stage="grammar" data-min="12">
+<h2><span class="lk-n">3</span>Grammar: Present Continuous <span class="tag">grammar</span><span class="lk-mode">teacher + student</span></h2>
+<div class="gram"><div class="gb g1"><h3>Right now</h3><span class="f">am / is / are + verb-ing</span><p>I <b>am running</b>.<br>She <b>is jumping</b>.<br>They <b>are cheering</b>.</p></div><div class="gb g2"><h3>-ing spelling</h3><span class="f">run → running · swim → swimming · throw → throwing</span><p>r<b>un</b> → ru<b>nn</b>ing, sw<b>im</b> → swi<b>mm</b>ing<br>danc<b>e</b> → dancing</p></div><div class="gb g3"><h3>Negative</h3><span class="f">am not / isn’t / aren’t + -ing</span><p>He <b>isn’t swimming</b>. He’s running.<br>We <b>aren’t playing</b> football.</p></div><div class="gb g4"><h3>Questions</h3><span class="f">Is / Are + ... + -ing?</span><p><b>What is</b> she <b>doing</b>? She’s jumping.<br><b>Are</b> they <b>running</b>? Yes, they are.</p></div></div><h3 class="lk-sub">A. What are they doing? Write the verb</h3><div class="ty" data-a="is running|’s running|&#x27;s running"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span>Tom ___ (run).</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are jumping|’re jumping|&#x27;re jumping"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span>The girls ___ (jump).</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="am swimming|’m swimming|&#x27;m swimming"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span>I ___ (swim).</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is throwing|’s throwing|&#x27;s throwing"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span>She ___ (throw) the ball.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are cheering|’re cheering|&#x27;re cheering"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span>We ___ (cheer).</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is not swimming|isn’t swimming|isn&#x27;t swimming"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span>He ___ (not / swim). He’s running.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is climbing|’s climbing|&#x27;s climbing"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span>The boy ___ (climb) a rope.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="is catching|’s catching|&#x27;s catching"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span>Dad ___ (catch) the ball.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are doing|are, doing"><span class="n" style="font-weight:800;color:var(--violet)">9</span><span>What ___ you ___ (do)?</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="are not playing|aren’t playing|aren&#x27;t playing"><span class="n" style="font-weight:800;color:var(--violet)">10</span><span>They ___ (not / play) football.</span><input type="text" autocomplete="off" spellcheck="false" style="width:min(340px,100%)"><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><h3 class="lk-sub">B. Choose the right word</h3><div class="ch" data-a="running"><span class="n">1</span><span class="s">She is ___ very fast.</span><span class="o"><button type="button">running</button><button type="button">run</button><button type="button">runs</button></span></div>
+<div class="ch" data-a="are"><span class="n">2</span><span class="s">They ___ swimming.</span><span class="o"><button type="button">are</button><button type="button">is</button><button type="button">am</button></span></div>
+<div class="ch" data-a="am"><span class="n">3</span><span class="s">I ___ jumping!</span><span class="o"><button type="button">am</button><button type="button">is</button><button type="button">are</button></span></div>
+<div class="ch" data-a="doing"><span class="n">4</span><span class="s">What is he ___?</span><span class="o"><button type="button">doing</button><button type="button">do</button><button type="button">does</button></span></div>
+<div class="ch" data-a="Is"><span class="n">5</span><span class="s">___ she catching the ball? Yes, she is.</span><span class="o"><button type="button">Is</button><button type="button">Are</button><button type="button">Am</button></span></div>
+<div class="ch" data-a="running"><span class="n">6</span><span class="s">We aren’t ___. We’re tired.</span><span class="o"><button type="button">running</button><button type="button">run</button><button type="button">runs</button></span></div><p class="lk-tnote" data-ru="&lt;b&gt;Как объяснить:&lt;/b&gt; Present Continuous показывает, что происходит прямо сейчас, как фото. Покажите движение на камере, ребёнок говорит: You are jumping!&lt;br&gt;&lt;b&gt;Ответы A:&lt;/b&gt; is running, are jumping, am swimming, is throwing, are cheering, isn’t swimming, is climbing, is catching, are / doing, aren’t playing."><b>Як пояснити:</b> Present Continuous показує, що відбувається прямо зараз, як фото. Покажіть рух на камері, дитина каже: You are jumping!<br><b>Відповіді A:</b> is running, are jumping, am swimming, is throwing, are cheering, isn’t swimming, is climbing, is catching, are / doing, aren’t playing.</p>
+
+</section>
+<section id="s4" data-stage="reading" data-min="10">
+<h2><span class="lk-n">4</span>Reading: sports day at Green Hill School <span class="tag">reading</span><span class="lk-mode">teacher + student</span></h2>
+<img class="photo" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=900&q=70&auto=format&fit=crop" alt="It’s sports day!" loading="lazy" style="height:220px"><div class="cap">Photo: Unsplash</div><div class="text"><h3>It’s sports day!</h3><p>It’s sports day at Green Hill School. The sun is shining and everybody is happy. Parents are sitting on the grass and cheering.</p><p>Look! The red team is running a race. Emma is very fast. She is winning! Ben is running too, but he is very tired.</p><p>Next to the race, the blue team is playing basketball. Sam is throwing the ball. Mia is jumping and catching it. Great!</p><p>Mr Brown, the PE teacher, is shouting: «Go, go, go!» He is holding a lot of medals.</p><p>And what is Leo doing? He isn’t running. He isn’t jumping. He is sitting under a tree and eating a sandwich!</p><p>Now Emma is getting a gold medal. Everybody is clapping. Even Leo!</p></div><h3 class="lk-sub">True or false?</h3><div class="ch" data-a="False"><span class="n">1</span><span class="s">It’s raining.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">2</span><span class="s">Emma is winning the race.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">3</span><span class="s">Ben is very tired.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">4</span><span class="s">Sam is swimming.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="True"><span class="n">5</span><span class="s">Leo is eating a sandwich.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div>
+<div class="ch" data-a="False"><span class="n">6</span><span class="s">Leo is running a race.</span><span class="o"><button type="button">True</button><button type="button">False</button></span></div><div class="qs"><div>What is the weather like?</div><div>Who is winning the race?</div><div>What is Sam doing?</div><div>What is Leo doing?</div><div>What sport do you like on sports day?</div></div><p class="lk-tnote" data-ru="После чтения попросите ребёнка «сыграть» одного персонажа, вы угадываете: Are you Leo? Are you eating?&lt;br&gt;&lt;b&gt;T/F:&lt;/b&gt; F, T, T, F, T, F.">Після читання попросіть дитину «зіграти» один персонаж, ви вгадуєте: Are you Leo? Are you eating?<br><b>T/F:</b> F, T, T, F, T, F.</p>
+
+</section>
+<section id="s5" data-stage="translation" data-min="6">
+<h2><span class="lk-n">5</span>Translate into English <span class="tag">translation</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Translate into English. Then check.</p><div class="ty" data-a="He is running|He’s running|He&#x27;s running"><span class="n" style="font-weight:800;color:var(--violet)">1</span><span style="flex:1 1 100%"><span data-tr-uk="Він біжить." data-tr-ru="Он бежит.">Він біжить.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="They are swimming|They’re swimming|They&#x27;re swimming"><span class="n" style="font-weight:800;color:var(--violet)">2</span><span style="flex:1 1 100%"><span data-tr-uk="Вони плавають." data-tr-ru="Они плавают.">Вони плавають.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="I am jumping|I’m jumping|I&#x27;m jumping"><span class="n" style="font-weight:800;color:var(--violet)">3</span><span style="flex:1 1 100%"><span data-tr-uk="Я стрибаю!" data-tr-ru="Я прыгаю!">Я стрибаю!</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="What is she doing|What’s she doing|What&#x27;s she doing"><span class="n" style="font-weight:800;color:var(--violet)">4</span><span style="flex:1 1 100%"><span data-tr-uk="Що вона робить?" data-tr-ru="Что она делает?">Що вона робить?</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="The parents are cheering|Parents are cheering"><span class="n" style="font-weight:800;color:var(--violet)">5</span><span style="flex:1 1 100%"><span data-tr-uk="Батьки вболівають." data-tr-ru="Родители болеют.">Батьки вболівають.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Our team is winning"><span class="n" style="font-weight:800;color:var(--violet)">6</span><span style="flex:1 1 100%"><span data-tr-uk="Наша команда виграє!" data-tr-ru="Наша команда выигрывает!">Наша команда виграє!</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="Are you tired"><span class="n" style="font-weight:800;color:var(--violet)">7</span><span style="flex:1 1 100%"><span data-tr-uk="Ти втомився?" data-tr-ru="Ты устал?">Ти втомився?</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div>
+<div class="ty" data-a="He is not playing football|He isn’t playing football|He isn&#x27;t playing football|He’s not playing football"><span class="n" style="font-weight:800;color:var(--violet)">8</span><span style="flex:1 1 100%"><span data-tr-uk="Він не грає у футбол." data-tr-ru="Он не играет в футбол.">Він не грає у футбол.</span></span><input type="text" autocomplete="off" spellcheck="false" style="width:min(380px,100%)" placeholder="In English..."><button class="btn alt" type="button" style="padding:4px 14px">Check</button></div><p class="lk-tnote" data-ru="Проверяется автоматически. Напоминайте: is / are + -ing, потому что это происходит сейчас.">Перевіряється автоматично. Нагадуйте: is / are + -ing, бо це відбувається зараз.</p>
+
+</section>
+<section id="s6" data-stage="speaking" data-min="10">
+<h2><span class="lk-n">6</span>Speaking: what am I doing? <span class="tag">speaking</span><span class="lk-mode">teacher + student</span></h2>
+<h3 class="lk-sub">Useful phrases</h3><div class="voc"><div data-say="What are you doing?. What are you doing? Are you swimming?"><b>What are you doing?</b><span><span data-tr-uk="Що ти робиш?" data-tr-ru="Что ты делаешь?">Що ти робиш?</span></span><em>What are you doing? Are you swimming?</em></div>
+<div data-say="Are you...ing?. Are you climbing?"><b>Are you...ing?</b><span><span data-tr-uk="Ти...?" data-tr-ru="Ты...?">Ти...?</span></span><em>Are you climbing?</em></div>
+<div data-say="Yes, I am. / No, I’m not.. No, I’m not. I’m dancing!"><b>Yes, I am. / No, I’m not.</b><span><span data-tr-uk="Так. / Ні." data-tr-ru="Да. / Нет.">Так. / Ні.</span></span><em>No, I’m not. I’m dancing!</em></div>
+<div data-say="Well done!. You are winning! Well done!"><b>Well done!</b><span><span data-tr-uk="Молодець!" data-tr-ru="Молодец!">Молодець!</span></span><em>You are winning! Well done!</em></div>
+<div data-say="Go, go, go!. Go, go, go! Run!"><b>Go, go, go!</b><span><span data-tr-uk="Давай, давай!" data-tr-ru="Давай, давай!">Давай, давай!</span></span><em>Go, go, go! Run!</em></div>
+<div data-say="I’m tired!. Stop! I’m tired!"><b>I’m tired!</b><span><span data-tr-uk="Я втомився / втомилася!" data-tr-ru="Я устал / устала!">Я втомився / втомилася!</span></span><em>Stop! I’m tired!</em></div></div><p class="lk-ins">Mime game! Click the button and show the action without words. Your teacher asks: Are you swimming? Then change roles.</p><div class="spin"><div class="card" id="sCard">Click "Show it!"</div><br><button class="btn" type="button" data-spin="[&quot;swim&quot;, &quot;run a race&quot;, &quot;play basketball&quot;, &quot;climb a tree&quot;, &quot;kick a ball&quot;, &quot;ride a bike&quot;, &quot;dance&quot;, &quot;catch a ball&quot;, &quot;jump on a trampoline&quot;, &quot;eat a sandwich&quot;, &quot;sleep&quot;, &quot;cheer for your team&quot;]" data-target="sCard">Show it!</button></div><p class="lk-tnote" data-ru="Ребёнок показывает действие, вы спрашиваете Are you...? Потом вы показываете, ребёнок спрашивает. В конце ребёнок описывает 3 действия, которые сейчас делает его семья дома.">Дитина показує дію, ви питаєте Are you...? Потім ви показуєте, дитина питає. Наприкінці дитина описує 3 дії, які робить зараз її сім’я вдома.</p>
+
+</section>
+<section id="s7" data-stage="game" data-min="7">
+<h2><span class="lk-n">7</span>Game: the sports quiz <span class="tag">game</span><span class="lk-mode">teacher + student</span></h2>
+<p class="lk-ins">Play in two teams: you and your teacher. Choose a number, answer the question and win points. Watch out for the bonus cards!</p><div class="bz" data-bz="[[&quot;Say in English: стрибати / прыгать&quot;, &quot;to jump&quot;], [&quot;-ing of swim?&quot;, &quot;swimming&quot;], [&quot;The first in a race is the...&quot;, &quot;winner&quot;], [&quot;Finish: She ___ running.&quot;, &quot;is&quot;], [&quot;Say in English: команда&quot;, &quot;a team&quot;], [&quot;What are you doing now?&quot;, &quot;I’m playing an English game!&quot;], [&quot;A gold prize for the winner?&quot;, &quot;a medal&quot;], [&quot;Question: he / run?&quot;, &quot;Is he running?&quot;], [&quot;Say in English: втомлений / уставший&quot;, &quot;tired&quot;], [&quot;-ing of run?&quot;, &quot;running&quot;], [&quot;Name 3 sports.&quot;, &quot;football, basketball, swimming...&quot;], [&quot;Negative: They are swimming.&quot;, &quot;They aren’t swimming.&quot;]]" data-t1="Student" data-t2="Teacher"></div><p class="lk-tnote" data-ru="Командная игра. Дайте ребёнку показывать ответы движениями, это весело.">Командна гра. Дайте дитині показувати відповіді рухами, це весело.</p>
+
+</section>
+<section id="s8" data-stage="homework" data-min="0">
+<h2><span class="lk-n">8</span>Homework <span class="tag">homework</span><span class="lk-mode">teacher + student</span></h2>
+<div class="hwb"><div class="hwc"><h3>My family now</h3><p>Look at your family right now. Write <b>5 sentences</b>: what are they doing?</p><textarea id="hwText" placeholder="My mum is cooking."></textarea></div><div class="hwc"><h3>My sports day</h3><p>Draw a picture of a sports day. Write <b>4 sentences</b> about your picture with <b>is / are + -ing</b>.</p><textarea id="hwText" placeholder="A boy is running."></textarea></div></div><p class="lk-tnote mk-hint" data-ru="Как проверять: is / are + -ing, правильное написание swimming, running. Похвалите рисунок.">Як перевіряти: is / are + -ing, правильне написання swimming, running. Похваліть малюнок.</p><p class="lk-tnote mk-model" data-ru="Образец ответа: My mum is cooking dinner. My dad is reading a book. My brother is playing a game. My cat is sleeping on the sofa. I am doing my English homework!">Зразок відповіді: My mum is cooking dinner. My dad is reading a book. My brother is playing a game. My cat is sleeping on the sofa. I am doing my English homework!</p>
+</section>
+<section class="end"><h2>Great job!</h2><p>See you next lesson.</p></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.MURLY_LESSON={"id": "lib-kids-sports-day", "title": "Sports day: what are they doing?", "homework": ["s2", "s3", "s5", "s8"], "hw": {"s2": [{"type": "choice", "instruction": "Choose the right word.", "text": "The first in the race is the {winner|team|medal}.\nAfter a long race I am {tired|fast|winner}.\nParents shout «Go, go!». They are {cheering|climbing|catching}."}], "s3": [{"type": "gap", "instruction": "What are they doing? Write the verb.", "text": "Tom [is running/’s running/'s running] (run).\nThe girls [are jumping/’re jumping/'re jumping] (jump).\nI [am swimming/’m swimming/'m swimming] (swim).\nShe [is throwing/’s throwing/'s throwing] (throw) the ball.\nWe [are cheering/’re cheering/'re cheering] (cheer).\nHe [is not swimming/isn’t swimming/isn't swimming] (not / swim). He’s running.\nThe boy [is climbing/’s climbing/'s climbing] (climb) a rope.\nDad [is catching/’s catching/'s catching] (catch) the ball.\nThey [are not playing/aren’t playing/aren't playing] (not / play) football."}, {"type": "choice", "instruction": "Choose the right option.", "text": "She is {running|run|runs} very fast.\nThey {are|is|am} swimming.\nI {am|is|are} jumping!\nWhat is he {doing|do|does}?\n{Is|Are|Am} she catching the ball? Yes, she is.\nWe aren’t {running|run|runs}. We’re tired."}], "s5": [{"type": "translate", "instruction": "Translate into English.", "text": "Він біжить. = He is running / He’s running\nВони плавають. = They are swimming / They’re swimming\nЯ стрибаю! = I am jumping / I’m jumping\nЩо вона робить? = What is she doing / What’s she doing\nБатьки вболівають. = The parents are cheering / Parents are cheering\nНаша команда виграє! = Our team is winning\nТи втомився? = Are you tired\nВін не грає у футбол. = He is not playing football / He isn’t playing football"}], "s8": [{"type": "open", "instruction": "Write 5 sentences: what is your family doing right now?", "text": "My mum is cooking."}]}};</script>
+<script>
+(function(){var l=(document.cookie.match(/(?:^|; )murly_lang=(\w+)/)||[])[1];try{l=l||localStorage.getItem('murly:tlang')}catch(e){}l=l==='ru'?'ru':'uk';document.querySelectorAll('[data-pairs-'+l+']').forEach(function(b){b.dataset.pairs=b.getAttribute('data-pairs-'+l)});})();
+</script>
+<script>
+const $ = (id) => document.getElementById(id);
+const LIS = {};
+function say(w, rate) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-GB'; const v = speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang) && /Google|Natural|Libby|Sonia|Daniel/.test(x.name)) || speechSynthesis.getVoices().find((x) => /en-GB/.test(x.lang)); if (v) u.voice = v; u.rate = rate || .95; speechSynthesis.speak(u); } catch (e) { } }
+const sh = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+document.querySelectorAll('.voc div').forEach((d) => d.onclick = () => say(d.dataset.say));
+document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => say(LIS[b.dataset.play], b.dataset.slow ? .75 : .95));
+document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) { } });
+document.querySelectorAll('.ch').forEach((q) => q.querySelectorAll('button').forEach((b) => b.onclick = () => { if (q.classList.contains('ok')) return; const ok = b.textContent === q.dataset.a; q.classList.toggle('ok', ok); q.classList.toggle('bad', !ok); if (ok) { const s = q.querySelector('.s'); if (s && s.textContent.includes('___')) { s.textContent = s.textContent.replace('___', q.dataset.a); } } }));
+const norm = (x) => x.toLowerCase().replace(/[’']/g, "'").replace(/[,;:"“”«»]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '').trim();
+document.querySelectorAll('.ty').forEach((r) => { const inp = r.querySelector('input'); const chk = () => { const ok = r.dataset.a.split('|').some((a) => norm(a) === norm(inp.value)); r.classList.toggle('ok', ok); r.classList.toggle('bad', !ok && inp.value.trim() !== ''); }; r.querySelector('button').onclick = chk; inp.onkeydown = (e) => { if (e.key === 'Enter') chk(); }; });
+document.querySelectorAll('[data-mt]').forEach((box) => { const pairs = JSON.parse(box.dataset.pairs); const L = sh(pairs.map((p) => p[0])), R = sh(pairs.map((p) => p[1])); let sel = null, done = 0, err = 0; box.innerHTML = L.map((w, i) => `<button type="button" data-w="${w}">${w}</button><button type="button" data-d="${R[i]}">${R[i]}</button>`).join('');
+  box.querySelectorAll('button').forEach((b) => b.onclick = () => { if (b.classList.contains('done')) return; if (!sel || (sel.dataset.w && b.dataset.w) || (sel.dataset.d && b.dataset.d)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; } const w = sel.dataset.w || b.dataset.w, d = sel.dataset.d || b.dataset.d; if (pairs.some((p) => p[0] === w && p[1] === d)) { sel.classList.add('done'); b.classList.add('done'); done++; say(w); if (done === pairs.length) document.querySelector(`[data-mtres="${box.dataset.mt}"]`).textContent = err ? `Done! Mistakes: ${err}` : 'Perfect!'; } else err++; sel.classList.remove('sel'); sel = null; }); });
+document.querySelectorAll('[data-vids]').forEach((box) => JSON.parse(box.dataset.vids).forEach(([id, title, ch, qs]) => { const d = document.createElement('div'); d.className = 'vid'; d.innerHTML = `<div class="frame"><button class="play" type="button" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"><span>PLAY</span></button></div><div class="info"><h3>${title}</h3><small>YouTube · ${ch}</small><ol>${qs.map((q) => `<li>${q}</li>`).join('')}</ol></div>`; d.querySelector('.play').onclick = (e) => { e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${title}"></iframe>`; }; box.appendChild(d); }));
+document.querySelectorAll('[data-spin]').forEach((b) => { const list = JSON.parse(b.dataset.spin); let last = -1; b.onclick = () => { let i; do { i = Math.floor(Math.random() * list.length); } while (i === last && list.length > 1); last = i; document.getElementById(b.dataset.target).textContent = list[i]; }; });
+try { const k = 'murly:' + (window.MURLY_LESSON ? MURLY_LESSON.id : 'x') + ':hw'; const t = $('hwText'); if (t) { t.value = localStorage.getItem(k) || ''; t.oninput = () => localStorage.setItem(k, t.value); } } catch (e) { }
+const STAGES = [...document.querySelectorAll('.wrap > section[id]')];
+$('stages').innerHTML = STAGES.map((s) => `<a href="#${s.id}"><b>${s.querySelector('.lk-n').textContent}</b><span>${s.dataset.stage}</span><small>${s.dataset.min !== '0' ? s.dataset.min + ' min' : 'at home'}</small></a>`).join('');
+$('teacherBtn').onclick = (e) => { const on = document.body.classList.toggle('teacher'); e.currentTarget.textContent = on ? 'Student version' : 'Teacher version'; };
+</script>
+
+<script>document.querySelectorAll('.idi div').forEach((d) => d.onclick = () => say(d.dataset.say));</script>
+<script>
+document.querySelectorAll('[data-bz]').forEach(function(box){
+  var Q=JSON.parse(box.dataset.bz), pts=[5,10,10,15,15,20,20,25], bonus=['SWAP the scores!','STEAL 10 points from the other team!','DOUBLE: x2 for this question!','OOPS: minus 5 points'];
+  var tiles=Q.map(function(q,i){return {q:q[0],a:q[1],p:pts[Math.floor(Math.random()*pts.length)],b:(i%6===4&&Math.random()<.7)?bonus[Math.floor(Math.random()*bonus.length)]:null}});
+  tiles.sort(function(){return Math.random()-.5});
+  var sc=[0,0],turn=0,cur=null;
+  box.innerHTML='<div class="bz-top"><div class="bz-team on" data-t="0"><input value="'+(box.dataset.t1||'Student')+'"><b>0</b></div><div class="bz-team" data-t="1"><input value="'+(box.dataset.t2||'Teacher')+'"><b>0</b></div><button type="button" class="btn alt" data-bzr>New game</button></div><div class="bz-grid">'+tiles.map(function(t,i){return '<button type="button" data-i="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><div class="bz-ov"><div class="bz-card"><div class="bz-pts"></div><div class="bz-q"></div><div class="bz-a"></div><div class="bz-row"><button type="button" class="btn alt" data-x="ans">Show answer</button><button type="button" class="btn" data-x="ok">Correct</button><button type="button" class="btn alt" data-x="no">Wrong</button><button type="button" class="btn alt" data-x="say">Listen</button></div></div></div>';
+  var T=box.querySelectorAll('.bz-team'),ov=box.querySelector('.bz-ov');
+  function upd(){T.forEach(function(t,k){t.querySelector('b').textContent=sc[k];t.classList.toggle('on',k===turn)})}
+  function next(){turn=1-turn;upd()}
+  box.querySelector('[data-bzr]').onclick=function(){location.hash='';sc=[0,0];turn=0;upd();box.querySelectorAll('.bz-grid button').forEach(function(b){b.classList.remove('used')})};
+  box.querySelectorAll('.bz-grid button').forEach(function(b){b.onclick=function(){if(b.classList.contains('used'))return;cur=tiles[+b.dataset.i];b.classList.add('used');ov.querySelector('.bz-pts').textContent=cur.p+' points'+(cur.b?' · '+cur.b:'');ov.querySelector('.bz-q').textContent=cur.q;ov.querySelector('.bz-a').textContent='';ov.classList.add('on')}});
+  ov.querySelector('[data-x=ans]').onclick=function(){ov.querySelector('.bz-a').textContent=cur.a};
+  ov.querySelector('[data-x=say]').onclick=function(){if(window.say)say(cur.q.replace(/^[^:]*: /,''))};
+  ov.querySelector('[data-x=ok]').onclick=function(){var p=cur.p;if(cur.b&&/DOUBLE/.test(cur.b))p*=2;sc[turn]+=p;if(cur.b&&/SWAP/.test(cur.b)){sc=[sc[1],sc[0]]}if(cur.b&&/STEAL/.test(cur.b)){sc[1-turn]-=10;sc[turn]+=10}if(cur.b&&/OOPS/.test(cur.b))sc[turn]-=5;ov.classList.remove('on');next()};
+  ov.querySelector('[data-x=no]').onclick=function(){ov.classList.remove('on');next()};
+  ov.onclick=function(e){if(e.target===ov)ov.classList.remove('on')};
+  upd();
+});
+</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
