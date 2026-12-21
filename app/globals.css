@@ -1291,3 +1291,5 @@
 
 /* Футер: логотип + 4 групи, рідкісні посилання згорнуто в «Популярні теми» */
 @media (min-width: 900px){.mu-footer__grid{ grid-template-columns: 1.4fr repeat(4, 1fr) !important; }}.mu-footer__more{ margin: 8px 0 24px; }.mu-footer__more summary{ cursor: pointer; font-weight: 700; opacity: .85; padding: 6px 0; }.mu-footer__more ul{ display: flex !important; flex-wrap: wrap; gap: 8px 18px !important; margin-top: 10px !important; font-size: 14px; }
+
+/* /for-teachers: скріни кабінету */
