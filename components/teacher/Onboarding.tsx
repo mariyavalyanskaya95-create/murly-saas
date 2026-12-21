@@ -1,5 +1,5 @@
 'use client';
-// Перші кроки вчителя: три головні кроки з галочками (учень, урок, домашка).
+// Перші кроки вчителя: три головні кроки з галочками (урок, учень, домашка).
 // Решта (вхід учню, Zoom, бот, кросворди) сховано в «Ще можна», щоб око бачило одне.
 // Картка зникає, коли все зроблено або вчитель її сховав.
 import Link from 'next/link';
@@ -22,7 +22,7 @@ export default function Onboarding({ onAddStudent, onAddLesson }: { onAddStudent
   useEffect(() => {
     try {
       setHidden(localStorage.getItem(HIDE) === '1');
-      setOpened(localStorage.getItem(LESSON_OPENED) === '1');
+      setOpened(!!localStorage.getItem(LESSON_OPENED));
     } catch { setHidden(false); }
     fetch(`/api/telegram?lang=${t.lang}`).then((r) => r.json()).then((j) => setTg({ linked: !!j.linked, link: j.link })).catch(() => setTg({ linked: false }));
   }, [t.lang]);
@@ -35,16 +35,16 @@ export default function Onboarding({ onAddStudent, onAddLesson }: { onAddStudent
 
   const main: Step[] = [
     {
+      done: opened || data.lessons.some((l) => ids.has(l.studentId)),
+      title: t({ uk: 'Відкрий готовий урок', ru: 'Открой готовый урок', en: 'Open a ready lesson' }),
+      hint: t({ uk: 'Показуєш екран учню, а відповіді й підказки бачиш тільки ти.', ru: 'Показываешь экран ученику, а ответы и подсказки видишь только ты.', en: 'Share your screen; only you see the answers and tips.' }),
+      act: <Link href="/teacher/lessons">{t({ uk: 'Обрати урок', ru: 'Выбрать урок', en: 'Pick a lesson' })}</Link>,
+    },
+    {
       done: real.length > 0,
       title: t({ uk: 'Додай учня', ru: 'Добавь ученика', en: 'Add a student' }),
       hint: t({ uk: 'Ім’я, рівень і ціна заняття. Решту можна потім.', ru: 'Имя, уровень и цена занятия. Остальное можно потом.', en: 'Name, level and price. The rest can wait.' }),
       act: <><button type="button" className="t-link-btn" onClick={onAddStudent}>{t({ uk: 'Додати', ru: 'Добавить', en: 'Add' })}</button><Link href="/teacher/students?import=1">{t({ uk: 'Вставити список', ru: 'Вставить список', en: 'Paste a list' })}</Link></>,
-    },
-    {
-      done: opened || data.lessons.some((l) => ids.has(l.studentId)),
-      title: t({ uk: 'Відкрий готовий урок', ru: 'Открой готовый урок', en: 'Open a ready lesson' }),
-      hint: t({ uk: 'Показуєш екран учню, а відповіді й підказки бачиш тільки ти.', ru: 'Показываешь экран ученику, а ответы и подсказки видишь только ты.', en: 'Share your screen; only you see the answers and tips.' }),
-      act: <Link href="/lessons">{t({ uk: 'Обрати урок', ru: 'Выбрать урок', en: 'Pick a lesson' })}</Link>,
     },
     {
       done: data.homework.some((h) => ids.has(h.studentId)),

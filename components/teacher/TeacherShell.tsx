@@ -94,7 +94,8 @@ function Shell({ userId, name, children }: { userId: string; name: string; child
           </main>
         </div>
       </div>
-      {!lesson.on && <Tour id="teacher" steps={TEACHER_TOUR} />}
+      {/* підказки лише з кнопки в «Допомозі»: новий учитель спершу бачить «Почни з готового уроку», а не вікно поверх кабінету */}
+      {!lesson.on && <Tour id="teacher" steps={TEACHER_TOUR} auto={false} />}
     </TeacherProvider>
   );
 }
