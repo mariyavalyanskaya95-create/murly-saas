@@ -19,7 +19,8 @@
   const ch = 'BroadcastChannel' in window ? new BroadcastChannel('murly-lk-' + ID) : null;
   const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* */ } } };
   const cookieLang = (document.cookie.match(/(?:^|; )murly_lang=(\w+)/) || [])[1];
-  let LANG = cookieLang === 'ru' || cookieLang === 'uk' ? cookieLang : (ls.get('murly:tlang') || 'uk');
+  // урок може задати мову перекладів за замовчуванням (window.MURLY_LANG), напр. уроки Міші російською
+  let LANG = window.MURLY_LANG === 'ru' || window.MURLY_LANG === 'uk' ? window.MURLY_LANG : (cookieLang === 'ru' || cookieLang === 'uk' ? cookieLang : (ls.get('murly:tlang') || 'uk'));
   const T = (uk, ru) => (LANG === 'ru' ? ru : uk);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now() + Math.random().toString(16).slice(2));
