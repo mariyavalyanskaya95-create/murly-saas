@@ -1303,3 +1303,6 @@
 @media (max-width:760px){.lp-save .mu-btn{width:100%;justify-content:center}}
 
 /* /christmas: святкові слова, уроки, пісні, ігри */.xw__top .mu-ic{width:20px;height:20px;flex-shrink:0;opacity:.7}.xm-item .mu-ic{width:26px;height:26px;flex-shrink:0}
+
+/* Головна у свята (1.12-7.01): гірлянда, плашка на /christmas, котики в шапках */
+@keyframes hp-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }

@@ -10,6 +10,8 @@ import type { T } from '@/lib/i18n';
 import Kit from '@/components/Kit';
 import Tour from '@/components/Tour';
 import HomeContinue from '@/components/home/HomeContinue';
+import { HolidayBadge, HolidayCats, HolidayGarland } from '@/components/home/Holiday';
+import { isHoliday } from '@/lib/holiday';
 import { SITE_TOUR } from '@/lib/tours';
 
 export function generateMetadata(): Metadata {
@@ -72,14 +74,17 @@ const NUMS: { n: string; label: T }[] = [
 
 export default function HomePage() {
   const t = tr();
+  const xmas = isHoliday();
   return (
     <main id="main" className="mk-main">
       <SiteNav />
 
       {/* 1. Перший екран: одна обіцянка, одна кнопка, справжній кабінет */}
       <section className="hp-hero">
+        <HolidayGarland initial={xmas} />
         <div className="mu-container hp-hero__grid">
           <div className="hp-hero__text">
+            <HolidayBadge initial={xmas} />
             <h1 className="hp-hero__title">
               {t({ uk: 'Англійська, яку ', ru: 'Английский, который ', en: 'English you ' })}
               <em>{t({ uk: 'хочеться', ru: 'хочется', en: 'actually want' })}</em>
@@ -92,7 +97,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hp-hero__shot" aria-hidden="true">
-            <Kit id="st-cat-blep" className="hp-hero__cat" />
+            <HolidayCats initial={xmas}><Kit id="st-cat-blep" className="hp-hero__cat" /></HolidayCats>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hp-shot hp-shot--main" src="/teach/students.webp" alt="" width={1257} height={799} fetchPriority="high" decoding="async" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
