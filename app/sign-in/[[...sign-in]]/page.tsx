@@ -1,6 +1,6 @@
 import { SignIn } from '@clerk/nextjs';
 import type { Metadata } from 'next';
-import AuthShell, { clerkLook } from '@/components/AuthShell';
+import AuthShell, { AuthWait, clerkLook } from '@/components/AuthShell';
 import { tr } from '@/lib/i18n-server';
 
 const safe = (u?: string) => (u && u.startsWith('/') && !u.startsWith('//') ? u : undefined);
@@ -22,6 +22,7 @@ export default function SignInPage({ searchParams }: { searchParams: { redirect_
         { icon: 'c-fish', text: t({ uk: 'Монетки для Murly Town', ru: 'Монетки для Murly Town', en: 'Coins for Murly Town' }) },
       ]}
     >
+      <AuthWait label={t({ uk: 'Завантажуємо форму…', ru: 'Загружаем форму…', en: 'Loading the form…' })} />
       <SignIn appearance={{ ...clerkLook, elements: { ...clerkLook.elements, header: { display: 'none' } } }} signUpUrl={back ? `/sign-up?redirect_url=${encodeURIComponent(back)}` : '/sign-up'}
         forceRedirectUrl={back} fallbackRedirectUrl="/dashboard" />
     </AuthShell>
