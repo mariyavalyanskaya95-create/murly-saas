@@ -171,6 +171,8 @@ const COVERS: Record<string, string> = {
   'lib-adults-comfort-zone': '1519125323398-675f0ddb6308',
   'lib-adults-tiny-homes': '1449844908441-8829872d2607',
   'lib-adults-knock-on-wood': '1561948955-570b270e7c36',
+  'lib-kids-christmas-with-muffin': '1672355422293-a912bc3a1d90',
+  'lib-adults-christmas-back-in-the-day': '1639178952543-1c0ea3cbacaa',
   'lib-kids-wheres-my-cat': '1514888286974-6c03e2ca1dba',
   'lib-kids-funfair-weekend': '1513889961551-628c1e5e2ee9',
   'lib-kids-sports-day': '1552674605-db6ffd4facb5',
