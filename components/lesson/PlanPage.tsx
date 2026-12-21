@@ -149,6 +149,8 @@ export default function PlanPage({ id, libPlans }: { id: string; libPlans?: Reco
 
   useEffect(() => { if (own && !draft) { setDraft(own); if (!own.blocks.length) setMode('edit'); } }, [own, draft]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  // перший урок відкрито в кабінеті: ховаємо картку «Почни з готового уроку»
+  useEffect(() => { try { localStorage.setItem('murly:lesson-opened', '2'); } catch { /* */ } }, []);
   // прийшли з «Задати учню»: одразу відкриваємо панель відправки (менше кліків до домашки)
   useEffect(() => { try { if (new URLSearchParams(window.location.search).get('send') === '1') setSending(true); } catch { /* */ } }, []);
 

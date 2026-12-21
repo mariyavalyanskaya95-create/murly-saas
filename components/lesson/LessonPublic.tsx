@@ -14,7 +14,13 @@ import { coverOf } from '@/lib/lesson-covers';
 export default function LessonPublic({ plan, isTeacher, signedIn }: { plan: Plan; isTeacher: boolean; signedIn: boolean }) {
   const t = useT();
   // для «Перших кроків» учителя: урок уже відкривали
-  useEffect(() => { try { localStorage.setItem('murly:lesson-opened', '1'); } catch { /* */ } }, []);
+  // і для першої картки в кабінеті: цей урок покажемо першим після реєстрації
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem('murly:lesson-opened')) localStorage.setItem('murly:lesson-opened', '1');
+      if (plan.id.startsWith('lib-')) localStorage.setItem('murly:last-lesson', JSON.stringify({ id: plan.id, title: plan.title, level: plan.level, age: plan.age }));
+    } catch { /* */ }
+  }, [plan.id, plan.title, plan.level, plan.age]);
   const [ver, setVer] = useState<'student' | 'teacher'>('student');
   const [slides, setSlides] = useState(false);
   const aims = (plan.aims ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
