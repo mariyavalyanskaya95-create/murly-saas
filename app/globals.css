@@ -1298,3 +1298,6 @@
 
 /* Вхід і реєстрація на телефоні: форма одразу під коротким заголовком, без порожньої половини екрана */
 @keyframes auth-pulse{50%{opacity:.55}}
+
+/* Сторінка уроку: «Збережи цей урок у свій кабінет» для вчителів без акаунта */.lp-save .mu-btn{flex-shrink:0}
+@media (max-width:760px){.lp-save .mu-btn{width:100%;justify-content:center}}
