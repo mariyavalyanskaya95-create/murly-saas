@@ -116,4 +116,26 @@ export const BATCH_13: Plan[] = [
       t("**Що в уроці (60 хв):**\n1. Warm-up: how do people meet?\n2. 14 relationship words\n3. 6 love idioms\n4. Grammar: used to, would, be used to\n5. Reading: two love stories\n6. Translate into English\n7. Speaking: the great dating debate\n8. Game: the love quiz\n9. Homework"),
     ],
   },
+  {
+    id: "lib-kids-christmas-with-muffin", title: "Christmas with Muffin: Present Simple", level: "A2", age: "kids", topic: "Різдво й Новий рік + Present Simple", color: "pink", source: 'murly',
+    focus: ["Vocabulary", "Grammar", "Speaking", "Reading"],
+    aims: "Вчимо 14 різдвяних слів і 6 святкових фраз\nГоворимо про традиції в Present Simple (he/she/it + s)\nЧитаємо історію про кота Маффіна\nОписуємо картинки, граємо й розгадуємо загадки",
+    duration: 90,
+    blocks: [
+      h("Christmas with Muffin: Present Simple"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-kids-christmas-with-muffin.html"),
+      t("**Що в уроці (90 хв):**\n1. Warm-up: I love Christmas!\n2. 14 Christmas words\n3. 6 holiday phrases\n4. Look and describe: winter pictures\n5. Grammar: Present Simple for traditions\n6. Reading: Muffin’s Christmas\n7. Quiz: Christmas around the world\n8. Translate into English\n9. Speaking: my Christmas\n10. Would you rather: Christmas edition\n11. Game: the Christmas cat game\n12. Christmas riddles\n13. Homework"),
+    ],
+  },
+  {
+    id: "lib-adults-christmas-back-in-the-day", title: "Christmas back in the day: used to, would, get used to", level: "B1", age: "adults", topic: "Свята в дитинстві + used to / would / get used to", color: "mustard", source: 'murly',
+    focus: ["Grammar", "Speaking", "Reading", "Vocabulary"],
+    aims: "Згадуємо, як святкували Різдво й Новий рік у дитинстві\nРозрізняємо used to і would, вчимо be used to і get used to\n14 святкових слів і 8 фраз та ідіом про їжу й свята\nОпис картинок, дискусія, квіз і гра",
+    duration: 90,
+    blocks: [
+      h("Christmas back in the day: used to, would, get used to"),
+      t("**Інтерактивний урок на одній сторінці з пультом учителя** (переклади, зразки відповідей і навідні питання до кожного блоку): https://murly.com.ua/game-lessons/lib-adults-christmas-back-in-the-day.html"),
+      t("**Що в уроці (90 хв):**\n1. Warm-up: holidays then and now\n2. Look and describe: holiday pictures\n3. 14 festive words\n4. 8 festive phrases and idioms\n5. Grammar: used to, would, be used to, get used to\n6. Reading: Christmas on the beach\n7. Quiz: Christmas around the world\n8. Translate into English\n9. Speaking: my holidays then and now\n10. Discussion: agree or disagree?\n11. Would you rather: festive edition\n12. Game: the cat’s Christmas quiz\n13. Two truths and a lie + story chain\n14. Homework"),
+    ],
+  },
 ];
