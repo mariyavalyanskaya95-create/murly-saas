@@ -1301,3 +1301,5 @@
 
 /* Сторінка уроку: «Збережи цей урок у свій кабінет» для вчителів без акаунта */.lp-save .mu-btn{flex-shrink:0}
 @media (max-width:760px){.lp-save .mu-btn{width:100%;justify-content:center}}
+
+/* /christmas: святкові слова, уроки, пісні, ігри */.xw__top .mu-ic{width:20px;height:20px;flex-shrink:0;opacity:.7}.xm-item .mu-ic{width:26px;height:26px;flex-shrink:0}
