@@ -25,6 +25,8 @@ export default function LessonPublic({ plan, isTeacher, signedIn }: { plan: Plan
   const [slides, setSlides] = useState(false);
   const aims = (plan.aims ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
   const teacherView = ver === 'teacher' && isTeacher;
+  // після реєстрації вчитель одразу потрапляє в цей урок у своєму кабінеті
+  const join = `/sign-up?role=teacher&redirect_url=${encodeURIComponent(`/teacher/lessons/${plan.id}`)}`;
 
   if (slides) return <LessonView plan={plan} slides teacher={teacherView} answerKey={teacherView} onExit={() => setSlides(false)} />;
 
@@ -59,7 +61,7 @@ export default function LessonPublic({ plan, isTeacher, signedIn }: { plan: Plan
             <button className="mu-btn" onClick={() => window.print()}><Icon id="e-book" />{t({ uk: 'Друк A4', ru: 'Печать A4', en: 'Print A4' })}</button>
             {isTeacher
               ? <Link href={`/teacher/lessons/${plan.id}?send=1`} className="mu-btn mu-btn--lime">{t({ uk: 'Задати учню', ru: 'Задать ученику', en: 'Assign to a student' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
-              : <Link href="/sign-up?role=teacher" className="mu-btn mu-btn--lime">{t({ uk: 'Вести цей урок', ru: 'Вести этот урок', en: 'Teach this lesson' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>}
+              : <Link href={join} className="mu-btn mu-btn--lime">{t({ uk: 'Вести цей урок', ru: 'Вести этот урок', en: 'Teach this lesson' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>}
           </div>
         </div>
       </header>
@@ -74,7 +76,7 @@ export default function LessonPublic({ plan, isTeacher, signedIn }: { plan: Plan
               ru: 'Заметки к каждому этапу, тайминг и все правильные ответы. Доступна в кабинете учителя, чтобы ученики не видели ответов.',
               en: 'Notes for every stage, timing and all the correct answers. Available in the teacher dashboard, so students can’t see the answers.',
             })}</p>
-            <Link href={signedIn ? '/dashboard' : '/sign-up?role=teacher'} className="mu-btn mu-btn--lime">{signedIn ? t({ uk: 'До кабінету', ru: 'В кабинет', en: 'Go to dashboard' }) : t({ uk: 'Створити кабінет вчителя', ru: 'Создать кабинет учителя', en: 'Create a teacher dashboard' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
+            <Link href={signedIn ? '/dashboard' : join} className="mu-btn mu-btn--lime">{signedIn ? t({ uk: 'До кабінету', ru: 'В кабинет', en: 'Go to dashboard' }) : t({ uk: 'Створити кабінет вчителя', ru: 'Создать кабинет учителя', en: 'Create a teacher dashboard' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
           </div>
         </div>
       ) : (
@@ -82,6 +84,16 @@ export default function LessonPublic({ plan, isTeacher, signedIn }: { plan: Plan
           {teacherView && <div className="lp-banner"><Icon id="d-team" />{t({ uk: 'Версія вчителя: нотатки до етапів і правильні відповіді вже вписані.', ru: 'Версия учителя: заметки к этапам и правильные ответы уже вписаны.', en: 'Teacher’s version: stage notes and the correct answers are filled in.' })}</div>}
           <LessonView key={ver} subTitle plan={plan} teacher={teacherView} answerKey={teacherView} xpScope={teacherView ? undefined : `lesson:${plan.id}`} />
         </div>
+      )}
+      {!isTeacher && !signedIn && (
+        <aside className="lp-save">
+          <Icon id="d-team" className="mu-ic lp-save__ic" />
+          <div>
+            <h2>{t({ uk: 'Ведеш англійську? Збережи цей урок у свій кабінет', ru: 'Ведёшь английский? Сохрани этот урок в свой кабинет', en: 'Teach English? Save this lesson to your dashboard' })}</h2>
+            <p>{t({ uk: 'Версія з відповідями, домашка учню в один клік і ще 100+ готових уроків. Зараз усе відкрито.', ru: 'Версия с ответами, домашка ученику в один клик и ещё 100+ готовых уроков. Сейчас всё открыто.', en: 'The answer key, homework for a student in one click and 100+ more ready lessons. Everything is open now.' })}</p>
+          </div>
+          <Link href={join} className="mu-btn mu-btn--ink">{t({ uk: 'Зберегти урок', ru: 'Сохранить урок', en: 'Save the lesson' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
+        </aside>
       )}
       {!teacherView && <XpHud persist={signedIn} />}
     </div>
