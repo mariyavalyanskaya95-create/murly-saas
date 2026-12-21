@@ -9,6 +9,8 @@ import { useT } from '../LangProvider';
 
 type Dir = 'across' | 'down';
 const key = (r: number, c: number) => `${r},${c}`;
+// кирилиця за місцем на клавіатурі (ЙЦУКЕН → QWERTY), якщо телефон шле вже готову букву
+const CYR: Record<string, string> = Object.fromEntries([...'йцукенгшщзфывапролдячсмитьі'].map((ch, i) => [ch, 'qwertyuiopasdfghjklzxcvbnms'[i] ?? '']).filter(([, v]) => /^[a-z]$/.test(v)));
 
 export default function CrosswordGame({ items, max = 12, title }: { items: GameItem[]; max?: number; title?: string }) {
   const t = useT();
@@ -72,7 +74,10 @@ export default function CrosswordGame({ items, max = 12, title }: { items: GameI
     const dir = pos?.dir ?? 'across';
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     // будь-яка літера одразу пишеться поверх старої, без попереднього стирання
-    if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); type(r, c, e.key.toLowerCase()); }
+    // будь-яка розкладка: беремо клавішу за місцем (KeyA...KeyZ), тож на російській чи українській теж пишуться англійські букви
+    const kc = /^Key([A-Z])$/.exec(e.code || '');
+    const letter = /^[a-zA-Z]$/.test(e.key) ? e.key.toLowerCase() : kc && e.key.length === 1 ? kc[1].toLowerCase() : '';
+    if (letter) { e.preventDefault(); type(r, c, letter); }
     else if (e.key === 'Backspace') { e.preventDefault(); erase(r, c); }
     else if (e.key === 'Delete') { e.preventDefault(); if (!shown) { setVals({ ...vals, [key(r, c)]: '' }); setChecked(false); } }
     else if (e.key === ' ') { e.preventDefault(); const dirs = cells.get(key(r, c))?.words.map((w) => w.dir) ?? []; const nd: Dir = dir === 'across' ? 'down' : 'across'; if (dirs.includes(nd)) setPos({ r, c, dir: nd }); }
@@ -140,7 +145,7 @@ export default function CrosswordGame({ items, max = 12, title }: { items: GameI
                   onFocus={(e) => { const el = e.currentTarget; pickCell(r, c, false); requestAnimationFrame(() => { try { el.select(); } catch { /* */ } }); }}
                   onClick={(e) => { pickCell(r, c, wasCur.current); wasCur.current = false; e.currentTarget.select(); }}
                   onKeyDown={(e) => onKey(e, r, c)}
-                  onChange={(e) => { const ch = e.target.value.toLowerCase().replace(/[^a-z]/g, '').slice(-1); if (ch || !e.target.value) type(r, c, ch); }} />
+                  onChange={(e) => { const raw = e.target.value.toLowerCase().slice(-1); const ch = /[a-z]/.test(raw) ? raw : (CYR[raw] ?? ''); if (ch || !e.target.value) type(r, c, ch); }} />
               </label>
             );
           })}
