@@ -48,6 +48,7 @@ export default function CrosswordGame({ items, max = 12, title }: { items: GameI
   const solvedWord = (w: CwPlaced, v: Record<string, string>) => w.answer.split('').every((ch, i) => (v[key(w.row + (w.dir === 'down' ? i : 0), w.col + (w.dir === 'across' ? i : 0))] || '') === ch);
 
   const type = (r: number, c: number, ch: string) => {
+    if (shown) return;
     const nv = { ...vals, [key(r, c)]: ch };
     setVals(nv); setChecked(false);
     const dir = pos?.dir ?? 'across';
@@ -55,21 +56,40 @@ export default function CrosswordGame({ items, max = 12, title }: { items: GameI
     if (cw.words.every((w) => solvedWord(w, nv))) setTimeout(() => setDone(true), 400);
   };
 
+  // Backspace: стирає букву в клітинці; якщо клітинка вже порожня, переходить назад і стирає там
+  const erase = (r: number, c: number) => {
+    if (shown) return;
+    const k = key(r, c);
+    if (vals[k]) { setVals({ ...vals, [k]: '' }); setChecked(false); return; }
+    const dir = pos?.dir ?? 'across';
+    const pr = r - (dir === 'down' ? 1 : 0), pc = c - (dir === 'across' ? 1 : 0);
+    if (!cells.has(key(pr, pc))) return;
+    setVals({ ...vals, [key(pr, pc)]: '' }); setChecked(false);
+    focus(pr, pc, dir);
+  };
+
   const onKey = (e: React.KeyboardEvent<HTMLInputElement>, r: number, c: number) => {
     const dir = pos?.dir ?? 'across';
-    if (e.key === 'Backspace' && !vals[key(r, c)]) { e.preventDefault(); step(r, c, dir, -1); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // будь-яка літера одразу пишеться поверх старої, без попереднього стирання
+    if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); type(r, c, e.key.toLowerCase()); }
+    else if (e.key === 'Backspace') { e.preventDefault(); erase(r, c); }
+    else if (e.key === 'Delete') { e.preventDefault(); if (!shown) { setVals({ ...vals, [key(r, c)]: '' }); setChecked(false); } }
+    else if (e.key === ' ') { e.preventDefault(); const dirs = cells.get(key(r, c))?.words.map((w) => w.dir) ?? []; const nd: Dir = dir === 'across' ? 'down' : 'across'; if (dirs.includes(nd)) setPos({ r, c, dir: nd }); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); step(r, c, 'across', 1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); step(r, c, 'across', -1); }
     else if (e.key === 'ArrowDown') { e.preventDefault(); step(r, c, 'down', 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); step(r, c, 'down', -1); }
   };
 
-  const pickCell = (r: number, c: number) => {
+  // клік по поточній клітинці міняє напрямок; фокус (Tab, перехід після букви) напрямок не міняє
+  const wasCur = useRef(false);
+  const pickCell = (r: number, c: number, toggle: boolean) => {
     const here = cells.get(key(r, c)); if (!here) return;
     const dirs = here.words.map((w) => w.dir);
-    let dir: Dir = pos && pos.r === r && pos.c === c ? (pos.dir === 'across' ? 'down' : 'across') : (pos?.dir ?? 'across');
+    let dir: Dir = toggle && pos && pos.r === r && pos.c === c ? (pos.dir === 'across' ? 'down' : 'across') : (pos?.dir ?? 'across');
     if (!dirs.includes(dir)) dir = dirs[0];
-    setPos({ r, c, dir });
+    if (!pos || pos.r !== r || pos.c !== c || pos.dir !== dir) setPos({ r, c, dir });
   };
 
   if (!cw.words.length) return <p className="g-hint">{t({ uk: 'Для кросворду потрібно хоча б 3 англійських слова (лише літери).', ru: 'Для кроссворда нужно хотя бы 3 английских слова (только буквы).', en: 'A crossword needs at least 3 English words (letters only).' })}</p>;
@@ -114,10 +134,13 @@ export default function CrosswordGame({ items, max = 12, title }: { items: GameI
             return (
               <label key={k} className={`g-cw__cell ${inActive(r, c) ? 'is-word' : ''} ${pos?.r === r && pos?.c === c ? 'is-cur' : ''} ${wrong ? 'is-bad' : ''} ${(checked && vals[k] === cell.ch) || (!shown && okCells.has(k)) ? 'is-good' : ''}`}>
                 {cell.n && <i>{cell.n}</i>}
-                <input ref={(el) => { refs.current[k] = el; }} value={v} maxLength={1} readOnly={shown} autoComplete="off" autoCapitalize="none" spellCheck={false}
+                <input ref={(el) => { refs.current[k] = el; }} value={v} maxLength={1} readOnly={shown} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} inputMode="text"
                   aria-label={`${r + 1}-${c + 1}`}
-                  onFocus={() => pickCell(r, c)} onClick={() => pickCell(r, c)} onKeyDown={(e) => onKey(e, r, c)}
-                  onChange={(e) => type(r, c, e.target.value.slice(-1).toLowerCase().replace(/[^a-z]/g, ''))} />
+                  onMouseDown={() => { wasCur.current = !!pos && pos.r === r && pos.c === c; }}
+                  onFocus={(e) => { const el = e.currentTarget; pickCell(r, c, false); requestAnimationFrame(() => { try { el.select(); } catch { /* */ } }); }}
+                  onClick={(e) => { pickCell(r, c, wasCur.current); wasCur.current = false; e.currentTarget.select(); }}
+                  onKeyDown={(e) => onKey(e, r, c)}
+                  onChange={(e) => { const ch = e.target.value.toLowerCase().replace(/[^a-z]/g, '').slice(-1); if (ch || !e.target.value) type(r, c, ch); }} />
               </label>
             );
           })}
