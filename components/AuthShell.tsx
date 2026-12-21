@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ClerkLoading } from '@clerk/nextjs';
 import Icon from './Icon';
 import { LangSwitch } from './LangProvider';
 import Kit from '@/components/Kit';
@@ -54,3 +55,19 @@ export const clerkLook = {
     footer: { background: 'transparent' },
   },
 };
+
+// Поки форма Clerk вантажиться (на телефоні це кілька секунд), показуємо контур форми, а не порожнє місце
+export function AuthWait({ label }: { label: string }) {
+  return (
+    <ClerkLoading>
+      <div className="auth-wait" role="status" aria-live="polite">
+        <span className="auth-wait__btn" />
+        <span className="auth-wait__line" />
+        <span className="auth-wait__field" />
+        <span className="auth-wait__field" />
+        <span className="auth-wait__btn auth-wait__btn--ink" />
+        <small>{label}</small>
+      </div>
+    </ClerkLoading>
+  );
+}
