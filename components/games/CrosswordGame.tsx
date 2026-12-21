@@ -139,13 +139,13 @@ export default function CrosswordGame({ items, max = 12, title }: { items: GameI
             return (
               <label key={k} className={`g-cw__cell ${inActive(r, c) ? 'is-word' : ''} ${pos?.r === r && pos?.c === c ? 'is-cur' : ''} ${wrong ? 'is-bad' : ''} ${(checked && vals[k] === cell.ch) || (!shown && okCells.has(k)) ? 'is-good' : ''}`}>
                 {cell.n && <i>{cell.n}</i>}
-                <input ref={(el) => { refs.current[k] = el; }} value={v} maxLength={1} readOnly={shown} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} inputMode="text"
+                <input ref={(el) => { refs.current[k] = el; }} value={v} maxLength={2} readOnly={shown} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} inputMode="text"
                   aria-label={`${r + 1}-${c + 1}`}
                   onMouseDown={() => { wasCur.current = !!pos && pos.r === r && pos.c === c; }}
-                  onFocus={(e) => { const el = e.currentTarget; pickCell(r, c, false); requestAnimationFrame(() => { try { el.select(); } catch { /* */ } }); }}
-                  onClick={(e) => { pickCell(r, c, wasCur.current); wasCur.current = false; e.currentTarget.select(); }}
+                  onFocus={() => pickCell(r, c, false)}
+                  onClick={() => { pickCell(r, c, wasCur.current); wasCur.current = false; }}
                   onKeyDown={(e) => onKey(e, r, c)}
-                  onChange={(e) => { const raw = e.target.value.toLowerCase().slice(-1); const ch = /[a-z]/.test(raw) ? raw : (CYR[raw] ?? ''); if (ch || !e.target.value) type(r, c, ch); }} />
+                  onChange={(e) => { const val = e.target.value.toLowerCase(); const old = vals[k] || ''; const raw = val.length > 1 ? (val[0] === old ? val[1] : val[0]) : val; const ch = /[a-z]/.test(raw) ? raw : (CYR[raw] ?? ''); if (ch || !e.target.value) type(r, c, ch); }} />
               </label>
             );
           })}
