@@ -28,7 +28,7 @@ const MAP: Record<string, string> = {
   "join": "join.ba5b7f51.css",
   "learn": "learn.f265004e.css",
   "legal": "legal.58573748.css",
-  "lessons": "lessons.06b0fdf9.css",
+  "lessons": "lessons.d698cb0c.css",
   "level-test": "level-test.d2dd682c.css",
   "nmt": "nmt.d54628ff.css",
   "p": "p.bc90aa33.css",
