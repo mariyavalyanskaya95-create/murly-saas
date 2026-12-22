@@ -6839,3 +6839,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 
 /* сторінки правил і тренажерів не ширші за екран телефона */
 @media (max-width: 760px) { .mu-container.gr { grid-template-columns: minmax(0, 1fr); } .gr-formula, .gr-formula__row { min-width: 0; } .gr-formula__row > * { min-width: 0; overflow-wrap: anywhere; } }
+
+/* Домашка за посиланням */
+.hwl { max-width: 820px; margin: 0 auto; padding: 18px 16px 130px; display: grid; gap: 18px; }
+.hwl > * { min-width: 0; }
+.hwl-top { display: flex; justify-content: space-between; align-items: center; }
+.hwl-logo { font-weight: 900; font-size: 24px; color: var(--mu-ink); text-decoration: none; }
+.hwl-card { background: #fff; border: 2px solid var(--mu-ink); border-radius: var(--mu-radius-lg); padding: clamp(16px, 4vw, 26px); }
+.hwl-card h1 { margin: 0 0 10px; font-size: clamp(26px, 6vw, 38px); line-height: 1.1; overflow-wrap: anywhere; }
+.hwl-card p { margin: 0 0 10px; }
+.hwl-card--head, .hwl-card--done { background: var(--mu-lime); box-shadow: var(--mu-shadow-stamp); }
+.hwl-from { font-weight: 700; }
+.hwl-score { font-size: 44px; font-weight: 900; line-height: 1; }
+.hwl-name { display: grid; gap: 6px; font-weight: 700; max-width: 360px; }
+.hwl-name input, .hwl-box input, .hwl-ans select { width: 100%; min-width: 0; box-sizing: border-box; padding: 11px 14px; border: 2px solid var(--mu-ink); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; }
+.hwl-send { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-weight: 700; }
+.hwl-send p { flex-basis: 100%; margin: 0; }
+.hwl-box { display: grid; gap: 10px; justify-items: start; margin: 14px 0; padding-top: 14px; border-top: 2px dashed var(--mu-ink); }
+.hwl-box p { margin: 0; }
+.hwl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hwl-ans { display: grid; gap: 10px; padding: 14px 0; border-top: 1.5px solid rgba(29, 27, 22, .15); margin-top: 14px; }
+.hwl-ans select { width: auto; max-width: 100%; }

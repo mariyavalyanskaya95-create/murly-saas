@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from '../Icon';
 import LessonView from './LessonView';
 import LessonEditor from './LessonEditor';
+import HwLinkBox from '@/components/hwlink/HwLinkBox';
 import WordPicker, { type PickWord } from './WordPicker';
 import { useTeacher } from '@/lib/teacher-store';
 import { ageLabel, lessonSections, type Plan } from '@/lib/lesson';
@@ -98,7 +99,8 @@ function SendBox({ plan, onClose }: { plan: Plan; onClose: () => void }) {
   const [withWords, setWithWords] = useState(true);
   const chosen = words.filter((w) => w.on && w.en.trim() && w.uk.trim());
   const [done, setDone] = useState(false);
-  if (!data.students.length) return <div className="t-card"><p className="t-muted">{t({ uk: 'Спочатку додай учнів.', ru: 'Сначала добавь учеников.', en: 'Add students first.' })}</p></div>;
+  const link = <HwLinkBox title={plan.title || t({ uk: 'Урок', ru: 'Урок', en: 'Lesson' })} items={lessonSections(plan.blocks)} />;
+  if (!data.students.length) return <div className="t-card le-send">{link}<p className="t-muted">{t({ uk: 'Або додай учня, і домашка буде в його кабінеті.', ru: 'Или добавь ученика, и домашка будет в его кабинете.', en: 'Or add a student and send homework to their account.' })} <Link href="/teacher/students">{t({ uk: 'Додати учня', ru: 'Добавить ученика', en: 'Add a student' })}</Link></p></div>;
   const send = () => {
     ids.forEach((studentId) => addHomework({
       studentId, kind: 'lesson', title: plan.title || t({ uk: 'Урок', ru: 'Урок', en: 'Lesson' }),
@@ -126,6 +128,7 @@ function SendBox({ plan, onClose }: { plan: Plan; onClose: () => void }) {
               <button className="mu-btn mu-btn--lime" disabled={!ids.length} onClick={send}>{t({ uk: 'Відправити', ru: 'Отправить', en: 'Send' })}{ids.length > 1 ? ` (${ids.length})` : ''}</button>
             </div>
           </div>
+          {link}
         </>
       )}
     </div>

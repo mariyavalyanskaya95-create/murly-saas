@@ -1312,3 +1312,5 @@
 
 /* сторінки правил і тренажерів не ширші за екран телефона */
 @media (max-width: 760px){.mu-container.gr{ grid-template-columns: minmax(0, 1fr); }}
+
+/* Домашка за посиланням */

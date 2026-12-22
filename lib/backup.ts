@@ -10,7 +10,7 @@ const h = (type = 'application/json') => ({ apikey: KEY, Authorization: `Bearer 
 // таблиця → стовпець для стабільного порядку сторінок
 const TABLES: Record<string, string> = {
   students: 'id', lessons: 'id', notes: 'id', homework: 'id', words: 'id', payments: 'id', groups: 'id', teacher_settings: 'teacher_id', teacher_profiles: 'teacher_id',
-  lesson_plans: 'id', lesson_agenda: 'lesson_id', boards: 'student_id', coin_wallets: 'user_id', shop_orders: 'id', mock_results: 'id', trial_requests: 'id', trial_results: 'id', feedback: 'id', game_saves: 'user_id,game', lesson_reports: 'id', teacher_games: 'id', sheet_answers: 'doc,sid,item', route_progress: 'owner,topic', xp_totals: 'user_id', xp_log: 'id', coin_log: 'id', chat_messages: 'id', feed_posts: 'id', feed_replies: 'id',
+  hw_links: 'id', hw_link_answers: 'id', lesson_plans: 'id', lesson_agenda: 'lesson_id', boards: 'student_id', coin_wallets: 'user_id', shop_orders: 'id', mock_results: 'id', trial_requests: 'id', trial_results: 'id', feedback: 'id', game_saves: 'user_id,game', lesson_reports: 'id', teacher_games: 'id', sheet_answers: 'doc,sid,item', route_progress: 'owner,topic', xp_totals: 'user_id', xp_log: 'id', coin_log: 'id', chat_messages: 'id', feed_posts: 'id', feed_replies: 'id',
 };
 
 async function all(table: string, order: string) {

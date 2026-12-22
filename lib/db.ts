@@ -29,6 +29,9 @@ export const db = {
   query: (path: string) => call(path) as Promise<Record<string, unknown>[]>,
   patchWhere: (path: string, patch: Record<string, unknown>) =>
     call(path, { method: 'PATCH', body: JSON.stringify(patch), prefer: 'return=minimal' }),
+  // PATCH, що повертає змінені рядки: порожньо = умова вже не виконується (хтось встиг раніше)
+  claim: (path: string, patch: Record<string, unknown>) =>
+    call(path, { method: 'PATCH', body: JSON.stringify(patch), prefer: 'return=representation' }) as Promise<Record<string, unknown>[]>,
   select: (table: string, teacherId: string, extra = '') =>
     call(`${table}?teacher_id=eq.${enc(teacherId)}&select=*${extra}`) as Promise<Record<string, unknown>[]>,
   insert: (table: string, rows: Record<string, unknown>[]) =>

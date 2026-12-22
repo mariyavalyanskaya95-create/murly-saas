@@ -428,7 +428,7 @@
     const ids = INFO.map((x) => x.id).filter((k) => HW[k] && HW[k].length);
     const pre = new Set(preset === 'all' ? HOME : [preset]);
     modal(`<h3>${IC.hw}${T('Задати домашкою', 'Задать домашкой')}</h3>
-      <label>${T('Учень', 'Ученик')}</label>${studentSelect()}
+      ${D.students.length ? `<label>${T('Учень', 'Ученик')}</label>${studentSelect()}` : ''}
       <label>${T('Що задати', 'Что задать')}</label>
       ${ids.map((k) => { const s = info(k); return `<label class="mk-ch"><input type="checkbox" value="${k}"${pre.has(k) ? ' checked' : ''}><span>${esc(s.n)}. ${esc(s.title)} <small>· ${hwCount(k)} ${T('завд.', 'зад.')}</small></span></label>`; }).join('')}
       <label>${T('Здати до', 'Сдать до')}</label>
@@ -437,14 +437,30 @@
       <label class="mk-ch"><input type="checkbox" data-parent><span>${T('Повідомити батьків у Telegram', 'Сообщить родителям в Telegram')}</span></label>
       <small>${T('Учень отримає завдання в кабінеті з автоперевіркою, а в описі буде посилання на урок.', 'Ученик получит задания в кабинете с автопроверкой, а в описании будет ссылка на урок.')}</small>
       <div class="mk-msg" role="status"></div>
-      <div class="mk-row"><button type="button" data-close>${T('Скасувати', 'Отмена')}</button><button type="button" class="go">${T('Задати', 'Задать')}</button></div>`, (m) => {
+      <div class="mk-row"><button type="button" data-close>${T('Скасувати', 'Отмена')}</button><button type="button" data-link>${T('Посилання без реєстрації', 'Ссылка без регистрации')}</button>${D.students.length ? `<button type="button" class="go">${T('Задати', 'Задать')}</button>` : ''}</div>`, (m) => {
       const msg = m.querySelector('.mk-msg');
       const dueIn = m.querySelector('input[type=datetime-local]');
       m.querySelectorAll('[data-due]').forEach((b) => { b.onclick = () => {
         m.querySelectorAll('[data-due]').forEach((x) => x.classList.toggle('on', x === b));
         if (b.dataset.due === 'x') { dueIn.hidden = false; dueIn.focus(); } else { dueIn.hidden = true; dueIn.value = dueDefault(Number(b.dataset.due)); }
       }; });
-      m.querySelector('.go').onclick = async () => {
+      // домашка за посиланням: учень виконує без реєстрації, результат у «Перевірка» → «За посиланням»
+      const lk = m.querySelector('[data-link]');
+      lk.onclick = async () => {
+        const pick = [...m.querySelectorAll('input[type=checkbox][value]')].filter((x) => x.checked).map((x) => x.value);
+        if (!pick.length) { msg.className = 'mk-msg bad'; msg.textContent = T('Позначте хоча б одне завдання', 'Отметьте хотя бы одно задание'); return; }
+        const ordered = INFO.filter((x) => pick.includes(x.id));
+        const itemsText = ordered.flatMap((x) => HW[x.id]).map((b) => ({ type: b.type, instruction: b.instruction, text: b.text }));
+        lk.disabled = true;
+        const j = await fetch('/api/hw-links', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'create', p: { title: TITLE, itemsText } }) }).then((r) => r.json()).catch(() => ({}));
+        lk.disabled = false;
+        if (!j.url) { msg.className = 'mk-msg bad'; msg.textContent = j.error === 'empty' ? T('Для посилання оберіть завдання, де відповідь можна написати або вибрати.', 'Для ссылки выберите задания, где ответ можно написать или выбрать.') : T('Не вийшло, спробуйте ще раз.', 'Не получилось, попробуйте ещё раз.'); return; }
+        let copied = false; try { await navigator.clipboard.writeText(j.url); copied = true; } catch (e) { /* покажемо поле */ }
+        msg.className = 'mk-msg ok';
+        msg.innerHTML = `${copied ? T('Посилання скопійовано, надішліть його учню.', 'Ссылка скопирована, отправьте её ученику.') : T('Скопіюйте посилання й надішліть учню.', 'Скопируйте ссылку и отправьте ученику.')}<input class="mk-url" readonly value="${esc(j.url)}"><a href="/teacher/review?view=links" target="_blank">${T('Тут будуть результати', 'Здесь будут результаты')}</a>`;
+        msg.querySelector('input').onfocus = (e) => e.target.select();
+      };
+      if (m.querySelector('.go')) m.querySelector('.go').onclick = async () => {
         const sid = m.querySelector('[data-mk-student]').value;
         const pick = [...m.querySelectorAll('input[type=checkbox][value]')].filter((x) => x.checked).map((x) => x.value);
         const dueV = m.querySelector('input[type=datetime-local]').value;
