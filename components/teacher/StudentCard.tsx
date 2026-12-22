@@ -34,6 +34,8 @@ import { speakEn } from '@/lib/speak';
 import { uploadFile } from '@/lib/upload';
 import type { T } from '@/lib/i18n';
 import RouteTab from './RouteTab';
+import QuickPay from './QuickPay';
+import HwLinkBox from '../hwlink/HwLinkBox';
 import ChatBox from '../chat/ChatBox';
 
 type Tab = 'overview' | 'lessons' | 'hw' | 'words' | 'notes' | 'route' | 'chat' | 'pay' | 'profile';
@@ -50,11 +52,12 @@ const TABS: { id: Tab; label: T; icon: string }[] = [
   { id: 'profile', label: { uk: 'Профіль', ru: 'Профиль', en: 'Profile' }, icon: 'd-smile' },
 ];
 
-// Вкладки складені в три групи, щоб око бачило 3 кнопки, а не 9
+// Вкладки складені в групи, щоб око бачило 4 кнопки, а не 9
 const GROUPS: { id: string; label: T; icon: string; tabs: Tab[] }[] = [
   { id: 'study', label: { uk: 'Урок', ru: 'Урок', en: 'Lessons' }, icon: 'e-cal', tabs: ['overview', 'notes', 'lessons', 'route'] },
-  { id: 'practice', label: { uk: 'Практика', ru: 'Практика', en: 'Practice' }, icon: 'e-board', tabs: ['hw', 'words'] },
-  { id: 'contact', label: { uk: 'Зв’язок', ru: 'Связь', en: 'Contact' }, icon: 'd-chat', tabs: ['chat', 'pay', 'profile'] },
+  { id: 'practice', label: { uk: 'Домашка', ru: 'Домашка', en: 'Homework' }, icon: 'e-board', tabs: ['hw', 'words'] },
+  { id: 'money', label: { uk: 'Оплати', ru: 'Оплаты', en: 'Payments' }, icon: 'd-money', tabs: ['pay'] },
+  { id: 'contact', label: { uk: 'Зв’язок', ru: 'Связь', en: 'Contact' }, icon: 'd-chat', tabs: ['chat', 'profile'] },
 ];
 
 export default function StudentCard({ id }: { id: string }) {
@@ -98,6 +101,7 @@ export default function StudentCard({ id }: { id: string }) {
         </div>
       </div>
 
+      {!isDemo(s) && <QuickPay id={s.id} />}
       {/* поки учень не увійшов, найважливіше: як дати йому доступ */}
       {isDemo(s) ? (
         <div className="t-card t-demo">
@@ -117,18 +121,18 @@ export default function StudentCard({ id }: { id: string }) {
           <div className="t-groups">
             <div className="t-seg" role="tablist" aria-label={tt({ uk: 'Розділи учня', ru: 'Разделы ученика', en: 'Student sections' })}>
               {GROUPS.map((x) => (
-                <button key={x.id} role="tab" aria-selected={g.id === x.id} className={`t-seg__btn ${g.id === x.id ? 'is-on' : ''}`} onClick={() => setTab(x.tabs[0])}>
+                <button key={x.id} role="tab" aria-selected={g.id === x.id} className={`t-seg__btn ${g.id === x.id ? 'is-on' : ''} ${x.tabs.every((y) => PRIV_TABS.includes(y)) ? 't-private' : ''}`} onClick={() => setTab(x.tabs[0])}>
                   <Icon id={x.icon} />{tt(x.label)}
                 </button>
               ))}
             </div>
-            <div className="t-tabs t-tabs--sub" role="tablist">
+            {g.tabs.length > 1 && <div className="t-tabs t-tabs--sub" role="tablist">
               {TABS.filter((x) => g.tabs.includes(x.id)).map((x) => (
                 <button key={x.id} role="tab" aria-selected={tab === x.id} className={`t-tab ${tab === x.id ? 'is-on' : ''} ${PRIV_TABS.includes(x.id) ? 't-private' : ''}`} onClick={() => setTab(x.id)}>
                   {tt(x.label)}
                 </button>
               ))}
-            </div>
+            </div>}
           </div>
         );
       })()}
@@ -536,7 +540,7 @@ function NotesTab({ id }: { id: string }) {
 }
 
 // До якої дати оплачено: ідемо по запланованих заняттях, поки вистачає балансу (короткий урок рахується частково)
-function paidUntil(data: ReturnType<typeof useTeacher>['data'], id: string, extra = 0) {
+export function paidUntil(data: ReturnType<typeof useTeacher>['data'], id: string, extra = 0) {
   const s = data.students.find((x) => x.id === id); if (!s || !s.price) return null;
   let left = balanceOf(data, id) + extra; if (left < s.price / 2) return null;
   const now = Date.now();
@@ -798,12 +802,12 @@ function HomeworkTab({ id }: { id: string }) {
 }
 
 // Форма домашки: для одного учня або для всієї групи (кожному свій екземпляр)
-export function HomeworkForm({ studentIds, groupId, onDone }: { studentIds: string[]; groupId?: string; onDone?: () => void }) {
+export function HomeworkForm({ studentIds, groupId, onDone, pickedOutside }: { studentIds: string[]; groupId?: string; onDone?: () => void; pickedOutside?: boolean }) { // pickedOutside: учнів обирають над формою
   const t = useT();
   const { data, addHomework } = useTeacher();
   const words = studentIds.length ? Math.min(...studentIds.map((sid) => data.words.filter((w) => w.studentId === sid).length)) : 0;
   const wordsRu = plural(words, 'ru', { uk: ['слово', 'слова', 'слів'], ru: ['слово', 'слова', 'слов'], en: ['word', 'words'] });
-  const [kind, setKind] = useState<'game' | 'text' | 'exercise' | 'mock' | 'quest'>('exercise');
+  const [kind, setKind] = useState<'game' | 'text' | 'exercise' | 'mock' | 'quest'>(pickedOutside ? 'text' : 'exercise');
   const [mock, setMock] = useState(MOCK_IDS[0]);
   const [quest, setQuest] = useState(QUEST_LIST[0].id);
   const [sections, setSections] = useState<Section[]>([]);
@@ -819,7 +823,7 @@ export function HomeworkForm({ studentIds, groupId, onDone }: { studentIds: stri
   const [picked, setPicked] = useState<string[]>([]);
   // «Задати ще й іншим»: та сама домашка кільком учням без повторного набору
   const [extra, setExtra] = useState<string[]>([]);
-  const others = groupId ? [] : data.students.filter((x) => !studentIds.includes(x.id));
+  const others = groupId || pickedOutside ? [] : data.students.filter((x) => !studentIds.includes(x.id));
   const targets = [...studentIds, ...extra.filter((x) => others.some((o) => o.id === x))];
   const kids = data.students.filter((x) => targets.includes(x.id) && !x.adult);
   const [toParent, setToParent] = useState<boolean | null>(null);
@@ -884,6 +888,7 @@ export function HomeworkForm({ studentIds, groupId, onDone }: { studentIds: stri
         </div>
       )}
       {kind === 'exercise' && <ExerciseEditor key={formKey} onChange={setSections} />}
+      {kind === 'exercise' && pickedOutside && sections.length > 0 && !targets.length && <HwLinkBox key={JSON.stringify(sections)} title={title.trim() || t({ uk: 'Вправа', ru: 'Упражнение', en: 'Exercise' })} items={sections} />}
       {kind === 'game' && pool.length >= 4 && (
         <div className="hw-pick">
           <div className="hw-pick__head">
@@ -925,6 +930,7 @@ export function HomeworkForm({ studentIds, groupId, onDone }: { studentIds: stri
           </div>
         )}
         {kids.length > 0 && <ParentToggle on={parentOn} set={setToParent} kids={kids} />}
+        {pickedOutside && !targets.length && <p className="t-muted t-form__wide">{t({ uk: 'Обери, кому задати, вгорі.', ru: 'Выбери вверху, кому задать.', en: 'Choose the students above first.' })}</p>}
         <div className="t-form__actions"><button className="mu-btn mu-btn--lime" type="submit" disabled={!targets.length || (kind === 'game' && words < 4) || (kind === 'game' && picked.length > 0 && picked.length < 4) || (kind === 'exercise' && !sections.length && !files.length && !instructions.trim()) || (kind === 'text' && !instructions.trim() && !files.length)}>{group ? t({ uk: `Задати всім (${targets.length})`, ru: `Задать всем (${targets.length})`, en: `Assign to all (${targets.length})` }) : t({ uk: 'Задати', ru: 'Задать', en: 'Assign' })}</button></div>
       </div>
     </form>

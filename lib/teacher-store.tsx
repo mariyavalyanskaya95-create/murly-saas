@@ -276,6 +276,7 @@ function useStore(userId: string) {
       const row: Payment = { id: uid(), studentId, amount, note, at: now() };
       update((d) => ({ ...d, payments: [row, ...d.payments] }));
       sync('addPayment', row);
+      return row.id;
     },
     removePayment: (id: string) => { update((d) => ({ ...d, payments: d.payments.filter((x) => x.id !== id) })); sync('removePayment', { id }); },
 

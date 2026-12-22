@@ -1314,3 +1314,6 @@
 @media (max-width: 760px){.mu-container.gr{ grid-template-columns: minmax(0, 1fr); }}
 
 /* Домашка за посиланням */
+
+/* Швидка оплата в картці учня */
+@media (max-width: 520px){.t-seg__btn .mu-ic{ display: none; }}

@@ -5256,7 +5256,7 @@ textarea.t-parent__url { width: 300px; font: inherit; font-size: 13px; }
 .t-step__head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 16px; }
 .t-step__ok { display: inline-flex; align-items: center; gap: 4px; padding: 1px 10px; border-radius: 99px; background: #DFF5E6; font-size: 13px; font-weight: 800; color: #1E7A45; }
 .t-step__small { font-size: 13px; color: #55606E; }
-.t-check { display: inline-block; width: 7px; height: 12px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -2px); margin-right: 2px; }
+.t-check:not(label) { display: inline-block; width: 7px; height: 12px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -2px); margin-right: 2px; }
 .t-access__other { margin-top: 10px; font-size: 14px; }
 .t-access__other > summary { cursor: pointer; color: #55606E; }
 .t-access__other .t-card { margin-top: 8px; }
@@ -6860,3 +6860,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .hwl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .hwl-ans { display: grid; gap: 10px; padding: 14px 0; border-top: 1.5px solid rgba(29, 27, 22, .15); margin-top: 14px; }
 .hwl-ans select { width: auto; max-width: 100%; }
+
+/* Швидка оплата в картці учня */
+.t-qpay { margin: 14px 0; }
+.t-qpay p { margin: 10px 0 0; }
+.t-qpay form { display: grid; gap: 16px; }
+.t-qpay form h2, .t-qpay form p { margin: 0; }
+.t-qpay .t-paynew__row input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 16px; }
+@media (max-width: 520px) { .t-seg__btn .mu-ic { display: none; } .t-seg__btn { padding: 10px 4px; font-size: 13px; } }

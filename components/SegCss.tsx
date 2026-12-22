@@ -53,7 +53,7 @@ const MAP: Record<string, string> = {
   "student": "student.70dbfe49.css",
   "t": "t.80f60bd0.css",
   "teach": "teach.ffd1bfe6.css",
-  "teacher": "teacher.49bc4d65.css",
+  "teacher": "teacher.7aed7a70.css",
   "teachers": "teachers.cdfbf5fc.css",
   "thanks": "thanks.e53254bc.css",
   "tongue-twisters": "tongue-twisters.3e6e200a.css",
