@@ -192,7 +192,7 @@ export default function TownGame({ full: fullPage = false, guest = false }: { fu
       setS(migrate(pick)); setLoaded(true); setCloud('saved');
     });
   }, [isLoaded, isSignedIn]);
-  const cloudTimer = useRef<number>();
+  const cloudTimer = useRef<number | undefined>(undefined);
   useEffect(() => {
     if (!loaded) return;
     const data = { ...s, savedAt: Date.now() };

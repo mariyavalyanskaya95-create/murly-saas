@@ -41,12 +41,13 @@ function rawMetadata({ params }: { params: { book: string; unit: string } }): Me
   };
 }
 
-export default function BookUnitPage({ params }: { params: { book: string; unit: string } }) {
+export default async function BookUnitPage(props: { params: Promise<{ book: string; unit: string }> }) {
+  const params = await props.params;
   if (params.book === 'red') permanentRedirect(`/grammar-book/beginner/${params.unit}`);
-  const units = BOOK_UNITS[params.book as BookId]; const u = getUnit(params.book, params.unit);
+  const units = BOOK_UNITS[params.book as BookId];const u = getUnit(params.book, params.unit);
   if (!units || !u) notFound();
   const i = units.indexOf(u!);
-  const prev = units[i - 1]; const next = units[i + 1];
+  const prev = units[i - 1];const next = units[i + 1];
   return (
     <>
       <SiteNav />
@@ -64,6 +65,7 @@ export default function BookUnitPage({ params }: { params: { book: string; unit:
   );
 }
 
-export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+export async function generateMetadata(props: { params: Promise<{ book: string; unit: string }> }) {
+  const a = [{ params: await props.params }] as const;
   return fitMeta(await rawMetadata(...a));
 }

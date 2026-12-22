@@ -27,7 +27,8 @@ function rawMetadata({ params }: { params: { id: string } }): Metadata {
   };
 }
 
-export default function BookPage({ params }: { params: { id: string } }) {
+export default async function BookPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const b = bookById(params.id);
   if (!b) notFound();
   const t = tr();
@@ -64,6 +65,7 @@ export default function BookPage({ params }: { params: { id: string } }) {
   );
 }
 
-export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }) {
+  const a = [{ params: await props.params }] as const;
   return fitMeta(await rawMetadata(...a));
 }

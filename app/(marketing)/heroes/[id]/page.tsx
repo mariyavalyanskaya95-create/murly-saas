@@ -12,8 +12,9 @@ import { HEROES, booksOf, heroById } from '@/lib/heroes';
 
 export function generateStaticParams() { return HEROES.map((h) => ({ id: h.id })); }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
-  const h = heroById(params.id); const t = tr();
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
+  const h = heroById(params.id);const t = tr();
   if (!h) return {};
   return fitMeta({
     title: `${t(h.story)}: ${t({ uk: 'історії англійською', ru: 'истории на английском', en: 'stories in English' })} ${h.level} | Murly`,
@@ -22,7 +23,8 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   });
 }
 
-export default function HeroPage({ params }: { params: { id: string } }) {
+export default async function HeroPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const h = heroById(params.id);
   if (!h) notFound();
   const t = tr();

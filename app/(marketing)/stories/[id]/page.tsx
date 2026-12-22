@@ -11,14 +11,16 @@ import { tr } from '@/lib/i18n-server';
 
 export function generateStaticParams() { return ALL_STORIES.map((s) => ({ id: s.id })); }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const s = findStory(params.id);
   if (!s) return {};
   const t = tr();
   return { title: `${s.title} · ${s.level} | Murly`, description: t(s.teaser), alternates: alt(`/stories/${s.id}`) };
 }
 
-export default function StoryPage({ params }: { params: { id: string } }) {
+export default async function StoryPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const s = findStory(params.id);
   if (!s) notFound();
   const t = tr();

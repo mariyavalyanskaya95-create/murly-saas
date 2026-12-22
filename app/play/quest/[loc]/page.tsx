@@ -10,12 +10,17 @@ import { studentFlags } from '@/lib/student-data';
 import { tr } from '@/lib/i18n-server';
 
 export const dynamic = 'force-dynamic';
-export function generateMetadata({ params }: { params: { loc: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ loc: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const q = QUEST_LIST.find((x) => x.id === params.loc);
   return { title: `${q ? q.title.en : 'Quest'}: Find me | Murly`, description: 'Квест англійською для дітей 6–11: слухай котика і знаходь предмети. A1–A2.' };
 }
 
-export default async function QuestLocPage({ params, searchParams }: { params: { loc: string }; searchParams: { hw?: string } }) {
+export default async function QuestLocPage(
+  props: { params: Promise<{ loc: string }>; searchParams: Promise<{ hw?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   if (!isQuest(params.loc)) notFound();
   const t = tr();
   const { userId } = await auth();

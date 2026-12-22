@@ -3943,7 +3943,8 @@ details.bb-tip > p:last-child{margin-bottom:22px}
 @media (max-width: 900px) { .kit-home.mcat--left { display: none; } }
 /* наліпка в шапках сторінок: правіше, щоб не заходила на заголовок */
 .kit-hero { right: -110px; top: 0; width: clamp(110px, 10vw, 160px); }
-@media (max-width: 1400px) { .kit-hero { right: -40px; top: -10px; width: 120px; } }
+/* котик не налазить на заголовок: на ноутбуках стоїть біля нижнього краю вступу */
+@media (max-width: 1600px) { .kit-hero { right: -20px; top: auto; bottom: -34px; width: 110px; } }
 @media (max-width: 1240px) { .kit-hero { display: none; } }
 /* телефон: нічого не вилазить за край */
 @media (max-width: 480px) {
@@ -6829,3 +6830,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 @media (max-width: 900px) { .hp-garland { width: 1200px; left: 50%; transform: translateX(-50%); } }
 @media (max-width: 640px) { .hp-hero:has(.hp-garland) { padding-top: 56px; } .hp-xmas { font-size: 14px; margin-bottom: 14px; } }
 @media (prefers-reduced-motion: reduce) { .hp-garland__bulb { animation: none; } }
+
+/* Перший урок учителя: вік і рівень */
+.t-first__who { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 4px 0 16px; }
+.t-first__who > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.t-first__who button { min-height: 40px; padding: 8px 16px; border: 2px solid var(--mu-ink); border-radius: 999px; background: #fff; color: var(--mu-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.t-first__who button[aria-pressed="true"] { background: var(--mu-ink); color: #fff; }
+
+/* сторінки правил і тренажерів не ширші за екран телефона */
+@media (max-width: 760px) { .mu-container.gr { grid-template-columns: minmax(0, 1fr); } .gr-formula, .gr-formula__row { min-width: 0; } .gr-formula__row > * { min-width: 0; overflow-wrap: anywhere; } }

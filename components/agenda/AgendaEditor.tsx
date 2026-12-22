@@ -27,7 +27,7 @@ export default function AgendaEditor({ lessonId, library }: { lessonId: string; 
   const [msg, setMsg] = useState('');
   const [pick, setPick] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const first = useRef(true);
 
   useEffect(() => {

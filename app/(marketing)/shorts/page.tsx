@@ -15,6 +15,7 @@ export function generateMetadata(): Metadata {
     title: t({ uk: 'Короткі уроки англійської від вчителів | Murly', ru: 'Короткие уроки английского от учителей | Murly', en: 'Short English lessons from teachers | Murly' }),
     description: t({ uk: 'Хвилинні відео від вчителів англійської: граматика, слова, НМТ. Сподобався вчитель? Запишіться на пробний урок.', ru: 'Минутные видео от учителей английского: грамматика, слова, НМТ. Понравился учитель? Запишитесь на пробный урок.', en: 'One-minute videos from English teachers: grammar, words, exam tips. Like a teacher? Book a trial lesson.' }),
     alternates: { canonical: 'https://murly.com.ua/shorts' },
+    robots: { index: false, follow: true }, // поки немає живих учителів; тоді ж повернути в меню й карту сайту
   });
 }
 

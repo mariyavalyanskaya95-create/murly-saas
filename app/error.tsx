@@ -10,6 +10,7 @@ import { track } from '@/lib/track';
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const t = useT();
   useEffect(() => {
+    try { navigator.sendBeacon('/api/err', new Blob([JSON.stringify({ message: error.message, digest: error.digest, path: location.pathname })], { type: 'application/json' })); } catch { /* */ }
     track('page_error', { page: location.pathname, digest: error.digest || '' });
   }, [error]);
   return (

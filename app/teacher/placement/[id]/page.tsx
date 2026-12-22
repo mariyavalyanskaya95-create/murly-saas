@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, use } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Icon from '@/components/Icon';
@@ -10,7 +10,8 @@ import { speakEn } from '@/lib/speak';
 
 const levelOf = (b: Band) => (b === 'A0' ? 'A0' : b);
 
-export default function PlacementRun({ params }: { params: { id: string } }) {
+export default function PlacementRun(props: { params: Promise<{ id: string }> }) {
+  const params = use(props.params);
   const t = useT();
   const router = useRouter();
   const test = getPlacement(params.id);

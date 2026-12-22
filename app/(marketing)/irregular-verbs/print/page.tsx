@@ -15,7 +15,8 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function PrintVerbs({ searchParams }: { searchParams: { top?: string } }) {
+export default async function PrintVerbs(props: { searchParams: Promise<{ top?: string }> }) {
+  const searchParams = await props.searchParams;
   const t = tr();
   const top = searchParams.top === '1';
   const all = localizeVerbs(VERBS_AZ, t.lang);

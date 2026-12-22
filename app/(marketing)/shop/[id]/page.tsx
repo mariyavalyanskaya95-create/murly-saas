@@ -14,8 +14,9 @@ import { getDoc } from '@/lib/printables';
 
 export function generateStaticParams() { return PRODUCTS.map((p) => ({ id: p.id })); }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
-  const p = getProduct(params.id); const t = tr();
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
+  const p = getProduct(params.id);const t = tr();
   if (!p) return {};
   const s = getShopSeo(p.id);
   const base = s ? t(s.title) : '';
@@ -24,7 +25,8 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   return { title, description, alternates: alt(`/shop/${p.id}`), openGraph: { title, description, type: 'website', siteName: 'Murly', url: `/shop/${p.id}` } };
 }
 
-export default function ShopProductPage({ params }: { params: { id: string } }) {
+export default async function ShopProductPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const p = getProduct(params.id);
   if (!p) notFound();
   const t = tr();

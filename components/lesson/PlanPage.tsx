@@ -145,7 +145,7 @@ export default function PlanPage({ id, libPlans }: { id: string; libPlans?: Reco
   const [sel, setSel] = useState<{ text: string; x: number; y: number } | null>(null);
   const [confirmDel, setConfirmDel] = useState(false);
   const viewRef = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => { if (own && !draft) { setDraft(own); if (!own.blocks.length) setMode('edit'); } }, [own, draft]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);

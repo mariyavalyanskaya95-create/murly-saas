@@ -8,7 +8,8 @@ import { boardPages } from '@/lib/board-pages';
 export const dynamic = 'force-dynamic';
 
 // Дошка учня: та сама, що бачить учитель
-export default async function StudentBoard({ searchParams }: { searchParams: { s?: string } }) {
+export default async function StudentBoard(props: { searchParams: Promise<{ s?: string }> }) {
+  const searchParams = await props.searchParams;
   const t = tr();
   const { userId } = await auth();
   const en = userId ? await getEnrollments(userId, t.lang).catch(() => []) : [];

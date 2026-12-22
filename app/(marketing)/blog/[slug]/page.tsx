@@ -48,7 +48,8 @@ function B({ b }: { b: Block }) {
   }
 }
 
-export default function PostPage({ params }: { params: { slug: string } }) {
+export default async function PostPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const p = getPost(params.slug);
   if (!p) notFound();
   const l: Lang2 = tr().lang === 'ru' ? 'ru' : 'uk';
@@ -100,6 +101,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
   );
 }
 
-export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const a = [{ params: await props.params }] as const;
   return fitMeta(await rawMetadata(...a));
 }

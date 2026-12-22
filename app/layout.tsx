@@ -22,9 +22,9 @@ const META = {
   en: { title: 'Murly: English you actually want to learn', desc: 'Lessons with a teacher, homework as a game, simple grammar and a 3D town where everything is in English. Dashboards for teachers and students.', og: 'Murly: English you actually want to learn', locale: 'en_US' },
 };
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   const m = META[getLang()];
-  const path = headers().get('x-path') || '/';
+  const path = (await headers()).get('x-path') || '/';
   // '/p/' не повинно ловити /play, /pricing, /practice: порівнюємо цілий сегмент шляху
   const priv = PRIVATE_PREFIXES.some((x) => { const b = x.replace(/\/$/, ''); return path === b || path.startsWith(`${b}/`) || path.startsWith(`${b}?`); });
   return {

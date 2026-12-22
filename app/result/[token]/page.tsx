@@ -28,7 +28,8 @@ const perWeek = (n: number, l: 'uk' | 'ru' | 'en') => {
 };
 
 // Підсумок пробного уроку: сторінка, яку учитель пересилає батькам або учню
-export default async function ResultPage({ params }: { params: { token: string } }) {
+export default async function ResultPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const d = await load(params.token);
   if (!d) notFound();
   const { r, prof, set } = d;

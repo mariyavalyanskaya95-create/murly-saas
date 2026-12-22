@@ -15,10 +15,12 @@ export function generateMetadata(): Metadata {
     title: t({ uk: 'Стрічка: знайди вчителя англійської або учня | Murly', ru: 'Лента: найди учителя английского или ученика | Murly', en: 'Feed: find an English teacher or a student | Murly' }),
     description: t({ uk: 'Короткі відео й фото від вчителів англійської та запити учнів і батьків. Сподобався вчитель? Запишіться на пробний урок без комісій.', ru: 'Короткие видео и фото от учителей английского и запросы учеников и родителей. Понравился учитель? Запишитесь на пробный урок без комиссий.', en: 'Short videos and photos from English teachers and requests from students and parents. Like a teacher? Book a trial, no fees.' }),
     alternates: { canonical: 'https://murly.com.ua/feed' },
+    robots: { index: false, follow: true }, // поки немає живих учителів; тоді ж повернути в меню й карту сайту
   });
 }
 
-export default async function FeedPage({ searchParams }: { searchParams: { post?: string } }) {
+export default async function FeedPage(props: { searchParams: Promise<{ post?: string }> }) {
+  const searchParams = await props.searchParams;
   const { userId } = await auth();
   let posts: FeedPost[] = await loadFeed({ me: userId });
   const id = String(searchParams.post || '');

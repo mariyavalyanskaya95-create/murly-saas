@@ -106,7 +106,7 @@ export default function CheatsheetsPage() {
           <div className="cs-cta">
             <b>{t({ uk: 'Хочеш так говорити по-справжньому?', ru: 'Хочешь так говорить по-настоящему?', en: 'Want to actually talk like this?' })}</b>
             <div className="fd-row">
-              <Link href="/feed" className="mu-btn mu-btn--lime">{t({ uk: 'Знайти вчителя', ru: 'Найти учителя', en: 'Find a teacher' })}</Link>
+              <Link href="/lessons" className="mu-btn mu-btn--lime">{t({ uk: 'Готові уроки', ru: 'Готовые уроки', en: 'Ready lessons' })}</Link>
               <Link href="/grammar" className="mu-btn">{t({ uk: 'Уся граматика', ru: 'Вся грамматика', en: 'All grammar' })}</Link>
             </div>
           </div>

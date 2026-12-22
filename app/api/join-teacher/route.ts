@@ -2,6 +2,7 @@
 // і одразу заходить у свій кабінет (вхід за номером і PIN).
 //  GET  ?code=xxx            → ім'я вчителя (для сторінки /j/xxx)
 //  POST { code, name, phone, level } → новий учень + квиток для входу
+import { openPin, sealPin } from '@/lib/pin-crypt';
 import { NextResponse } from 'next/server';
 import { clerkClient } from '@clerk/nextjs/server';
 import { db, dbReady } from '@/lib/db';
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
   const price = prices.length ? prices[Math.floor(prices.length / 2)] : 0;
 
   // PIN, якого ще немає на цьому номері (брат і сестра можуть мати один номер)
-  const taken = new Set((await db.query(`students?login_phone=eq.${phone}&select=login_pin`).catch(() => [])).map((r) => String(r.login_pin)));
+  const taken = new Set((await db.query(`students?login_phone=eq.${phone}&select=login_pin`).catch(() => [])).map((r) => openPin(r.login_pin)));
   let pin = randomPin();
   for (let i = 0; i < 20 && taken.has(pin); i++) pin = randomPin();
 
@@ -67,7 +68,7 @@ export async function POST(req: Request) {
   });
   await db.insert('students', [{
     id, teacher_id: t.id, name, level, price, color: 'sky', pay_mode: 'pre',
-    profile: { joinedVia: 'link' }, login_phone: phone, login_pin: pin, user_id: u.id, created_at: new Date().toISOString(),
+    profile: { joinedVia: 'link' }, login_phone: phone, login_pin: sealPin(pin), user_id: u.id, created_at: new Date().toISOString(),
   }]);
 
   await notifyTeacher(t.id, (l) => l === 'ru'

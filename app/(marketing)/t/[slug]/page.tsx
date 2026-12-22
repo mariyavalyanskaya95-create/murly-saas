@@ -18,7 +18,8 @@ async function load(slug: string) {
   return r[0] ?? null;
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const p = await load(params.slug);
   const t = tr();
   if (!p) return { title: 'Murly', robots: { index: false } };
@@ -30,7 +31,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   });
 }
 
-export default async function TeacherPublic({ params }: { params: { slug: string } }) {
+export default async function TeacherPublic(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const p = await load(params.slug);
   if (!p) notFound();
   const t = tr();

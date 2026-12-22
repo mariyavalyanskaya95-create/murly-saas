@@ -11,6 +11,7 @@ export function generateMetadata(): Metadata {
 }
 
 // Гра на весь екран, без шапки сайту
-export default function PlayTown({ searchParams }: { searchParams?: { guest?: string } }) {
+export default async function PlayTown(props: { searchParams?: Promise<{ guest?: string }> }) {
+  const searchParams = await props.searchParams;
   return <main className="hm-page"><TownGame full guest={searchParams?.guest === '1'} /></main>;
 }

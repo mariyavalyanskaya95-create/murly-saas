@@ -12,7 +12,8 @@ import SiteFooter from '@/components/SiteFooter';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Murly', robots: { index: false, follow: false } };
 
-export default async function GetPage({ params }: { params: { token: string } }) {
+export default async function GetPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const t = tr();
   const o = await orderByToken(params.token).catch(() => null);
   const p = o && getProduct(o.product);

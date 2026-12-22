@@ -73,7 +73,8 @@ function rawMetadata({ params }: { params: { id: string } }): Metadata {
   return { title, description, alternates: alt(`/lessons/${params.id}`) };
 }
 
-export default async function LessonPage({ params }: { params: { id: string } }) {
+export default async function LessonPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const plan = find(params.id);
   if (!plan) {
     // старі адреси «…-vocabulary» ведуть на сам урок
@@ -108,6 +109,7 @@ export default async function LessonPage({ params }: { params: { id: string } })
   );
 }
 
-export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }) {
+  const a = [{ params: await props.params }] as const;
   return fitMeta(await rawMetadata(...a));
 }

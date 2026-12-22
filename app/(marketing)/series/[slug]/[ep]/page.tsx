@@ -8,7 +8,8 @@ import { getSeries } from '@/lib/series';
 import { tr } from '@/lib/i18n-server';
 import type { VoicePreset } from '@/lib/voices';
 
-export function generateMetadata({ params }: { params: { slug: string; ep: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string; ep: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const s = getSeries(params.slug);
   const e = s?.episodes.find((x) => String(x.n) === params.ep);
   if (!s || !e) return {};
@@ -16,7 +17,8 @@ export function generateMetadata({ params }: { params: { slug: string; ep: strin
   return { title: `${s.title}, ${e.n}: ${e.title} | Murly`, description: `${t(e.teaser)} ${t({ uk: 'Аудіосеріал англійською', ru: 'Аудиосериал на английском', en: 'English audio series' })} ${s.level}.` };
 }
 
-export default function EpisodePage({ params }: { params: { slug: string; ep: string } }) {
+export default async function EpisodePage(props: { params: Promise<{ slug: string; ep: string }> }) {
+  const params = await props.params;
   const s = getSeries(params.slug);
   const e = s?.episodes.find((x) => String(x.n) === params.ep);
   if (!s || !e) notFound();

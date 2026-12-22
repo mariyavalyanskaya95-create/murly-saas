@@ -22,7 +22,8 @@ const TASK: Record<string, { uk: string; ru: string }> = {
 };
 
 // Пульт учителя для пробного НМТ: окреме вікно, іде за поточним завданням у тесті
-export default async function NmtPult({ params }: { params: { id: string } }) {
+export default async function NmtPult(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const t = tr();
   const raw = getMock(params.id);
   if (!raw) notFound();

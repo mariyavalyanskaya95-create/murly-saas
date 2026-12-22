@@ -1,5 +1,5 @@
 // SEO: адреси мовних версій. Українська без параметра, російська й англійська з ?lang=ru / ?lang=en.
-import { headers } from 'next/headers';
+import { headers, type UnsafeUnwrappedHeaders } from 'next/headers';
 import type { Metadata } from 'next';
 import { getLang } from './i18n-server';
 
@@ -8,7 +8,8 @@ export const withLang = (path: string, lang: string) => (lang === 'uk' ? path : 
 
 // canonical для поточної мови + hreflang для uk і ru (англійські копії ?lang=en не індексуємо)
 export function alt(path?: string): Metadata['alternates'] {
-  const p = path ?? (headers().get('x-path') || '/');
+  const p = path ?? ((/* @next-codemod-ignore синхронний доступ працює в Next 15; перед Next 16 перевести на await */
+  headers() as unknown as UnsafeUnwrappedHeaders).get('x-path') || '/');
   const lang = getLang();
   return {
     canonical: withLang(p, lang),

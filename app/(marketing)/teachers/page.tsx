@@ -15,6 +15,7 @@ export function generateMetadata(): Metadata {
     title: t({ uk: 'Вчителі англійської онлайн: пробний урок | Murly', ru: 'Учителя английского онлайн: пробный урок | Murly', en: 'Online English teachers: book a trial | Murly' }),
     description: t({ uk: 'Оберіть вчителя англійської для дитини, підлітка чи себе й запишіться на пробний урок онлайн. Без комісій.', ru: 'Выберите учителя английского для ребёнка, подростка или себя и запишитесь на пробный урок онлайн. Без комиссий.', en: 'Pick an English teacher for your child, teen or yourself and book a trial lesson online. No fees.' }),
     alternates: { canonical: 'https://murly.com.ua/teachers' },
+    robots: { index: false, follow: true }, // поки немає живих учителів; тоді ж повернути в меню й карту сайту
   });
 }
 

@@ -15,7 +15,7 @@ async function ensure(userId: string) {
   const r = await db.query(`teacher_settings?teacher_id=eq.${enc(userId)}&select=teacher_id,trial_started_at,ref_code,referred_by`).catch(() => []);
   let row = r[0];
   if (!row) {
-    const ref = cookies().get('murly_ref')?.value || '';
+    const ref = (await cookies()).get('murly_ref')?.value || '';
     let referredBy: string | null = null;
     if (/^[a-z0-9]{4,12}$/.test(ref)) {
       const o = await db.query(`teacher_settings?ref_code=eq.${enc(ref)}&select=teacher_id`).catch(() => []);

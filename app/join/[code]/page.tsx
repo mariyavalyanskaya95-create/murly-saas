@@ -30,7 +30,8 @@ function Box({ title, text, children }: { title: string; text: string; children?
   );
 }
 
-export default async function JoinPage({ params }: { params: { code: string } }) {
+export default async function JoinPage(props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const t = tr();
   const code = params.code.toLowerCase();
   const info = await inviteInfo(code);

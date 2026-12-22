@@ -25,7 +25,8 @@ const kind = (v: Verb) => {
   return 'abc';
 };
 
-export default function PosterPage({ searchParams }: { searchParams: { pages?: string; tr?: string } }) {
+export default async function PosterPage(props: { searchParams: Promise<{ pages?: string; tr?: string }> }) {
+  const searchParams = await props.searchParams;
   const t = tr();
   const three = searchParams.pages === '3';
   const trLang: 'uk' | 'ru' = searchParams.tr === 'ru' ? 'ru' : searchParams.tr === 'uk' ? 'uk' : t.lang === 'ru' ? 'ru' : 'uk';

@@ -1,4 +1,5 @@
 'use client';
+import type React from 'react';
 // «Murly Island»: відкритий острів, котик-герой, роботи англійською (пошта, кафе, ринок)
 // і магазин, де учень витрачає свої Murly-монетки на одяг, дім, транспорт і улюбленців.
 // Увесь текст у грі англійською.
@@ -1778,7 +1779,7 @@ function fmtHour(h: number) { const hh = Math.floor(h); const m = h % 1 ? '30' :
 
 // прості лінійні іконки для меню
 function Ico({ n }: { n: string }) {
-  const P: Record<string, JSX.Element> = {
+  const P: Record<string, React.JSX.Element> = {
     map: <><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" /><path d="M9 4v14M15 6v14" /></>,
     heart: <path d="M12 20s-7-4.6-7-10.2A4 4 0 0112 7.3a4 4 0 017 2.5C19 15.4 12 20 12 20z" />,
     tag: <><path d="M3.5 12.5V4.5a1 1 0 011-1h8l8 8-9 9z" /><circle cx="8" cy="8" r="1.6" /></>,

@@ -12,7 +12,8 @@ export function generateMetadata(): Metadata {
 }
 export const dynamic = 'force-dynamic';
 
-export default async function JoinTeacherPage({ params }: { params: { code: string } }) {
+export default async function JoinTeacherPage(props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const t = tr();
   const code = params.code.toLowerCase();
   let teacher: string | null = null;

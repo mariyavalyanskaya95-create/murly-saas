@@ -1,3 +1,4 @@
+import { openPin, samePin, sealPin } from '@/lib/pin-crypt';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { validTz } from '@/lib/tz';
@@ -75,7 +76,7 @@ const toDb = {
 };
 const und = (v: unknown) => (v === null ? undefined : v);
 const fromDb = {
-  student: (r: Row) => ({ trLang: r.tr_lang === 'ru' ? 'ru' : r.tr_lang === 'uk' ? 'uk' : undefined, payRemind: Boolean(r.pay_remind), passOff: Boolean(r.pass_off), tz: und(r.tz), id: r.id, name: r.name, level: r.level, price: r.price, contact: und(r.contact), parent: und(r.parent), link: und(r.link), color: r.color, createdAt: r.created_at, inviteCode: und(r.invite_code), joined: Boolean(r.user_id), song: und(r.song), songUrl: und(r.song_url), about: und(r.about), profile: und(r.profile), payMode: r.pay_mode === 'post' || r.pay_mode === 'once' ? r.pay_mode : 'pre', loginPhone: und(r.login_phone), loginPin: und(r.login_pin), adult: Boolean(r.is_adult), nmt: Boolean(r.nmt), owedLessons: Number(r.owed_lessons) || 0, prepaidLessons: Number(r.prepaid_lessons) || 0, tg: Boolean(r.tg_chat_id), parentTg: Boolean(r.parent_tg_chat_id) }),
+  student: (r: Row) => ({ trLang: r.tr_lang === 'ru' ? 'ru' : r.tr_lang === 'uk' ? 'uk' : undefined, payRemind: Boolean(r.pay_remind), passOff: Boolean(r.pass_off), tz: und(r.tz), id: r.id, name: r.name, level: r.level, price: r.price, contact: und(r.contact), parent: und(r.parent), link: und(r.link), color: r.color, createdAt: r.created_at, inviteCode: und(r.invite_code), joined: Boolean(r.user_id), song: und(r.song), songUrl: und(r.song_url), about: und(r.about), profile: und(r.profile), payMode: r.pay_mode === 'post' || r.pay_mode === 'once' ? r.pay_mode : 'pre', loginPhone: und(r.login_phone), loginPin: und(openPin(r.login_pin) || null), adult: Boolean(r.is_adult), nmt: Boolean(r.nmt), owedLessons: Number(r.owed_lessons) || 0, prepaidLessons: Number(r.prepaid_lessons) || 0, tg: Boolean(r.tg_chat_id), parentTg: Boolean(r.parent_tg_chat_id) }),
   lesson: (r: Row) => ({ id: r.id, studentId: r.student_id, start: r.start, duration: r.duration, topic: und(r.topic), link: und(r.link), status: r.status, groupId: und(r.group_id), trial: r.trial === 'free' || r.trial === 'paid' ? r.trial : undefined }),
   group: (r: Row) => ({ id: r.id, name: r.name, color: r.color, studentIds: (r.student_ids as string[] | null) ?? [], link: und(r.link), createdAt: r.created_at }),
   note: (r: Row) => ({ id: r.id, studentId: r.student_id, text: r.text, at: r.at, images: und(r.images), files: und(r.files) }),
@@ -96,7 +97,7 @@ async function seedDemo(userId: string): Promise<boolean> {
     if (role === 'student' || pupil) return false;
     // звідки прийшов новий вчитель (перша UTM-мітка з cookie murly_src)
     let src: unknown;
-    try { const c = cookies().get('murly_src')?.value; if (c) src = JSON.parse(decodeURIComponent(c)); } catch { /* */ }
+    try { const c = (await cookies()).get('murly_src')?.value; if (c) src = JSON.parse(decodeURIComponent(c)); } catch { /* */ }
     await cc.users.updateUserMetadata(userId, { privateMetadata: { ...(u.privateMetadata ?? {}), demoSeeded: true, ...(src ? { src } : {}) } });
     const d = demoRows(userId, getLang(), await demoId(userId));
     await db.insert('students', [d.student]);
@@ -243,7 +244,7 @@ export async function POST(req: Request) {
         const [row] = await db.query(`students?id=eq.${encodeURIComponent(id)}&teacher_id=eq.${encodeURIComponent(t)}&select=id,name,user_id`);
         if (!row) return NextResponse.json({ error: 'not_found' }, { status: 404 });
         // на одному номері можуть бути брат і сестра, але з різними PIN
-        const same = await db.query(`students?login_phone=eq.${phone}&login_pin=eq.${encodeURIComponent(pin)}&id=neq.${encodeURIComponent(id)}&select=id,user_id`);
+        const same = (await db.query(`students?login_phone=eq.${phone}&id=neq.${encodeURIComponent(id)}&select=id,user_id,login_pin`)).filter((x) => samePin(x.login_pin, pin));
         if (same.some((x) => x.user_id !== row.user_id || !row.user_id)) return NextResponse.json({ error: 'pin_taken' }, { status: 409 });
         let userId = row.user_id ? String(row.user_id) : '';
         if (!userId) {
@@ -254,7 +255,7 @@ export async function POST(req: Request) {
           });
           userId = u.id;
         }
-        await db.update('students', t, id, { login_phone: phone, login_pin: pin, user_id: userId, pin_fails: 0, pin_locked_until: null });
+        await db.update('students', t, id, { login_phone: phone, login_pin: sealPin(pin), user_id: userId, pin_fails: 0, pin_locked_until: null });
         return NextResponse.json({ ok: true, phone, pin, joined: true });
       }
       case 'addHomework': {

@@ -15,13 +15,15 @@ async function getGame(id: string) {
   return r[0] as { id: string; title: string; prompt?: string; items: GameItem[] } | undefined;
 }
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const g = await getGame(params.id);
   return { title: g ? `${g.title} | Murly` : 'Murly', robots: { index: false, follow: false } };
 }
 
 // Гра, яку створив учитель. Відкривається за посиланням без входу.
-export default async function TeacherGamePage({ params }: { params: { id: string } }) {
+export default async function TeacherGamePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const g = await getGame(params.id);
   if (!g) notFound();
   const t = tr();

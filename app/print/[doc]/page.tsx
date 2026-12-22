@@ -14,7 +14,11 @@ import { PLAY, playUrl } from '@/lib/printables/play-links';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Murly', robots: { index: false, follow: false } };
 
-export default async function PrintPage({ params, searchParams }: { params: { doc: string }; searchParams: { t?: string; lang?: string } }) {
+export default async function PrintPage(
+  props: { params: Promise<{ doc: string }>; searchParams: Promise<{ t?: string; lang?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const t = tr();
   const lang = searchParams.lang === 'ru' || searchParams.lang === 'uk' ? searchParams.lang : t.lang === 'ru' ? 'ru' : 'uk';
   const doc = getDoc(params.doc);

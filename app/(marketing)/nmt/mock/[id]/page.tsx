@@ -12,7 +12,8 @@ import { tr } from '@/lib/i18n-server';
 import { auth } from '@clerk/nextjs/server';
 import { isTeacher } from '@/lib/student-data';
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const t = tr();
   return {
     title: t({ uk: `Пробний НМТ з англійської, варіант ${params.id}`, ru: `Пробный НМТ по английскому, вариант ${params.id}`, en: `NMT English mock test ${params.id}` }),
@@ -21,7 +22,8 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   };
 }
 
-export default async function MockPage({ params }: { params: { id: string } }) {
+export default async function MockPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const t = tr();
   const v = getMock(params.id);
   if (!v) notFound();

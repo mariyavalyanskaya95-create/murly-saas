@@ -16,7 +16,8 @@ import { PLAN_PAGES, planPage } from '@/lib/plan-pages';
 
 export function generateStaticParams() { return PLAN_PAGES.map((p) => ({ plan: p.slug })); }
 
-export function generateMetadata({ params }: { params: { plan: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ plan: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const p = planPage(params.plan);
   if (!p) return {};
   const t = tr();
@@ -57,7 +58,8 @@ function BotMock({ kind }: { kind: 'teacher' | 'parent' }) {
   );
 }
 
-export default function PlanDetail({ params }: { params: { plan: string } }) {
+export default async function PlanDetail(props: { params: Promise<{ plan: string }> }) {
+  const params = await props.params;
   const p = planPage(params.plan);
   if (!p) notFound();
   const t = tr();

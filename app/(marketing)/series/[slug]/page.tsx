@@ -8,14 +8,16 @@ import SiteFooter from '@/components/SiteFooter';
 import { getSeries } from '@/lib/series';
 import { tr } from '@/lib/i18n-server';
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const s = getSeries(params.slug);
   if (!s) return {};
   const t = tr();
   return { title: `${s.title}: ${t({ uk: 'аудіосеріал англійською', ru: 'аудиосериал на английском', en: 'English audio series' })} ${s.level} | Murly`, description: t(s.about), alternates: alt(`/series/${s.slug}`) };
 }
 
-export default function SeriesPage({ params }: { params: { slug: string } }) {
+export default async function SeriesPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const s = getSeries(params.slug);
   if (!s) notFound();
   const t = tr();

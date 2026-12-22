@@ -15,7 +15,8 @@ const enc = encodeURIComponent;
 const LOC = { uk: 'uk-UA', ru: 'ru-RU', en: 'en-GB' } as const;
 
 // Звіт для батьків без входу: заняття (дати й відвідуваність), оплати й борг, домашки й успішність.
-export default async function ParentPage({ params }: { params: { token: string } }) {
+export default async function ParentPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const sid = parseParentToken(params.token);
   if (!sid || !dbReady()) notFound();
   const t = tr();

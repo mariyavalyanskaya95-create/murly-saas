@@ -20,7 +20,8 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function StoriesPage({ searchParams }: { searchParams: { g?: string } }) {
+export default async function StoriesPage(props: { searchParams: Promise<{ g?: string }> }) {
+  const searchParams = await props.searchParams;
   const t = tr();
   const g = (['scary', 'romance', 'comedy', 'think'].includes(searchParams.g ?? '') ? searchParams.g : '') as Genre | '';
   return (

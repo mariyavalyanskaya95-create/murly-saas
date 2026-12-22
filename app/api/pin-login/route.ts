@@ -1,4 +1,5 @@
 // Вхід учня за номером телефону і PIN. Повертає одноразовий квиток Clerk, з яким браузер одразу входить.
+import { samePin } from '@/lib/pin-crypt';
 import { NextResponse } from 'next/server';
 import { clerkClient } from '@clerk/nextjs/server';
 import { db, dbReady } from '@/lib/db';
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
   if (rows.some((r) => r.pin_locked_until && new Date(String(r.pin_locked_until)).getTime() > now)) {
     return NextResponse.json({ error: 'locked', minutes: LOCK_MIN }, { status: 429 });
   }
-  const hit = rows.find((r) => String(r.login_pin ?? '').toLowerCase() === pin.toLowerCase() && r.user_id);
+  const hit = rows.find((r) => samePin(r.login_pin, pin) && r.user_id);
   if (!hit) {
     // невдала спроба: рахуємо на весь номер, після 5 помилок блокуємо на 15 хвилин
     const fails = Math.max(...rows.map((r) => Number(r.pin_fails ?? 0))) + 1;

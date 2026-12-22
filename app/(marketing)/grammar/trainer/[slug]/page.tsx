@@ -41,7 +41,8 @@ function extraParts(text: string): (string | string[])[] {
 
 export function generateStaticParams() { return DRILLS.map((d) => ({ slug: d.slug })); }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const L = tr();
   if (!getDrill(params.slug)) return {};
   const d = localizeDrill(getDrill(params.slug)!, L.lang);
@@ -56,7 +57,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function DrillPage({ params }: { params: { slug: string } }) {
+export default async function DrillPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const L = tr();
   const d0 = getDrill(params.slug);
   if (!d0) notFound();

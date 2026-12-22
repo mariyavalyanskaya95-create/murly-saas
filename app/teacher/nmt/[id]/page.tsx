@@ -17,7 +17,8 @@ const NAME: Record<MockTask['kind'], { uk: string; ru: string; en: string }> = {
 };
 
 // Пульт вчителя: усі відповіді пробного НМТ з перекладом і поясненням
-export default async function TeacherNmtKey({ params }: { params: { id: string } }) {
+export default async function TeacherNmtKey(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const t = tr();
   const raw = getMock(params.id);
   if (!raw) notFound();

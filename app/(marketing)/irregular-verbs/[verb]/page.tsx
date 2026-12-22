@@ -38,7 +38,8 @@ function gap(sentence: string, variants: string[]) {
   return null;
 }
 
-export function generateMetadata({ params }: { params: { verb: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ verb: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const v0 = find(params.verb);
   if (!v0) return {};
   const t = tr();
@@ -58,7 +59,8 @@ export function generateMetadata({ params }: { params: { verb: string } }): Meta
   };
 }
 
-export default function VerbPage({ params }: { params: { verb: string } }) {
+export default async function VerbPage(props: { params: Promise<{ verb: string }> }) {
+  const params = await props.params;
   const v0 = find(params.verb);
   if (!v0) notFound();
   const t = tr();

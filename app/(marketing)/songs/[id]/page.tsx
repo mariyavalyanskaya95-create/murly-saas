@@ -58,7 +58,8 @@ function rawMetadata({ params }: { params: { id: string } }): Metadata {
   };
 }
 
-export default function SongPage({ params }: { params: { id: string } }) {
+export default async function SongPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   if (params.id === 'lyrics') return <PdListView />;
   if (pdById(params.id)) return <PdSongView params={params} />;
   const s = songById(params.id);
@@ -196,7 +197,8 @@ export default function SongPage({ params }: { params: { id: string } }) {
   );
 }
 
-export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }) {
+  const a = [{ params: await props.params }] as const;
   if (a[0].params.id === 'lyrics') return pdListMetadata();
   if (pdById(a[0].params.id)) return pdSongMetadata(a[0].params);
   const s = songById(a[0].params.id);

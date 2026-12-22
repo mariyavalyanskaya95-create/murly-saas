@@ -11,7 +11,7 @@ const enc = encodeURIComponent;
 export async function POST(req: Request) {
   if (!dbReady()) return NextResponse.json({ error: 'db' }, { status: 503 });
   const b = await req.json().catch(() => ({})) as { op?: string };
-  const tok = cookies().get(DEV_COOKIE)?.value ?? '';
+  const tok = (await cookies()).get(DEV_COOKIE)?.value ?? '';
 
   if (b.op === 'remember') {
     const { userId } = await auth();

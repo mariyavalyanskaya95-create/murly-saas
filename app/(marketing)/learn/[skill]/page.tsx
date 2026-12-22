@@ -31,7 +31,11 @@ const SEO_D: Record<string, TT> = {
   vocabulary: { uk: 'Англійські слова за темами A1-C1: переклад, озвучка, картки, ігри й кросворди. Вчи слова онлайн або друкуй для уроку.', ru: 'Английские слова по темам A1-C1: перевод, озвучка, карточки, игры и кроссворды. Учи слова онлайн или распечатывай для урока.', en: 'English vocabulary by topic A1-C1: translation, audio, flashcards, games and crosswords. Learn online or print for class.' },
 };
 
-export function generateMetadata({ params, searchParams }: { params: { skill: string }; searchParams: { level?: string } }): Metadata {
+export async function generateMetadata(
+  props: { params: Promise<{ skill: string }>; searchParams: Promise<{ level?: string }> }
+): Promise<Metadata> {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const s = getSkill(params.skill);
   if (!s) return {};
   const t = tr();
@@ -56,7 +60,11 @@ export function generateMetadata({ params, searchParams }: { params: { skill: st
 }
 
 // Сторінка навички: фільтр рівня A1-C1 і всі матеріали сайту для цієї навички
-export default function SkillPage({ params, searchParams }: { params: { skill: string }; searchParams: { level?: string } }) {
+export default async function SkillPage(
+  props: { params: Promise<{ skill: string }>; searchParams: Promise<{ level?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const s = getSkill(params.skill);
   if (!s) notFound();
   const t = tr();

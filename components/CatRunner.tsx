@@ -3,7 +3,9 @@
 // Керування: пробіл / стрілка вгору / тап. Тексти гри англійською (правило ігор Murly).
 import { useEffect, useRef, useState } from 'react';
 
-const HEAD = new Path2D('M5.9 9.3c-.4-1.9-.6-3.6-.5-5 1.6.8 3.1 1.7 4.5 2.7 1.4-.3 2.8-.3 4.2 0 1.4-1 2.9-1.9 4.5-2.7.1 1.4-.1 3.1-.5 5 1.2 1.4 1.9 3.1 1.8 4.9-.2 3.4-3.4 5.9-7.9 5.9-4.5 0-7.7-2.5-7.9-5.9-.1-1.8.6-3.5 1.8-4.9z');
+const HEAD_D = 'M5.9 9.3c-.4-1.9-.6-3.6-.5-5 1.6.8 3.1 1.7 4.5 2.7 1.4-.3 2.8-.3 4.2 0 1.4-1 2.9-1.9 4.5-2.7.1 1.4-.1 3.1-.5 5 1.2 1.4 1.9 3.1 1.8 4.9-.2 3.4-3.4 5.9-7.9 5.9-4.5 0-7.7-2.5-7.9-5.9-.1-1.8.6-3.5 1.8-4.9z';
+let headPath: Path2D | null = null;
+const head = () => (headPath ??= new Path2D(HEAD_D)); // Path2D є лише в браузері
 const W = 720, H = 220, GROUND = 182;
 const INK = '#1A1A1A', LIME = '#D0F834', TOMATO = '#D83A1E', SKY = '#B9DBE9', PAPER = '#F4EFE3';
 type Ob = { x: number; kind: 'cucumber' | 'books' | 'puddle' | 'bird'; w: number; h: number; y: number };
@@ -58,7 +60,7 @@ export default function CatRunner() {
       ctx.beginPath(); ctx.ellipse(0, -20, 26, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       // голова з контуру іконки c-cat
       ctx.save(); ctx.translate(8, -62); ctx.scale(2.1, 2.1); ctx.lineWidth = 3 / 2.1;
-      ctx.fillStyle = '#fff'; ctx.fill(HEAD); ctx.stroke(HEAD);
+      ctx.fillStyle = '#fff'; ctx.fill(head()); ctx.stroke(head());
       ctx.fillStyle = INK;
       if (dead) {
         ctx.lineWidth = 1.2 / 2.1 * 2;

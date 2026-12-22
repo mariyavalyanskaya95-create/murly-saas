@@ -13,7 +13,11 @@ import SheetTrainer from '@/components/shop/SheetTrainer';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Murly', robots: { index: false, follow: false } };
 
-export default async function SheetPage({ params, searchParams }: { params: { doc: string }; searchParams: { t?: string; lang?: string } }) {
+export default async function SheetPage(
+  props: { params: Promise<{ doc: string }>; searchParams: Promise<{ t?: string; lang?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const t = tr();
   const doc = getDoc(params.doc);
   if (!doc || !hasSheet(doc)) notFound();

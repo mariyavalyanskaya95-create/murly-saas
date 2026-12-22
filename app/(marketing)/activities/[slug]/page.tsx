@@ -21,7 +21,8 @@ function rawMetadata({ params }: { params: { slug: string } }): Metadata {
 
 const WHO = { kids: { uk: 'Діти', ru: 'Дети', en: 'Kids' }, teens: { uk: 'Підлітки', ru: 'Подростки', en: 'Teens' }, adults: { uk: 'Дорослі', ru: 'Взрослые', en: 'Adults' } };
 
-export default function ActivityPage({ params }: { params: { slug: string } }) {
+export default async function ActivityPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const a = getActivity(params.slug);
   if (!a) notFound();
   const t = tr();
@@ -50,6 +51,7 @@ export default function ActivityPage({ params }: { params: { slug: string } }) {
   );
 }
 
-export async function generateMetadata(...a: Parameters<typeof rawMetadata>) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const a = [{ params: await props.params }] as const;
   return fitMeta(await rawMetadata(...a));
 }

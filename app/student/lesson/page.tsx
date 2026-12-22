@@ -8,7 +8,8 @@ import LessonRoom from '@/components/lesson-room/LessonRoom';
 export const dynamic = 'force-dynamic';
 
 // Урок для учня: відео й дошка на одній сторінці
-export default async function StudentLesson({ searchParams }: { searchParams: { s?: string } }) {
+export default async function StudentLesson(props: { searchParams: Promise<{ s?: string }> }) {
+  const searchParams = await props.searchParams;
   const t = tr();
   const { userId } = await auth();
   const en = userId ? await getEnrollments(userId, t.lang).catch(() => []) : [];

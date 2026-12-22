@@ -1,3 +1,4 @@
+import { openPin, samePin, sealPin } from './pin-crypt';
 import { aiCheck, aiReady, isOwnerTeacher, type AiNote } from './ai-check';
 // Серверні дані для кабінету учня і запрошень
 import { addCoins } from './coins';
@@ -91,7 +92,7 @@ export async function getEnrollments(userId: string, lang = 'uk'): Promise<Enrol
       adult: Boolean(s.is_adult), nmt: Boolean(s.nmt),
       passOk: !s.is_adult && !s.pass_off,
       tgLinked: Boolean(s.tg_chat_id), tgLink: studentLink(String(s.id), lang), tz: s.tz ? String(s.tz) : undefined,
-      loginPin: s.login_pin ? String(s.login_pin) : undefined,
+      loginPin: openPin(s.login_pin) || undefined,
       // документи, з якими працювали на уроках (текст нотаток учню не показуємо)
       materials: notes.map((n) => ({ at: String(n.at), files: ((n.files as { url: string; name: string }[] | null) ?? []).filter((f) => f && f.url) })).filter((m) => m.files.length),
       lessons: lessons.map((l) => ({
@@ -175,9 +176,9 @@ async function homeworkCoins(userId: string, doneBefore: unknown, score: number,
 export async function setOwnPin(userId: string, phone: string, pin: string): Promise<'ok' | 'not_found' | 'pin_taken'> {
   const rows = await db.query(`students?user_id=eq.${enc(userId)}&select=id`);
   if (!rows.length) return 'not_found';
-  const same = await db.query(`students?login_phone=eq.${enc(phone)}&login_pin=eq.${enc(pin)}&user_id=neq.${enc(userId)}&select=id`);
+  const same = (await db.query(`students?login_phone=eq.${enc(phone)}&user_id=neq.${enc(userId)}&select=id,login_pin`)).filter((r) => samePin(r.login_pin, pin));
   if (same.length) return 'pin_taken';
-  await db.patchWhere(`students?user_id=eq.${enc(userId)}`, { login_phone: phone, login_pin: pin, pin_fails: 0, pin_locked_until: null });
+  await db.patchWhere(`students?user_id=eq.${enc(userId)}`, { login_phone: phone, login_pin: sealPin(pin), pin_fails: 0, pin_locked_until: null });
   return 'ok';
 }
 

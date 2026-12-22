@@ -840,6 +840,7 @@
 @media (max-width: 1180px){.kit-home.mcat--left{ left: 0; }}
 @media (max-width: 900px){.kit-home.mcat--left{ display: none; }}
 /* наліпка в шапках сторінок: правіше, щоб не заходила на заголовок */
+/* котик не налазить на заголовок: на ноутбуках стоїть біля нижнього краю вступу */
 /* телефон: нічого не вилазить за край */
 @media (max-width: 480px){.mu-btn--lg{ padding: 13px 20px; font-size: 15px; max-width: 100%; }}
 @media (max-width: 480px){.pr-switches > *{ max-width: 100%; }}
@@ -1306,3 +1307,8 @@
 
 /* Головна у свята (1.12-7.01): гірлянда, плашка на /christmas, котики в шапках */
 @keyframes hp-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* Перший урок учителя: вік і рівень */
+
+/* сторінки правил і тренажерів не ширші за екран телефона */
+@media (max-width: 760px){.mu-container.gr{ grid-template-columns: minmax(0, 1fr); }}

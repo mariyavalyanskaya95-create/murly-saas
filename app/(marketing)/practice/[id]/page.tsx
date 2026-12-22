@@ -18,7 +18,8 @@ export function generateStaticParams() {
   return PRACTICE.map((p) => ({ id: p.id.replace(/^lib-/, '') }));
 }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const p = find(params.id);
   if (!p) return {};
   const kind = (p.focus ?? []).includes('Listening') ? 'Listening' : 'Reading';
@@ -31,7 +32,8 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   };
 }
 
-export default function PracticeItemPage({ params }: { params: { id: string } }) {
+export default async function PracticeItemPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const p = find(params.id);
   if (!p) notFound();
   const t = tr();

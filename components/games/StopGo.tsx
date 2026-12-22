@@ -366,7 +366,7 @@ export default function StopGo() {
   const lvlRef = useRef(0);
   const posRef = useRef(0);
   const taskRef = useRef(task);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const later = useRef<ReturnType<typeof setTimeout>[]>([]);
   const lock = useRef(false);
   const oops = useRef(0);

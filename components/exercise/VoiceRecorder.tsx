@@ -12,7 +12,7 @@ export default function VoiceRecorder({ value, onChange, readOnly }: { value?: s
   const [err, setErr] = useState('');
   const rec = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
-  const timer = useRef<ReturnType<typeof setInterval>>();
+  const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
   useEffect(() => () => { if (timer.current) clearInterval(timer.current); rec.current?.stream.getTracks().forEach((t) => t.stop()); }, []);
 
   if (readOnly) return value ? <audio controls src={value} className="vr__audio" /> : <span className="t-muted">{t({ uk: 'Немає запису', ru: 'Нет записи', en: 'No recording' })}</span>;
