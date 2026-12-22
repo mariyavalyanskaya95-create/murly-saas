@@ -10,7 +10,8 @@ export function generateMetadata(): Metadata {
   return { title: t({ uk: 'Вхід | Murly', ru: 'Вход | Murly', en: 'Log in | Murly' }), robots: { index: false } };
 }
 
-export default function SignInPage({ searchParams }: { searchParams: { redirect_url?: string } }) {
+export default async function SignInPage(props: { searchParams: Promise<{ redirect_url?: string }> }) {
+  const searchParams = await props.searchParams;
   const t = tr();
   const back = safe(searchParams.redirect_url);
   return (
