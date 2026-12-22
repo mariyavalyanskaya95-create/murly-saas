@@ -48,28 +48,39 @@ const L = (lang: string, t: { uk: string; ru: string; en: string }) => (lang ===
 function mailHtml(o: Order) {
   const p = getProduct(o.product)!;
   const link = `${SITE}/get/${o.token}`;
-  const docs = p.docs.map((d) => getDoc(d)).filter(Boolean).map((d) => `<li>${o.lang === 'ru' ? d!.title.ru : d!.title.uk}</li>`).join('');
+  const F = 'font-family:Arial,Helvetica,sans-serif;color:#1B2140';
+  const docs = p.docs.map((d) => getDoc(d)).filter(Boolean).map((d) => `<div style="${F};font-size:16px;line-height:1.4;padding:12px 16px;margin:0 0 8px;background:#EEF0FA;border-radius:14px"><b>${o.lang === 'ru' ? d!.title.ru : d!.title.uk}</b></div>`).join('');
   const hi = L(o.lang, { uk: 'Дякуємо за покупку!', ru: 'Спасибо за покупку!', en: 'Thank you for your purchase!' });
-  const intro = L(o.lang, { uk: 'Ось твої матеріали. Відкрий посилання, обери файл і натисни «Друк або PDF».', ru: 'Вот твои материалы. Открой ссылку, выбери файл и нажми «Печать или PDF».', en: 'Here are your materials. Open the link, choose a file and press “Print or PDF”.' });
+  const intro = L(o.lang, { uk: 'Кіт Murly вже все склав для тебе. Відкрий матеріал, читай онлайн або натисни «Друк або PDF», щоб зберегти чи роздрукувати.', ru: 'Кот Murly уже всё сложил для тебя. Открой материал, читай онлайн или нажми «Печать или PDF», чтобы сохранить или распечатать.', en: 'The Murly cat has packed everything for you. Open the material, read it online, or press the print button to save it as a PDF.' });
+  const both = L(o.lang, { uk: 'Є дві версії: українською і російською. Мову можна змінити кнопкою УКР / РУС угорі.', ru: 'Есть две версии: на украинском и на русском. Язык можно сменить кнопкой УКР / РУС вверху.', en: 'Explanations come in Ukrainian and Russian. Switch with the УКР / РУС buttons at the top.' });
   const btn = L(o.lang, { uk: 'Відкрити матеріали', ru: 'Открыть материалы', en: 'Open the materials' });
-  const keep = L(o.lang, { uk: 'Посилання діє завжди, збережи цей лист.', ru: 'Ссылка действует всегда, сохрани это письмо.', en: 'The link never expires, keep this email.' });
+  const keep = L(o.lang, { uk: 'Посилання твоє назавжди, збережи цей лист. Якщо кнопка не працює, скопіюй адресу:', ru: 'Ссылка твоя навсегда, сохрани это письмо. Если кнопка не работает, скопируй адрес:', en: 'The link is yours forever, so keep this email. If the button does not work, copy this address:' });
   const q = o.lang === 'ru' ? '?lang=ru' : o.lang === 'en' ? '?lang=en' : '';
-  const more = L(o.lang, { uk: 'Ще безкоштовно на Murly:', ru: 'Ещё бесплатно на Murly:', en: 'More for free on Murly:' });
-  const free = ([
-    ['/level-test', { uk: 'Тест на рівень англійської', ru: 'Тест на уровень английского', en: 'English level test' }],
-    ['/grammar/trainer', { uk: 'Тренажери граматики зі 100 завдань', ru: 'Тренажёры грамматики на 100 заданий', en: '100-task grammar trainers' }],
+  const more = L(o.lang, { uk: 'Хочеш одразу потренуватися?', ru: 'Хочешь сразу потренироваться?', en: 'Want to practise right away?' });
+  const links = ([
+    ['/level-test', { uk: 'Дізнатися свій рівень', ru: 'Узнать свой уровень', en: 'Find out your level' }],
+    ['/grammar/trainer', { uk: 'Тренажери граматики', ru: 'Тренажёры грамматики', en: 'Grammar trainers' }],
     ['/songs', { uk: 'Англійська через пісні', ru: 'Английский по песням', en: 'English through songs' }],
-  ] as const).map(([h, t]) => `<li><a href="${SITE}${h}${q}" style="color:#534AB7">${L(o.lang, t)}</a></li>`).join('');
-  const reg = L(o.lang, { uk: 'Зареєструйся, і тобі будуть доступні всі уроки, вправи й ігри без обмежень. Зараз усе безкоштовно.', ru: 'Зарегистрируйся, и тебе будут доступны все уроки, упражнения и игры без ограничений. Сейчас всё бесплатно.', en: 'Sign up to get all lessons, exercises and games with no limits. Everything is free right now.' });
-  const regBtn = L(o.lang, { uk: 'Зареєструватися', ru: 'Зарегистрироваться', en: 'Sign up' });
-  return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1B2140">
-<h2 style="color:#534AB7">Murly</h2><p><b>${hi}</b></p><p>${L(o.lang, p.name)}</p><ul>${docs}</ul><p>${intro}</p>
-<p><a href="${link}" style="display:inline-block;background:#534AB7;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${btn}</a></p>
-<p style="font-size:13px;color:#5a607a">${keep}<br>${link}</p>
-<hr style="border:none;border-top:1px solid #e3e1f0;margin:22px 0">
-<p><b>${more}</b></p><ul>${free}</ul>
-<p>${reg}</p>
-<p><a href="${SITE}/sign-up?role=student&redirect_url=%2Flearn" style="color:#534AB7;font-weight:bold">${regBtn}</a></p></div>`;
+  ] as const).map(([h, t]) => `<p style="${F};font-size:15px;margin:0 0 8px"><a href="${SITE}${h}${q}" style="color:#534AB7;font-weight:bold">${L(o.lang, t)}</a></p>`).join('');
+  const help = L(o.lang, { uk: 'Щось не відкрилося або є питання? Просто дай відповідь на цей лист, ми допоможемо.', ru: 'Что-то не открылось или есть вопрос? Просто ответь на это письмо, мы поможем.', en: 'Something did not open or you have a question? Just reply to this email and we will help.' });
+  // таблиці й стилі в тегах: так лист однаково виглядає в Gmail, Outlook і на телефоні
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#EEF0FA">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF0FA"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:2px solid #1B2140;border-radius:24px">
+<tr><td align="center" bgcolor="#DDE3FB" style="background:#DDE3FB;border-radius:22px 22px 0 0;padding:26px 24px 20px">
+<img src="${SITE}/mail/cat-heart.png" width="132" height="132" alt="Murly" style="display:block;border:0;margin:0 auto 10px">
+<div style="${F};font-size:28px;line-height:1.2;font-weight:bold">${hi}</div></td></tr>
+<tr><td style="padding:24px">
+<p style="${F};font-size:16px;line-height:1.55;margin:0 0 18px">${intro}</p>${docs}
+<p style="${F};font-size:15px;line-height:1.5;margin:12px 0 0">${both}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:20px auto"><tr><td bgcolor="#534AB7" style="background:#534AB7;border-radius:999px"><a href="${link}" style="display:inline-block;padding:15px 32px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none">${btn}</a></td></tr></table>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#5a607a;margin:0">${keep}<br><a href="${link}" style="color:#534AB7;word-break:break-all">${link}</a></p>
+<div style="border-top:1px solid #DDE3FB;margin:22px 0"></div>
+<p style="${F};font-size:17px;font-weight:bold;margin:0 0 12px">${more}</p>${links}
+<div style="border-top:1px solid #DDE3FB;margin:22px 0"></div>
+<p style="${F};font-size:15px;line-height:1.55;margin:0">${help}</p></td></tr></table>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#5a607a;margin:16px 0 0"><a href="${SITE}${q}" style="color:#5a607a">murly.com.ua</a></p>
+</td></tr></table></body></html>`;
 }
 
 export async function sendOrderMail(o: Order) {
@@ -79,7 +90,7 @@ export async function sendOrderMail(o: Order) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: process.env.SHOP_FROM || 'Murly <hello@murly.com.ua>', to: [o.email], subject: `Murly: ${L(o.lang, p.name)}`, html: mailHtml(o) }),
+    body: JSON.stringify({ from: process.env.SHOP_FROM || 'Murly <hello@murly.com.ua>', reply_to: 'hello@murly.com.ua', to: [o.email], subject: `Murly: ${L(o.lang, p.name)}`, html: mailHtml(o) }),
   });
   if (!r.ok) return { error: `resend_${r.status}` } as const;
   await db.patchWhere(`shop_orders?id=eq.${enc(o.id)}`, { status: 'sent', sent_at: new Date().toISOString() });

@@ -99,6 +99,11 @@ export default function PrintView({ doc, lang, base, qr, play }: { doc: PrintDoc
         {body.map((b, i) => {
           // заголовок ніколи не лишається сам унизу сторінки: друкуємо його разом з наступним блоком
           if ('h' in b && body[i + 1] && !('h' in body[i + 1]) && !('pagebreak' in body[i + 1])) return null;
+          // заголовок + короткий вступ + таблиця: теж разом, щоб тема не починалася внизу сторінки
+          const nx = body[i + 1];
+          if ('p' in b && nx && 'table' in nx && body[i - 1] && 'h' in body[i - 1]) return null;
+          const p1 = body[i - 1]; const h1 = body[i - 2];
+          if ('table' in b && p1 && 'p' in p1 && h1 && 'h' in h1) return render(b, i, <><h2>{s(h1.h)}</h2><p>{s(p1.p)}</p></>);
           const prev = body[i - 1];
           if (prev && 'h' in prev && !('h' in b) && !('pagebreak' in b)) return render(b, i, <h2>{s(prev.h)}</h2>);
           return render(b, i);

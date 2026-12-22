@@ -49,7 +49,7 @@ export default async function GetPage(props: { params: Promise<{ token: string }
           )}
         </div>
       </section>
-      <SiteFooter />
+      <SiteFooter note={false} />
     </>
   );
 }
