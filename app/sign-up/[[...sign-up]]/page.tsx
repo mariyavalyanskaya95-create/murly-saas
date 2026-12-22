@@ -12,7 +12,11 @@ export function generateMetadata(): Metadata {
   return { title: t({ uk: 'Реєстрація | Murly', ru: 'Регистрация | Murly', en: 'Sign up | Murly' }), robots: { index: false } };
 }
 
-export default function SignUpPage({ params, searchParams }: { params: { 'sign-up'?: string[] }; searchParams: { role?: string; plan?: string; redirect_url?: string } }) {
+export default async function SignUpPage(
+  props: { params: Promise<{ 'sign-up'?: string[] }>; searchParams: Promise<{ role?: string; plan?: string; redirect_url?: string }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   // /sign-up/sso-callback, /sign-up/continue, /sign-up/verify-…: це кроки Clerk без ?role, тут завжди потрібна сама форма,
   // інакше після Google показувався вибір «Хто ти?» і реєстрація зависала
   const step = (params['sign-up'] ?? []).length > 0;
