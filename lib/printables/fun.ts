@@ -291,8 +291,8 @@ const NMT_PH_DOC: PrintDoc = {
 // ---------------- Граматика простими словами ----------------
 const GRAMMAR_EASY: PrintDoc = {
   id: 'grammar-easy',
-  title: L('10 головних правил граматики: шпаргалка і 30 завдань', '10 главных правил грамматики: шпаргалка и 30 заданий'),
-  subtitle: L('10 правил, без яких англійська не працює, 10 лайфхаків і 30 завдань з ключами', '10 правил, без которых английский не работает, 10 лайфхаков и 30 заданий с ключами'),
+  title: L('10 головних правил граматики: шпаргалка і 56 завдань', '10 главных правил грамматики: шпаргалка и 56 заданий'),
+  subtitle: L('10 правил, без яких англійська не працює, 10 підказок і 56 завдань з ключами', '10 правил, без которых английский не работает, 10 подсказок и 56 заданий с ключами'),
   level: 'A1-B1',
   blocks: [
     { table: { head: [L('Правило', 'Правило'), L('Простими словами', 'Простыми словами'), L('Приклад', 'Пример')], rows: [
@@ -311,7 +311,7 @@ const GRAMMAR_EASY: PrintDoc = {
     { check: ['am / is / are', 'Present Simple', 'Present Continuous', 'Past Simple', 'will / going to', 'Present Perfect', 'a / an / the', 'some / any', 'can / must / should', 'Comparatives'] },
     { tip: L('Головна ідея: в англійській майже завжди потрібне дієслово (am / is / are, do / does, have), а порядок слів сталий: хто, що робить, що, де, коли.', 'Главная идея: в английском почти всегда нужен глагол (am / is / are, do / does, have), а порядок слов постоянный: кто, что делает, что, где, когда.') },
     { h: L('10 лайфхаків, які рятують від помилок', '10 лайфхаков, которые спасают от ошибок') },
-    { table: { head: [L('Як правильно', 'Как правильно'), L('Лайфхак', 'Лайфхак')], rows: [
+    { table: { head: [L('Як правильно', 'Как правильно'), L('Чому так', 'Почему так')], rows: [
       ['I agree.', L('agree вже дієслово, am поруч не ставимо', 'agree уже глагол, am рядом не ставим')],
       ['He likes pizza.', L('he / she / it: дієслово отримує -s', 'he / she / it: глагол получает -s')],
       ['She is working now.', L('зараз: is + -ing', 'сейчас: is + -ing')],
@@ -333,7 +333,7 @@ const GRAMMAR_EASY: PrintDoc = {
       '7. I ___ 12 years old. (am / have)',
       '8. My brother can ___ the guitar. (play / plays)',
       '9. Where ___ you work? (do / are)',
-      '10. I ___ with you. (agree / am agreeing)',
+      '10. I ___ with you. (agree / agrees)',
     ] } },
     { tasks: { title: L('Обери правильну форму', 'Выбери правильную форму'), items: [
       '11. Look! It ___ . (snows / is snowing)',
@@ -341,7 +341,7 @@ const GRAMMAR_EASY: PrintDoc = {
       '13. ___ you like chocolate? (Do / Are)',
       '14. I ___ my homework yet. (didn’t finish / haven’t finished)',
       '15. There isn’t ___ milk in the fridge. (some / any)',
-      '16. She is ___ girl in our class. (the tallest / the most tall)',
+      '16. She is ___ girl in our class. (the tallest / taller)',
       '17. I think it ___ rain tomorrow. (will / is)',
       '18. You ___ wear a helmet on a bike. (should / are)',
       '19. I saw ___ dog in the park. ___ dog was huge. (a, The / the, A)',

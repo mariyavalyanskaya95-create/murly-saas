@@ -12,9 +12,11 @@ export type GameSet = {
   title: string;
   prompt: string; // інструкція над грою, напр. "Обери Past Simple"
   items: GameItem[];
+  only?: GameTemplate[]; // які шаблони підходять (речення не збираємо з літер)
 };
 
 export type GameTemplate = 'quiz' | 'match' | 'anagram' | 'cards' | 'hangman' | 'spell' | 'memory' | 'listen' | 'crossword' | 'wordsearch';
+
 
 export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];

@@ -1,4 +1,5 @@
 // Рендер документа для друку (A4). Кнопка друку збереже його як PDF у будь-якому браузері.
+import { sideOf } from '@/lib/printables/types';
 import type React from 'react';
 import type { Block, L2, PrintDoc } from '@/lib/printables/types';
 import PrintButton from './PrintButton';
@@ -54,7 +55,7 @@ export default function PrintView({ doc, lang, base, qr, play }: { doc: PrintDoc
       <div key={i} className="pv-cards">{b.cards.map((c, k) => <div key={k} className="pv-card"><b>{c.front}</b><span>{s(c.back)}</span></div>)}</div>
     );
     if ('tasks' in b) return keep(
-      <div key={i} className="pv-tasks"><h3>{s(b.tasks.title)}</h3><ol>{b.tasks.items.map((x, k) => <li key={k}>{x.replace(/^\s*\d+[.)]\s+/, '')}</li>)}</ol></div>
+      <div key={i} className="pv-tasks"><h3>{s(b.tasks.title)}</h3><ol>{b.tasks.items.map((x, k) => <li key={k}>{sideOf(x, lang).replace(/^\s*\d+[.)]\s+/, '')}</li>)}</ol></div>
     );
     return null;
   };

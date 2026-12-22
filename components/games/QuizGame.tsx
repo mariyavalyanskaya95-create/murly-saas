@@ -36,7 +36,7 @@ export default function QuizGame({ items, rounds = 10, ordered = false }: { item
         <span>{i + 1} / {list.length}</span>
         <span>{t({ uk: 'Бали', ru: 'Баллы', en: 'Points' })}: {score}{streak > 2 ? ` · ${t({ uk: 'серія', ru: 'серия', en: 'streak' })} ${streak}` : ''}</span>
       </div>
-      <div className="g-question">{item.q}</div>
+      <div className={`g-question ${item.q.length > 26 ? 'g-question--long' : ''}`}>{item.q}</div>
       {item.hint && <div className="g-hint">{item.hint}</div>}
       <div className="g-options">
         {options.map((opt) => {

@@ -1,3 +1,4 @@
+import { hasGames } from '@/lib/practice-doc';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -45,7 +46,7 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
         description: s ? t(s.desc) : t(p.text),
         brand: { '@type': 'Brand', name: 'Murly' },
         url,
-        offers: { '@type': 'Offer', price: String(p.price), priceCurrency: 'UAH', availability: 'https://schema.org/PreOrder', url, seller: { '@id': `${SITE_URL}/#org` } },
+        offers: { '@type': 'Offer', price: String(p.price), priceCurrency: 'UAH', availability: 'https://schema.org/InStock', url, seller: { '@id': `${SITE_URL}/#org` } },
       },
       {
         '@type': 'BreadcrumbList',
@@ -57,13 +58,14 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
       },
     ],
   };
+  const tryDoc = docs.find((d) => d && hasGames(d));
   return (
     <>
       <SiteNav />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="mu-page-hero" style={{ paddingBottom: 8 }}>
         <div className="mu-container shop-head">
-          <Link href="/pricing#mini" className="t-back">← {t({ uk: 'Усі матеріали', ru: 'Все материалы', en: 'All materials' })}</Link>
+          <Link href="/shop" className="t-back">← {t({ uk: 'Усі матеріали', ru: 'Все материалы', en: 'All materials' })}</Link>
           <span className="shop-ic"><Icon id={p.icon} /></span>
           <h1>{t(p.name)}</h1>
           <p className="shop-lead">{t(p.text)}</p>
@@ -73,22 +75,14 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
       </section>
       <section className="mu-section" style={{ paddingTop: 8 }}>
         <div className="mu-container shop-body">
-          {free.length > 0 && (
-            <div className="shop-free">
-              <h2>{t({ uk: 'Почни безкоштовно', ru: 'Начни бесплатно', en: 'Start for free' })}</h2>
-              <ul>
-                {free.map((h) => (
-                  <li key={h}><Link href={h}>{t(FREE_LINKS[h].label)}</Link><small>{t(FREE_LINKS[h].note)}</small></li>
-                ))}
-              </ul>
-            </div>
-          )}
           <h2>{t({ uk: 'Що всередині', ru: 'Что внутри', en: 'What’s inside' })}</h2>
           <ul className="shop-docs">
             {docs.map((d) => (
               <li key={d!.id}><div><b>{d!.title[lang]}</b>{d!.subtitle && <small>{d!.subtitle[lang]}</small>}</div>{d!.level && <span className="gr-level">{d!.level}</span>}</li>
             ))}
           </ul>
+          {tryDoc && <p className="shop-qr"><Icon id="d-spark" />{t({ uk: 'У файлі є QR-коди: наводиш камеру і тренуєш ту саму тему на телефоні. Вправи перевіряються самі, а слова стають іграми.', ru: 'В файле есть QR-коды: наводишь камеру и тренируешь ту же тему на телефоне. Упражнения проверяются сами, а слова становятся играми.', en: 'The file has QR codes: point your camera and practise the same topic on your phone. Exercises check themselves and words turn into games.' })}</p>}
+          {tryDoc && <p className="shop-try"><Link href={`/sheet/${tryDoc.id}/games?lang=${lang}`} className="mu-btn">{t({ uk: 'Спробувати гру з матеріалу', ru: 'Попробовать игру из материала', en: 'Try a game from this pack' })}</Link></p>}
           <BuyForm product={p.id} price={p.price} />
           {s && (
             <div className="shop-cols">
@@ -108,6 +102,16 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
               <Faq items={s.faq.map((f) => ({ q: t(f.q), a: t(f.a) }))} />
             </>
           )}
+          {free.length > 0 && (
+            <div className="shop-free">
+              <h2>{t({ uk: 'Безкоштовно на цю ж тему', ru: 'Бесплатно на эту же тему', en: 'Free on the same topic' })}</h2>
+              <ul>
+                {free.map((h) => (
+                  <li key={h}><Link href={h}>{t(FREE_LINKS[h].label)}</Link><small>{t(FREE_LINKS[h].note)}</small></li>
+                ))}
+              </ul>
+            </div>
+          )}
           {others.length > 0 && (
             <>
               <h2>{t({ uk: 'Ще матеріали', ru: 'Ещё материалы', en: 'More materials' })}</h2>
@@ -116,7 +120,7 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
           )}
         </div>
       </section>
-      <SiteFooter />
+      <SiteFooter note={false} />
     </>
   );
 }

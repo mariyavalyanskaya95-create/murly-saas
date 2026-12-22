@@ -1,5 +1,5 @@
 // Розширення платних матеріалів, частина 2: те, чого немає в безкоштовних гайдах на сайті.
-// Шпаргалка «12 часів», «10 головних правил», «Уся граматика A1–B1».
+// Шпаргалка «12 часів», «10 головних правил», «Уся граматика A1-B1».
 import type { Block, L2 } from './types';
 import type { Boost } from './boost';
 
@@ -11,7 +11,7 @@ const TENSES: Boost = {
   blocks: [
     { pagebreak: true },
     { h: L('Одне речення в усіх 12 часах', 'Одно предложение во всех 12 временах') },
-    { p: L('Те саме дієслово cook (готувати) у кожному часі. Порівняйте, як змінюється форма і сенс.', 'Тот же глагол cook (готовить) в каждом времени. Сравните, как меняется форма и смысл.') },
+    { p: L('Те саме дієслово cook (готувати) у кожному часі. Порівняй, як змінюється форма і сенс.', 'Тот же глагол cook (готовить) в каждом времени. Сравни, как меняется форма и смысл.') },
     { table: { head: [L('Час', 'Время'), 'Example', L('Переклад', 'Перевод')], rows: [
       ['Present Simple', 'I cook dinner every day.', L('Я готую вечерю щодня.', 'Я готовлю ужин каждый день.')],
       ['Present Continuous', 'I am cooking dinner now.', L('Я зараз готую вечерю.', 'Я сейчас готовлю ужин.')],
@@ -158,7 +158,7 @@ const EASY: Boost = {
   ],
 };
 
-// ---------- Уся граматика A1–B1: підсумковий тест і шпаргалка на сторінку ----------
+// ---------- Уся граматика A1-B1: підсумковий тест і шпаргалка на сторінку ----------
 const A1B1: Boost = {
   blocks: [
     { pagebreak: true },
@@ -191,8 +191,8 @@ const A1B1: Boost = {
       ['We ___ visit our cousins next Saturday. It’s planned. (are going to / will)', 'are going to'],
       ['She is ___ honest person. (an / a)', 'an'],
       ['Can you pass me ___ salt, please? (the / a)', 'the'],
-      ['This book is ___ than that one. (more interesting / interestinger)', 'more interesting'],
-      ['It’s the ___ day of the year. (most hot / hottest)', 'hottest'],
+      ['This book is ___ than that one. (more interesting / most interesting)', 'more interesting'],
+      ['It’s the ___ day of the year. (hotter / hottest)', 'hottest'],
       ['If it ___ tomorrow, we’ll stay inside. (rains / will rain)', 'rains'],
       ['If I ___ rich, I would buy an island. (am / were)', 'were'],
       ['English ___ in many countries. (speaks / is spoken)', 'is spoken'],
@@ -213,7 +213,7 @@ const A1B1: Boost = {
       ['He ___ TV every evening. (watching / watches)', 'watches'],
       ['When I got home, my sister ___ already ___ . (had, left / has, left)', 'had, left'],
     ]),
-    { p: L('Мій результат: ___ / 30. 26–30: рівень B1 упевнено. 20–25: повторіть теми, де були помилки. Менше 20: пройдіть теми по черзі, по одній на день.', 'Мой результат: ___ / 30. 26–30: уровень B1 уверенно. 20–25: повторите темы, где были ошибки. Меньше 20: пройдите темы по очереди, по одной в день.') },
+    { p: L('Мій результат: ___ / 30. 26-30: рівень B1 упевнено. 20-25: повтори теми, де були помилки. Менше 20: пройди теми по черзі, по одній на день.', 'Мой результат: ___ / 30. 26-30: уровень B1 уверенно. 20-25: повтори темы, где были ошибки. Меньше 20: пройди темы по очереди, по одной в день.') },
     { h: L('Трекер прогресу', 'Трекер прогресса') },
     { check: [
       'Present Simple', 'Present Continuous', 'Past Simple', 'Past Continuous', 'Present Perfect',

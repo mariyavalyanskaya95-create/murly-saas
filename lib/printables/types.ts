@@ -13,3 +13,11 @@ export type Block =
   | { tip: L2 | string }                              // рамка-порада
   | { pagebreak: true };
 export type PrintDoc = { id: string; title: L2; subtitle?: L2; level?: string; blocks: Block[] };
+
+// Пункт вправи «Я люблю чай. / Я люблю чай по-русски.»: показуємо лише мову читача
+const CYR = /[а-яіїєґё]/i;
+export function sideOf(raw: string, lang: 'uk' | 'ru'): string {
+  const m = raw.match(/^(\s*\d+[.)]\s*)?([^/_()]+?) \/ ([^/_():]+?)(:.*)?$/);
+  if (!m || !CYR.test(m[2]) || !CYR.test(m[3]) || /[a-z]{2}/i.test(m[2] + m[3])) return raw;
+  return `${m[1] || ''}${lang === 'ru' ? m[3] : m[2]}${m[4] || ''}`;
+}

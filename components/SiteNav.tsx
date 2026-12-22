@@ -16,6 +16,7 @@ const TOP: { href: string; label: T }[] = [
   { href: '/lessons', label: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' } },
   { href: '/games', label: { uk: 'Ігри', ru: 'Игры', en: 'Games' } },
   { href: '/nmt', label: { uk: 'НМТ', ru: 'НМТ', en: 'NMT' } },
+  { href: '/shop', label: { uk: 'Чек-листи', ru: 'Чек-листы', en: 'Printables' } },
 ];
 
 // Усе, що є на сайті: відкривається кнопкою «Меню»
@@ -29,6 +30,7 @@ const MENU: { title: T; items: { href: string; icon: string; label: T; text: T; 
       { href: '/read', icon: 'e-book', label: { uk: 'Читати і слухати', ru: 'Читать и слушать', en: 'Read and listen' }, text: { uk: 'Казки, історії з героями, серіали, мультики й пісні', ru: 'Сказки, истории с героями, сериалы, мультики и песни', en: 'Fairy tales, character stories, series, cartoons and songs' } },
       { href: '/lessons', icon: 'e-board', label: { uk: 'Уроки', ru: 'Уроки', en: 'Lessons' }, text: { uk: 'Готові уроки A1-C1, відкриваються одразу', ru: 'Готовые уроки A1-C1, открываются сразу', en: 'Ready-made A1-C1 lessons, open right away' } },
       { href: '/games', icon: 'e-trophy', label: { uk: 'Ігри', ru: 'Игры', en: 'Games' }, text: { uk: 'Murly Island, боулінг, квести й ігри зі словами', ru: 'Murly Island, боулинг, квесты и игры со словами', en: 'Murly Island, bowling, quests and word games' } },
+      { href: '/shop', icon: 'd-cup', label: { uk: 'Чек-листи для друку', ru: 'Чек-листы для печати', en: 'Printable checklists' }, text: { uk: 'НМТ, граматика, ідіоми, від 50 ₴, з іграми за QR', ru: 'НМТ, грамматика, идиомы, от 50 ₴, с играми по QR', en: 'NMT, grammar, idioms, from 50 ₴, with QR games' } },
       { href: '/cheatsheets', icon: 'c-cat-glass', label: { uk: 'Шпаргалки з котиками', ru: 'Шпаргалки с котиками', en: 'Cheat sheets with cats' }, text: { uk: '12 часів, слова-конструктори, A1 проти C1', ru: '12 времён, слова-конструкторы, A1 против C1', en: '12 tenses, compound words, A1 vs C1' } },
       { href: '/grammar', icon: 'e-abc', label: { uk: 'Граматика', ru: 'Грамматика', en: 'Grammar' }, text: { uk: '67 тем і тренажери на 100 завдань', ru: '67 тем и тренажёры на 100 заданий', en: '67 topics and 100-task trainers' } },
       { href: '/grammar-book', icon: 'e-book', label: { uk: 'Книга граматики', ru: 'Книга грамматики', en: 'Grammar book' }, text: { uk: 'Правило і вправи з кумедними картинками', ru: 'Правило и упражнения со смешными картинками', en: 'Rules and practice with funny pictures' } },
@@ -55,7 +57,6 @@ const MENU: { title: T; items: { href: string; icon: string; label: T; text: T; 
     title: { uk: 'Murly', ru: 'Murly', en: 'Murly' },
     items: [
       { href: '/baby-english', icon: 'c-cat-sit', label: { uk: 'Англійська з малюком', ru: 'Английский с малышом', en: 'English with little ones' }, text: { uk: 'Поради, казки, ігри для друку 0-7', ru: 'Советы, сказки, игры для печати 0-7', en: 'Tips, stories, printable games 0-7' } },
-      { href: '/shop', icon: 'd-cup', label: { uk: 'Магазин', ru: 'Магазин', en: 'Shop' }, text: { uk: 'Матеріали для друку від 50 ₴', ru: 'Материалы для печати от 50 ₴', en: 'Printables from 50 ₴' } },
       { href: '/thanks', icon: 'd-heart', label: { uk: 'Подякувати Murly', ru: 'Сказать спасибо', en: 'Say thanks' }, text: { uk: 'Будь-яка сума, як на каву', ru: 'Любая сумма, как на кофе', en: 'Any amount, like a coffee' } },
       { href: '/pricing', icon: 'd-money', label: { uk: 'Тарифи', ru: 'Тарифы', en: 'Pricing' }, text: { uk: 'Від 0 ₴, міні-продукти', ru: 'От 0 ₴, мини-продукты', en: 'From 0 ₴, mini products' } },
       { href: '/blog', icon: 'e-book', label: { uk: 'Блог', ru: 'Блог', en: 'Blog' }, text: { uk: 'Статті для вчителів, учнів і батьків', ru: 'Статьи для учителей, учеников и родителей', en: 'Articles for teachers, students and parents' } },

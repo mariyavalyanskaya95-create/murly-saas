@@ -1,4 +1,6 @@
 // Онлайн-тренажер до чек-листа (сюди веде QR-код з друкованого матеріалу)
+import Link from 'next/link';
+import { hasGames } from '@/lib/practice-doc';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SiteNav from '@/components/SiteNav';
@@ -33,6 +35,7 @@ export default async function SheetPage(
         <div className="mu-container sheet-wrap">
           <p className="sheet-kicker">{lang === 'ru' ? 'Тренажёр к материалу' : 'Тренажер до матеріалу'}</p>
           <h1>{doc.title[lang]}</h1>
+          {hasGames(doc) && <p><Link className="mu-btn t-btn-sm" href={`/sheet/${doc.id}/games?${acc.full && searchParams.t ? `t=${encodeURIComponent(searchParams.t)}&` : ''}lang=${lang}`}>{lang === 'ru' ? 'Играть с этой темой' : 'Грати з цією темою'}</Link></p>}
           <SheetTrainer doc={doc.id} lang={lang} token={searchParams.t || ''} parts={shown} full={acc.full} productId={product?.id} />
         </div>
       </div>

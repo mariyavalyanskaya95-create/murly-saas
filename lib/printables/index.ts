@@ -31,7 +31,7 @@ function grammarDoc(): PrintDoc {
     blocks.push({ table: { head: ['Use', 'Example', { uk: 'Переклад', ru: 'Перевод' }], rows: g.uses.map((u, k) => [two(u.title, r.uses[k]?.title ?? u.title), u.example, two(u.uk, r.uses[k]?.uk ?? u.uk)]) } });
     if (g.markers?.length) blocks.push({ p: `Markers: ${g.markers.join(', ')}` });
     // показуємо тільки правильну форму і лайфхак, помилкову не друкуємо: вона запам’ятовується
-    blocks.push({ table: { head: [{ uk: 'Як правильно', ru: 'Как правильно' }, { uk: 'Лайфхак', ru: 'Лайфхак' }], rows: g.mistakes.map((m, k) => [m.right, two(m.note, r.mistakes[k]?.note ?? m.note)]) } });
+    blocks.push({ table: { head: [{ uk: 'Як правильно', ru: 'Как правильно' }, { uk: 'Чому так', ru: 'Почему так' }], rows: g.mistakes.map((m, k) => [m.right, two(m.note, r.mistakes[k]?.note ?? m.note)]) } });
     blocks.push({ tip: two(`Лайфхак: ${g.tip}`, `Лайфхак: ${r.tip}`) });
     const qs = g.quiz.slice(0, 8);
     blocks.push({ tasks: { title: { uk: `${g.title}: вправа 1`, ru: `${g.title}: упражнение 1` }, items: qs.map((q) => `${q.q}  (${q.options.join(' / ')})`) } });
@@ -61,7 +61,7 @@ function norm(d: PrintDoc): PrintDoc {
   const blocks = d.blocks.map((b): Block => {
     if ('h' in b) return { h: split(b.h) };
     if ('p' in b) return { p: split(b.p) };
-    if ('tip' in b) return { tip: split(b.tip) };
+    if ('tip' in b) return { tip: noHack(split(b.tip)) };
     if ('list' in b) return { list: b.list.map(split) };
     if ('check' in b) return { check: b.check.map(split) };
     if ('cards' in b) return { cards: b.cards.map((c) => ({ front: c.front, back: split(c.back) })) };
@@ -85,6 +85,24 @@ void UKR;
 
 // Розширення з boost.ts: нові блоки вставляємо перед вказаним заголовком (або в кінець),
 // ключі вправ з keys збираємо в окремий блок відповідей
+// Правильний варіант не має завжди стояти першим: міняємо порядок у дужках однаково для друку, тренажера й ігор.
+// Ключі записані словами, тому від порядку не залежать.
+function mix(d: PrintDoc): PrintDoc {
+  const one = (raw: string) => raw.replace(/\(([^()]+ \/ [^()]+)\)\s*$/, (all, inner: string) => {
+    const o = inner.split(' / ');
+    let h = 7; for (const c of raw) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const k = o.length === 2 ? (h >>> 3) % 2 : (h >>> 3) % o.length;
+    return `(${[...o.slice(k), ...o.slice(0, k)].join(' / ')})`;
+  });
+  return { ...d, blocks: d.blocks.map((b): Block => ('tasks' in b ? { tasks: { ...b.tasks, items: b.tasks.items.map(one) } } : b)) };
+}
+
+// Порада і так у рамці: слово «Лайфхак» перед кожною зайве
+const noHack = (x: L2 | string): L2 | string => {
+  const f = (y: string) => y.replace(/^Лайфхак: (.)/, (_, c: string) => c.toUpperCase());
+  return typeof x === 'string' ? f(x) : { uk: f(x.uk), ru: f(x.ru) };
+};
+
 function boost(d: PrintDoc): PrintDoc {
   const b1 = BOOST[d.id]; const b2 = BOOST_2[d.id] || BOOST_3[d.id];
   // обидва розширення разом: спершу перше (з before), друге завжди в кінець документа
@@ -108,6 +126,6 @@ function boost(d: PrintDoc): PrintDoc {
 }
 
 export const DOCS: Record<string, PrintDoc> = Object.fromEntries(
-  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, ...FUN, ...XMAS, ...DO_MAKE, grammarDoc()].map((d) => [d.id, norm(boost(d))]),
+  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, ...FUN, ...XMAS, ...DO_MAKE, grammarDoc()].map((d) => [d.id, mix(norm(boost(d)))]),
 );
 export const getDoc = (id: string) => DOCS[id];

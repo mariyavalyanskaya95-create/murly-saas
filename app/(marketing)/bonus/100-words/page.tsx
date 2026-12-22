@@ -55,7 +55,7 @@ export default function Words100Page() {
       </section>
       <section className="mu-section" style={{ paddingTop: 0 }}>
         <div className="mu-container" style={{ textAlign: 'center' }}>
-          <Link href="/pricing#mini" className="mu-btn mu-btn--lime">{t({ uk: 'Усі міні-продукти', ru: 'Все мини-продукты', en: 'All mini products' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
+          <Link href="/shop" className="mu-btn mu-btn--lime">{t({ uk: 'Усі міні-продукти', ru: 'Все мини-продукты', en: 'All mini products' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>
         </div>
       </section>
       <SiteFooter />

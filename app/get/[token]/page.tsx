@@ -1,3 +1,4 @@
+import { hasGames } from '@/lib/practice-doc';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getDoc } from '@/lib/printables';
@@ -42,6 +43,7 @@ export default async function GetPage(props: { params: Promise<{ token: string }
                   <li key={d!.id}>
                     <div><b>{d!.title[lang]}</b>{d!.subtitle && <small>{d!.subtitle[lang]}</small>}</div>
                     <Link href={`/print/${d!.id}?t=${o.token}`} className="mu-btn mu-btn--lime t-btn-sm" target="_blank">{t({ uk: 'Відкрити', ru: 'Открыть', en: 'Open' })}</Link>
+                    {hasGames(d!) && <Link href={`/sheet/${d!.id}/games?t=${o.token}&lang=${lang}`} className="mu-btn t-btn-sm" target="_blank">{t({ uk: 'Грати', ru: 'Играть', en: 'Play' })}</Link>}
                   </li>
                 ))}
               </ul>

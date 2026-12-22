@@ -21,7 +21,7 @@ export default function ShopPromo({ id }: { id: string }) {
   if (!p) return null;
   const t = tr();
   const lead = id === 'idioms-50'
-    ? t({ uk: 'Сподобалися вирази з пісні? Ще 50 ідіом для друку:', ru: 'Понравились выражения из песни? Ещё 50 идиом для печати:', en: 'Liked the phrases from the song? 50 more idioms to print:' })
+    ? t({ uk: 'Сподобалися вирази з пісні? Ще 70 ідіом для друку:', ru: 'Понравились выражения из песни? Ещё 70 идиом для печати:', en: 'Liked the phrases from the song? 70 more idioms to print:' })
     : t({ uk: 'Хочеш усе це на папері, з вправами й ключами?', ru: 'Хочешь всё это на бумаге, с упражнениями и ключами?', en: 'Want it all on paper, with exercises and answer keys?' });
   return (
     <section className="mu-section" style={{ paddingTop: 0 }}>

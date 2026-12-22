@@ -29,14 +29,16 @@ export const TEMPLATES: { id: GameTemplate; title: T; icon: string; text: T }[] 
 ];
 
 // Один набор даних, будь-який шаблон гри
-export default function GameHub({ sets }: { sets: GameSet[] }) {
+export default function GameHub({ sets, compact }: { sets: GameSet[]; compact?: boolean }) {
   const t = useT();
   const [setId, setSetId] = useState(sets[0].id);
-  const [tpl, setTpl] = useState<GameTemplate>('quiz');
+  const [picked, setTpl] = useState<GameTemplate>('quiz');
   const set = sets.find((s) => s.id === setId) ?? sets[0];
+  const tpls = set.only ? TEMPLATES.filter((x) => set.only!.includes(x.id)) : TEMPLATES;
+  const tpl = tpls.some((x) => x.id === picked) ? picked : tpls[0].id;
 
   return (
-    <div className="g-hub">
+    <div className={`g-hub ${compact ? 'g-hub--compact' : ''}`}>
       {sets.length > 1 && (
         <div className="g-chips" role="tablist" aria-label={t({ uk: 'Що тренуємо', ru: 'Что тренируем', en: 'What to practise' })}>
           {sets.map((s) => (
@@ -46,7 +48,7 @@ export default function GameHub({ sets }: { sets: GameSet[] }) {
         </div>
       )}
       <div className="g-templates" role="tablist" aria-label={t({ uk: 'Гра', ru: 'Игра', en: 'Game' })}>
-        {TEMPLATES.map((tp) => (
+        {tpls.map((tp) => (
           <button key={tp.id} role="tab" aria-selected={tp.id === tpl}
             className={`g-template ${tp.id === tpl ? 'is-on' : ''}`} onClick={() => setTpl(tp.id)}>
             <Icon id={tp.icon} />

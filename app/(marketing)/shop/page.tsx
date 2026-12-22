@@ -59,7 +59,7 @@ export default function ShopPage() {
           </Link>
         </div>
       </section>
-      <SiteFooter />
+      <SiteFooter note={false} />
     </>
   );
 }

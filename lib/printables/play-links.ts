@@ -6,32 +6,32 @@ const P = (path: string, uk: string, ru: string): Play => ({ path, label: { uk, 
 
 export const PLAY: Record<string, Play> = {
   'nmt-plan-8w': P('/nmt/mock', 'Пробні НМТ з розбором кожної відповіді', 'Пробные НМТ с разбором каждого ответа'),
-  'nmt-strategies': P('/nmt/mock', 'Пробні НМТ з розбором кожної відповіді', 'Пробные НМТ с разбором каждого ответа'),
-  'nmt-phrases': P('/bonus/nmt-checklist', 'НМТ-батл, сталі вирази і слова-зв’язки в іграх', 'НМТ-батл, устойчивые выражения и слова-связки в играх'),
+  'nmt-strategies': P('/sheet/nmt-strategies/games', 'Ігри зі слів і завдань цього чек-листа', 'Игры из слов и заданий этого чек-листа'),
+  'nmt-phrases': P('/sheet/nmt-phrases/games', 'Ці ж фрази в іграх: квіз, пари, картки', 'Эти же фразы в играх: квиз, пары, карточки'),
   'words-100': P('/bonus/100-words', '100 слів НМТ в іграх: квіз, пари, картки', '100 слов НМТ в играх: квиз, пары, карточки'),
   'words-100-test': P('/bonus/100-words', '100 слів НМТ в іграх: квіз, пари, картки', '100 слов НМТ в играх: квиз, пары, карточки'),
   'verbs-30-plan': P('/bonus/verbs-30', 'Дієслова за 30 днів: ігри на кожен день', 'Глаголы за 30 дней: игры на каждый день'),
   'verbs-30-cards': P('/irregular-verbs/games', 'Ігри з неправильними дієсловами', 'Игры с неправильными глаголами'),
-  'grammar-a1b1': P('/grammar/trainer', 'Тренажери граматики: 100 завдань на тему', 'Тренажёры грамматики: 100 заданий на тему'),
-  'grammar-easy': P('/grammar/trainer', 'Тренажери граматики: 100 завдань на тему', 'Тренажёры грамматики: 100 заданий на тему'),
-  'tenses-cheatsheet': P('/grammar/trainer', 'Тренажери часів: 100 завдань з поясненнями', 'Тренажёры времён: 100 заданий с объяснениями'),
-  'phrasal-verbs-60': P('/grammar/trainer/phrasal-verbs', 'Тренажер фразових дієслів: 100 завдань', 'Тренажёр фразовых глаголов: 100 заданий'),
-  'do-make': P('/grammar/trainer/make-do', 'Тренажер do чи make: 100 завдань', 'Тренажёр do или make: 100 заданий'),
-  'idioms-50': P('/heroes', 'Історії з перекладом: ідіоми в живих текстах', 'Истории с переводом: идиомы в живых текстах'),
-  'slang-uk': P('/songs', 'Англійська через пісні: живі фрази носіїв', 'Английский через песни: живые фразы носителей'),
-  'slang-us': P('/songs', 'Англійська через пісні: живі фрази носіїв', 'Английский через песни: живые фразы носителей'),
-  'writing-templates': P('/grammar/trainer/linking-words', 'Тренажер слів-зв’язок для письма', 'Тренажёр слов-связок для письма'),
-  'kids-speaking-cards': P('/games', 'Ігри англійською для дітей', 'Игры на английском для детей'),
-  'kids-games-print': P('/games', 'Ігри англійською для дітей', 'Игры на английском для детей'),
-  'xmas-lesson-pack': P('/games', 'Ігри англійською для уроку', 'Игры на английском для урока'),
-  'speaking-club-10': P('/lessons', 'Бібліотека готових уроків з пультом учителя', 'Библиотека готовых уроков с пультом учителя'),
-  'speaking-club-cards': P('/lessons', 'Бібліотека готових уроків з пультом учителя', 'Библиотека готовых уроков с пультом учителя'),
+  'grammar-a1b1': P('/sheet/grammar-a1b1/games', 'Кожна тема в іграх: обери, перевір, повтори', 'Каждая тема в играх: выбери, проверь, повтори'),
+  'grammar-easy': P('/sheet/grammar-easy/games', 'Усі 10 правил у швидких іграх', 'Все 10 правил в быстрых играх'),
+  'tenses-cheatsheet': P('/sheet/tenses-cheatsheet/games', 'Впізнай час: ігри з 12 часами', 'Узнай время: игры с 12 временами'),
+  'phrasal-verbs-60': P('/sheet/phrasal-verbs-60/games', '90 дієслів в іграх: квіз, пари, анаграми, кросворд', '90 глаголов в играх: квиз, пары, анаграммы, кроссворд'),
+  'do-make': P('/sheet/do-make/games', 'Do чи make: швидка гра на всі 65 фраз', 'Do или make: быстрая игра на все 65 фраз'),
+  'idioms-50': P('/sheet/idioms-50/games', 'Ці ж ідіоми в іграх: квіз, пари, на слух', 'Эти же идиомы в играх: квиз, пары, на слух'),
+  'slang-uk': P('/sheet/slang-uk/games', 'Британський сленг в іграх: квіз, пари, на слух', 'Британский сленг в играх: квиз, пары, на слух'),
+  'slang-us': P('/sheet/slang-us/games', 'Американський сленг в іграх: квіз, пари, на слух', 'Американский сленг в играх: квиз, пары, на слух'),
+  'writing-templates': P('/sheet/writing-templates/games', 'Слова-зв’язки і сильні слова в іграх', 'Слова-связки и сильные слова в играх'),
+  'kids-speaking-cards': P('/sheet/kids-speaking-cards/games', 'Ці ж теми в коротких іграх', 'Эти же темы в коротких играх'),
+  'kids-games-print': P('/sheet/kids-games-print/games', 'Слова з бінго в іграх: квіз, пари, анаграми', 'Слова из бинго в играх: квиз, пары, анаграммы'),
+  'xmas-lesson-pack': P('/sheet/xmas-lesson-pack/games', 'Святкові слова в іграх: квіз, пари, кросворд', 'Праздничные слова в играх: квиз, пары, кроссворд'),
+  'speaking-club-10': P('/sheet/speaking-club-10/games', 'Лексика всіх 10 занять в іграх', 'Лексика всех 10 занятий в играх'),
+  'speaking-club-cards': P('/sheet/speaking-club-10/games', 'Лексика занять в іграх', 'Лексика занятий в играх'),
   'first-lesson': P('/level-test', 'Тест на рівень для першого уроку', 'Тест на уровень для первого урока'),
 };
 
 // повна адреса з мітками, щоб в аналітиці було видно переходи з PDF
-export const playUrl = (doc: string, lang: 'uk' | 'ru') => {
+export const playUrl = (doc: string, lang: 'uk' | 'ru', token?: string) => {
   const p = PLAY[doc]; if (!p) return null;
   const sep = p.path.includes('?') ? '&' : '?';
-  return `https://murly.com.ua${p.path}${sep}${lang === 'ru' ? 'lang=ru&' : ''}utm_source=pdf&utm_medium=qr&utm_campaign=${doc}`;
+  return `https://murly.com.ua${p.path}${sep}${token && p.path.startsWith('/sheet/') ? `t=${encodeURIComponent(token)}&` : ''}${lang === 'ru' || p.path.startsWith('/sheet/') ? `lang=${lang}&` : ''}utm_source=pdf&utm_medium=qr&utm_campaign=${doc}`;
 };

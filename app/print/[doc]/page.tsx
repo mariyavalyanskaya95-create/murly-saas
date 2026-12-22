@@ -37,7 +37,7 @@ export default async function PrintPage(
       <main className="pv-denied">
         <h1>{t({ uk: 'Немає доступу', ru: 'Нет доступа', en: 'No access' })}</h1>
         <p>{t({ uk: 'Відкрий матеріал за посиланням з листа після покупки.', ru: 'Открой материал по ссылке из письма после покупки.', en: 'Open the material using the link from your purchase email.' })}</p>
-        <Link href="/pricing#mini" className="mu-btn mu-btn--lime">{t({ uk: 'Матеріали Murly', ru: 'Материалы Murly', en: 'Murly materials' })}</Link>
+        <Link href="/shop" className="mu-btn mu-btn--lime">{t({ uk: 'Матеріали Murly', ru: 'Материалы Murly', en: 'Murly materials' })}</Link>
       </main>
     );
   }
@@ -51,7 +51,7 @@ export default async function PrintPage(
   }
   // другий QR: сторінка сайту з іграми й завданнями на ту саму тему
   let play: { svg: string; url: string; label: string } | undefined;
-  const pu = playUrl(doc.id, lang);
+  const pu = playUrl(doc.id, lang, searchParams.t);
   if (pu) {
     const svg = await QRCode.toString(pu, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1B2140', light: '#ffffff' } }).catch(() => '');
     if (svg) play = { svg, url: pu, label: PLAY[doc.id].label[lang] };

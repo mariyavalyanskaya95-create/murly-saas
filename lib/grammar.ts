@@ -91,7 +91,7 @@ export const GRAMMAR: GrammarTopic[] = [
     tip: 'Did, як і does, забирає на себе час. Тому після did дієслово завжди у звичайній формі: Did you go? I didn’t go.',
     quiz: [
       { q: 'I ___ my grandma yesterday.', a: 'visited', options: ['visit', 'visited', 'have visited', 'visiting'] },
-      { q: 'We ___ to the sea last year.', a: 'went', options: ['go', 'goed', 'went', 'gone'] },
+      { q: 'We ___ to the sea last year.', a: 'went', options: ['go', 'going', 'went', 'gone'] },
       { q: 'Did she ___ the message?', a: 'read', options: ['reads', 'read', 'readed', 'reading'] },
       { q: 'They ___ come to the party.', a: 'didn’t', options: ['don’t', 'didn’t', 'weren’t', 'not'] },
       { q: 'He ___ his phone two days ago.', a: 'lost', options: ['lose', 'losed', 'lost', 'has lost'] },
@@ -222,10 +222,10 @@ export const GRAMMAR: GrammarTopic[] = [
     ],
     tip: 'Короткі слова (1 склад) беруть -er / -est, довгі (3+ склади) беруть more / most. Закінчення на -y: happy → happier → the happiest.',
     quiz: [
-      { q: 'This test is ___ than the last one.', a: 'easier', options: ['easyer', 'easier', 'more easy', 'easiest'] },
-      { q: 'It’s the ___ film I’ve ever seen.', a: 'worst', options: ['baddest', 'worse', 'worst', 'most bad'] },
-      { q: 'Maths is ___ than history for me.', a: 'more difficult', options: ['difficulter', 'more difficult', 'most difficult', 'difficultest'] },
-      { q: 'London is ___ city in the UK.', a: 'the biggest', options: ['bigger', 'the bigest', 'the biggest', 'more big'] },
+      { q: 'This test is ___ than the last one.', a: 'easier', options: ['easy', 'easier', 'easily', 'easiest'] },
+      { q: 'It’s the ___ film I’ve ever seen.', a: 'worst', options: ['bad', 'worse', 'worst', 'badly'] },
+      { q: 'Maths is ___ than history for me.', a: 'more difficult', options: ['difficult', 'more difficult', 'most difficult', 'difficulty'] },
+      { q: 'London is ___ city in the UK.', a: 'the biggest', options: ['bigger', 'the bigger', 'the biggest', 'big'] },
       { q: 'My bag is as heavy ___ yours.', a: 'as', options: ['than', 'as', 'like', 'then'] },
     ],
   },

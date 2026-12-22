@@ -498,7 +498,7 @@ const SLANG_UK: Boost = {
       ['A: Thanks, ___ ! B: No problem. (mate / loo)', 'mate'],
       ['A: What’s in your bag? B: Just ___ : keys, pens, sweets. (bits and bobs / cuppas)', 'bits and bobs'],
     ]),
-    { tip: L('Лайфхак: британський сленг найкраще чути в серіалах Sex Education, The Inbetweeners і Derry Girls. Дивись з англійськими субтитрами.', 'Лайфхак: британский сленг лучше всего слышно в сериалах Sex Education, The Inbetweeners и Derry Girls. Смотри с английскими субтитрами.') },
+    { tip: L('Лайфхак: британський сленг найкраще чути в серіалах Doctor Who, Sherlock і The Great British Bake Off. Дивись з англійськими субтитрами.', 'Лайфхак: британский сленг лучше всего слышно в сериалах Doctor Who, Sherlock и The Great British Bake Off. Смотри с английскими субтитрами.') },
   ],
 };
 

@@ -1,6 +1,6 @@
 // Онлайн-тренажер до чек-листа: вправи з друкованого матеріалу стають інтерактивними.
 // Ключі лишаються на сервері: клієнт отримує тільки завдання, перевірку робить /api/sheet.
-import type { Block, L2, PrintDoc } from './printables/types';
+import { sideOf, type Block, type L2, type PrintDoc } from './printables/types';
 
 export type Lang2 = 'uk' | 'ru';
 export type SheetItem = { id: string; text: string; kind: 'gap' | 'choice' | 'free'; options?: string[] };
@@ -95,7 +95,8 @@ export function buildSheet(doc: PrintDoc, lang: Lang2): Built {
     if (!('tasks' in b)) continue;
     const own = b.tasks.keys;
     const taskKeys = own ? [] : perTask ? (answerItems[pi] || '').replace(/^.*?:\s*(?=1\))/, '').split(/;\s*/).map((x) => x.replace(/^\s*\d+\)\s*/, '').trim()) : [];
-    const items: SheetItem[] = b.tasks.items.map((raw, k) => {
+    const items: SheetItem[] = b.tasks.items.map((raw0, k) => {
+      const raw = sideOf(raw0, lang);
       const id = `t${ti}-${k}`;
       const p = parseItem(raw);
       if (p.kind !== 'free') {

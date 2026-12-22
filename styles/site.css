@@ -6869,3 +6869,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .t-qpay .t-paynew__row input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 16px; }
 @media (max-width: 520px) { .t-seg__btn .mu-ic { display: none; } .t-seg__btn { padding: 10px 4px; font-size: 13px; } }
 @media print { html:has(.pv), body:has(.pv) { background: #fff !important; } }
+/* ігри до чек-листа: шаблони одним рядком, щоб на телефоні гра була видна одразу */
+.g-question--long{font-size:clamp(20px,3.2vw,30px);line-height:1.25}
+.g-hub--compact .g-templates{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.g-hub--compact .g-template{padding:7px 14px 7px 8px;gap:6px;border-radius:999px}
+.g-hub--compact .g-template .mu-ic{width:24px;height:24px}
+.g-hub--compact .g-template b{font-size:14px}
+.g-hub--compact .g-template small{display:none}
+.g-hub--compact{margin-top:16px}
+.shop-try{text-align:center;margin:18px 0 6px}
+@media (max-width:760px){
+ .g-hub--compact{gap:12px}
+ .g-hub--compact .g-chips,.g-hub--compact .g-templates{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 8px;scrollbar-width:none}
+ .g-hub--compact .g-chip,.g-hub--compact .g-template{flex:none;white-space:nowrap}
+ .g-hub--compact .g-stage{padding:18px 14px;min-height:0}
+}
+.shop-qr{display:flex;gap:10px;align-items:center;padding:12px 16px;border:2px solid var(--mu-ink);border-radius:16px;background:var(--mu-paper);margin:16px 0 0;font-size:16px}
+.shop-qr .mu-ic,.shop-qr svg{width:26px;height:26px;flex:none}
+.shop-more__card span{white-space:nowrap}
+.shop-docs .gr-level{white-space:nowrap}
+.pv-page ul:not(.pv-check):not(.pv-keys){list-style:disc}

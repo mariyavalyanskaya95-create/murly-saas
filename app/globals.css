@@ -1317,3 +1317,6 @@
 
 /* Швидка оплата в картці учня */
 @media (max-width: 520px){.t-seg__btn .mu-ic{ display: none; }}
+/* ігри до чек-листа: шаблони одним рядком, щоб на телефоні гра була видна одразу */.g-hub--compact .g-template .mu-ic{width:24px;height:24px}
+@media (max-width:760px){.g-hub--compact .g-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 8px;scrollbar-width:none}}
+@media (max-width:760px){.g-hub--compact .g-chip{flex:none;white-space:nowrap}}.shop-qr .mu-ic{width:26px;height:26px;flex:none}
