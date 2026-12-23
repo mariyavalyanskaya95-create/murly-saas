@@ -6,6 +6,7 @@ import Icon from '@/components/Icon';
 import Stickers from '@/components/Stickers';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
+import ShopPromo from '@/components/shop/ShopPromo';
 import Kit from '@/components/Kit';
 import { MOCKS, SOON, FREE } from '@/lib/mock';
 import { PAID_ENABLED } from '@/lib/plans';
@@ -56,6 +57,7 @@ export default function MockListPage() {
         </div>
       </section>
       <RelatedPosts slugs={['nmt-anglijska-za-3-misyatsi']} />
+      <ShopPromo id="nmt-all" />
       <SiteFooter />
       <Stickers />
     </>

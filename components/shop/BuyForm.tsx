@@ -9,7 +9,7 @@ export default function BuyForm({ product, price }: { product: string; price: nu
   const t = useT();
   const [email, setEmail] = useState('');
   const [st, setSt] = useState<'idle' | 'busy' | 'soon' | 'pay' | 'err' | 'bad' | 'manual'>('idle');
-  const [man, setMan] = useState<{ details: string; amount: number; code: string; token: string; auto?: boolean } | null>(null);
+  const [man, setMan] = useState<{ details: string; amount: number; code: string; token: string; auto?: boolean; pay?: string } | null>(null);
   const go = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setSt('bad');
@@ -19,7 +19,7 @@ export default function BuyForm({ product, price }: { product: string; price: nu
       const j = await r.json();
       if (j.manual || j.payUrl) track('begin_checkout', { item_id: product, value: price, currency: 'UAH' });
       if (j.payUrl) { window.location.href = j.payUrl; return setSt('pay'); }
-      if (j.manual) { setMan({ details: j.details, amount: j.amount, code: j.code, token: j.token, auto: j.auto }); return setSt('manual'); }
+      if (j.manual) { setMan({ pay: j.pay, details: j.details, amount: j.amount, code: j.code, token: j.token, auto: j.auto }); return setSt('manual'); }
       setSt(j.ok ? 'soon' : 'err');
     } catch { setSt('err'); }
   };

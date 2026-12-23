@@ -13,10 +13,6 @@
     {
       "path": "/api/cron/backup",
       "schedule": "30 1 * * *"
-    },
-    {
-      "path": "/api/cron/thanks",
-      "schedule": "0 9 * * *"
     }
   ]
 }

@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { isOwnerTeacher } from '@/lib/ai-check';
 import { setMonoWebhook, monoReady } from '@/lib/mono';
-import { createOrder, getPayDetails, sendPlacedMail, sendPayMail, listOrders, markPaid, orderByToken, orderCode, payReady, sendOrderMail, setPayDetails, type Order } from '@/lib/shop-server';
+import { settleFromJar } from '@/lib/mono-settle';
+import { createOrder, getJar, jarLink, getPayDetails, sendPlacedMail, sendPayMail, listOrders, markPaid, orderByToken, orderCode, payReady, sendOrderMail, setPayDetails, type Order } from '@/lib/shop-server';
 import { getProduct } from '@/lib/shop';
 import { esc, notifyTeacher } from '@/lib/telegram';
 import { db } from '@/lib/db';
@@ -25,7 +26,8 @@ export async function POST(req: Request) {
     // оплата переказом за реквізитами (поки немає ФОП)
     if (details) {
       // одразу: лист покупцю з реквізитами і сповіщення власниці
-      await sendPlacedMail(o, details).catch(() => null);
+      const jar = await getJar();
+      await sendPlacedMail(o, details, jar).catch(() => null);
       const owners = await db.query('teacher_settings?is_owner=eq.true&select=teacher_id').catch(() => []);
       const p = getProduct(o.product);
       for (const w of owners) {
@@ -33,15 +35,25 @@ export async function POST(req: Request) {
           () => ({ text: 'Відкрити замовлення', url: 'https://murly.com.ua/teacher/shop' })).catch(() => null);
       }
     }
-    if (details) return NextResponse.json({ ok: true, manual: true, details, amount: o.amount, code: orderCode(o.id), token: o.token, auto: monoReady() });
+    if (details) return NextResponse.json({ ok: true, manual: true, pay: jarLink(await getJar(), o.amount, orderCode(o.id)), details, amount: o.amount, code: orderCode(o.id), token: o.token, auto: monoReady() });
     // TODO: коли буде ФОП і провайдер (WayForPay / monobank) — тут повертаємо посилання на оплату
     return NextResponse.json({ ok: true, soon: !payReady() });
+  }
+
+  // сторінка замовлення раз на кілька секунд питає, чи прийшла оплата
+  if (b.op === 'status') {
+    const o = await orderByToken(String((b as { token?: string }).token || '')).catch(() => null);
+    return NextResponse.json({ paid: Boolean(o && ['paid', 'sent'].includes(o.status)) });
   }
 
   // покупець: «Я оплатив» — повідомляємо власницю, вона перевіряє переказ і підтверджує
   if (b.op === 'claim') {
     const o = await orderByToken(String((b as { token?: string }).token || '')).catch(() => null);
     if (!o) return NextResponse.json({ error: 'not_found' }, { status: 404 });
+    if (['pending', 'claimed'].includes(o.status) && (await settleFromJar(o.created_at).catch(() => false))) {
+      const now = await orderByToken(o.token).catch(() => null);
+      if (now && ['paid', 'sent'].includes(now.status)) return NextResponse.json({ ok: true, paid: true });
+    }
     if (o.status === 'pending') {
       await db.patchWhere(`shop_orders?id=eq.${encodeURIComponent(o.id)}`, { status: 'claimed' }).catch(() => null);
       const owners = await db.query('teacher_settings?is_owner=eq.true&select=teacher_id').catch(() => []);
@@ -66,7 +78,7 @@ export async function POST(req: Request) {
   if (b.op === 'placedMail' && b.id) {
     const details = await getPayDetails();
     const r = await db.query(`shop_orders?id=eq.${encodeURIComponent(b.id)}&select=*&limit=1`);
-    return r[0] && details ? NextResponse.json(await sendPlacedMail(r[0] as Order, details)) : NextResponse.json({ error: 'not_found' }, { status: 404 });
+    return r[0] && details ? NextResponse.json(await sendPlacedMail(r[0] as Order, details, await getJar())) : NextResponse.json({ error: 'not_found' }, { status: 404 });
   }
   if (b.op === 'monoHook') return NextResponse.json(await setMonoWebhook(new URL(req.url).origin));
   if (b.op === 'setJar') {

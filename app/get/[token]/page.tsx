@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getDoc } from '@/lib/printables';
 import { getProduct } from '@/lib/shop';
-import { getPayDetails, orderByToken, orderCode } from '@/lib/shop-server';
+import { getJar, jarLink, getPayDetails, orderByToken, orderCode } from '@/lib/shop-server';
 import { monoReady } from '@/lib/mono';
 import PayBox from '@/components/shop/PayBox';
 import { tr } from '@/lib/i18n-server';
@@ -20,6 +20,7 @@ export default async function GetPage(props: { params: Promise<{ token: string }
   const p = o && getProduct(o.product);
   const paid = Boolean(o && ['paid', 'sent'].includes(o.status));
   const details = o && !paid ? await getPayDetails().catch(() => '') : '';
+  const pay = o && details ? jarLink(await getJar(), o.amount, orderCode(o.id)) : '';
   const lang = t.lang === 'ru' ? 'ru' : 'uk';
   return (
     <>
@@ -32,7 +33,7 @@ export default async function GetPage(props: { params: Promise<{ token: string }
             <>
               <h1>{t(p.name)}</h1>
               <p>{t({ uk: 'Оплату ще не підтверджено. Щойно вона пройде, матеріали з’являться тут і прийдуть на пошту.', ru: 'Оплата ещё не подтверждена. Как только она пройдёт, материалы появятся здесь и придут на почту.', en: 'Payment is not confirmed yet. As soon as it is, the materials will appear here and in your inbox.' })}</p>
-              {details && o.status !== 'claimed' && <PayBox details={details} amount={o.amount} code={orderCode(o.id)} token={o.token} auto={monoReady()} />}
+              {details && <PayBox claimed={o.status === 'claimed'} pay={pay} details={details} amount={o.amount} code={orderCode(o.id)} token={o.token} auto={monoReady()} />}
             </>
           ) : (
             <>

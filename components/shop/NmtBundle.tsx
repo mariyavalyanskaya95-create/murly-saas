@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Icon from '../Icon';
 import BuyForm from './BuyForm';
 import BuyBar from './BuyBar';
+import TryTasks from './TryTasks';
 import { PRODUCTS, type Product } from '@/lib/shop';
 import { tr } from '@/lib/i18n-server';
 
@@ -20,6 +21,7 @@ export default function NmtBundle({ p }: { p: Product }) {
   const t = tr();
   const l = t.lang === 'ru' ? 'ru' : 'uk';
   const parts = PARTS.map((id) => PRODUCTS.find((x) => x.id === id)!).filter(Boolean);
+  const start = PRODUCTS.find((x) => x.id === 'nmt-start');
   const save = (p.old ?? p.price) - p.price;
   const cta = t({ uk: `Забрати набір за ${p.price} ₴`, ru: `Забрать набор за ${p.price} ₴`, en: `Get the set for ${p.price} ₴` });
   return (
@@ -56,16 +58,34 @@ export default function NmtBundle({ p }: { p: Product }) {
       </section>
       <section className="mu-section nb-sec">
         <div className="mu-container shop-body">
+          <h2>{t({ uk: 'Спробуй 4 завдання', ru: 'Попробуй 4 задания', en: 'Try 4 tasks' })}</h2>
+          <TryTasks cta={cta} />
+        </div>
+      </section>
+      <section className="mu-section nb-sec">
+        <div className="mu-container shop-body">
           <h2>{t({ uk: 'Що всередині', ru: 'Что внутри', en: 'What’s inside' })}</h2>
           <ul className="nb-parts">
             {parts.map((x) => (
-              <li key={x.id}><Icon id={x.icon} /><div><b>{t(x.name)}{x.id === 'writing' && <em>{t({ uk: 'бонус', ru: 'бонус', en: 'bonus' })}</em>}</b><small>{x.id === 'writing' ? t({ uk: 'На НМТ окремого завдання на письмо немає, шаблони згодяться для школи', ru: 'На НМТ отдельного задания на письмо нет, шаблоны пригодятся для школы', en: 'The NMT has no writing task, the templates are for school' }) : t(x.text)}</small></div><s>{x.price} ₴</s></li>
+              <li key={x.id}><Icon id={x.icon} /><div><b><Link href={`/shop/${x.id}`}>{t(x.name)}</Link>{x.id === 'writing' && <em>{t({ uk: 'бонус', ru: 'бонус', en: 'bonus' })}</em>}</b><small>{x.id === 'writing' ? t({ uk: 'На НМТ окремого завдання на письмо немає, шаблони згодяться для школи', ru: 'На НМТ отдельного задания на письмо нет, шаблоны пригодятся для школы', en: 'The NMT has no writing task, the templates are for school' }) : t(x.text)}</small></div><span className="nb-parts__p">{x.price} ₴</span></li>
             ))}
           </ul>
+          <p className="nb-single">{t({ uk: 'Потрібна одна тема? Кожен чек-лист можна купити окремо, натисни на назву.', ru: 'Нужна одна тема? Каждый чек-лист можно купить отдельно, нажми на название.', en: 'Need just one topic? Every checklist is sold separately, tap its name.' })}</p>
           <p className="shop-qr"><Icon id="d-spark" />{t({ uk: 'У матеріалах є QR-коди: наводиш камеру і тренуєш ту саму тему на телефоні. Вправи перевіряються самі, а слова стають іграми.', ru: 'В материалах есть QR-коды: наводишь камеру и тренируешь ту же тему на телефоне. Упражнения проверяются сами, а слова становятся играми.', en: 'The materials have QR codes: point your camera and practise the same topic on your phone. Exercises check themselves and words turn into games.' })}</p>
           <p className="shop-try"><Link href={`/sheet/nmt-phrasal/games?lang=${l}`} className="mu-btn">{t({ uk: 'Спробувати гру з набору', ru: 'Попробовать игру из набора', en: 'Try a game from the set' })}</Link></p>
+          <h2>{t({ uk: 'Обери свій варіант', ru: 'Выбери свой вариант', en: 'Choose your option' })}</h2>
+          <div className="nb-opts">
+            <Link href="/shop#nmt" className="nb-opt"><b>{t({ uk: 'Один чек-лист', ru: 'Один чек-лист', en: 'One checklist' })}</b><span className="nb-opt__p">{t({ uk: 'від 85 ₴', ru: 'от 85 ₴', en: 'from 85 ₴' })}</span><small>{t({ uk: 'Підтягнути одну тему: слова, часи або фразові дієслова', ru: 'Подтянуть одну тему: слова, времена или фразовые глаголы', en: 'Fix one topic: words, tenses or phrasal verbs' })}</small></Link>
+            {start && <Link href={`/shop/${start.id}`} className="nb-opt"><b>{t(start.name)}</b><span className="nb-opt__p">{start.price} ₴</span><small>{t({ uk: 'План, стратегії, 100 слів і неправильні дієслова', ru: 'План, стратегии, 100 слов и неправильные глаголы', en: 'Plan, strategies, 100 words and irregular verbs' })}</small></Link>}
+            <a href="#buy" className="nb-opt is-main"><b>{t(p.name)}</b><span className="nb-opt__p">{p.price} ₴</span><small>{t({ uk: 'Усі 9 матеріалів: ще граматика, часи, фрази і фразові дієслова', ru: 'Все 9 материалов: ещё грамматика, времена, фразы и фразовые глаголы', en: 'All 9 materials: plus grammar, tenses, phrases and phrasal verbs' })}</small></a>
+          </div>
           <div id="buy" className="nb-buy">
             <h2>{t({ uk: `Увесь набір за ${p.price} ₴`, ru: `Весь набор за ${p.price} ₴`, en: `The whole set for ${p.price} ₴` })}</h2>
+            <ol className="nb-how">
+              <li>{t({ uk: 'Впиши пошту', ru: 'Впиши почту', en: 'Enter your email' })}</li>
+              <li>{t({ uk: 'Оплати карткою, Apple Pay або Google Pay', ru: 'Оплати картой, Apple Pay или Google Pay', en: 'Pay by card, Apple Pay or Google Pay' })}</li>
+              <li>{t({ uk: 'Відкрий матеріали тут або в листі', ru: 'Открой материалы здесь или в письме', en: 'Open the materials here or in the email' })}</li>
+            </ol>
             <BuyForm product={p.id} price={p.price} />
           </div>
         </div>

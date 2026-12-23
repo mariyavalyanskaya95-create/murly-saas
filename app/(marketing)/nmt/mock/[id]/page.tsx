@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
+import ShopPromo from '@/components/shop/ShopPromo';
 import MockTest from '@/components/mock/MockTest';
 import MockPultButton from '@/components/mock/MockPultButton';
 import { getMock, FREE } from '@/lib/mock';
@@ -39,6 +40,7 @@ export default async function MockPage(props: { params: Promise<{ id: string }> 
         {teacher && <p style={{ margin: '0 0 14px' }}><MockPultButton id={v.id} /></p>}
         <MockTest v={localizeMock(v, t.lang)} />
       </div>
+      <ShopPromo id="nmt-all" />
       <SiteFooter />
     </>
   );

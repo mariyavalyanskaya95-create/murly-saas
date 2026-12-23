@@ -20,6 +20,15 @@ export async function setPayDetails(text: string) {
   if (v) await db.insert('app_secrets', [{ key: 'shop_pay_details', value: v }]);
   return v;
 }
+// Посилання на банку monobank із готовою сумою і кодом замовлення в коментарі.
+// Сторінка банку приймає суму від 10 до 29 999 ₴; код читаємо без різниці, великі чи малі літери.
+export async function getJar() {
+  if (!dbReady()) return '';
+  const r = await db.query('app_secrets?key=eq.shop_jar&select=value').catch(() => []);
+  const v = String(r[0]?.value || '').trim();
+  return /^https:\/\/send\.monobank\.ua\/jar\/[\w-]{4,40}$/.test(v) ? v : '';
+}
+export const jarLink = (jar: string, amount: number, code: string) => (jar && amount >= 10 && amount <= 29999 ? `${jar}?a=${amount}&t=${code}` : '');
 // короткий код замовлення для коментаря до переказу
 export const orderCode = (id: string) => id.replace(/-/g, '').slice(0, 6).toUpperCase();
 export const mailReady = () => Boolean(process.env.RESEND_API_KEY);
@@ -126,7 +135,7 @@ export async function sendPayMail(o: Order) {
 }
 
 // Лист одразу після оформлення замовлення: сума, картка, код і посилання, щоб покупець не загубив реквізити
-export async function sendPlacedMail(o: Order, details: string) {
+export async function sendPlacedMail(o: Order, details: string, jar = '') {
   if (!mailReady()) return { error: 'no_mail_key' } as const;
   const p = getProduct(o.product);
   if (!p) return { error: 'no_product' } as const;
@@ -139,8 +148,10 @@ export async function sendPlacedMail(o: Order, details: string) {
     L(o.lang, { uk: `У коментарі до переказу код <b>${code}</b>`, ru: `В комментарии к переводу код <b>${code}</b>`, en: `Put the code <b>${code}</b> in the payment comment` }),
     L(o.lang, { uk: 'Матеріали прийдуть на цю пошту за кілька хвилин після оплати', ru: 'Материалы придут на эту почту через несколько минут после оплаты', en: 'The materials arrive in this inbox a few minutes after payment' }),
   ].map((s) => `<li style="margin-bottom:6px">${s}</li>`).join('');
+  const pay = jarLink(jar, o.amount, code);
+  const payBtn = pay ? `<p><a href="${pay.replace(/&/g, '&amp;')}" style="display:inline-block;background:#1B2140;color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:bold">${L(o.lang, { uk: `Оплатити ${o.amount} ₴`, ru: `Оплатить ${o.amount} ₴`, en: `Pay ${o.amount} ₴` })}</a></p><p style="font-size:14px">${L(o.lang, { uk: 'Картка будь-якого банку, Apple Pay або Google Pay. Сума і код уже вписані, не змінюй їх. Або звичайним переказом:', ru: 'Карта любого банка, Apple Pay или Google Pay. Сумма и код уже вписаны, не меняй их. Или обычным переводом:', en: 'Any bank card, Apple Pay or Google Pay. The amount and code are filled in, please keep them. Or by a regular transfer:' })}</p>` : '';
   const btn = L(o.lang, { uk: 'Сторінка замовлення', ru: 'Страница заказа', en: 'Order page' });
-  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1B2140"><h2 style="color:#534AB7">Murly</h2><p><b>${hi}</b></p><p>${L(o.lang, p.name)}, ${o.amount} ₴</p><ol>${steps}</ol><p><a href="${link}" style="display:inline-block;background:#534AB7;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${btn}</a></p><p style="font-size:13px;color:#5a607a">${L(o.lang, { uk: 'Якщо щось не так, просто відповідай на цей лист.', ru: 'Если что-то не так, просто ответь на это письмо.', en: 'If something is wrong, just reply to this email.' })}</p></div>`;
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#1B2140"><h2 style="color:#534AB7">Murly</h2><p><b>${hi}</b></p><p>${L(o.lang, p.name)}, ${o.amount} ₴</p>${payBtn}<ol>${steps}</ol><p><a href="${link}" style="display:inline-block;background:#534AB7;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${btn}</a></p><p style="font-size:13px;color:#5a607a">${L(o.lang, { uk: 'Якщо щось не так, просто відповідай на цей лист.', ru: 'Если что-то не так, просто ответь на это письмо.', en: 'If something is wrong, just reply to this email.' })}</p></div>`;
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: process.env.SHOP_FROM || 'Murly <hello@murly.com.ua>', to: [o.email], subject: `Murly: ${hi}`, html }),

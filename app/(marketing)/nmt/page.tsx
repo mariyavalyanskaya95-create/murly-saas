@@ -6,6 +6,7 @@ import Icon from '@/components/Icon';
 import Stickers from '@/components/Stickers';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
+import ShopPromo from '@/components/shop/ShopPromo';
 import { QUIZZES } from '@/lib/quizzes';
 import PricingSection from '@/components/PricingSection';
 import { tr } from '@/lib/i18n-server';
@@ -81,7 +82,7 @@ export default function NmtPage() {
             </Link>
             <Link href="/nmt/english" className="mu-btn mu-btn--lg">{t({ uk: 'Структура і теми НМТ', ru: 'Структура и темы НМТ', en: 'NMT format and topics' })}</Link>
           </div>
-          <SeoNote free={{ uk: 'Пробні НМТ, квізи і граматика безкоштовно, без реєстрації', ru: 'Пробные НМТ, квизы и грамматика бесплатно, без регистрации', en: 'Mock tests, quizzes and grammar for free, no sign-up' }} sell={{ text: { uk: 'План підготовки на папері:', ru: 'План подготовки на бумаге:', en: 'A prep plan on paper:' }, links: [{ href: '/nmt/calculator', label: { uk: 'Калькулятор балів НМТ', ru: 'Калькулятор баллов НМТ', en: 'NMT score calculator' } }, { href: '/shop/nmt-start', label: { uk: 'Старт до НМТ: 3 в 1', ru: 'Старт к НМТ: 3 в 1', en: 'NMT starter: 3 in 1' } }, { href: '/shop/nmt-checklist', label: { uk: 'Чек-лист підготовки до НМТ', ru: 'Чек-лист подготовки к НМТ', en: 'NMT prep checklist' } }] }} />
+          <SeoNote free={{ uk: 'Пробні НМТ, квізи і граматика безкоштовно, без реєстрації', ru: 'Пробные НМТ, квизы и грамматика бесплатно, без регистрации', en: 'Mock tests, quizzes and grammar for free, no sign-up' }} sell={{ text: { uk: 'План підготовки на папері:', ru: 'План подготовки на бумаге:', en: 'A prep plan on paper:' }, links: [{ href: '/nmt/calculator', label: { uk: 'Калькулятор балів НМТ', ru: 'Калькулятор баллов НМТ', en: 'NMT score calculator' } }, { href: '/shop/nmt-all', label: { uk: 'Усе для НМТ: 9 матеріалів', ru: 'Всё для НМТ: 9 материалов', en: 'Everything for the NMT: 9 materials' } }, { href: '/shop/nmt-checklist', label: { uk: 'Чек-лист підготовки до НМТ', ru: 'Чек-лист подготовки к НМТ', en: 'NMT prep checklist' } }] }} />
         </div>
 
         <div className="mu-container">
@@ -188,6 +189,7 @@ export default function NmtPage() {
       </section>
 
       <RelatedPosts slugs={['nmt-anglijska-za-3-misyatsi', 'yak-vyvchyty-nepravylni-diyeslova']} />
+      <ShopPromo id="nmt-all" />
       <SiteFooter />
       <Stickers />
     </>

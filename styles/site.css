@@ -6941,3 +6941,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .buy-bar b{font-size:20px;white-space:nowrap}.buy-bar s{font-size:14px;font-weight:500;color:var(--mu-ink-soft)}
 }
 .pv-page .pv-fold{margin:0 0 8px;font-size:12px}
+/* оплата однією кнопкою, проба завдань і вибір набору */
+.shop-pay__go{justify-self:stretch;justify-content:center;text-align:center}
+.shop-pay__after{font-weight:600}
+.shop-pay__alt summary{cursor:pointer;font-weight:600;padding:6px 0}
+.shop-pay__alt>div{display:grid;gap:10px;padding:8px 0}
+.try-box{display:grid;gap:14px;justify-items:start;padding:20px;border:2px solid var(--mu-ink);border-radius:20px;background:#fff}
+.try-box p{margin:0}.try-q{font-size:21px;font-weight:700;line-height:1.35}
+.try-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.try-opts button{min-height:52px;padding:10px 14px;border:2px solid var(--mu-ink);border-radius:14px;background:var(--mu-paper);color:var(--mu-ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.try-opts button:disabled{cursor:default}.try-opts .is-ok{background:#cdeed6}.try-opts .is-no{background:#ffd9d9}
+.try-why{line-height:1.5}.try-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.nb-parts a{color:var(--mu-ink)}.nb-parts__p{white-space:nowrap;font-weight:600}
+.nb-single{margin:14px 0 0}
+.nb-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.nb-opt{display:grid;gap:6px;align-content:start;padding:18px;border:2px solid var(--mu-ink);border-radius:18px;background:#fff;color:var(--mu-ink);text-decoration:none}
+.nb-opt__p{font-size:26px;font-weight:800}.nb-opt small{font-size:15px;line-height:1.4}
+.nb-opt.is-main{background:var(--mu-lime)}
+.nb-how{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 14px;padding:0 0 0 20px;list-style:decimal}
+@media(max-width:720px){.nb-opts{grid-template-columns:1fr}.nb-how{display:grid}}
+@media(max-width:400px){.try-opts{grid-template-columns:1fr}}

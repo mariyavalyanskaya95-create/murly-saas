@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { alt, absUrl } from '@/lib/seo';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
+import ShopPromo from '@/components/shop/ShopPromo';
 import { tr } from '@/lib/i18n-server';
 
 // Довідка під пошук «НМТ англійська 2027 структура / теми / тест онлайн»: формат, теми граматики й лексики, план, посилання на пробні тести
@@ -102,6 +103,7 @@ export default function NmtEnglishPage() {
           </div>
         </div>
       </section>
+      <ShopPromo id="nmt-all" />
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </>
