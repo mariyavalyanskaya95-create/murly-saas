@@ -9,6 +9,7 @@ import { KIDS } from './kids';
 import { FUN } from './fun';
 import { XMAS } from './xmas';
 import { DO_MAKE } from './do-make';
+import { PHRASALS } from './phrasal';
 import { GRAMMAR } from '../grammar';
 import { localizeGrammar } from '../content/grammar';
 import type { L2 } from './types';
@@ -117,7 +118,9 @@ function boost(d: PrintDoc): PrintDoc {
   const keyed = blocks.filter((x): x is Extract<Block, { tasks: unknown }> => 'tasks' in x && !!x.tasks.keys?.length);
   if (keyed.length) {
     const t = (x: L2 | string, l: 'uk' | 'ru') => (typeof x === 'string' ? x : x[l]);
-    const line = (x: (typeof keyed)[number], l: 'uk' | 'ru') => `${t(x.tasks.title, l)}: ${(x.tasks.keys || []).map((k, i) => `${i + 1}) ${k}`).join('; ')}`;
+    // слова-підказки з назви вправи в ключах не повторюємо
+    const name = (x: string) => x.replace(/: [a-z][^:]*,[^:]*$/i, '');
+    const line = (x: (typeof keyed)[number], l: 'uk' | 'ru') => `${name(t(x.tasks.title, l))}: ${(x.tasks.keys || []).map((k, i) => `${i + 1}) ${k}`).join('; ')}`;
     blocks = blocks.filter((x) => !('pagebreak' in x) || blocks.indexOf(x) !== blocks.length - 1);
     const more = blocks.some((x) => 'answers' in x);
     blocks.push({ answers: { title: more ? { uk: 'Ключі до вправ, частина 2', ru: 'Ключи к упражнениям, часть 2' } : { uk: 'Ключі до вправ', ru: 'Ключи к упражнениям' }, items: keyed.map((x) => ({ uk: line(x, 'uk'), ru: line(x, 'ru') })), auto: true } });
@@ -126,6 +129,6 @@ function boost(d: PrintDoc): PrintDoc {
 }
 
 export const DOCS: Record<string, PrintDoc> = Object.fromEntries(
-  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, ...FUN, ...XMAS, ...DO_MAKE, grammarDoc()].map((d) => [d.id, mix(norm(boost(d)))]),
+  [...NMT_CHECKLIST, ...WORDS_100, ...VERBS_30, ...EXTRAS, ...TEACHERS, ...KIDS, ...FUN, ...XMAS, ...DO_MAKE, ...PHRASALS, grammarDoc()].map((d) => [d.id, mix(norm(boost(d)))]),
 );
 export const getDoc = (id: string) => DOCS[id];

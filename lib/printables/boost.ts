@@ -531,58 +531,6 @@ const SLANG_US: Boost = {
   ],
 };
 
-// ---------- 60 фразових дієслів ----------
-const PHRASAL: Boost = {
-  blocks: [
-    { pagebreak: true },
-    { h: L('Лайфхак: що означає маленьке слово в кінці', 'Лайфхак: что значит маленькое слово в конце') },
-    {
-      table: {
-        head: [L('Частка', 'Частица'), L('Значення', 'Значение'), L('Приклади', 'Примеры')],
-        rows: [
-          ['up', L('до кінця, повністю; вгору', 'до конца, полностью; вверх'), 'tidy up, grow up, cheer up, pick up'],
-          ['out', L('назовні; з’ясувати', 'наружу; выяснить'), 'find out, figure out, work out, eat out'],
-          ['off', L('геть, відкласти, вимкнути', 'прочь, отложить, выключить'), 'take off, put off, switch off, set off'],
-          ['on', L('продовжувати; вдягати', 'продолжать; надевать'), 'carry on, go on, put on, try on'],
-          ['down', L('менше, вниз, спокійніше', 'меньше, вниз, спокойнее'), 'calm down, cut down on, turn down, break down'],
-          ['back', L('назад', 'назад'), 'call back, give back, get back'],
-          ['over', L('подолати; взяти на себе', 'преодолеть; взять на себя'), 'get over, take over'],
-          ['in', L('всередину; вписати', 'внутрь; вписать'), 'fill in, move in, check in, hand in, join in'],
-        ],
-      },
-    },
-    { tip: L('Лайфхак: вчи фразове дієслово разом з однослівним синонімом. put off = postpone, find out = discover. Так ти зрозумієш і розмову, і текст на іспиті.', 'Лайфхак: учи фразовый глагол вместе с однословным синонимом. put off = postpone, find out = discover. Так ты поймешь и разговор, и текст на экзамене.') },
-    T('Вправа 3. Те саме фразовим дієсловом', 'Упражнение 3. То же самое фразовым глаголом', [
-      ['to discover = to find ___ (out / up)', 'out'],
-      ['to continue = to carry ___ (on / off)', 'on'],
-      ['to postpone = to put ___ (off / on)', 'off'],
-      ['to invent an idea = to come ___ with (up / out)', 'up'],
-      ['to arrive = to show ___ (up / off)', 'up'],
-      ['to search = to look ___ (for / after)', 'for'],
-      ['to recover = to get ___ (over / through)', 'over'],
-      ['to refuse = to turn ___ (down / up)', 'down'],
-      ['to start a company = to set ___ (up / out)', 'up'],
-      ['to have no more = to run ___ of (out / off)', 'out'],
-      ['to look like a parent = to take ___ (after / over)', 'after'],
-      ['to register = to sign ___ for (up / in)', 'up'],
-    ]),
-    T('Вправа 4. Обери фразове дієслово', 'Упражнение 4. Выбери фразовый глагол', [
-      ['The plane ___ at 6 a.m. (took off / took after)', 'took off'],
-      ['Can you ___ the kids from school today? (pick up / put up)', 'pick up'],
-      ['I ___ with my best friend, but we made up the next day. (fell out / fell in)', 'fell out'],
-      ['Please ___ this form. (fill in / give in)', 'fill in'],
-      ['Our car ___ on the way to the sea. (broke down / broke up)', 'broke down'],
-      ['Don’t worry, I’ll ___ the problem. (sort out / show off)', 'sort out'],
-      ['She always ___ her new clothes on Instagram. (shows off / shows up)', 'shows off'],
-      ['We ___ eating pizza at midnight. (ended up / looked up)', 'ended up'],
-      ['I need to ___ sugar. (cut down on / count on)', 'cut down on'],
-      ['Can I ___ these jeans? (try on / take on)', 'try on'],
-      ['You can always ___ me. (count on / come across)', 'count on'],
-      ['He ___ his old car and bought a new one. (got rid of / got over)', 'got rid of'],
-    ]),
-  ],
-};
-
 // ---------- діти: картки для розмови ----------
 const KIDS_CARDS: Boost = {
   blocks: [
@@ -884,7 +832,6 @@ export const BOOST: Record<string, Boost> = {
   'idioms-50': IDIOMS,
   'slang-uk': SLANG_UK,
   'slang-us': SLANG_US,
-  'phrasal-verbs-60': PHRASAL,
   'kids-speaking-cards': KIDS_CARDS,
   'kids-games-print': KIDS_GAMES,
   'speaking-club-10': CLUB_10,

@@ -6895,3 +6895,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .shop-tabs a{padding:8px 16px;border:2px solid var(--mu-ink);border-radius:999px;background:#fff;color:var(--mu-ink);text-decoration:none;font-weight:600}
 .shop-group{scroll-margin-top:110px}
 @media (min-width:761px){.lc-grid.is-short:not(:has(>:nth-child(25)))+.lc-more{display:none}}
+/* друк: номери завдань, ключі колонками, рамки не обрізаються */
+.pv-page ol{list-style:decimal}
+.pv-page .pv-keys{display:block;columns:3 200px;column-gap:20px}
+.pv-page .pv-keys li{break-inside:avoid;margin:0 0 7px}
+@media print{.pv-page .pv-tasks{margin-right:6px}.pv-page .pv-answers{break-inside:auto;page-break-inside:auto}}

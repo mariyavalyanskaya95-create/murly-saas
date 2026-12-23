@@ -223,78 +223,6 @@ const A1B1: Boost = {
   ],
 };
 
-// ---------- 60 фразових дієслів: ще 30 за темами, картки і вправи ----------
-const PV30: [string, string, string, string][] = [
-  ['wake up', 'прокидатися', 'просыпаться', 'I wake up at seven on school days.'],
-  ['get up', 'вставати з ліжка', 'вставать с кровати', 'He gets up ten minutes after the alarm.'],
-  ['put away', 'прибрати на місце', 'убрать на место', 'Put your toys away, please.'],
-  ['throw away', 'викинути', 'выбросить', 'Don’t throw away the box, we need it.'],
-  ['turn on', 'увімкнути', 'включить', 'Can you turn on the light?'],
-  ['turn off', 'вимкнути', 'выключить', 'Turn off your phone in the cinema.'],
-  ['hang out', 'проводити час, тусуватися', 'проводить время, тусоваться', 'We hang out at the park after school.'],
-  ['get on with', 'ладнати з кимось', 'ладить с кем-то', 'I get on well with my cousin.'],
-  ['let down', 'підвести, розчарувати', 'подвести, разочаровать', 'Don’t let your team down!'],
-  ['look up to', 'захоплюватися, брати приклад', 'восхищаться, брать пример', 'I look up to my older sister.'],
-  ['keep up with', 'не відставати', 'не отставать', 'It’s hard to keep up with the class after a week off.'],
-  ['go over', 'повторити, переглянути', 'повторить, просмотреть', 'Let’s go over the rules before the test.'],
-  ['give up', 'кинути, здатися', 'бросить, сдаться', 'Don’t give up, you’re almost there!'],
-  ['take up', 'почати займатися (хобі)', 'начать заниматься (хобби)', 'She took up tennis last year.'],
-  ['look forward to', 'чекати з нетерпінням', 'ждать с нетерпением', 'I’m looking forward to the holidays.'],
-  ['look after', 'доглядати, піклуватися', 'присматривать, заботиться', 'Can you look after my cat this weekend?'],
-  ['set off', 'вирушити в дорогу', 'отправиться в путь', 'We set off early to avoid traffic.'],
-  ['get on', 'сісти (в автобус, потяг)', 'сесть (в автобус, поезд)', 'Get on the number 12 bus.'],
-  ['get off', 'вийти (з автобуса, потяга)', 'выйти (из автобуса, поезда)', 'Get off at the next stop.'],
-  ['look around', 'роздивитися, оглянути', 'осмотреться, осмотреть', 'We looked around the old castle.'],
-  ['come back', 'повернутися', 'вернуться', 'When are you coming back?'],
-  ['slow down', 'сповільнитися', 'замедлиться', 'Slow down, you’re walking too fast!'],
-  ['log in', 'увійти (в акаунт)', 'войти (в аккаунт)', 'Log in with your email.'],
-  ['back up', 'зробити резервну копію', 'сделать резервную копию', 'Always back up your photos.'],
-  ['plug in', 'увімкнути в розетку', 'включить в розетку', 'Plug in the charger, please.'],
-  ['scroll down', 'прокрутити вниз', 'прокрутить вниз', 'Scroll down to see the answers.'],
-  ['call off', 'скасувати', 'отменить', 'They called off the match because of the rain.'],
-  ['put up with', 'терпіти, миритися', 'терпеть, мириться', 'I can’t put up with this noise anymore.'],
-  ['give in', 'поступитися, здатися', 'уступить, сдаться', 'Mum finally gave in and bought us a puppy.'],
-  ['kick off', 'початися (про матч, подію)', 'начаться (о матче, событии)', 'The match kicks off at three.'],
-];
-const PHRASAL_2: Boost = {
-  blocks: [
-    { pagebreak: true },
-    { h: L('Ще 30 фразових дієслів за темами: дім, друзі, навчання, дорога, техніка', 'Ещё 30 фразовых глаголов по темам: дом, друзья, учёба, дорога, техника') },
-    { table: { head: ['Phrasal verb', L('Переклад', 'Перевод'), 'Example'], rows: PV30.map(([v, uk, ru, ex], i) => [`${61 + i}. to ${v}`, L(uk, ru), ex]) } },
-    { pagebreak: true },
-    { h: L('Картки для вирізання: 30 нових дієслів', 'Карточки для вырезания: 30 новых глаголов') },
-    { cards: PV30.map(([v, uk, ru]) => ({ front: v, back: L(uk, ru) })) },
-    { pagebreak: true },
-    T('Вправа 5. Знайди фразове дієслово до синоніма', 'Упражнение 5. Найди фразовый глагол к синониму', [
-      ['cancel = call ___', 'off'],
-      ['tolerate = put up ___', 'with'],
-      ['return = come ___', 'back'],
-      ['start (a hobby) = take ___', 'up'],
-      ['quit = give ___', 'up'],
-      ['admire = look up ___', 'to'],
-      ['revise = go ___', 'over'],
-      ['leave on a trip = set ___', 'off'],
-      ['disappoint = let ___', 'down'],
-      ['explore = look ___', 'around'],
-      ['take care of = look ___', 'after'],
-      ['start (a match) = kick ___', 'off'],
-    ]),
-    T('Вправа 6. Історія: встав дієслово у правильній формі', 'Упражнение 6. История: вставь глагол в правильной форме', [
-      ['On Saturday I ___ at nine, much later than usual. (wake up)', 'woke up'],
-      ['I ___ my phone and saw a message from Jack. (turn on)', 'turned on'],
-      ['The football practice was ___ because of the storm. (call off)', 'called off'],
-      ['So we decided to ___ at the shopping centre. (hang out)', 'hang out'],
-      ['We ___ the bus right outside my house. (get on)', 'got on'],
-      ['Jack has just ___ skateboarding. (take up)', 'taken up'],
-      ['He fell ten times but didn’t ___ . (give up)', 'give up'],
-      ['I really ___ him for that. (look up to)', 'look up to'],
-      ['In the evening I had to ___ my little brother. (look after)', 'look after'],
-      ['Now I’m ___ next Saturday! (look forward to)', 'looking forward to'],
-    ]),
-    { tip: L('Лайфхак: кожного дня обирай 3 картки і склади з ними одне смішне речення про свій день. Смішне запам’ятовується швидше.', 'Лайфхак: каждый день выбирай 3 карточки и составь с ними одно смешное предложение о своём дне. Смешное запоминается быстрее.') },
-  ],
-};
-
 // ---------- 40 фраз для НМТ: ще колокації і вправа у форматі тесту ----------
 const NMT_PH_2: Boost = {
   blocks: [
@@ -339,6 +267,5 @@ export const BOOST_2: Record<string, Boost> = {
   'tenses-cheatsheet': TENSES,
   'grammar-easy': EASY,
   'grammar-a1b1': A1B1,
-  'phrasal-verbs-60': PHRASAL_2,
   'nmt-phrases': NMT_PH_2,
 };

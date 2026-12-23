@@ -1321,3 +1321,4 @@
 @media (max-width:760px){.g-hub--compact .g-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 8px;scrollbar-width:none}}
 @media (max-width:760px){.g-hub--compact .g-chip{flex:none;white-space:nowrap}}.shop-qr .mu-ic{width:26px;height:26px;flex:none}
 /* каталог уроків: на комп’ютері теж спершу частина, а не 30 екранів */
+/* друк: номери завдань, ключі колонками, рамки не обрізаються */

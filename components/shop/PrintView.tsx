@@ -12,11 +12,12 @@ const RELATED: Record<string, string[]> = {
   tenses: ['grammar-a1b1', 'verbs-30', 'grammar-easy'], 'phrasal-60': ['idioms-50', 'slang', 'nmt-phrases'],
   writing: ['nmt-phrases', 'grammar-a1b1', 'idioms-50'], 'kids-pack': ['grammar-easy', 'verbs-30', 'idioms-50'],
   'idioms-50': ['slang', 'phrasal-60', 'writing'], slang: ['idioms-50', 'phrasal-60', 'nmt-phrases'],
+  'nmt-phrasal': ['nmt-phrases', 'words-100', 'phrasal-60'],
   'do-make': ['grammar-easy', 'idioms-50', 'nmt-phrases'],
   'nmt-phrases': ['words-100', 'nmt-checklist', 'writing'], 'grammar-easy': ['tenses', 'grammar-a1b1', 'verbs-30'],
   'speaking-club': ['first-lesson', 'xmas-pack', 'kids-pack'], 'xmas-pack': ['speaking-club', 'kids-pack', 'first-lesson'], 'first-lesson': ['speaking-club', 'kids-pack', 'grammar-easy'],
 };
-const NMT = ['nmt-checklist', 'words-100', 'verbs-30', 'grammar-a1b1', 'tenses', 'phrasal-60', 'writing', 'nmt-phrases'];
+const NMT = ['nmt-checklist', 'words-100', 'verbs-30', 'grammar-a1b1', 'tenses', 'phrasal-60', 'writing', 'nmt-phrases', 'nmt-phrasal'];
 
 export default function PrintView({ doc, lang, base, qr, play }: { doc: PrintDoc; lang: 'uk' | 'ru'; base?: string; qr?: { svg: string; url: string }; play?: { svg: string; url: string; label: string } }) {
   const s = (x: L2 | string) => (typeof x === 'string' ? x : x[lang] || x.uk);
