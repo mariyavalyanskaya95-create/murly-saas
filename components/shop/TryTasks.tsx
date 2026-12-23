@@ -4,15 +4,10 @@ import { useState } from 'react';
 import { useT } from '../LangProvider';
 import { track } from '@/lib/track';
 
-type T3 = { uk: string; ru: string; en: string };
-const TASKS: { q: string; o: string[]; a: number; why: T3 }[] = [
-  { q: 'The students ___ an experiment to test the idea.', o: ['dropped out of', 'carried out', 'kept up with', 'applied for'], a: 1, why: { uk: 'Carry out означає «проводити»: carry out an experiment, a survey, a study.', ru: 'Carry out значит «проводить»: carry out an experiment, a survey, a study.', en: 'Carry out means to do or conduct: carry out an experiment, a survey, a study.' } },
-  { q: '___ the bad weather, the match went on.', o: ['Although', 'However', 'Despite', 'Because'], a: 2, why: { uk: 'Після despite йде іменник без дієслова: despite the weather.', ru: 'После despite идёт существительное без глагола: despite the weather.', en: 'Despite is followed by a noun, not a clause: despite the weather.' } },
-  { q: 'I ___ in this city since 2020.', o: ['have lived', 'live', 'lived', 'am living'], a: 0, why: { uk: 'Since 2020: дія почалася в минулому і триває досі, тому Present Perfect.', ru: 'Since 2020: действие началось в прошлом и длится до сих пор, поэтому Present Perfect.', en: 'Since 2020: it started in the past and still continues, so Present Perfect.' } },
-  { q: 'She is very interested ___ history.', o: ['about', 'on', 'for', 'in'], a: 3, why: { uk: 'Interested завжди з in. Такі пари вчи цілком.', ru: 'Interested всегда с in. Такие пары учи целиком.', en: 'Interested always takes in. Learn such pairs as one piece.' } },
-];
+import type { TryTask } from '@/lib/bundles';
 
-export default function TryTasks({ cta }: { cta: string }) {
+type T3 = { uk: string; ru: string; en: string };
+export default function TryTasks({ cta, tasks: TASKS, more }: { cta: string; tasks: TryTask[]; more: T3 }) {
   const t = useT();
   const [i, setI] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
@@ -21,7 +16,7 @@ export default function TryTasks({ cta }: { cta: string }) {
   if (!x) return (
     <div className="try-box" aria-live="polite">
       <p className="try-q">{t({ uk: `Твій результат: ${score} з ${TASKS.length}`, ru: `Твой результат: ${score} из ${TASKS.length}`, en: `Your score: ${score} out of ${TASKS.length}` })}</p>
-      <p>{t({ uk: 'У наборі ще понад 850 завдань, до кожного є ключ.', ru: 'В наборе ещё больше 850 заданий, к каждому есть ключ.', en: 'The set has over 850 more tasks, each with a key.' })}</p>
+      <p>{t(more)}</p>
       <div className="try-row"><a href="#buy" className="mu-btn mu-btn--lime">{cta}</a><button type="button" className="mu-textlink" onClick={() => { setI(0); setPick(null); setScore(0); }}>{t({ uk: 'Ще раз', ru: 'Ещё раз', en: 'Try again' })}</button></div>
     </div>
   );

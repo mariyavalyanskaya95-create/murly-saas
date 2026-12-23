@@ -20,6 +20,9 @@ const nextConfig = {
       { source: '/:sec(stories|practice|lessons)/:slug(.+)-reading', destination: '/:sec/:slug', permanent: true },
       // коротка адреса лендингу НМТ для реклами, біо і сторіс
       { source: '/nmt-nabir', destination: '/shop/nmt-all', permanent: false },
+      { source: '/nabir-gramatyka', destination: '/shop/grammar-all', permanent: false },
+      { source: '/nabir-rozmovna', destination: '/shop/speak-all', permanent: false },
+      { source: '/nabir-vchytelya', destination: '/shop/teacher-all', permanent: false },
       { source: '/listening', destination: '/learn/listening', permanent: true },
       { source: '/grammar/prepositions-of-place', destination: '/grammar/trainer/prepositions-place', permanent: true },
     ];

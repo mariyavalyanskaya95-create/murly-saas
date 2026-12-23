@@ -6961,3 +6961,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .nb-how{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 14px;padding:0 0 0 20px;list-style:decimal}
 @media(max-width:720px){.nb-opts{grid-template-columns:1fr}.nb-how{display:grid}}
 @media(max-width:400px){.try-opts{grid-template-columns:1fr}}
+.nb-opts--2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:720px){.nb-opts--2{grid-template-columns:1fr}}
+/* частина матеріалу на сторінці продукту */
+.nb-tbl{overflow-x:auto;border:2px solid var(--mu-ink);border-radius:16px;background:#fff}
+.nb-tbl table{width:100%;border-collapse:collapse;font-size:16px}
+.nb-tbl th,.nb-tbl td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(27,33,64,.14)}
+.nb-tbl th{background:var(--mu-lime);font-weight:700}
+.nb-tbl tr:last-child td{border-bottom:0}.nb-tbl td:first-child{font-weight:700}
+.nb-practice{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px}
+@media(max-width:560px){.nb-tbl table{font-size:15px}.nb-tbl th,.nb-tbl td{padding:9px 10px}}

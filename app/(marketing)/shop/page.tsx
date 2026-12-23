@@ -5,13 +5,13 @@ import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import Icon from '@/components/Icon';
 import { tr } from '@/lib/i18n-server';
-import { PRODUCTS, TOP_PRODUCTS } from '@/lib/shop';
+import { PRODUCTS } from '@/lib/shop';
 
 export function generateMetadata(): Metadata {
   const t = tr();
   return {
     title: t({ uk: 'Магазин Murly: матеріали для друку з англійської від 50 ₴', ru: 'Магазин Murly: материалы для печати по английскому от 50 ₴', en: 'Murly shop: printable English materials from 50 ₴' }),
-    description: t({ uk: 'Чек-листи НМТ, граматика A1-B1, неправильні дієслова, уроки для вчителів. Оплата переказом, файли приходять на пошту.', ru: 'Чек-листы НМТ, грамматика A1-B1, неправильные глаголы, уроки для учителей. Оплата переводом, файлы приходят на почту.', en: 'NMT checklists, A1-B1 grammar, irregular verbs, lessons for teachers. Pay by transfer, files arrive by email.' }),
+    description: t({ uk: 'Чек-листи НМТ, граматика A1-B1, неправильні дієслова, уроки для вчителів. Оплата карткою, файли приходять на пошту.', ru: 'Чек-листы НМТ, грамматика A1-B1, неправильные глаголы, уроки для учителей. Оплата переводом, файлы приходят на почту.', en: 'NMT checklists, A1-B1 grammar, irregular verbs, lessons for teachers. Pay by transfer, files arrive by email.' }),
     alternates: alt('/shop'),
   };
 }
@@ -20,10 +20,10 @@ export function generateMetadata(): Metadata {
 export default function ShopPage() {
   const t = tr();
   const student = PRODUCTS.filter((p) => p.who === 'student');
-  const rest = (list: typeof PRODUCTS) => list.filter((p) => !TOP_PRODUCTS.includes(p));
+  const rest = (list: typeof PRODUCTS) => list.filter((p) => !p.bundle);
   const isNmt = (id: string) => /^nmt|^words-100/.test(id);
   const groups = [
-    { id: 'top', title: t({ uk: 'З чого почати', ru: 'С чего начать', en: 'Where to start' }), items: TOP_PRODUCTS },
+    { id: 'sets', title: t({ uk: 'Набори зі знижкою', ru: 'Наборы со скидкой', en: 'Sets with a discount' }), items: ['nmt-all', 'grammar-all', 'speak-all', 'teacher-all', 'nmt-start'].map((id) => PRODUCTS.find((p) => p.id === id)!).filter(Boolean) },
     { id: 'nmt', title: t({ uk: 'До НМТ', ru: 'К НМТ', en: 'For the NMT' }), items: rest(student.filter((p) => isNmt(p.id))) },
     { id: 'english', title: t({ uk: 'Граматика і слова', ru: 'Грамматика и слова', en: 'Grammar and words' }), items: rest(student.filter((p) => !isNmt(p.id) && p.id !== 'kids-pack')) },
     { id: 'kids', title: t({ uk: 'Дітям', ru: 'Детям', en: 'For kids' }), items: student.filter((p) => p.id === 'kids-pack') },
@@ -42,11 +42,11 @@ export default function ShopPage() {
         <div className="mu-container">
           <ol className="shop-steps">
             <li><b>1</b>{t({ uk: 'Обери матеріал і натисни «Купити»', ru: 'Выбери материал и нажми «Купить»', en: 'Pick a product and press Buy' })}</li>
-            <li><b>2</b>{t({ uk: 'Переказ на картку з кодом у коментарі', ru: 'Перевод на карту с кодом в комментарии', en: 'Card transfer with a code in the comment' })}</li>
+            <li><b>2</b>{t({ uk: 'Оплати карткою, Apple Pay або Google Pay', ru: 'Оплати картой, Apple Pay или Google Pay', en: 'Pay by card, Apple Pay or Google Pay' })}</li>
             <li><b>3</b>{t({ uk: 'Файли приходять на пошту', ru: 'Файлы приходят на почту', en: 'The files arrive by email' })}</li>
           </ol>
           <nav className="shop-tabs">
-            {groups.slice(1).map((g) => <a key={g.id} href={`#${g.id}`}>{g.title}</a>)}
+            {groups.map((g) => <a key={g.id} href={`#${g.id}`}>{g.title}</a>)}
           </nav>
           {groups.map((g) => (
             <div key={g.id} id={g.id} className="shop-group">

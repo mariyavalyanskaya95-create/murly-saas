@@ -8,12 +8,27 @@ import GameHub from '@/components/games/GameHub';
 import { getDoc } from '@/lib/printables';
 import { PRODUCTS } from '@/lib/shop';
 import { demoGames, docGames } from '@/lib/practice-doc';
+import { PUBLIC_GAMES } from '@/lib/printables/play-links';
+import { alt } from '@/lib/seo';
+import { fitMeta } from '@/lib/seo-text';
 import { hasSheet } from '@/lib/sheet';
 import { sheetAccess } from '@/lib/sheet-access';
 import { tr } from '@/lib/i18n-server';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Murly', robots: { index: false, follow: true } };
+// Відкриту сторінку відпрацювання показуємо в пошуку, особисті посилання покупців ніколи
+export async function generateMetadata(props: { params: Promise<{ doc: string }>; searchParams: Promise<{ t?: string }> }): Promise<Metadata> {
+  const doc = getDoc((await props.params).doc);
+  const { t: token } = await props.searchParams;
+  if (!doc || token || !PUBLIC_GAMES.includes(doc.id)) return { title: 'Murly', robots: { index: false, follow: true } };
+  const t = tr();
+  const lang = t.lang === 'ru' ? 'ru' : 'uk';
+  const meta = fitMeta({
+    title: `${doc.title[lang]}: ${lang === 'ru' ? 'игры и упражнения онлайн' : 'ігри та вправи онлайн'}`,
+    description: `${lang === 'ru' ? 'Отработай тему онлайн без регистрации: квиз, пары, карточки, упражнения с проверкой.' : 'Відпрацюй тему онлайн без реєстрації: квіз, пари, картки, вправи з перевіркою.'} ${doc.subtitle?.[lang] ?? ''}`,
+  });
+  return { ...meta, alternates: alt(`/sheet/${doc.id}/games`) };
+}
 
 export default async function SheetGamesPage(
   props: { params: Promise<{ doc: string }>; searchParams: Promise<{ t?: string; lang?: string }> }
@@ -39,6 +54,7 @@ export default async function SheetGamesPage(
         <div className="mu-container">
           <p className="sheet-kicker" style={{ textAlign: 'center' }}>{L('Ігри до матеріалу', 'Игры к материалу')}</p>
           <h1 style={{ textAlign: 'center' }}>{doc.title[lang]}</h1>
+          {!acc.full && doc.subtitle && <p className="t-muted" style={{ textAlign: 'center' }}>{doc.subtitle[lang]}</p>}
           <GameHub sets={sets} compact />
           {acc.full ? (
             hasSheet(doc) && <p style={{ textAlign: 'center', marginTop: 24 }}><Link className="mu-btn" href={`/sheet/${doc.id}${q}`}>{L('Вправи з перевіркою', 'Упражнения с проверкой')}</Link></p>

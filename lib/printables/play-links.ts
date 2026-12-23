@@ -36,3 +36,6 @@ export const playUrl = (doc: string, lang: 'uk' | 'ru', token?: string) => {
   const sep = p.path.includes('?') ? '&' : '?';
   return `https://murly.com.ua${p.path}${sep}${token && p.path.startsWith('/sheet/') ? `t=${encodeURIComponent(token)}&` : ''}${lang === 'ru' || p.path.startsWith('/sheet/') ? `lang=${lang}&` : ''}utm_source=pdf&utm_medium=qr&utm_campaign=${doc}`;
 };
+
+// Сторінки відпрацювання, які відкриті для пошуку: по одній на тему, без дублів із /bonus та /irregular-verbs
+export const PUBLIC_GAMES = ['phrasal-verbs-60', 'nmt-phrasal', 'nmt-phrases', 'nmt-strategies', 'idioms-50', 'slang-uk', 'slang-us', 'do-make', 'tenses-cheatsheet', 'grammar-a1b1', 'grammar-easy', 'writing-templates', 'kids-games-print', 'speaking-club-10'];

@@ -29,6 +29,7 @@ import { BATCH_11 } from '@/lib/lessons/batch-11';
 import { BATCH_12 } from '@/lib/lessons/batch-12';
 import { BATCH_13 } from '@/lib/lessons/batch-13';
 import { PRODUCTS } from '@/lib/shop';
+import { PUBLIC_GAMES } from '@/lib/printables/play-links';
 import { QUEST_LIST } from '@/lib/quest-list';
 import { QUIZZES } from '@/lib/quizzes';
 
@@ -56,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/songs/hits-80s-90s', 0.8] as [string, number],
     ...PD_SONGS.map((x) => [`/songs/${x.id}`, 0.7] as [string, number]),
     ...PRODUCTS.map((x) => [`/shop/${x.id}`, 0.7] as [string, number]),
+    ...PUBLIC_GAMES.map((x) => [`/sheet/${x}/games`, 0.6] as [string, number]),
     ...QUEST_LIST.map((q) => [`/play/quest/${q.id}`, 0.5] as [string, number]),
     ...QUIZZES.map((q) => [`/quiz/${q.slug}`, 0.6] as [string, number]),
     ...SERIES.flatMap((s) => [[`/series/${s.slug}`, 0.6] as [string, number], ...s.episodes.map((e) => [`/series/${s.slug}/${e.n}`, 0.5] as [string, number])]),

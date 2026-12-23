@@ -13,7 +13,7 @@ export function promoFor(kind: 'grammar' | 'trainer' | 'book' | 'song' | 'verbs'
   if (/phrasal/.test(slug)) return 'phrasal-60';
   if (/irregular/.test(slug)) return 'verbs-30';
   if (TENSES.test(slug)) return 'tenses';
-  return 'grammar-a1b1';
+  return 'grammar-all';
 }
 
 export default function ShopPromo({ id }: { id: string }) {
