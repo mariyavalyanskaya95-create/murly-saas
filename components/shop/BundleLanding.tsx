@@ -5,6 +5,7 @@ import BuyForm from './BuyForm';
 import BuyBar from './BuyBar';
 import TryTasks from './TryTasks';
 import HowItWorks from './HowItWorks';
+import MockBlock from './MockBlock';
 import { PRODUCTS, offPct, type Product } from '@/lib/shop';
 import type { Bundle } from '@/lib/bundles';
 import { tr } from '@/lib/i18n-server';
@@ -58,6 +59,7 @@ export default function BundleLanding({ p, b }: { p: Product; b: Bundle }) {
         </div>
       </section>
       )}
+      {p.id === 'nmt-all' && <MockBlock cta={cta} />}
       <section className="mu-section nb-sec">
         <div className="mu-container shop-body">
           <h2>{t({ uk: 'Що всередині', ru: 'Что внутри', en: 'What’s inside' })}</h2>

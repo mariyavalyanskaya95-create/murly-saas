@@ -8,6 +8,8 @@ import { getJar, jarLink, getPayDetails, orderByToken, orderCode } from '@/lib/s
 import { monoReady } from '@/lib/mono';
 import PayBox from '@/components/shop/PayBox';
 import { tr } from '@/lib/i18n-server';
+import { MockStart } from '@/components/mock/MockProgress';
+import { auth } from '@clerk/nextjs/server';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 
@@ -23,6 +25,8 @@ export default async function GetPage(props: { params: Promise<{ token: string }
   const details = o && !paid ? await getPayDetails().catch(() => '') : '';
   const pay = o && details ? jarLink(await getJar(), o.amount, orderCode(o.id)) : '';
   const lang = t.lang === 'ru' ? 'ru' : 'uk';
+  const nmt = paid && p!.id.startsWith('nmt');
+  const guest = nmt && !(await auth().catch(() => ({ userId: null }))).userId;
   return (
     <>
       <SiteNav />
@@ -50,6 +54,14 @@ export default async function GetPage(props: { params: Promise<{ token: string }
                   </li>
                 ))}
               </ul>
+              {nmt && (
+                <div className="get-next">
+                  <h2>{t({ uk: 'Почни з пробного НМТ', ru: 'Начни с пробного НМТ', en: 'Start with a mock NMT' })}</h2>
+                  <p>{t({ uk: 'Пройди один тест зараз і побачиш, які теми підтягнути першими. Сайт запам’ятає, де ти зупинився.', ru: 'Пройди один тест сейчас и увидишь, какие темы подтянуть первыми. Сайт запомнит, где ты остановился.', en: 'Take one test now to see which topics to fix first. The site remembers where you stopped.' })}</p>
+                  <div className="nb-mock__go"><MockStart className="mu-btn mu-btn--lime" />{guest && <Link href="/sign-up?role=student&track=nmt&redirect_url=%2Fnmt%2Fmock%2F1" className="mu-btn">{t({ uk: 'Створити кабінет', ru: 'Создать кабинет', en: 'Create an account' })}</Link>}</div>
+                  {guest && <small className="nb-note">{t({ uk: 'У кабінеті зберігаються результати всіх твоїх тестів.', ru: 'В кабинете сохраняются результаты всех твоих тестов.', en: 'Your account keeps the results of all your tests.' })}</small>}
+                </div>
+              )}
             </>
           )}
         </div>

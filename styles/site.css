@@ -6989,3 +6989,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .nb-inset small{display:block;font-weight:400;font-size:14px;color:var(--mu-ink-soft)}
 .nb-inset__p{text-align:right;white-space:nowrap}.nb-inset__p s{font-weight:400;color:var(--mu-ink-soft)}
 @media(max-width:720px){.nb-work{grid-template-columns:1fr;gap:20px}.nb-video{width:min(260px,76vw);margin:0 auto}.nb-inset__p .nb-off{display:table;margin:6px 0 0 auto;font-size:14px;padding:5px 8px}}
+
+/* пробний НМТ: прогрес на картках, блок на лендингу і після покупки */
+.mk-prog{display:block;height:8px;border:2px solid var(--mu-ink);border-radius:99px;overflow:hidden;background:#fff;margin:0 0 8px;box-sizing:content-box}
+.mk-prog i{display:block;height:100%;background:var(--mu-lime)}
+.nb-mock{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}
+.nb-mock figure{margin:0}.nb-mock img{display:block;width:100%;height:auto;border:2px solid var(--mu-ink);border-radius:18px;background:#fff}
+.nb-mock figcaption{display:grid;gap:4px;margin-top:10px;font-size:16px;line-height:1.45}.nb-mock figcaption b{font-size:18px}
+.nb-mock__go{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 10px}
+.get-next{margin-top:28px;padding:20px;border:2px solid var(--mu-ink);border-radius:20px;background:#fff}
+.get-next h2{margin:0 0 8px}.get-next p{margin:0}
+@media(max-width:620px){.nb-mock{grid-template-columns:1fr;gap:26px}.nb-mock__go .mu-btn{width:100%;justify-content:center;text-align:center}}

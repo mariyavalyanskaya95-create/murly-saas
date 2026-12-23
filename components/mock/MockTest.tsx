@@ -43,6 +43,7 @@ export default function MockTest({ v }: { v: MockVariant }) {
   const [hint, setHint] = useState(false);
   const [cur, setCur] = useState(0);
   const [sec, setSec] = useState(0);
+  const [ready, setReady] = useState(false);
 
   // Плаский список усіх 32 завдань
   const flat = useMemo(() => v.tasks.flatMap((tk, ti) => tk.items.map((_, qi) => ({ ti, qi }))), [v]);
@@ -50,24 +51,33 @@ export default function MockTest({ v }: { v: MockVariant }) {
   const ords = useMemo(() => v.tasks.map((tk, ti) => tk.items.map((it, qi) => tk.kind === 'cloze' ? order(`${v.id}.${ti}.${qi}`, (it as { options: string[] }).options.length) : null)), [v]);
 
   useEffect(() => {
-    try { const s = JSON.parse(localStorage.getItem(store) || '{}'); if (s.ans) setAns(s.ans); if (s.exam) setExam(true); if (typeof s.cur === 'number') setCur(s.cur); } catch { /* немає сховища */ }
+    try { const s = JSON.parse(localStorage.getItem(store) || '{}'); if (s.ans) setAns(s.ans); if (s.exam) setExam(true); if (typeof s.cur === 'number') setCur(s.cur); if (typeof s.sec === 'number') setSec(s.sec);
+      // домашку завжди можна здати ще раз, тому завершений тест відновлюємо лише без ?hw
+      if (s.done && !new URLSearchParams(window.location.search).get('hw')) setDone(true); } catch { /* немає сховища */ }
     // ?q=12: відкрити тест на завданні 12 (закладка вчителя або домашка з одним Task)
     const q = Number(new URLSearchParams(window.location.search).get('q') || 0);
     if (q >= 1) setCur(Math.min(q - 1, v.tasks.reduce((n, x) => n + x.items.length, 0) - 1));
+    setReady(true);
   }, [store]);
   useEffect(() => {
-    try { localStorage.setItem(store, JSON.stringify({ ans, exam, cur })); } catch { /* немає сховища */ }
-  }, [ans, exam, cur, store]);
-  useEffect(() => {
-    if (done) return;
+    if (done || !ready) return;
     const id = setInterval(() => setSec((s) => s + 1), 1000);
     return () => clearInterval(id);
-  }, [done]);
+  }, [done, ready]);
 
   const isRight = (ti: number, qi: number) => ans[key(ti, qi)] === v.tasks[ti].items[qi].answer;
   const shown = (ti: number, qi: number) => done || (!exam && ans[key(ti, qi)] !== undefined);
   const score = flat.filter(({ ti, qi }) => isRight(ti, qi)).length;
   const answered = Object.keys(ans).length;
+  // Місце, час і режим лишаються на цьому пристрої: список тестів і лендинг показують, де людина зупинилась (lib/mock/progress.ts)
+  useEffect(() => {
+    if (!ready || (!answered && !done)) return;
+    try { localStorage.setItem(store, JSON.stringify({ ans, exam, cur, sec, done, score, total, at: Date.now() })); } catch { /* немає сховища */ }
+  }, [ans, exam, cur, sec, done, score, total, answered, ready, store]);
+
+  // Як на іспиті: 60 хвилин на 32 завдання, відлік назад
+  const left = Math.max(0, 3600 - sec);
+  const clock = (n: number) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 
   const go = (n: number) => { setCur(Math.max(0, Math.min(total - 1, n))); setWhy(false); setHint(false); };
   const { ti, qi } = flat[cur];
@@ -87,7 +97,7 @@ export default function MockTest({ v }: { v: MockVariant }) {
     // зберігаємо результат у кабінеті (якщо учень увійшов; для гостей запит просто не пройде)
     fetch('/api/mock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ variant: v.id, score, total, hw: new URLSearchParams(window.location.search).get('hw') || undefined }) }).catch(() => {});
   };
-  const reset = () => { setAns({}); setDone(false); setWhy(false); setSec(0); setCur(0); };
+  const reset = () => { setAns({}); setDone(false); setWhy(false); setSec(0); setCur(0); try { localStorage.removeItem(store); } catch { /* немає сховища */ } };
 
   // Варіанти відповіді списком, як в офіційному тесті
   const labels: string[] = tk.kind === 'ads' || tk.kind === 'people' || tk.kind === 'gapped' ? tk.options : (item as { options: string[] }).options;
@@ -116,7 +126,9 @@ export default function MockTest({ v }: { v: MockVariant }) {
           <button role="tab" aria-selected={!exam} className={!exam ? 'is-on' : ''} onClick={() => setExam(false)}>{t({ uk: 'Тренування', ru: 'Тренировка', en: 'Practice' })}</button>
           <button role="tab" aria-selected={exam} className={exam ? 'is-on' : ''} onClick={() => setExam(true)}>{t({ uk: 'Як на іспиті', ru: 'Как на экзамене', en: 'Exam mode' })}</button>
         </div>
-        <span className="mk-top__time"><Icon id="d-clock" />{String(Math.floor(sec / 60)).padStart(2, '0')}:{String(sec % 60).padStart(2, '0')}</span>
+        <span className="mk-top__time"><Icon id="d-clock" />{exam && !done
+          ? left > 0 ? <>{t({ uk: 'Лишилось', ru: 'Осталось', en: 'Left' })} {clock(left)}</> : t({ uk: '60 хвилин минуло', ru: '60 минут прошло', en: '60 minutes are up' })
+          : clock(sec)}</span>
         <span>{t({ uk: 'Відповіді', ru: 'Ответы', en: 'Answered' })}: <b>{answered} / {total}</b></span>
       </div>
 
@@ -165,7 +177,7 @@ export default function MockTest({ v }: { v: MockVariant }) {
                 <Icon id="c-cat-glass" />{t({ uk: 'Підказка', ru: 'Подсказка', en: 'Hint' })}
               </button>
             )}
-            {!show && hint && item.hint && <div className="mk-why mk-hint">{item.hint}</div>}
+            {!show && !exam && hint && item.hint && <div className="mk-why mk-hint">{item.hint}</div>}
             {show && (
               <button type="button" className="mk-why-btn" aria-expanded={why} onClick={() => setWhy(!why)}>
                 <Icon id="d-bulb" />{t({ uk: 'Чому так?', ru: 'Почему так?', en: 'Why?' })}

@@ -2,12 +2,12 @@ import RelatedPosts from '@/components/blog/RelatedPosts';
 import Link from 'next/link';
 import { alt } from '@/lib/seo';
 import type { Metadata } from 'next';
-import Icon from '@/components/Icon';
 import Stickers from '@/components/Stickers';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import ShopPromo from '@/components/shop/ShopPromo';
 import Kit from '@/components/Kit';
+import { MockStatus } from '@/components/mock/MockProgress';
 import { MOCKS, SOON, FREE } from '@/lib/mock';
 import { PAID_ENABLED } from '@/lib/plans';
 import { tr } from '@/lib/i18n-server';
@@ -44,7 +44,7 @@ export default function MockListPage() {
               <span className="mk-task__tag">{m.level}</span>{' '}<span className={`mk-free ${FREE.includes(m.id) || !PAID_ENABLED ? 'is-free' : ''}`}>{FREE.includes(m.id) ? t({ uk: 'Безкоштовно', ru: 'Бесплатно', en: 'Free' }) : PAID_ENABLED ? t({ uk: 'Повний пакет', ru: 'Полный пакет', en: 'Full pack' }) : t({ uk: 'Зараз безкоштовно', ru: 'Сейчас бесплатно', en: 'Free for now' })}</span>
               <h3 style={{ margin: '10px 0 6px' }}>{t({ uk: `Варіант ${m.id}`, ru: `Вариант ${m.id}`, en: `Test ${m.id}` })}</h3>
               <p className="muted">{t({ uk: '32 завдання · близько 60 хвилин', ru: '32 задания · около 60 минут', en: '32 questions · about 60 minutes' })}</p>
-              <span className="mu-btn mu-btn--lime">{t({ uk: 'Почати', ru: 'Начать', en: 'Start' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></span>
+              <MockStatus id={m.id} />
             </Link>
           ))}
           {Array.from({ length: SOON }, (_, i) => (

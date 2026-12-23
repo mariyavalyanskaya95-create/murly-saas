@@ -18,7 +18,7 @@ export const VIDEO: Record<string, 'nmt' | 'grammar' | 'idioms' | 'teachers'> = 
 export const BUNDLES: Record<string, Bundle> = {
   'nmt-all': {
     h1: { uk: 'Усе для НМТ з англійської', ru: 'Всё для НМТ по английскому', en: 'Everything for the NMT in English' },
-    lead: { uk: 'Один набір замість десятка вкладок: план на 8 тижнів, граматика, слова, фрази і вправи з ключами.', ru: 'Один набор вместо десятка вкладок: план на 8 недель, грамматика, слова, фразы и упражнения с ключами.', en: 'One set instead of a dozen tabs: an 8-week plan, grammar, words, phrases and exercises with keys.' },
+    lead: { uk: 'Один набір замість десятка вкладок: план на 8 тижнів, граматика, слова, фрази і вправи з ключами. Друкуєш PDF або тренуєшся з телефона.', ru: 'Один набор вместо десятка вкладок: план на 8 недель, грамматика, слова, фразы и упражнения с ключами. Печатаешь PDF или тренируешься с телефона.', en: 'One set instead of a dozen tabs: an 8-week plan, grammar, words, phrases and exercises with keys. Print the PDFs or practise on your phone.' },
     nums: [{ n: '9', t: N.mat }, { n: '850+', t: N.tasks }, { n: '300', t: N.cards }],
     stack: ['words', 'plan', 'phrasal'],
     pages: [

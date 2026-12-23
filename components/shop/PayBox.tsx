@@ -16,7 +16,7 @@ export default function PayBox({ details, amount, code, token, auto, placed, pay
     const id = setInterval(async () => {
       if (stop || document.hidden || ++n > 180) return;
       const j = await post({ op: 'status', token });
-      if (j?.paid && !stop) { stop = true; clearInterval(id); track('purchase', { transaction_id: code, value: amount, currency: 'UAH' }, false); window.location.href = `/get/${token}`; }
+      if (j?.paid && !stop) { stop = true; clearInterval(id); track('purchase', { transaction_id: code, value: amount, currency: 'UAH' }); setTimeout(() => { window.location.href = `/get/${token}`; }, 600); }
     }, 5000);
     return () => { stop = true; clearInterval(id); };
   }, [token, code, amount]);

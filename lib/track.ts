@@ -1,5 +1,6 @@
 // Кроки воронки для GA4, GTM і Clarity. once: подія лише перший раз на цьому пристрої (first_student, first_homework...)
-type W = { gtag?: (...a: unknown[]) => void; dataLayer?: unknown[]; clarity?: (...a: unknown[]) => void };
+type W = { gtag?: (...a: unknown[]) => void; dataLayer?: unknown[]; clarity?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
+const FB: Record<string, string> = { view_item: 'ViewContent', begin_checkout: 'InitiateCheckout', purchase: 'Purchase' };
 
 export function track(name: string, params: Record<string, string | number> = {}, once = false) {
   if (typeof window === 'undefined') return;
@@ -14,5 +15,8 @@ export function track(name: string, params: Record<string, string | number> = {}
     w.gtag('event', name, params);
     (w.dataLayer = w.dataLayer || []).push({ event: `murly_${name}`, ...params });
     w.clarity?.('event', name);
+    // ті самі кроки для пікселя Meta (його ставить GTM після згоди на cookies): за ними реклама шукає покупців
+    const fb = FB[name];
+    if (fb && w.fbq) w.fbq('track', fb, { value: params.value, currency: params.currency, content_ids: params.item_id ? [params.item_id] : undefined, content_type: 'product' }, params.transaction_id ? { eventID: String(params.transaction_id) } : undefined);
   } catch { /* */ }
 }

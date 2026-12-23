@@ -48,7 +48,7 @@ export const PRODUCTS: Product[] = [
   { id: 'nmt-start', price: 199, old: 269, who: 'student', icon: 'd-heart', bundle: true, docs: ['nmt-plan-8w', 'nmt-strategies', 'words-100', 'words-100-test', 'verbs-30-plan', 'verbs-30-cards'],
     name: { uk: 'Старт до НМТ: 3 в 1', ru: 'Старт к НМТ: 3 в 1', en: 'NMT starter: 3 in 1' },
     text: { uk: 'Чек-лист, 100 слів і дієслова за 30 днів разом', ru: 'Чек-лист, 100 слов и глаголы за 30 дней вместе', en: 'Checklist, 100 words and 30-day verbs together' } },
-  { id: 'nmt-all', price: 299, old: 843, who: 'student', icon: 'd-spark', bundle: true, docs: ['nmt-plan-8w', 'nmt-strategies', 'words-100', 'words-100-test', 'verbs-30-plan', 'verbs-30-cards', 'grammar-a1b1', 'tenses-cheatsheet', 'phrasal-verbs-60', 'writing-templates', 'nmt-phrases', 'nmt-phrasal'],
+  { id: 'nmt-all', price: 399, old: 843, who: 'student', icon: 'd-spark', bundle: true, docs: ['nmt-plan-8w', 'nmt-strategies', 'words-100', 'words-100-test', 'verbs-30-plan', 'verbs-30-cards', 'grammar-a1b1', 'tenses-cheatsheet', 'phrasal-verbs-60', 'writing-templates', 'nmt-phrases', 'nmt-phrasal'],
     name: { uk: 'Усе для НМТ', ru: 'Всё для НМТ', en: 'Everything for the NMT' },
     text: { uk: '9 матеріалів разом: план, слова, фрази, дієслова, граматика, часи й письмо', ru: '9 материалов вместе: план, слова, фразы, глаголы, грамматика, времена и письмо', en: '9 packs together: plan, words, phrases, verbs, grammar, tenses and writing' } },
   { id: 'grammar-all', price: 249, old: 404, who: 'student', icon: 'e-abc', bundle: true, docs: ['grammar-easy', 'grammar-a1b1', 'tenses-cheatsheet', 'verbs-30-plan', 'verbs-30-cards'],
