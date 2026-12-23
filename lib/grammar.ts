@@ -248,7 +248,7 @@ export const GRAMMAR: GrammarTopic[] = [
       { wrong: 'If it will rain, we will stay.', right: 'If it rains, we will stay.', note: 'Після if will не ставимо.' },
       { wrong: 'If I would have time, I would go.', right: 'If I had time, I would go.', note: 'Would тільки в головній частині, не після if.' },
     ],
-    tip: 'Правило «без will і would після if» рятує половину балів у цій темі. If I were you: так правильно для всіх осіб.',
+    tip: 'Правило «без will і would після if» допоможе в більшості завдань цієї теми. If I were you кажемо для всіх осіб.',
     quiz: [
       { q: 'If you ___ water to 100 °C, it boils.', a: 'heat', options: ['heat', 'will heat', 'heated', 'would heat'] },
       { q: 'If it ___ tomorrow, we’ll stay at home.', a: 'rains', options: ['will rain', 'rains', 'rained', 'would rain'] },

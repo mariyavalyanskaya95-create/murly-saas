@@ -211,7 +211,7 @@ const WRITING_3: Boost = {
       L('Розвиток: що зробив герой. At first… Then… After that…', 'Развитие: что сделал герой. At first… Then… After that…'),
       L('Кінець і почуття: In the end… He felt… It was the best day ever.', 'Конец и чувства: In the end… He felt… It was the best day ever.'),
     ] },
-    { tip: L('Лайфхак для історії: додай 2 почуття (excited, nervous, relieved) і 1 фразу з прямою мовою. Текст одразу оживає.', 'Лайфхак для рассказа: добавь 2 чувства (excited, nervous, relieved) и 1 фразу с прямой речью. Текст сразу оживает.') },
+    { tip: L('Пишеш історію? Додай 2 почуття (excited, nervous, relieved) і 1 фразу з прямою мовою. Читати стане цікавіше.', 'Пишешь рассказ? Добавь 2 чувства (excited, nervous, relieved) и 1 фразу с прямой речью. Читать станет интереснее.') },
     { h: L('40 фраз-кліше на всі випадки', '40 фраз-клише на все случаи') },
     { table: { head: [L('Для чого', 'Для чего'), L('Фрази', 'Фразы')], rows: [
       [L('Почати', 'Начать'), 'I’m writing to tell you… / It was great to hear from you. / Sorry I haven’t written for ages.'],

@@ -6940,3 +6940,4 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .buy-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--mu-ink)}
 .buy-bar b{font-size:20px;white-space:nowrap}.buy-bar s{font-size:14px;font-weight:500;color:var(--mu-ink-soft)}
 }
+.pv-page .pv-fold{margin:0 0 8px;font-size:12px}

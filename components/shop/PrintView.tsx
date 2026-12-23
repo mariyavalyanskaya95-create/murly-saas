@@ -53,7 +53,7 @@ export default function PrintView({ doc, lang, base, qr, play }: { doc: PrintDoc
       );
     }
     if ('cards' in b) return keep(
-      <div key={i} className="pv-cards">{b.cards.map((c, k) => <div key={k} className="pv-card"><b>{c.front}</b><span>{s(c.back)}</span></div>)}</div>
+      <div key={i}><p className="pv-fold">{lang === 'ru' ? 'Вырежь карточку вместе с соседней клеткой и согни посередине: ответ окажется на обороте.' : 'Виріж картку разом із сусідньою клітинкою і зігни посередині: відповідь буде на звороті.'}</p><div className="pv-cards">{b.cards.map((c, k) => <div key={k} className="pv-card"><b>{c.front}</b><span>{s(c.back)}</span></div>)}</div></div>
     );
     if ('tasks' in b) return keep(
       <div key={i} className="pv-tasks"><h3>{s(b.tasks.title)}</h3><ol>{b.tasks.items.map((x, k) => <li key={k}>{sideOf(x, lang).replace(/^\s*\d+[.)]\s+/, '')}</li>)}</ol></div>
