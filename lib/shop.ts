@@ -70,6 +70,8 @@ export const PRODUCTS: Product[] = [
     name: { uk: 'Перший урок з новим учнем', ru: 'Первый урок с новым учеником', en: 'First lesson with a new student' },
     text: { uk: 'План на 60 хвилин, 10 ігор-криголамів, що робити в складних ситуаціях, тест рівня A1-B2 з ключами, анкета, цілі, фрази для уроку й лист батькам', ru: 'План на 60 минут, 10 игр-ледоколов, что делать в сложных ситуациях, тест уровня A1-B2 с ключами, анкета, цели, фразы для урока и письмо родителям', en: 'A 60-minute plan, 10 icebreakers, what to do in tricky situations, an A1-B2 level test with keys, a questionnaire, goals, classroom phrases and a note to parents' } },
 ];
+// знижка набору рахується від суми цін матеріалів окремо
+export const offPct = (p: Product) => (p.old ? Math.floor((1 - p.price / p.old) * 100) : 0);
 export const getProduct = (id: string) => PRODUCTS.find((p) => p.id === id);
 
 // З чого почати: граматика, старт до НМТ і матеріал для вчителя

@@ -5,7 +5,7 @@ import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import Icon from '@/components/Icon';
 import { tr } from '@/lib/i18n-server';
-import { PRODUCTS } from '@/lib/shop';
+import { offPct, PRODUCTS } from '@/lib/shop';
 
 export function generateMetadata(): Metadata {
   const t = tr();
@@ -56,7 +56,7 @@ export default function ShopPage() {
                   <Link key={p.id} href={`/shop/${p.id}`} className="shop-item">
                     <span className="shop-item__ic"><Icon id={p.icon} /></span>
                     <span className="shop-item__txt"><b>{t(p.name)}</b><small>{t(p.text)}</small></span>
-                    <span className="shop-item__price">{p.old ? <s>{p.old} ₴</s> : null}{p.price} ₴</span>
+                    <span className="shop-item__price">{p.old ? <s>{p.old} ₴</s> : null}{p.price} ₴{p.old ? <em className="nb-off">−{offPct(p)}%</em> : null}</span>
                   </Link>
                 ))}
               </div>

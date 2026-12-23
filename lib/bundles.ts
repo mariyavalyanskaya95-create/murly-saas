@@ -10,6 +10,11 @@ const N = {
   tasks: { uk: 'завдань з ключами', ru: 'заданий с ключами', en: 'tasks with keys' }, cards: { uk: 'карток', ru: 'карточек', en: 'flashcards' },
 };
 
+// Короткі відео «папір, QR, гра»: public/video/<id>.mp4 і <id>.webp. Який ролик до якої сторінки
+export const VIDEO: Record<string, 'nmt' | 'grammar' | 'idioms' | 'teachers'> = {
+  'nmt-all': 'nmt', 'nmt-phrasal': 'nmt', 'nmt-start': 'nmt', 'grammar-all': 'grammar', 'grammar-a1b1': 'grammar', 'speak-all': 'idioms', 'idioms-50': 'idioms', 'teacher-all': 'teachers', 'kids-pack': 'teachers',
+};
+
 export const BUNDLES: Record<string, Bundle> = {
   'nmt-all': {
     h1: { uk: 'Усе для НМТ з англійської', ru: 'Всё для НМТ по английскому', en: 'Everything for the NMT in English' },

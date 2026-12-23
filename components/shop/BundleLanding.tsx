@@ -4,7 +4,8 @@ import Icon from '../Icon';
 import BuyForm from './BuyForm';
 import BuyBar from './BuyBar';
 import TryTasks from './TryTasks';
-import { PRODUCTS, type Product } from '@/lib/shop';
+import HowItWorks from './HowItWorks';
+import { PRODUCTS, offPct, type Product } from '@/lib/shop';
 import type { Bundle } from '@/lib/bundles';
 import { tr } from '@/lib/i18n-server';
 
@@ -27,7 +28,7 @@ export default function BundleLanding({ p, b }: { p: Product; b: Bundle }) {
             <ul className="nb-nums">
               {b.nums.map((x) => <li key={x.n + x.t.uk}><b>{x.n}</b>{t(x.t)}</li>)}
             </ul>
-            <p className="nb-price"><b>{p.price} ₴</b><span>{t({ uk: `окремо ${p.old} ₴, економія ${save} ₴`, ru: `по отдельности ${p.old} ₴, экономия ${save} ₴`, en: `${p.old} ₴ separately, you save ${save} ₴` })}</span></p>
+            <p className="nb-price"><b>{p.price} ₴</b>{p.old && <s>{p.old} ₴</s>}{p.old && <em className="nb-off">−{offPct(p)}%</em>}<span>{t({ uk: `Окремо ці матеріали коштують ${p.old} ₴. У наборі економиш ${save} ₴`, ru: `По отдельности эти материалы стоят ${p.old} ₴. В наборе экономишь ${save} ₴`, en: `Bought separately, these cost ${p.old} ₴. The set saves you ${save} ₴` })}</span></p>
             <a id="shop-top-cta" href="#buy" className="mu-btn mu-btn--lime nb-cta">{cta}</a>
             <small className="nb-note">{t({ uk: 'Один платіж, без підписки. Файли прийдуть на пошту.', ru: 'Один платёж, без подписки. Файлы придут на почту.', en: 'One payment, no subscription. Files come by email.' })}</small>
           </div>
@@ -35,6 +36,9 @@ export default function BundleLanding({ p, b }: { p: Product; b: Bundle }) {
             {b.stack.map((k) => <img key={k} src={`/img/nmt/${k}-${l}.webp`} width={560} height={646} alt="" />)}
           </div>
         </div>
+      </section>
+      <section className="mu-section nb-sec">
+        <div className="mu-container shop-body"><HowItWorks product={p.id} /></div>
       </section>
       <section className="mu-section nb-sec">
         <div className="mu-container">
@@ -69,7 +73,7 @@ export default function BundleLanding({ p, b }: { p: Product; b: Bundle }) {
           <div className={mid ? 'nb-opts' : 'nb-opts nb-opts--2'}>
             <Link href={`/shop#${b.anchor}`} className="nb-opt"><b>{t({ uk: 'Один матеріал', ru: 'Один материал', en: 'One item' })}</b><span className="nb-opt__p">{t({ uk: `від ${from} ₴`, ru: `от ${from} ₴`, en: `from ${from} ₴` })}</span><small>{t(b.one)}</small></Link>
             {mid && <Link href={`/shop/${mid.id}`} className="nb-opt"><b>{t(mid.name)}</b><span className="nb-opt__p">{mid.price} ₴</span><small>{t(b.mid!.t)}</small></Link>}
-            <a href="#buy" className="nb-opt is-main"><b>{t(p.name)}</b><span className="nb-opt__p">{p.price} ₴</span><small>{t(b.all)}</small></a>
+            <a href="#buy" className="nb-opt is-main"><b>{t(p.name)}</b><span className="nb-opt__p">{p.price} ₴ {p.old && <s>{p.old} ₴</s>}</span><small>{t(b.all)}</small></a>
           </div>
           <div id="buy" className="nb-buy">
             <h2>{t({ uk: `Увесь набір за ${p.price} ₴`, ru: `Весь набор за ${p.price} ₴`, en: `The whole set for ${p.price} ₴` })}</h2>

@@ -6971,3 +6971,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .nb-tbl tr:last-child td{border-bottom:0}.nb-tbl td:first-child{font-weight:700}
 .nb-practice{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px}
 @media(max-width:560px){.nb-tbl table{font-size:15px}.nb-tbl th,.nb-tbl td{padding:9px 10px}}
+/* знижка набору і відео */
+.nb-off{display:inline-block;font-style:normal;font-weight:800;font-size:17px;line-height:1;padding:7px 11px;border-radius:99px;background:var(--mu-violet);color:#fff;white-space:nowrap}
+.nb-price s{font-size:24px;color:var(--mu-ink-soft)}
+.nb-price span{flex-basis:100%}.nb-price{align-items:center;gap:6px 14px}
+.nb-opt__p s{font-size:17px;font-weight:500;color:var(--mu-ink-soft)}
+.shop-item__price .nb-off{display:table;margin:6px 0 0 auto;font-size:14px;padding:5px 8px}
+.nb-work{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:36px;align-items:center;margin:8px 0 20px}
+.nb-work h2{margin-top:0}
+.nb-video{display:block;width:100%;height:auto;aspect-ratio:9/16;border:2px solid var(--mu-ink);border-radius:24px;background:var(--mu-ink)}
+.nb-work ol{list-style:none;counter-reset:w;margin:0;padding:0;display:grid;gap:18px}
+.nb-work li{counter-increment:w;position:relative;padding-left:48px;line-height:1.5}
+.nb-work li:before{content:counter(w);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--mu-ink);color:#fff;font-weight:700}
+.nb-work li b{display:block;font-size:18px}
+.nb-inset{display:grid;gap:8px;margin:16px 0 0;padding:16px 18px;border:2px dashed var(--mu-ink);border-radius:18px}
+.nb-inset a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;color:var(--mu-ink);font-weight:700}
+.nb-inset small{display:block;font-weight:400;font-size:14px;color:var(--mu-ink-soft)}
+.nb-inset__p{text-align:right;white-space:nowrap}.nb-inset__p s{font-weight:400;color:var(--mu-ink-soft)}
+@media(max-width:720px){.nb-work{grid-template-columns:1fr;gap:20px}.nb-video{width:min(260px,76vw);margin:0 auto}.nb-inset__p .nb-off{display:table;margin:6px 0 0 auto;font-size:14px;padding:5px 8px}}

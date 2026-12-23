@@ -8,6 +8,8 @@ import SiteFooter from '@/components/SiteFooter';
 import Icon from '@/components/Icon';
 import BuyForm from '@/components/shop/BuyForm';
 import BundleLanding from '@/components/shop/BundleLanding';
+import HowItWorks from '@/components/shop/HowItWorks';
+import InSet from '@/components/shop/InSet';
 import SampleTable from '@/components/shop/SampleTable';
 import { BUNDLES } from '@/lib/bundles';
 import Faq from '@/components/Faq';
@@ -92,7 +94,9 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
           </ul>
           {tryDoc && <p className="shop-qr"><Icon id="d-spark" />{t({ uk: 'У файлі є QR-коди: наводиш камеру і тренуєш ту саму тему на телефоні. Вправи перевіряються самі, а слова стають іграми.', ru: 'В файле есть QR-коды: наводишь камеру и тренируешь ту же тему на телефоне. Упражнения проверяются сами, а слова становятся играми.', en: 'The file has QR codes: point your camera and practise the same topic on your phone. Exercises check themselves and words turn into games.' })}</p>}
           <SampleTable product={p.id} lang={lang} />
+          <HowItWorks product={p.id} />
           <BuyForm product={p.id} price={p.price} />
+          <InSet product={p.id} />
           </>)}
           {s && (
             <div className="shop-cols">
