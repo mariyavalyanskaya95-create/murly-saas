@@ -44,7 +44,7 @@ const MAP: Record<string, string> = {
   "root": "root.78b67429.css",
   "series": "series.232c9914.css",
   "sheet": "sheet.ba6a41bb.css",
-  "shop": "shop.f5d35a93.css",
+  "shop": "shop.29115532.css",
   "shorts": "shorts.7267e327.css",
   "sign-in": "sign-in.4e79ddfe.css",
   "sign-up": "sign-up.ca249070.css",

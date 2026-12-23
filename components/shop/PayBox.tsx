@@ -2,6 +2,7 @@
 // Оплата переказом: реквізити, сума, код для коментаря і кнопка «Я оплатив(ла)»
 import { useState } from 'react';
 import { useT } from '../LangProvider';
+import { track } from '@/lib/track';
 
 export default function PayBox({ details, amount, code, token, auto, placed }: { details: string; amount: number; code: string; token: string; auto?: boolean; placed?: boolean }) {
   const t = useT();
@@ -11,6 +12,7 @@ export default function PayBox({ details, amount, code, token, auto, placed }: {
   const claim = async () => {
     setSt('busy');
     const r = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'claim', token }) }).catch(() => null);
+    if (r?.ok) track('shop_paid_claim', { value: amount, currency: 'UAH' });
     setSt(r?.ok ? 'done' : 'idle');
   };
   if (st === 'done') return <p className="shop-ok">{t({ uk: 'Дякуємо! Щойно оплата надійде, матеріали прийдуть на твою пошту. Якщо листа довго немає, глянь у «Спам».', ru: 'Спасибо! Как только оплата поступит, материалы придут на твою почту. Если письма долго нет, загляни в «Спам».', en: 'Thank you! As soon as the payment arrives, the materials will be emailed to you. If nothing comes for a while, check your spam folder.' })}</p>;

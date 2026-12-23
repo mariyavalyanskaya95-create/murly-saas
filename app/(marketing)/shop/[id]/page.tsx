@@ -7,6 +7,7 @@ import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import Icon from '@/components/Icon';
 import BuyForm from '@/components/shop/BuyForm';
+import NmtBundle from '@/components/shop/NmtBundle';
 import Faq from '@/components/Faq';
 import { tr } from '@/lib/i18n-server';
 import { PRODUCTS, getProduct } from '@/lib/shop';
@@ -37,6 +38,7 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
   const others = PRODUCTS.filter((x) => x.id !== p.id && x.who === p.who).slice(0, 3);
   const free = (s?.free ?? []).filter((h) => FREE_LINKS[h]);
   const url = absUrl(`/shop/${p.id}`, t.lang);
+  const land = p.id === 'nmt-all'; // набір, на який ведемо рекламу: окрема посадкова
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -46,6 +48,7 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
         description: s ? t(s.desc) : t(p.text),
         brand: { '@type': 'Brand', name: 'Murly' },
         url,
+        image: land ? [`${SITE_URL}/img/nmt/phrasal-${lang}.webp`, `${SITE_URL}/img/nmt/words-${lang}.webp`] : undefined,
         offers: { '@type': 'Offer', price: String(p.price), priceCurrency: 'UAH', availability: 'https://schema.org/InStock', url, seller: { '@id': `${SITE_URL}/#org` } },
       },
       {
@@ -63,6 +66,8 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
     <>
       <SiteNav />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      {land && <NmtBundle p={p} />}
+      {!land && (
       <section className="mu-page-hero" style={{ paddingBottom: 8 }}>
         <div className="mu-container shop-head">
           <Link href="/shop" className="t-back">← {t({ uk: 'Усі матеріали', ru: 'Все материалы', en: 'All materials' })}</Link>
@@ -73,8 +78,10 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
           {s && <p className="shop-intro">{t(s.intro)}</p>}
         </div>
       </section>
+      )}
       <section className="mu-section" style={{ paddingTop: 8 }}>
         <div className="mu-container shop-body">
+          {!land && (<>
           <h2>{t({ uk: 'Що всередині', ru: 'Что внутри', en: 'What’s inside' })}</h2>
           <ul className="shop-docs">
             {docs.map((d) => (
@@ -84,6 +91,7 @@ export default async function ShopProductPage(props: { params: Promise<{ id: str
           {tryDoc && <p className="shop-qr"><Icon id="d-spark" />{t({ uk: 'У файлі є QR-коди: наводиш камеру і тренуєш ту саму тему на телефоні. Вправи перевіряються самі, а слова стають іграми.', ru: 'В файле есть QR-коды: наводишь камеру и тренируешь ту же тему на телефоне. Упражнения проверяются сами, а слова становятся играми.', en: 'The file has QR codes: point your camera and practise the same topic on your phone. Exercises check themselves and words turn into games.' })}</p>}
           {tryDoc && <p className="shop-try"><Link href={`/sheet/${tryDoc.id}/games?lang=${lang}`} className="mu-btn">{t({ uk: 'Спробувати гру з матеріалу', ru: 'Попробовать игру из материала', en: 'Try a game from this pack' })}</Link></p>}
           <BuyForm product={p.id} price={p.price} />
+          </>)}
           {s && (
             <div className="shop-cols">
               <div>

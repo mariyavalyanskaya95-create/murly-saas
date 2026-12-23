@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useT } from '../LangProvider';
 import PayBox from './PayBox';
+import { track } from '@/lib/track';
 
 export default function BuyForm({ product, price }: { product: string; price: number }) {
   const t = useT();
@@ -16,6 +17,7 @@ export default function BuyForm({ product, price }: { product: string; price: nu
     try {
       const r = await fetch('/api/shop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'order', product, email, lang: t.lang }) });
       const j = await r.json();
+      if (j.manual || j.payUrl) track('begin_checkout', { item_id: product, value: price, currency: 'UAH' });
       if (j.payUrl) { window.location.href = j.payUrl; return setSt('pay'); }
       if (j.manual) { setMan({ details: j.details, amount: j.amount, code: j.code, token: j.token, auto: j.auto }); return setSt('manual'); }
       setSt(j.ok ? 'soon' : 'err');
