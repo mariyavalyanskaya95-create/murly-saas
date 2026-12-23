@@ -5,7 +5,7 @@ import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import Icon from '@/components/Icon';
 import { tr } from '@/lib/i18n-server';
-import { PRODUCTS } from '@/lib/shop';
+import { PRODUCTS, TOP_PRODUCTS } from '@/lib/shop';
 
 export function generateMetadata(): Metadata {
   const t = tr();
@@ -19,9 +19,15 @@ export function generateMetadata(): Metadata {
 // Магазин: усі міні-продукти на одній сторінці + «Подякувати Murly»
 export default function ShopPage() {
   const t = tr();
-  const groups: { who: 'student' | 'teacher'; title: string }[] = [
-    { who: 'student', title: t({ uk: 'Учням і батькам', ru: 'Ученикам и родителям', en: 'Students and parents' }) },
-    { who: 'teacher', title: t({ uk: 'Вчителям', ru: 'Учителям', en: 'Teachers' }) },
+  const student = PRODUCTS.filter((p) => p.who === 'student');
+  const rest = (list: typeof PRODUCTS) => list.filter((p) => !TOP_PRODUCTS.includes(p));
+  const isNmt = (id: string) => /^nmt|^words-100/.test(id);
+  const groups = [
+    { id: 'top', title: t({ uk: 'З чого почати', ru: 'С чего начать', en: 'Where to start' }), items: TOP_PRODUCTS },
+    { id: 'nmt', title: t({ uk: 'До НМТ', ru: 'К НМТ', en: 'For the NMT' }), items: rest(student.filter((p) => isNmt(p.id))) },
+    { id: 'english', title: t({ uk: 'Граматика і слова', ru: 'Грамматика и слова', en: 'Grammar and words' }), items: rest(student.filter((p) => !isNmt(p.id) && p.id !== 'kids-pack')) },
+    { id: 'kids', title: t({ uk: 'Дітям', ru: 'Детям', en: 'For kids' }), items: student.filter((p) => p.id === 'kids-pack') },
+    { id: 'teachers', title: t({ uk: 'Вчителям', ru: 'Учителям', en: 'For teachers' }), items: rest(PRODUCTS.filter((p) => p.who === 'teacher')) },
   ];
   return (
     <>
@@ -39,11 +45,14 @@ export default function ShopPage() {
             <li><b>2</b>{t({ uk: 'Переказ на картку з кодом у коментарі', ru: 'Перевод на карту с кодом в комментарии', en: 'Card transfer with a code in the comment' })}</li>
             <li><b>3</b>{t({ uk: 'Файли приходять на пошту', ru: 'Файлы приходят на почту', en: 'The files arrive by email' })}</li>
           </ol>
+          <nav className="shop-tabs">
+            {groups.slice(1).map((g) => <a key={g.id} href={`#${g.id}`}>{g.title}</a>)}
+          </nav>
           {groups.map((g) => (
-            <div key={g.who} className="shop-group">
+            <div key={g.id} id={g.id} className="shop-group">
               <h2>{g.title}</h2>
               <div className="shop-list">
-                {PRODUCTS.filter((p) => p.who === g.who).map((p) => (
+                {g.items.map((p) => (
                   <Link key={p.id} href={`/shop/${p.id}`} className="shop-item">
                     <span className="shop-item__ic"><Icon id={p.icon} /></span>
                     <span className="shop-item__txt"><b>{t(p.name)}</b><small>{t(p.text)}</small></span>

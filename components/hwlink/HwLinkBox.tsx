@@ -18,7 +18,7 @@ export default function HwLinkBox({ title, items }: { title: string; items: Sect
     setBusy(true); setErr(false);
     const j = await fetch('/api/hw-links', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'create', p: { title, items } }) }).then((r) => r.json()).catch(() => ({}));
     setBusy(false);
-    if (j.url) { setUrl(j.url); copy(j.url); } else setErr(true);
+    if (j.url) { setUrl(j.url); copy(j.url); try { localStorage.setItem('murly:hwlink-made', '1'); } catch { /* */ } } else setErr(true);
   };
   return (
     <div className="hwl-box">

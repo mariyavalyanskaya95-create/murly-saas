@@ -70,32 +70,13 @@ export default function NmtPage() {
         <div className="mu-container mu-hero__inner">
           <Kit id="il-cat-exam" className="kit-home kit-home--r" />
           <h1 className="mu-hero__title">
-            {t.lang === 'en' ? (
-              <>
-                The English
-                <br />
-                they <em>don’t teach</em>
-                <br />at school.
-              </>
-            ) : t.lang === 'ru' ? (
-              <>
-                Про английский,
-                <br />
-                которому <em>не учат</em>
-                <br />в школе.
-              </>
-            ) : (
-              <>
-                Про англійську,
-                <br />
-                яку <em>не вчать</em>
-                <br />у школі.
-              </>
-            )}
+            {t({ uk: 'НМТ з', ru: 'НМТ по', en: 'NMT' })} <em>{t({ uk: 'англійської', ru: 'английскому', en: 'English' })}</em>
+            <br />
+            {t({ uk: 'без паніки.', ru: 'без паники.', en: 'without panic.' })}
           </h1>
           <div className="mu-hero__cta">
-            <Link href={firstQuiz} className="mu-btn mu-btn--lime mu-btn--lg">
-              {t({ uk: 'Почати квіз', ru: 'Начать квиз', en: 'Start a quiz' })}
+            <Link href="/nmt/mock" className="mu-btn mu-btn--lime mu-btn--lg">
+              {t({ uk: 'Пройти пробний НМТ', ru: 'Пройти пробный НМТ', en: 'Take a mock test' })}
               <span className="mu-btn__arrow"><Icon id="e-arrow" /></span>
             </Link>
             <Link href="/nmt/english" className="mu-btn mu-btn--lg">{t({ uk: 'Структура і теми НМТ', ru: 'Структура и темы НМТ', en: 'NMT format and topics' })}</Link>
@@ -187,9 +168,9 @@ export default function NmtPage() {
         <div className="mu-container">
           <div className="mu-cta-box">
             <Icon id="c-cat-speak" className="mu-ic mu-ic--cta" />
-            <h2>{t({ uk: 'Готовий', ru: 'Готов', en: 'Ready to' })} <em>{t({ uk: 'крекнути', ru: 'взломать', en: 'crack' })}</em> {t({ uk: 'НМТ?', ru: 'НМТ?', en: 'the NMT?' })}</h2>
-            <Link href={firstQuiz} className="mu-btn mu-btn--tomato mu-btn--lg">
-              {t({ uk: 'Почати перший квіз', ru: 'Начать первый квиз', en: 'Start your first quiz' })}
+            <h2>{t({ uk: 'Який у тебе', ru: 'Какой у тебя', en: 'What is your' })} <em>{t({ uk: 'бал зараз?', ru: 'балл сейчас?', en: 'score now?' })}</em></h2>
+            <Link href="/nmt/mock/1" className="mu-btn mu-btn--tomato mu-btn--lg">
+              {t({ uk: 'Пройти перший тест', ru: 'Пройти первый тест', en: 'Take the first test' })}
               <span className="mu-btn__arrow mu-btn__arrow--lime"><Icon id="e-arrow" /></span>
             </Link>
           </div>

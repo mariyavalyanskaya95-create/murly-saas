@@ -7,7 +7,7 @@ import SiteFooter from '@/components/SiteFooter';
 import PricingSection from '@/components/PricingSection';
 import Faq from '@/components/Faq';
 import { tr } from '@/lib/i18n-server';
-import { PRODUCTS } from '@/lib/shop';
+import { TOP_PRODUCTS } from '@/lib/shop';
 import type { T } from '@/lib/i18n';
 import Kit from '@/components/Kit';
 
@@ -57,24 +57,20 @@ export default function PricingPage() {
           <div className="mu-section__head">
             <h2 className="mu-section__title">{t({ uk: 'Міні-продукти:', ru: 'Мини-продукты:', en: 'Mini products:' })} <em>{t({ uk: 'без підписки.', ru: 'без подписки.', en: 'no subscription.' })}</em></h2>
           </div>
-          {(['student', 'teacher'] as const).map((who) => (
-            <div key={who} className="pr-mini-group">
-              <h3 className="pr-mini-title"><Icon id={who === 'student' ? 'd-kid' : 'd-team'} />{who === 'student' ? t({ uk: 'Учням і батькам', ru: 'Ученикам и родителям', en: 'Students and parents' }) : t({ uk: 'Вчителям', ru: 'Учителям', en: 'Teachers' })}</h3>
-              <div className="pr-mini">
-                {PRODUCTS.filter((m) => m.who === who).map((m) => (
-                  <Link key={m.id} href={`/shop/${m.id}`} className={`pr-mini__card ${m.bundle ? 'is-bundle' : ''}`}>
-                    <span className="pr-mini__ic"><Icon id={m.icon} /></span>
-                    <b>{t(m.name)}</b>
-                    <small>{t(m.text)}</small>
-                    <div className="pr-mini__foot">
-                      <span className="pr-mini__price">{m.old && <s className="pr-mini__old">{m.old} ₴</s>}{m.price} ₴</span>
-                      <span className="pr-mini__soon">{t({ uk: 'Детальніше', ru: 'Подробнее', en: 'Details' })}</span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
+          <div className="pr-mini">
+            {TOP_PRODUCTS.map((m) => (
+              <Link key={m.id} href={`/shop/${m.id}`} className="pr-mini__card">
+                <span className="pr-mini__ic"><Icon id={m.icon} /></span>
+                <b>{t(m.name)}</b>
+                <small>{t(m.text)}</small>
+                <div className="pr-mini__foot">
+                  <span className="pr-mini__price">{m.old && <s className="pr-mini__old">{m.old} ₴</s>}{m.price} ₴</span>
+                  <span className="pr-mini__soon">{t({ uk: 'Детальніше', ru: 'Подробнее', en: 'Details' })}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p style={{ textAlign: 'center', marginTop: 24 }}><Link className="mu-btn" href="/shop">{t({ uk: 'Усі матеріали', ru: 'Все материалы', en: 'All materials' })}</Link></p>
         </div>
       </section>
 

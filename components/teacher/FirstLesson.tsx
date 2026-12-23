@@ -110,6 +110,7 @@ export default function FirstLesson({ fresh }: { fresh: boolean }) {
         })}
       </div>
       <div className="t-first__foot">
+        {list[0] && <Link className="mu-btn t-btn-sm" href={`/teacher/lessons/${list[0].id}?send=1`}>{t({ uk: 'Надіслати домашку за посиланням', ru: 'Отправить домашку по ссылке', en: 'Send homework by link' })}</Link>}
         <Link href="/teacher/lessons" onClick={opened}>{t({ uk: 'Уся бібліотека: 100+ уроків', ru: 'Вся библиотека: 100+ уроков', en: 'Whole library: 100+ lessons' })} →</Link>
         <button type="button" className="t-link-btn" onClick={hide}>{t({ uk: 'Сховати', ru: 'Скрыть', en: 'Hide' })}</button>
       </div>

@@ -9,7 +9,7 @@ import LessonView from './LessonView';
 import LessonEditor from './LessonEditor';
 import HwLinkBox from '@/components/hwlink/HwLinkBox';
 import WordPicker, { type PickWord } from './WordPicker';
-import { useTeacher } from '@/lib/teacher-store';
+import { useTeacher, isDemo } from '@/lib/teacher-store';
 import { ageLabel, lessonSections, type Plan } from '@/lib/lesson';
 import { useT } from '@/components/LangProvider';
 import type { Lang } from '@/lib/i18n';
@@ -100,7 +100,8 @@ function SendBox({ plan, onClose }: { plan: Plan; onClose: () => void }) {
   const chosen = words.filter((w) => w.on && w.en.trim() && w.uk.trim());
   const [done, setDone] = useState(false);
   const link = <HwLinkBox title={plan.title || t({ uk: 'Урок', ru: 'Урок', en: 'Lesson' })} items={lessonSections(plan.blocks)} />;
-  if (!data.students.length) return <div className="t-card le-send">{link}<p className="t-muted">{t({ uk: 'Або додай учня, і домашка буде в його кабінеті.', ru: 'Или добавь ученика, и домашка будет в его кабинете.', en: 'Or add a student and send homework to their account.' })} <Link href="/teacher/students">{t({ uk: 'Додати учня', ru: 'Добавить ученика', en: 'Add a student' })}</Link></p></div>;
+  // поки є лише демо-учень, показуємо одне: посилання без реєстрації
+  if (!data.students.some((s) => !isDemo(s))) return <div className="t-card le-send">{link}<p className="t-muted">{t({ uk: 'Або додай учня, і домашка буде в його кабінеті.', ru: 'Или добавь ученика, и домашка будет в его кабинете.', en: 'Or add a student and send homework to their account.' })} <Link href="/teacher/students">{t({ uk: 'Додати учня', ru: 'Добавить ученика', en: 'Add a student' })}</Link></p></div>;
   const send = () => {
     ids.forEach((studentId) => addHomework({
       studentId, kind: 'lesson', title: plan.title || t({ uk: 'Урок', ru: 'Урок', en: 'Lesson' }),

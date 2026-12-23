@@ -49,6 +49,7 @@ const FEATURES: { img: string; w: number; h: number; tag: T; title: T; text: T; 
     title: { uk: 'Домашка, яка перевіряється сама', ru: 'Домашка, которая проверяется сама', en: 'Homework that checks itself' },
     text: { uk: 'Одна кнопка в пульті, і всі вправи уроку вже в кабінеті учня. Ви бачите результат і кожну відповідь повністю.', ru: 'Одна кнопка в пульте, и все упражнения урока уже в кабинете ученика. Вы видите результат и каждый ответ полностью.', en: 'One button in the panel and all the lesson’s exercises are in the student’s account. You see the score and every answer in full.' },
     pts: [
+      { uk: 'Надсилаєте посилання, учень робить без реєстрації', ru: 'Отправляете ссылку, ученик делает без регистрации', en: 'Send a link, the student works without signing up' },
       { uk: 'Автоперевірка тестів і пропусків', ru: 'Автопроверка тестов и пропусков', en: 'Auto-checked tests and gap fills' },
       { uk: 'Велике поле для письма і фото зошита', ru: 'Большое поле для письма и фото тетради', en: 'A big writing box and notebook photos' },
       { uk: 'Нагадування учню про прострочену домашку', ru: 'Напоминание ученику о просроченной домашке', en: 'Reminders about overdue homework' },
@@ -103,7 +104,7 @@ export default function TeachLanding() {
         <div className="tl-hero__text">
           <h1>{t({ uk: 'Усе, що потрібно вчителю', ru: 'Всё, что нужно учителю', en: 'Everything a teacher needs' })} <em>{t({ uk: 'для викладання англійської мови.', ru: 'для преподавания английского языка.', en: 'to teach English.' })}</em></h1>
           <div className="tl-cta">{cta()}</div>
-          <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--mu-ink-soft, #3d4466)' }}>{t({ uk: 'Зараз усе безкоштовно, картка не потрібна. Перший учень за хвилину.', ru: 'Сейчас всё бесплатно, карта не нужна. Первый ученик за минуту.', en: 'Everything is free right now, no card needed. Your first student in a minute.' })}</p>
+          <p style={{ margin: '10px 0 0', fontWeight: 600, color: 'var(--mu-ink-soft, #3d4466)' }}>{t({ uk: 'Домашка за посиланням: учню не потрібна реєстрація. Зараз усе безкоштовно.', ru: 'Домашка по ссылке: ученику не нужна регистрация. Сейчас всё бесплатно.', en: 'Homework by link: students don’t need to sign up. Everything is free now.' })}</p>
         </div>
         <div className="tl-hero__pic">
           <img src="/teach/lesson.webp" width={1100} height={831} alt={t({ uk: 'Сторінка уроку Murly з фото для опису', ru: 'Страница урока Murly с фото для описания', en: 'A Murly lesson page with a photo to describe' })} />

@@ -1,5 +1,5 @@
 'use client';
-// Перші кроки вчителя: три головні кроки з галочками (урок, учень, домашка).
+// Перші кроки вчителя: три головні кроки з галочками (урок, домашка, учень).
 // Решта (вхід учню, Zoom, бот, кросворди) сховано в «Ще можна», щоб око бачило одне.
 // Картка зникає, коли все зроблено або вчитель її сховав.
 import Link from 'next/link';
@@ -19,16 +19,17 @@ export default function Onboarding({ onAddStudent, onAddLesson }: { onAddStudent
   const [tg, setTg] = useState<{ linked: boolean; link?: string } | null>(null);
   const [hidden, setHidden] = useState(true);
   const [opened, setOpened] = useState(false);
+  const [linkMade, setLinkMade] = useState(false);
   useEffect(() => {
     try {
       setHidden(localStorage.getItem(HIDE) === '1');
       setOpened(!!localStorage.getItem(LESSON_OPENED));
+      setLinkMade(!!localStorage.getItem('murly:hwlink-made'));
     } catch { setHidden(false); }
     fetch(`/api/telegram?lang=${t.lang}`).then((r) => r.json()).then((j) => setTg({ linked: !!j.linked, link: j.link })).catch(() => setTg({ linked: false }));
   }, [t.lang]);
 
   // демо-учень не рахується: кроки про справжніх учнів
-  const demo = data.students.find((s) => isDemo(s));
   const real = data.students.filter((s) => !isDemo(s));
   const ids = new Set(real.map((s) => s.id));
   const first = real.find((s) => !s.joined && !s.loginPin) ?? real[0];
@@ -41,18 +42,20 @@ export default function Onboarding({ onAddStudent, onAddLesson }: { onAddStudent
       act: <Link href="/teacher/lessons">{t({ uk: 'Обрати урок', ru: 'Выбрать урок', en: 'Pick a lesson' })}</Link>,
     },
     {
+      done: linkMade || data.homework.some((h) => ids.has(h.studentId)),
+      title: t({ uk: 'Надішли домашку', ru: 'Отправь домашку', en: 'Send homework' }),
+      hint: first
+        ? t({ uk: 'Гра, вправа або пробний НМТ. Перевіряється сама.', ru: 'Игра, упражнение или пробный НМТ. Проверяется сама.', en: 'A game, an exercise or a mock test. It checks itself.' })
+        : t({ uk: 'У готовому уроці натисни «Зробити посилання». Учню не потрібна реєстрація.', ru: 'В готовом уроке нажми «Сделать ссылку». Ученику не нужна регистрация.', en: 'Press “Make a link” in a ready lesson. The student does not sign up.' }),
+      act: first
+        ? <Link href={`/teacher/students/${first.id}?tab=hw`}>{t({ uk: `Задати: ${first.name}`, ru: `Задать: ${first.name}`, en: `Set for ${first.name}` })}</Link>
+        : <Link href="/teacher/lessons/lib-gr-present-simple?send=1">{t({ uk: 'Спробувати', ru: 'Попробовать', en: 'Try it' })}</Link>,
+    },
+    {
       done: real.length > 0,
       title: t({ uk: 'Додай учня', ru: 'Добавь ученика', en: 'Add a student' }),
       hint: t({ uk: 'Ім’я, рівень і ціна заняття. Решту можна потім.', ru: 'Имя, уровень и цена занятия. Остальное можно потом.', en: 'Name, level and price. The rest can wait.' }),
       act: <><button type="button" className="t-link-btn" onClick={onAddStudent}>{t({ uk: 'Додати', ru: 'Добавить', en: 'Add' })}</button><Link href="/teacher/students?import=1">{t({ uk: 'Вставити список', ru: 'Вставить список', en: 'Paste a list' })}</Link></>,
-    },
-    {
-      done: data.homework.some((h) => ids.has(h.studentId)),
-      title: t({ uk: 'Задай домашку', ru: 'Задай домашку', en: 'Set homework' }),
-      hint: t({ uk: 'Гра, вправа або пробний НМТ. Перевіряється сама.', ru: 'Игра, упражнение или пробный НМТ. Проверяется сама.', en: 'A game, an exercise or a mock test. It checks itself.' }),
-      act: first
-        ? <Link href={`/teacher/students/${first.id}?tab=hw`}>{t({ uk: `Задати: ${first.name}`, ru: `Задать: ${first.name}`, en: `Set for ${first.name}` })}</Link>
-        : demo ? <Link href={`/teacher/students/${demo.id}?tab=hw`}>{t({ uk: 'Подивитися на демо-учні', ru: 'Посмотреть на демо-ученике', en: 'Try it on the demo student' })}</Link> : null,
     },
   ];
 

@@ -77,7 +77,7 @@ export default function ForTeachersPage() {
         <div className="mu-container">
           <Kit id="il-cat-teacher" className="kit-hero" />
           <h1>{t({ uk: 'Усе для уроків англійської', ru: 'Всё для уроков английского', en: 'Everything for English lessons' })} <em>{t({ uk: 'в одному кабінеті.', ru: 'в одном кабинете.', en: 'in one dashboard.' })}</em></h1>
-          <p>{t({ uk: 'Учні, розклад, готові уроки й домашка. Відкрив урок і ведеш, без підготовки.', ru: 'Ученики, расписание, готовые уроки и домашка. Открыл урок и ведёшь, без подготовки.', en: 'Students, schedule, ready lessons and homework. Open a lesson and teach, no prep.' })}</p>
+          <p>{t({ uk: 'Учні, розклад, готові уроки й домашка. Домашку надсилаєш посиланням, учню не потрібна реєстрація.', ru: 'Ученики, расписание, готовые уроки и домашка. Домашку отправляешь ссылкой, ученику не нужна регистрация.', en: 'Students, schedule, ready lessons and homework. Open a lesson and teach, no prep.' })}</p>
           <div className="mu-hero__cta">
             <Link href="/sign-up?role=teacher" className="mu-btn mu-btn--lime mu-btn--lg">
               {t({ uk: 'Створити кабінет', ru: 'Создать кабинет', en: 'Create a dashboard' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span>

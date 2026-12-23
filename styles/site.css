@@ -6889,3 +6889,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 .shop-more__card span{white-space:nowrap}
 .shop-docs .gr-level{white-space:nowrap}
 .pv-page ul:not(.pv-check):not(.pv-keys){list-style:disc}
+/* каталог уроків: на комп’ютері теж спершу частина, а не 30 екранів */
+@media (min-width:761px){.lc-grid.is-short>*:nth-child(n+25){display:none}.lc-more{display:flex;margin:24px auto 0}}
+.shop-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.shop-tabs a{padding:8px 16px;border:2px solid var(--mu-ink);border-radius:999px;background:#fff;color:var(--mu-ink);text-decoration:none;font-weight:600}
+.shop-group{scroll-margin-top:110px}
+@media (min-width:761px){.lc-grid.is-short:not(:has(>:nth-child(25)))+.lc-more{display:none}}

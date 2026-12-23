@@ -8,7 +8,6 @@ import { balanceOf, balanceText, fmtMoney, localeOf, plural, sameDay, useTeacher
 import { useT } from '@/components/LangProvider';
 import Onboarding from '@/components/teacher/Onboarding';
 import FirstLesson from '@/components/teacher/FirstLesson';
-import JoinLinkCard from '@/components/teacher/JoinLinkCard';
 import InstallNudge from '@/components/teacher/InstallNudge';
 import TSkeleton from '@/components/teacher/Skeleton';
 import { birthdayInfo } from '@/components/teacher/StudentDossier';
@@ -63,7 +62,6 @@ export default function TeacherToday() {
       {open === 'lesson' && <div className="t-card"><h2>{t({ uk: 'Нове заняття', ru: 'Новое занятие', en: 'New lesson' })}</h2><LessonForm onDone={() => setOpen(null)} /></div>}
 
       <Onboarding onAddStudent={() => setOpen('student')} onAddLesson={() => setOpen('lesson')} />
-      {realCount === 0 && open !== 'student' && <JoinLinkCard />}
 
       <section className="t-card">
         <h2><Icon id="e-cal" />{t({ uk: 'Сьогодні', ru: 'Сегодня', en: 'Today' })}</h2>

@@ -59,3 +59,6 @@ export const PRODUCTS: Product[] = [
     text: { uk: 'План на 60 хвилин, 10 ігор-криголамів, що робити в складних ситуаціях, тест рівня A1-B2 з ключами, анкета, цілі, фрази для уроку й лист батькам', ru: 'План на 60 минут, 10 игр-ледоколов, что делать в сложных ситуациях, тест уровня A1-B2 с ключами, анкета, цели, фразы для урока и письмо родителям', en: 'A 60-minute plan, 10 icebreakers, what to do in tricky situations, an A1-B2 level test with keys, a questionnaire, goals, classroom phrases and a note to parents' } },
 ];
 export const getProduct = (id: string) => PRODUCTS.find((p) => p.id === id);
+
+// З чого почати: граматика, старт до НМТ і матеріал для вчителя
+export const TOP_PRODUCTS = ['grammar-a1b1', 'nmt-start', 'first-lesson'].map((id) => PRODUCTS.find((p) => p.id === id)!).filter(Boolean);
