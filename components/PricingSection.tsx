@@ -67,6 +67,7 @@ const STUDENT: Plan[] = [
       { uk: 'Граматика і неправильні дієслова', ru: 'Грамматика и неправильные глаголы', en: 'Grammar and irregular verbs' },
       { uk: 'Квіз щодня', ru: 'Квиз каждый день', en: 'A quiz every day' },
       { uk: 'Ігри з дієсловами', ru: 'Игры с глаголами', en: 'Verb games' },
+      { uk: 'Усі пробні НМТ з розбором', ru: 'Все пробные НМТ с разбором', en: 'All NMT mock tests explained' },
       { uk: 'Домашка від свого вчителя', ru: 'Домашка от своего учителя', en: 'Homework from your teacher' },
     ],
     cta: { uk: 'Почати', ru: 'Начать', en: 'Start' }, href: '/sign-up?role=student',
@@ -76,7 +77,6 @@ const STUDENT: Plan[] = [
     note: PLUS_NOTE,
     items: [
       { uk: 'Усі тренажери на 100 завдань', ru: 'Все тренажёры на 100 заданий', en: 'All 100-task trainers' },
-      { uk: 'Усі пробні НМТ з розбором', ru: 'Все пробные НМТ с разбором', en: 'All NMT mock tests explained' },
       { uk: 'Історії, аудіо й серіали без обмежень', ru: 'Истории, аудио и сериалы без ограничений', en: 'Unlimited stories, audio and series' },
       { uk: 'Повторення слів за розкладом', ru: 'Повторение слов по расписанию', en: 'Spaced word review' },
     ],

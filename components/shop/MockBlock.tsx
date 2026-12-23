@@ -1,4 +1,4 @@
-// Лендинг «Усе для НМТ»: тренажер з пробними тестами. Тести відкриті всім, тому прямо пишемо, що доплачувати не треба
+// Лендинг «Усе для НМТ»: тренажер з пробними тестами. Тести безкоштовні для всіх після реєстрації, прямо так і пишемо
 import Icon from '../Icon';
 import { MockStart } from '../mock/MockProgress';
 import { MOCK_IDS } from '@/lib/mock/ids';
@@ -24,7 +24,7 @@ export default function MockBlock({ cta }: { cta: string }) {
         </div>
         <p className="shop-qr"><Icon id="d-clock" />{t({ uk: 'Можна зупинитись будь-коли. Сайт запам’ятає тест, завдання і час на цьому пристрої, і ти продовжиш з того самого місця.', ru: 'Можно остановиться в любой момент. Сайт запомнит тест, задание и время на этом устройстве, и ты продолжишь с того же места.', en: 'Stop whenever you like. The site remembers the test, question and time on this device, so you pick up where you left off.' })}</p>
         <div className="nb-mock__go"><a href="#buy" className="mu-btn mu-btn--lime">{cta}</a><MockStart /></div>
-        <small className="nb-note">{t({ uk: 'Пробні тести зараз відкриті для всіх, доплачувати за них не треба.', ru: 'Пробные тесты сейчас открыты для всех, доплачивать за них не нужно.', en: 'Mock tests are open to everyone right now, at no extra cost.' })}</small>
+        <small className="nb-note">{t({ uk: 'Пробні тести безкоштовні для всіх, потрібна лише реєстрація на сайті.', ru: 'Пробные тесты бесплатны для всех, нужна только регистрация на сайте.', en: 'Mock tests are free for everyone, you only need to sign up.' })}</small>
       </div>
     </section>
   );

@@ -198,9 +198,9 @@ export const PLAN_PAGES: PlanPage[] = [
     title: { uk: 'Англійська щодня', ru: 'Английский каждый день', en: 'English every day' },
     em: { uk: 'за ціною кави.', ru: 'по цене кофе.', en: 'for the price of a coffee.' },
     lead: {
-      uk: 'Для тих, хто вчиться сам або хоче більше, ніж дає урок: усі тренажери, пробні НМТ з розбором, історії, серіали й повторення слів.',
-      ru: 'Для тех, кто учится сам или хочет больше, чем даёт урок: все тренажёры, пробные НМТ с разбором, истории, сериалы и повторение слов.',
-      en: 'For self-learners or anyone who wants more than their lessons: all trainers, NMT mocks with explanations, stories, series and word review.',
+      uk: 'Для тих, хто вчиться сам або хоче більше, ніж дає урок: усі тренажери, історії, серіали й повторення слів.',
+      ru: 'Для тех, кто учится сам или хочет больше, чем даёт урок: все тренажёры, истории, сериалы и повторение слов.',
+      en: 'For self-learners or anyone who wants more than their lessons: all trainers, stories, series and word review.',
     },
     who: [
       { uk: 'Готуєшся до НМТ', ru: 'Готовишься к НМТ', en: 'You’re preparing for the NMT' },
@@ -208,7 +208,7 @@ export const PLAN_PAGES: PlanPage[] = [
       { uk: 'Хочеш практику між уроками', ru: 'Хочешь практику между уроками', en: 'You want practice between lessons' },
     ],
     unique: [
-      { icon: 'e-cap', title: { uk: '20 пробних НМТ', ru: '20 пробных НМТ', en: '20 NMT mocks' }, text: { uk: 'Як на справжньому тесті, з підказкою і поясненням до кожного завдання.', ru: 'Как на настоящем тесте, с подсказкой и объяснением к каждому заданию.', en: 'Just like the real test, with a hint and explanation for every task.' } },
+      { icon: 'e-cap', title: { uk: 'Теми для НМТ', ru: 'Темы для НМТ', en: 'NMT topics' }, text: { uk: 'Тренуєш граматику, у якій помилився на пробному НМТ. Самі пробні тести безкоштовні для всіх.', ru: 'Тренируешь грамматику, в которой ошибся на пробном НМТ. Сами пробные тесты бесплатны для всех.', en: 'Practise the grammar you got wrong in a mock NMT. The mock tests are free for everyone.' } },
       { icon: 'e-abc', title: { uk: 'Тренажери на 100 завдань', ru: 'Тренажёры на 100 заданий', en: '100-task trainers' }, text: { uk: 'Граматика простими словами і практика, поки не стане легко.', ru: 'Грамматика простыми словами и практика, пока не станет легко.', en: 'Simple grammar and practice until it feels easy.' } },
       { icon: 'e-head', title: { uk: 'Слова не забуваються', ru: 'Слова не забываются', en: 'Words that stick' }, text: { uk: 'Повторення за розкладом: 5 хвилин на день замість зубріння.', ru: 'Повторение по расписанию: 5 минут в день вместо зубрёжки.', en: 'Spaced review: 5 minutes a day instead of cramming.' } },
       { icon: 'e-book', title: { uk: 'Історії й серіали', ru: 'Истории и сериалы', en: 'Stories and series' }, text: { uk: 'Аудіосеріали з живими голосами і короткі історії для читання.', ru: 'Аудиосериалы с живыми голосами и короткие истории для чтения.', en: 'Audio series with natural voices and short stories to read.' } },
@@ -222,7 +222,7 @@ export const PLAN_PAGES: PlanPage[] = [
       },
     ],
     faq: [
-      { q: { uk: 'Чим Плюс відрізняється від безкоштовного?', ru: 'Чем Плюс отличается от бесплатного?', en: 'How is Plus different from free?' }, a: { uk: 'Безкоштовно: граматика, неправильні дієслова, квіз дня й ігри. Плюс відкриває всі тренажери, усі пробні НМТ, серіали й повторення слів.', ru: 'Бесплатно: грамматика, неправильные глаголы, квиз дня и игры. Плюс открывает все тренажёры, все пробные НМТ, сериалы и повторение слов.', en: 'Free: grammar, irregular verbs, daily quiz and games. Plus unlocks all trainers, all NMT mocks, series and word review.' } },
+      { q: { uk: 'Чим Плюс відрізняється від безкоштовного?', ru: 'Чем Плюс отличается от бесплатного?', en: 'How is Plus different from free?' }, a: { uk: 'Безкоштовно: граматика, неправильні дієслова, квіз дня, ігри й усі пробні НМТ. Плюс відкриває всі тренажери, серіали й повторення слів.', ru: 'Бесплатно: грамматика, неправильные глаголы, квиз дня, игры и все пробные НМТ. Плюс открывает все тренажёры, сериалы и повторение слов.', en: 'Free: grammar, irregular verbs, daily quiz, games and all NMT mocks. Plus unlocks all trainers, series and word review.' } },
       { q: { uk: 'Можна скасувати?', ru: 'Можно отменить?', en: 'Can I cancel?' }, a: { uk: 'Так, у будь-який момент. Прогрес нікуди не зникне.', ru: 'Да, в любой момент. Прогресс никуда не пропадёт.', en: 'Yes, any time. Your progress stays.' } },
     ],
     cta: { label: { uk: 'Спробувати місяць безкоштовно', ru: 'Попробовать месяц бесплатно', en: 'Try a month free' }, href: '/sign-up?role=student&plan=plus' },
