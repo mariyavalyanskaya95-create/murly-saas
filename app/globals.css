@@ -1330,7 +1330,7 @@
 /* пробний НМТ: прогрес на картках, блок на лендингу і після покупки */
 @media(max-width:620px){.nb-mock__go .mu-btn{width:100%;justify-content:center;text-align:center}}
 /* оголошення НМТ із фото */.pst--ph-a{background:var(--pa);padding:4%;gap:12px}.pst--ph-a.is-dark{color:#fff}.pst--ph-a h3{position:absolute;left:4cqw;right:18cqw;bottom:4cqw;color:#fff;font-size:8cqw;text-shadow:0 0 14px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.8)}.pst--ph-b{background:#fff}.pst--ph-b h3{font-size:7.6cqw;color:var(--mu-ink)}.pst--ph-c{background:var(--pb);padding:3%}.pst--ph-c h3{font-size:6.7cqw}
-/* друк пробного НМТ */.np .pst--warm .pst__deco--2{width:15cqw;height:15cqw}.np .pst--warm .pst__deco--3{width:15cqw;height:15cqw}.np-t--ads>div+div{margin-top:16px}
+/* друк пробного НМТ */.np .pst--warm .pst__deco--2{width:15cqw;height:15cqw}.np .pst--warm .pst__deco--3{width:15cqw;height:15cqw}.np-t--cards>div+div{margin-top:16px}
 @media print{.np-t--reading{break-before:page}}
 @media print{.np-t--people{break-before:page}}
 @media print{.np-t--gapped{break-inside:avoid}}

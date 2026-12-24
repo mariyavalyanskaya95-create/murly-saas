@@ -49,10 +49,10 @@ export default function MockPrint({ v }: { v: MockVariant }) {
       {v.tasks.map((x, ti) => {
         const s = starts[ti];
         return (
-          <section key={ti} className={`np-t np-t--${x.kind}`}>
+          <section key={ti} className={`np-t np-t--${x.kind === 'ads' ? 'cards' : x.kind}`}>
             <h2>Task {ti + 1} ({s + 1}-{s + x.items.length})</h2>
             <p className="np-instr">{INSTR[x.kind]}</p>
-            {x.kind === 'ads' && <><p><b>{x.stem}</b></p><Opts list={x.options} two />{[[0, 2], [2, x.items.length]].map(([from, to]) => <div key={from}>{from > 0 && <div className="np-again"><p><b>{x.stem}</b></p><Opts list={x.options} two /></div>}<div className="np-ads">{x.items.slice(from, to).map((it, k) => <div key={k} className="np-ad"><b className="np-num">{s + from + k + 1}<Box /></b><Poster p={it.poster} /></div>)}</div></div>)}</>}
+            {x.kind === 'ads' && <><p><b>{x.stem}</b></p><Opts list={x.options} two />{[[0, 2], [2, x.items.length]].map(([from, to]) => <div key={from}>{from > 0 && <div className="np-again"><p><b>{x.stem}</b></p><Opts list={x.options} two /></div>}<div className="np-posters">{x.items.slice(from, to).map((it, k) => <div key={k} className="np-poster"><b className="np-num">{s + from + k + 1}<Box /></b><Poster p={it.poster} /></div>)}</div></div>)}</>}
             {x.kind === 'reading' && <><h3>{x.title}</h3><div className="np-text">{x.paragraphs.map((p, i) => <p key={i}><b>{i + 1}.</b> {p}</p>)}</div>{x.items.map((it, qi) => <div key={qi} className="np-q"><p className="np-num"><span>{s + qi + 1}. {it.q}</span><Box /></p><Opts list={it.options} /></div>)}</>}
             {x.kind === 'people' && <><h3>{x.title}</h3><p><b>{x.stem}</b></p><Opts list={x.options} two />{x.items.map((it, qi) => <div key={qi} className="np-q"><p className="np-num"><span>{s + qi + 1}. {it.name}</span><Box /></p>{it.text}</div>)}</>}
             {x.kind === 'gapped' && <><h3>{x.title}</h3><div className="np-text">{gaps(x.text, s, true)}</div><Opts list={x.options} /></>}

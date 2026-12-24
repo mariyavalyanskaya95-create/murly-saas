@@ -25,7 +25,7 @@ import { AD_PHOTOS } from './photos';
 // 1-4: розминка (трохи легші). 5+: рівень реального НМТ.
 const withPhotos = (v: MockVariant): MockVariant => ({ ...v, tasks: v.tasks.map((t) => t.kind !== 'ads' ? t : { ...t, items: t.items.map((it, qi) => {
   const p = AD_PHOTOS[`${v.id}.${qi}`];
-  return p ? { ...it, poster: { ...it.poster, photo: { l: p.l, alt: p.alt, url: `/img/nmt-ads/${v.id}-${qi}.webp` } } } : it;
+  return p ? { ...it, poster: { ...it.poster, photo: { l: p.l, alt: p.alt, url: `/img/nmt-pics/${v.id}-${qi}.webp` } } } : it;
 }) }) });
 export const MOCKS: MockVariant[] = [VARIANT_1, VARIANT_2, VARIANT_3, VARIANT_4, VARIANT_5, VARIANT_6, VARIANT_7, VARIANT_8, VARIANT_9, VARIANT_10, VARIANT_11, VARIANT_12, VARIANT_13, VARIANT_14, VARIANT_15, VARIANT_16, VARIANT_17, VARIANT_18, VARIANT_19, VARIANT_20].map(withPhotos);
 // Безкоштовні для всіх учнів (спробувати формат). Решта: платний продукт «Пробний НМТ з розбором».
