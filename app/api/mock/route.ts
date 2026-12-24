@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { db, dbReady } from '@/lib/db';
-import { MOCKS } from '@/lib/mock';
+import { MOCK_IDS, PAID_IDS } from '@/lib/mock/ids';
 import { submitHomework } from '@/lib/student-data';
 
 export const dynamic = 'force-dynamic';
 const enc = encodeURIComponent;
-const IDS = new Set(MOCKS.map((m) => m.id));
+const IDS = new Set([...MOCK_IDS, ...PAID_IDS]);
 
 // Результати пробних НМТ.
 // GET без параметрів: мої результати. GET ?student=<id>: результати учня для його вчителя.

@@ -6,6 +6,7 @@ import BuyBar from './BuyBar';
 import TryTasks from './TryTasks';
 import HowItWorks from './HowItWorks';
 import MockBlock from './MockBlock';
+import { PAID_IDS } from '@/lib/mock/ids';
 import { PRODUCTS, offPct, type Product } from '@/lib/shop';
 import type { Bundle } from '@/lib/bundles';
 import { tr } from '@/lib/i18n-server';
@@ -67,6 +68,7 @@ export default function BundleLanding({ p, b }: { p: Product; b: Bundle }) {
             {parts.map((x) => (
               <li key={x.id}><Icon id={x.icon} /><div><b><Link href={`/shop/${x.id}`}>{t(x.name)}</Link>{b.bonus?.id === x.id && <em>{t({ uk: 'бонус', ru: 'бонус', en: 'bonus' })}</em>}</b><small>{b.bonus?.id === x.id ? t(b.bonus.t) : t(x.text)}</small></div><span className="nb-parts__p">{x.price} ₴</span></li>
             ))}
+            {p.id === 'nmt-all' && <li><Icon id="e-trophy" /><div><b>{t({ uk: `${PAID_IDS.length} закритих пробних НМТ`, ru: `${PAID_IDS.length} закрытых пробных НМТ`, en: `${PAID_IDS.length} closed mock NMT tests` })}<em>{t({ uk: 'лише в наборі', ru: 'только в наборе', en: 'set only' })}</em></b><small>{t({ uk: 'По 32 завдання, з підказками, таймером, поясненнями і PDF для друку', ru: 'По 32 задания, с подсказками, таймером, объяснениями и PDF для печати', en: '32 questions each, with hints, a timer, explanations and a printable PDF' })}</small></div></li>}
           </ul>
           <p className="nb-single">{t({ uk: 'Потрібна одна тема? Кожен чек-лист можна купити окремо, натисни на назву.', ru: 'Нужна одна тема? Каждый чек-лист можно купить отдельно, нажми на название.', en: 'Need just one topic? Every checklist is sold separately, tap its name.' })}</p>
           <p className="shop-qr"><Icon id="d-spark" />{t({ uk: 'У матеріалах є QR-коди: наводиш камеру і тренуєш ту саму тему на телефоні. Вправи перевіряються самі, а слова стають іграми.', ru: 'В материалах есть QR-коды: наводишь камеру и тренируешь ту же тему на телефоне. Упражнения проверяются сами, а слова становятся играми.', en: 'The materials have QR codes: point your camera and practise the same topic on your phone. Exercises check themselves and words turn into games.' })}</p>

@@ -1,5 +1,5 @@
 // Прогрес пробних НМТ на цьому пристрої. Пише components/mock/MockTest.tsx
-import { MOCK_IDS } from './ids';
+import { MOCK_IDS, PAID_IDS } from './ids';
 export type MockProgress = { id: string; cur: number; answered: number; total: number; done: boolean; score: number; at: number };
 
 export function readMock(id: string): MockProgress | null {
@@ -12,6 +12,6 @@ export function readMock(id: string): MockProgress | null {
 }
 // Останній незавершений тест, або null
 export function lastMock(): MockProgress | null {
-  const all = MOCK_IDS.map(readMock).filter((x): x is MockProgress => Boolean(x && !x.done));
+  const all = [...MOCK_IDS, ...PAID_IDS].map(readMock).filter((x): x is MockProgress => Boolean(x && !x.done));
   return all.sort((a, b) => b.at - a.at)[0] ?? null;
 }

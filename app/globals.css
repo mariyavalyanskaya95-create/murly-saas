@@ -1231,7 +1231,7 @@
 /* хто просить менше руху в системі, тому без анімацій */
 @media (prefers-reduced-motion: reduce){*{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }}
 @media (prefers-reduced-motion: reduce){*::before{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }}
-@media (prefers-reduced-motion: reduce){*::after{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }}.pr-mini__card.is-bundle small{ color: var(--mu-lime-ink); }.pr-mini__card.is-bundle .pr-mini__price s{ color: var(--mu-lime-ink); }
+@media (prefers-reduced-motion: reduce){*::after{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }}.pr-mini__card.is-bundle small{ color: var(--mu-lime-ink); }.pr-mini__card.is-bundle .pr-mini__price s{ color: var(--mu-lime-ink); }.mk-card--soon{ border-style: dashed; box-shadow: none; background: var(--mu-paper); color: var(--mu-ink-soft); }
 
 /* ===== Телефон простіше (12.2026): на телефоні вчаться самі, тому коротко й без кабінетних розповідей ===== */.hp-mob{ display: none; }.mu-footer__mob{ display: none; }.hp-self{ padding: 8px 0 32px; }.hp-self__grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }.hp-self__tile{ display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 18px; background: #fff; border: 2px solid var(--mu-ink); color: var(--mu-ink); text-decoration: none; min-width: 0; }.hp-self__tile b{ font-size: 17px; line-height: 1.2; }.hp-self__tile span:last-child{ font-size: 13px; line-height: 1.35; color: var(--mu-ink-soft); }.hp-self__tile .hp-tile__ic{ width: 40px; height: 40px; }.hp-self__code{ margin-top: 20px; }.hp-self__teach{ margin: 20px 0 0; font-size: 14px; line-height: 1.5; color: var(--mu-ink-soft); }.mu-footer__mob{ grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 8px 0 24px; }.mu-footer__mob a{ font-weight: 600; }
 @media (max-width: 640px){.hp-desk{ display: none !important; }}
@@ -1338,3 +1338,5 @@
 @media print{.np-t--people{font-size:10.6pt;line-height:1.38}}
 @media print{.np-t--people .np-q{margin-bottom:7px}}
 @media print{@page nmt{size:A4 portrait;margin:14mm 13mm}}
+
+/* закриті тести для власників набору */

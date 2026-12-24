@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getMock } from '@/lib/mock';
+import { getMock, isPaidMock } from '@/lib/mock';
+import { hasNmtSet } from '@/lib/mock/access';
 import { localizeMock } from '@/lib/mock/ru';
 import { mockTranslations } from '@/lib/mock/key-tr';
 import { LETTERS, type MockTask } from '@/lib/mock/types';
@@ -21,7 +22,7 @@ export default async function TeacherNmtKey(props: { params: Promise<{ id: strin
   const params = await props.params;
   const t = tr();
   const raw = getMock(params.id);
-  if (!raw) notFound();
+  if (!raw || (isPaidMock(raw.id) && !(await hasNmtSet()))) notFound();
   const v = localizeMock(raw, t.lang);
   const T = await mockTranslations(raw, t.lang);
   const ru = (s?: string) => (s && T[s]) || '';

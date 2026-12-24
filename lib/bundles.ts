@@ -41,7 +41,7 @@ export const BUNDLES: Record<string, Bundle> = {
     game: 'nmt-phrasal', anchor: 'nmt',
     one: { uk: 'Підтягнути одну тему: слова, часи або фразові дієслова', ru: 'Подтянуть одну тему: слова, времена или фразовые глаголы', en: 'Fix one topic: words, tenses or phrasal verbs' },
     mid: { id: 'nmt-start', t: { uk: 'План, стратегії, 100 слів і неправильні дієслова', ru: 'План, стратегии, 100 слов и неправильные глаголы', en: 'Plan, strategies, 100 words and irregular verbs' } },
-    all: { uk: 'Усі 9 матеріалів: ще граматика, часи, фрази і фразові дієслова', ru: 'Все 9 материалов: ещё грамматика, времена, фразы и фразовые глаголы', en: 'All 9 materials: plus grammar, tenses, phrases and phrasal verbs' },
+    all: { uk: 'Усі 9 матеріалів і закриті пробні НМТ: ще граматика, часи, фрази і фразові дієслова', ru: 'Все 9 материалов и закрытые пробные НМТ: ещё грамматика, времена, фразы и фразовые глаголы', en: 'All 9 materials and the closed mock tests: plus grammar, tenses, phrases and phrasal verbs' },
   },
   'grammar-all': {
     h1: { uk: 'Уся граматика англійської в одному наборі', ru: 'Вся грамматика английского в одном наборе', en: 'All English grammar in one set' },

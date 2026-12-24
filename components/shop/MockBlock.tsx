@@ -1,7 +1,7 @@
 // Лендинг «Усе для НМТ»: тренажер з пробними тестами. Тести безкоштовні для всіх після реєстрації, прямо так і пишемо
 import Icon from '../Icon';
 import { MockStart } from '../mock/MockProgress';
-import { MOCK_IDS } from '@/lib/mock/ids';
+import { MOCK_IDS, PAID_IDS } from '@/lib/mock/ids';
 import { tr } from '@/lib/i18n-server';
 
 export default function MockBlock({ cta }: { cta: string }) {
@@ -23,8 +23,12 @@ export default function MockBlock({ cta }: { cta: string }) {
           ))}
         </div>
         <p className="shop-qr"><Icon id="d-clock" />{t({ uk: 'Можна зупинитись будь-коли. Сайт запам’ятає тест, завдання і час на цьому пристрої, і ти продовжиш з того самого місця.', ru: 'Можно остановиться в любой момент. Сайт запомнит тест, задание и время на этом устройстве, и ты продолжишь с того же места.', en: 'Stop whenever you like. The site remembers the test, question and time on this device, so you pick up where you left off.' })}</p>
+        <div className="nb-closed">
+          <b>{t({ uk: `+${PAID_IDS.length} закритих тестів у наборі`, ru: `+${PAID_IDS.length} закрытых тестов в наборе`, en: `+${PAID_IDS.length} closed tests in the set` })}</b>
+          <p>{t({ uk: `Варіанти ${PAID_IDS[0]}-${PAID_IDS[PAID_IDS.length - 1]} відкриваються лише тим, хто має набір. Пишемо нові, вони додадуться до твого доступу без доплати.`, ru: `Варианты ${PAID_IDS[0]}-${PAID_IDS[PAID_IDS.length - 1]} открываются только тем, у кого есть набор. Пишем новые, они добавятся к твоему доступу без доплаты.`, en: `Tests ${PAID_IDS[0]}-${PAID_IDS[PAID_IDS.length - 1]} open only for set owners. We are writing more, and they will be added to your access at no extra cost.` })}</p>
+        </div>
         <div className="nb-mock__go"><a href="#buy" className="mu-btn mu-btn--lime">{cta}</a><MockStart /></div>
-        <small className="nb-note">{t({ uk: 'Пробні тести безкоштовні для всіх, потрібна лише реєстрація на сайті.', ru: 'Пробные тесты бесплатны для всех, нужна только регистрация на сайте.', en: 'Mock tests are free for everyone, you only need to sign up.' })}</small>
+        <small className="nb-note">{t({ uk: 'Варіанти 1-20 безкоштовні для всіх, потрібна лише реєстрація на сайті.', ru: 'Варианты 1-20 бесплатны для всех, нужна только регистрация на сайте.', en: 'Tests 1-20 are free for everyone, you only need to sign up.' })}</small>
       </div>
     </section>
   );

@@ -10,6 +10,7 @@ import MockTeacherBar from './MockTeacherBar';
 import { useT } from '@/components/LangProvider';
 import Link from 'next/link';
 import { useUser } from '@clerk/nextjs';
+import { MOCK_IDS, PAID_IDS } from '@/lib/mock/ids';
 import { LETTERS, type MockTask, type MockVariant } from '@/lib/mock/types';
 
 type Answers = Record<string, number>;
@@ -35,6 +36,8 @@ const INSTR: Record<MockTask['kind'], string> = {
 export default function MockTest({ v }: { v: MockVariant }) {
   const { isLoaded, isSignedIn } = useUser();
   const t = useT();
+  const group = PAID_IDS.includes(v.id) ? PAID_IDS : MOCK_IDS;
+  const next = group[group.indexOf(v.id) + 1];
   const store = `murly-mock-${v.id}`;
   const [ans, setAns] = useState<Answers>({});
   const [exam, setExam] = useState(false);
@@ -215,7 +218,7 @@ export default function MockTest({ v }: { v: MockVariant }) {
             <ul className="mk-by">{v.tasks.map((x, n) => <li key={n}>Task {n + 1}: {x.items.filter((_, q) => isRight(n, q)).length} / {x.items.length}</li>)}</ul>
             <div className="mk-result__next">
               <button className="mu-btn" onClick={reset}>{t({ uk: 'Пройти ще раз', ru: 'Пройти ещё раз', en: 'Try again' })}</button>
-              {Number(v.id) < 20 && <Link href={`/nmt/mock/${Number(v.id) + 1}`} className="mu-btn mu-btn--lime">{t({ uk: 'Наступний варіант', ru: 'Следующий вариант', en: 'Next test' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>}
+              {next && <Link href={`/nmt/mock/${next}`} className="mu-btn mu-btn--lime">{t({ uk: 'Наступний варіант', ru: 'Следующий вариант', en: 'Next test' })}<span className="mu-btn__arrow"><Icon id="e-arrow" /></span></Link>}
             </div>
             {isLoaded && !isSignedIn && (
               <p className="mk-result__save">{t({ uk: 'Хочеш бачити свій прогрес від тесту до тесту?', ru: 'Хочешь видеть свой прогресс от теста к тесту?', en: 'Want to track your progress from test to test?' })} <Link href={`/sign-up?role=student&track=nmt&redirect_url=${encodeURIComponent(`/nmt/mock/${v.id}`)}`}>{t({ uk: 'Зареєструйся безкоштовно', ru: 'Зарегистрируйся бесплатно', en: 'Sign up for free' })}</Link></p>

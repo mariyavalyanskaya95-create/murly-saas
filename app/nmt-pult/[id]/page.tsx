@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { auth } from '@clerk/nextjs/server';
-import { getMock } from '@/lib/mock';
+import { getMock, isPaidMock } from '@/lib/mock';
+import { hasNmtSet } from '@/lib/mock/access';
 import { localizeMock } from '@/lib/mock/ru';
 import { mockTranslations } from '@/lib/mock/key-tr';
 import { mockOrder } from '@/lib/mock/order';
@@ -26,7 +27,7 @@ export default async function NmtPult(props: { params: Promise<{ id: string }> }
   const params = await props.params;
   const t = tr();
   const raw = getMock(params.id);
-  if (!raw) notFound();
+  if (!raw || (isPaidMock(raw.id) && !(await hasNmtSet()))) notFound();
   const { userId } = await auth();
   const ok = userId ? await isTeacher(userId).catch(() => false) : false;
   if (!ok) return <p style={{ padding: 24 }}>{t({ uk: 'Увійдіть у Murly як учитель, щоб відкрити пульт.', ru: 'Войдите в Murly как учитель, чтобы открыть пульт.', en: 'Sign in as a teacher to open the panel.' })}</p>;

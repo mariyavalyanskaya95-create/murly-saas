@@ -3,6 +3,7 @@
 import { db, dbReady } from './db';
 import { getProduct } from './shop';
 import { getDoc } from './printables';
+import { PAID_IDS, PAID_SET } from './mock/ids';
 
 const enc = encodeURIComponent;
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://murly.com.ua';
@@ -58,7 +59,7 @@ function mailHtml(o: Order) {
   const p = getProduct(o.product)!;
   const link = `${SITE}/get/${o.token}`;
   const F = 'font-family:Arial,Helvetica,sans-serif;color:#1B2140';
-  const docs = p.docs.map((d) => getDoc(d)).filter(Boolean).map((d) => `<div style="${F};font-size:16px;line-height:1.4;padding:12px 16px;margin:0 0 8px;background:#EEF0FA;border-radius:14px"><b>${o.lang === 'ru' ? d!.title.ru : d!.title.uk}</b></div>`).join('');
+  const docs = p.docs.map((d) => getDoc(d)).filter(Boolean).map((d) => `<div style="${F};font-size:16px;line-height:1.4;padding:12px 16px;margin:0 0 8px;background:#EEF0FA;border-radius:14px"><b>${o.lang === 'ru' ? d!.title.ru : d!.title.uk}</b></div>`).join('') + (o.product === PAID_SET ? `<div style="${F};font-size:16px;line-height:1.4;padding:12px 16px;margin:0 0 8px;background:#EEF0FA;border-radius:14px"><b>${L(o.lang, { uk: `Закриті пробні НМТ, варіанти ${PAID_IDS[0]}-${PAID_IDS[PAID_IDS.length - 1]}`, ru: `Закрытые пробные НМТ, варианты ${PAID_IDS[0]}-${PAID_IDS[PAID_IDS.length - 1]}`, en: `Closed mock NMT tests ${PAID_IDS[0]}-${PAID_IDS[PAID_IDS.length - 1]}` })}</b></div>` : '');
   const hi = L(o.lang, { uk: 'Дякуємо за покупку!', ru: 'Спасибо за покупку!', en: 'Thank you for your purchase!' });
   const intro = L(o.lang, { uk: 'Кіт Murly вже все склав для тебе. Відкрий матеріал, читай онлайн або натисни «Друк або PDF», щоб зберегти чи роздрукувати.', ru: 'Кот Murly уже всё сложил для тебя. Открой материал, читай онлайн или нажми «Печать или PDF», чтобы сохранить или распечатать.', en: 'The Murly cat has packed everything for you. Open the material, read it online, or press the print button to save it as a PDF.' });
   const both = L(o.lang, { uk: 'Є дві версії: українською і російською. Мову можна змінити кнопкою УКР / РУС угорі.', ru: 'Есть две версии: на украинском и на русском. Язык можно сменить кнопкой УКР / РУС вверху.', en: 'Explanations come in Ukrainian and Russian. Switch with the УКР / РУС buttons at the top.' });

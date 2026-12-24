@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { auth } from '@clerk/nextjs/server';
 import MockPrint from '@/components/mock/MockPrint';
-import { getMock } from '@/lib/mock';
+import { getMock, isPaidMock } from '@/lib/mock';
+import { hasNmtSet } from '@/lib/mock/access';
+import MockLocked from '@/components/mock/MockLocked';
 import { localizeMock } from '@/lib/mock/ru';
 import { tr } from '@/lib/i18n-server';
 
@@ -21,6 +23,7 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
   const v = getMock(id);
   if (!v) notFound();
   const t = tr();
+  if (isPaidMock(id)) return (await hasNmtSet()) ? <MockPrint v={localizeMock(v, t.lang)} /> : <div className="np"><MockLocked id={id} /></div>;
   const { userId } = await auth();
   if (!userId) {
     const back = encodeURIComponent(`/print/nmt/${id}`);

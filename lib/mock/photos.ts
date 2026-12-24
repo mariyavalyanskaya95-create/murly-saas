@@ -45,4 +45,10 @@ export const AD_PHOTOS: Record<string, { l: 'a' | 'b' | 'c'; alt: string; src: s
   '21.1': { l: 'c', alt: 'honeycomb with bees', src: 'photo-1602867693070-f9db4f42463a' },
   '21.2': { l: 'a', alt: 'hands and a tiny watch', src: 'photo-1649803091689-0e65c4e9581f' },
   '22.0': { l: 'b', alt: 'old suitcases', src: 'photo-1563820510191-3b4a20c78568' },
+  '23.0': { l: 'b', alt: 'lighthouse on a rock in the sea', src: 'photo-1700514801991-e7c000b857a7' },
+  '23.2': { l: 'c', alt: 'amber liquid in a glass bottle', src: 'photo-1709662217618-83586dc9b777' },
+  '24.1': { l: 'a', alt: 'beginner on a blue board in the sea', src: 'photo-1730761970652-2e45c1ab3fdf' },
+  '24.3': { l: 'b', alt: 'teapots with different teas', src: 'photo-1766232578330-14018a51e69f' },
+  '25.0': { l: 'c', alt: 'plant with yellow leaves', src: 'photo-1613901798062-0d267860fd54' },
+  '25.2': { l: 'a', alt: 'glowing blue glass on a pipe', src: 'photo-1630691650857-a6860db7012f' },
 };

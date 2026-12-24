@@ -3,3 +3,7 @@
 export const MOCK_IDS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20'];
 // Рішення Марії 23.12.2026: усі пробні НМТ безкоштовні назавжди, потрібна лише реєстрація (components/SoftWall.tsx).
 export const FREE = MOCK_IDS;
+// Закриті тести: відкриваються тим, хто купив набір «Усе для НМТ» (lib/mock/access.ts). Рішення Марії 24.12.2026
+export const PAID_IDS = ['21', '22', '23', '24', '25'];
+export const PAID_SET = 'nmt-all';
+export const isPaidMock = (id: string) => PAID_IDS.includes(id);

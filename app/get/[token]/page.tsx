@@ -8,6 +8,7 @@ import { getJar, jarLink, getPayDetails, orderByToken, orderCode } from '@/lib/s
 import { monoReady } from '@/lib/mono';
 import PayBox from '@/components/shop/PayBox';
 import { tr } from '@/lib/i18n-server';
+import { PAID_IDS, PAID_SET } from '@/lib/mock/ids';
 import { MockStart } from '@/components/mock/MockProgress';
 import { auth } from '@clerk/nextjs/server';
 import SiteNav from '@/components/SiteNav';
@@ -54,9 +55,16 @@ export default async function GetPage(props: { params: Promise<{ token: string }
                   </li>
                 ))}
               </ul>
+              {p.id === PAID_SET && (
+                <div className="get-next">
+                  <h2>{t({ uk: 'Твої закриті пробні НМТ', ru: 'Твои закрытые пробные НМТ', en: 'Your closed mock tests' })}</h2>
+                  <p>{t({ uk: 'Цих тестів немає у вільному доступі. Реєстрація не потрібна, нові варіанти з’являтимуться тут само.', ru: 'Этих тестов нет в открытом доступе. Регистрация не нужна, новые варианты будут появляться здесь же.', en: 'These tests are not on the free pages. No sign-up needed, and new ones will appear right here.' })}</p>
+                  <div className="nb-mock__go">{PAID_IDS.map((id, i) => <a key={id} href={`/api/nmt-access?t=${o.token}&to=${id}`} className={i ? 'mu-btn' : 'mu-btn mu-btn--lime'}>{t({ uk: `Варіант ${id}`, ru: `Вариант ${id}`, en: `Test ${id}` })}</a>)}</div>
+                </div>
+              )}
               {nmt && (
                 <div className="get-next">
-                  <h2>{t({ uk: 'Почни з пробного НМТ', ru: 'Начни с пробного НМТ', en: 'Start with a mock NMT' })}</h2>
+                  <h2>{t({ uk: 'Почни з безкоштовного пробного НМТ', ru: 'Начни с бесплатного пробного НМТ', en: 'Start with a free mock NMT' })}</h2>
                   <p>{t({ uk: 'Пройди один тест зараз і побачиш, які теми підтягнути першими. Сайт запам’ятає, де ти зупинився.', ru: 'Пройди один тест сейчас и увидишь, какие темы подтянуть первыми. Сайт запомнит, где ты остановился.', en: 'Take one test now to see which topics to fix first. The site remembers where you stopped.' })}</p>
                   <div className="nb-mock__go"><MockStart className="mu-btn mu-btn--lime" />{guest && <Link href="/sign-up?role=student&track=nmt&redirect_url=%2Fnmt%2Fmock%2F1" className="mu-btn">{t({ uk: 'Створити кабінет', ru: 'Создать кабинет', en: 'Create an account' })}</Link>}</div>
                   {guest && <small className="nb-note">{t({ uk: 'У кабінеті зберігаються результати всіх твоїх тестів.', ru: 'В кабинете сохраняются результаты всех твоих тестов.', en: 'Your account keeps the results of all your tests.' })}</small>}

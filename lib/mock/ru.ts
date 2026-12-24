@@ -20,7 +20,12 @@ import r17 from './ru-v17.json';
 import r18 from './ru-v18.json';
 import r19 from './ru-v19.json';
 import r20 from './ru-v20.json';
-const RU: Record<string, { k: string; why: string; hint: string }[]> = { '1': r1, '2': r2, '3': r3, '4': r4, '5': r5, '6': r6, '7': r7, '8': r8, '9': r9, '10': r10, '11': r11, '12': r12, '13': r13, '14': r14, '15': r15, '16': r16, '17': r17, '18': r18, '19': r19, '20': r20 };
+import r21 from './ru-v21.json';
+import r22 from './ru-v22.json';
+import r23 from './ru-v23.json';
+import r24 from './ru-v24.json';
+import r25 from './ru-v25.json';
+const RU: Record<string, { k: string; why: string; hint: string }[]> = { '1': r1, '2': r2, '3': r3, '4': r4, '5': r5, '6': r6, '7': r7, '8': r8, '9': r9, '10': r10, '11': r11, '12': r12, '13': r13, '14': r14, '15': r15, '16': r16, '17': r17, '18': r18, '19': r19, '20': r20, '21': r21, '22': r22, '23': r23, '24': r24, '25': r25 };
 
 export function localizeMock(v: MockVariant, lang: string): MockVariant {
   const ru = lang === 'ru' ? RU[v.id] : undefined;

@@ -201,56 +201,56 @@ export const VARIANT_21: MockVariant = {
       "title": "A Month Without a Smartphone",
       "stem": "This person ______.",
       "options": [
-        "got lost more than once",
-        "returned to an old hobby",
-        "had problems at work",
         "slept better than before",
-        "became closer to a neighbour",
-        "gave up before the month was over",
         "saved a lot of money",
-        "decided never to use a smartphone again"
+        "got lost more than once",
+        "decided never to use a smartphone again",
+        "returned to an old hobby",
+        "gave up before the month was over",
+        "had problems at work",
+        "became closer to a neighbour"
       ],
       "items": [
         {
           "name": "Rosa, 24",
           "text": "Rosa put her phone in a box on the first of March. The hardest thing, she says, was not the silence but the streets. In her own city she took the wrong tram twice, and on the way to a friend’s new flat she walked in circles for forty minutes. “I used to follow a blue dot,” she smiles. “Now I ask people, and I have started to notice the names of streets.” At the end of the month she took her phone back, but the paper map is still in her bag.",
-          "answer": 0,
-          "why": "Took the wrong tram twice (двічі сіла не в той трамвай), walked in circles for forty minutes (сорок хвилин ходила колами): вона не раз заблукала, A. Пастка H: наприкінці місяця вона took her phone back (забрала телефон).",
+          "answer": 2,
+          "why": "Took the wrong tram twice (двічі сіла не в той трамвай), walked in circles for forty minutes (сорок хвилин ходила колами): вона не раз заблукала, C. Пастка D: наприкінці місяця вона took her phone back (забрала телефон).",
           "hint": "Що траплялося з Розою на вулицях рідного міста?"
         },
         {
           "name": "Daniel, 31",
           "text": "Daniel is a designer, and he warned his clients that he would answer emails only from his computer. Nobody complained. What surprised him were the evenings. With nothing to scroll, he opened a cupboard and found the paints he had last touched at university. By the end of the month there were eleven small pictures on his kitchen wall. He has his phone again, but on Wednesdays it stays switched off and the paints come out.",
-          "answer": 1,
-          "why": "Found the paints he had last touched at university (знайшов фарби, до яких не торкався з університету), eleven pictures (одинадцять картин): він повернувся до давнього захоплення, B. Пастка C: клієнти не скаржилися, nobody complained.",
+          "answer": 4,
+          "why": "Found the paints he had last touched at university (знайшов фарби, до яких не торкався з університету), eleven pictures (одинадцять картин): він повернувся до давнього захоплення, E. Пастка G: клієнти не скаржилися, nobody complained.",
           "hint": "Що Деніел знайшов у шафі й чим заповнив вечори?"
         },
         {
           "name": "Helen, 45",
           "text": "Helen manages a small delivery firm. She lent her phone to her sister and bought a simple one with buttons. By the second week two drivers had gone to the wrong address because she had not seen their messages, and an important customer was furious. Helen finished the experiment because she had promised to, but she calls it the most expensive month of her career.",
-          "answer": 2,
-          "why": "Two drivers had gone to the wrong address (двоє водіїв поїхали не туди), customer was furious (клієнт розлютився): місяць спричинив проблеми на роботі, C. Пастки: блукала не вона сама, а водії (не A), і експеримент вона finished, тобто завершила (не F).",
+          "answer": 6,
+          "why": "Two drivers had gone to the wrong address (двоє водіїв поїхали не туди), customer was furious (клієнт розлютився): місяць спричинив проблеми на роботі, G. Пастки: блукала не вона сама, а водії (не C), і експеримент вона finished, тобто завершила (не F).",
           "hint": "Кому нашкодило те, що Гелен не бачила повідомлень?"
         },
         {
           "name": "Marcus, 19",
           "text": "Marcus used to fall asleep with a video still playing and wake up more tired than he had been the night before. In the first week without a phone he lay in the dark and felt almost angry. In the second week he was gone within ten minutes, and he no longer needed three alarms in the morning. His phone is back now, but it spends the night in the kitchen.",
-          "answer": 3,
-          "why": "He was gone within ten minutes (засинав за десять хвилин), no longer needed three alarms (більше не потребував трьох будильників): він став краще спати, D. Be gone тут означає «заснути», а не «піти».",
+          "answer": 0,
+          "why": "He was gone within ten minutes (засинав за десять хвилин), no longer needed three alarms (більше не потребував трьох будильників): він став краще спати, A. Be gone тут означає «заснути», а не «піти».",
           "hint": "Що змінилося в ночах і ранках Маркуса на другому тижні?"
         },
         {
           "name": "Yusuf, 37",
           "text": "Yusuf had lived opposite Mr Grant for six years and knew only his surname. On day three, unable to check the weather, he knocked on the old man’s door to ask. They ended up talking about football until midnight. Since then they have watched every match together, and Yusuf now has a spare key in case Mr Grant needs help. The phone, he admits, he missed far less than he had expected.",
-          "answer": 4,
-          "why": "Knew only his surname (знав лише прізвище), а тепер watched every match together (разом дивляться кожен матч) і має запасний ключ: він зблизився із сусідом, E. Футбол тут спільна тема, а не повернення до старого хобі (не B).",
+          "answer": 7,
+          "why": "Knew only his surname (знав лише прізвище), а тепер watched every match together (разом дивляться кожен матч) і має запасний ключ: він зблизився із сусідом, H. Футбол тут спільна тема, а не повернення до старого хобі (не E).",
           "hint": "Хто живе навпроти Юсуфа і що тепер їх об’єднує?"
         },
         {
           "name": "Olivia, 28",
           "text": "Olivia told all her friends about the challenge and even made a calendar with thirty empty boxes. She crossed out nineteen of them. Then her best friend had a baby, everyone was sending photos, and Olivia could not bear to be the last to see them. “I don’t regret it,” she says. “Nineteen days taught me that I can live without the news, but not without my friends.”",
           "answer": 5,
-          "why": "Thirty empty boxes (тридцять клітинок), crossed out nineteen (закреслила дев’ятнадцять): вона здалася раніше, ніж минув місяць, F. Пастка H: вона, навпаки, зрозуміла, що телефон їй потрібен.",
+          "why": "Thirty empty boxes (тридцять клітинок), crossed out nineteen (закреслила дев’ятнадцять): вона здалася раніше, ніж минув місяць, F. Пастка D: вона, навпаки, зрозуміла, що телефон їй потрібен.",
           "hint": "Порівняй кількість клітинок у календарі й кількість закреслених."
         }
       ]
