@@ -11,6 +11,7 @@ export type PosterSpec = {
   icons: string[]; // id з public/ikonky.svg або котики il-/st- з public/kotyky.svg
   bg: string;
   accent: string;
+  photo?: { l: 'a' | 'b' | 'c'; alt: string; url: string }; // додає lib/mock/index.ts з photos.ts
 };
 
 // Task 1: оголошення + спільні варіанти A-H

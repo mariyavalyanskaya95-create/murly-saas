@@ -39,12 +39,15 @@ export default function MockListPage() {
         <div className="mu-container mk-vars">
           <h2 className="sr-only">{t({ uk: 'Варіанти тестів', ru: 'Варианты тестов', en: 'Test versions' })}</h2>
           {MOCKS.map((m) => (
-            <Link key={m.id} href={`/nmt/mock/${m.id}`} className="mk-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <div key={m.id} className="mk-cardwrap">
+            <Link href={`/nmt/mock/${m.id}`} className="mk-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <span className="mk-task__tag">{m.level}</span>{' '}<span className="mk-free is-free">{t({ uk: 'Безкоштовно', ru: 'Бесплатно', en: 'Free' })}</span>
               <h3 style={{ margin: '10px 0 6px' }}>{t({ uk: `Варіант ${m.id}`, ru: `Вариант ${m.id}`, en: `Test ${m.id}` })}</h3>
               <p className="muted">{t({ uk: '32 завдання · близько 60 хвилин', ru: '32 задания · около 60 минут', en: '32 questions · about 60 minutes' })}</p>
               <MockStatus id={m.id} />
             </Link>
+            <Link href={`/print/nmt/${m.id}`} className="mk-pdf" target="_blank">{t({ uk: 'PDF для друку', ru: 'PDF для печати', en: 'Printable PDF' })}</Link>
+            </div>
           ))}
           {Array.from({ length: SOON }, (_, i) => (
             <div key={i} className="mk-card mk-card--soon">
