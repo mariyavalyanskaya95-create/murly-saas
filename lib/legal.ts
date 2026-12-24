@@ -419,9 +419,9 @@ const PRIVACY: LegalSection[] = [
     title: { uk: 'Cookies', ru: 'Cookies', en: 'Cookies' },
     paras: [
       {
-        uk: 'Ми використовуємо тільки потрібні для роботи сайту cookies: murly_lang запам’ятовує мову сайту, cookies сервісу Clerk тримають вас у системі після входу.',
-        ru: 'Мы используем только нужные для работы сайта cookies: murly_lang запоминает язык сайта, cookies сервиса Clerk сохраняют вход в систему.',
-        en: 'We use only cookies needed for the website to work: murly_lang remembers the site language, and Clerk cookies keep you signed in.',
+        uk: 'Для роботи сайту потрібні такі cookies: murly_lang запам’ятовує мову сайту, cookies сервісу Clerk тримають вас у системі після входу.',
+        ru: 'Для работы сайта нужны такие cookies: murly_lang запоминает язык сайта, cookies сервиса Clerk сохраняют вход в систему.',
+        en: 'The website needs these cookies to work: murly_lang remembers the site language, and Clerk cookies keep you signed in.',
       },
       {
         uk: 'Частина прогресу в іграх і налаштувань може зберігатися в пам’яті вашого браузера (localStorage). Ці дані не передаються нам, поки ви не увійдете в акаунт.',
@@ -429,9 +429,9 @@ const PRIVACY: LegalSection[] = [
         en: 'Some game progress and settings may be stored in your browser’s memory (localStorage). This data is not sent to us until you sign in.',
       },
       {
-        uk: 'Рекламних і стежувальних cookies ми не використовуємо. Якщо це зміниться, ми оновимо політику і попросимо вашу згоду.',
-        ru: 'Рекламные и отслеживающие cookies мы не используем. Если это изменится, мы обновим политику и попросим ваше согласие.',
-        en: 'We do not use advertising or tracking cookies. If this changes, we will update this policy and ask for your consent.',
+        uk: 'Щоб розуміти, як працюють сайт і наша реклама, ми використовуємо Google Analytics, Microsoft Clarity і піксель Meta. Вони можуть зберігати cookies і бачити, які сторінки відкривають і чи оформлюють замовлення. Відмовитися можна кнопкою «Ні, дякую» у повідомленні про cookies.',
+        ru: 'Чтобы понимать, как работают сайт и наша реклама, мы используем Google Analytics, Microsoft Clarity и пиксель Meta. Они могут сохранять cookies и видеть, какие страницы открывают и оформляют ли заказ. Отказаться можно кнопкой «Нет, спасибо» в сообщении о cookies.',
+        en: 'To understand how the website and our ads work, we use Google Analytics, Microsoft Clarity and the Meta pixel. They may store cookies and see which pages are opened and whether an order is placed. You can refuse with the “No, thanks” button in the cookie notice.',
       },
     ],
   },

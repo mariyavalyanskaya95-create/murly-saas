@@ -6,6 +6,7 @@ import { getDoc } from '@/lib/printables';
 import { getProduct } from '@/lib/shop';
 import { getJar, jarLink, getPayDetails, orderByToken, orderCode } from '@/lib/shop-server';
 import { monoReady } from '@/lib/mono';
+import PaidTrack from '@/components/shop/PaidTrack';
 import PayBox from '@/components/shop/PayBox';
 import { tr } from '@/lib/i18n-server';
 import { PAID_IDS, PAID_SET } from '@/lib/mock/ids';
@@ -25,12 +26,15 @@ export default async function GetPage(props: { params: Promise<{ token: string }
   const paid = Boolean(o && ['paid', 'sent'].includes(o.status));
   const details = o && !paid ? await getPayDetails().catch(() => '') : '';
   const pay = o && details ? jarLink(await getJar(), o.amount, orderCode(o.id)) : '';
+  // подарунки (0 ₴) і старі замовлення рекламі не рахуємо
+  const fresh = Boolean(paid && o!.amount > 0 && o!.paid_at && Date.now() - Date.parse(o!.paid_at) < 7 * 864e5);
   const lang = t.lang === 'ru' ? 'ru' : 'uk';
   const nmt = paid && p!.id.startsWith('nmt');
   const guest = nmt && !(await auth().catch(() => ({ userId: null }))).userId;
   return (
     <>
       <SiteNav />
+      {fresh && <PaidTrack code={orderCode(o!.id)} product={o!.product} amount={o!.amount} />}
       <section className="mu-section">
         <div className="mu-container shop-get">
           {!o || !p ? (

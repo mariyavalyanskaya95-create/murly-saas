@@ -17,6 +17,16 @@ export function track(name: string, params: Record<string, string | number> = {}
     w.clarity?.('event', name);
     // ті самі кроки для пікселя Meta (його ставить GTM після згоди на cookies): за ними реклама шукає покупців
     const fb = FB[name];
-    if (fb && w.fbq) w.fbq('track', fb, { value: params.value, currency: params.currency, content_ids: params.item_id ? [params.item_id] : undefined, content_type: 'product' }, params.transaction_id ? { eventID: String(params.transaction_id) } : undefined);
+if (fb) {
+      // GTM вантажить піксель пізніше за сторінку: чекаємо до 20 с, інакше перегляд набору губиться. Відмова від cookies: не шлемо
+      let n = 0;
+      const send = () => {
+        let no = false; try { no = localStorage.getItem('murly:cookies') === 'no'; } catch { /* */ }
+        if (no) return;
+        if (!w.fbq) { if (++n < 40) setTimeout(send, 500); return; }
+        w.fbq('track', fb, { value: params.value, currency: params.currency, content_ids: params.item_id ? [params.item_id] : undefined, content_type: 'product' }, params.transaction_id ? { eventID: String(params.transaction_id) } : undefined);
+      };
+      send();
+    }
   } catch { /* */ }
 }

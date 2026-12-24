@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useT } from './LangProvider';
 
 const KEY = 'murly:cookies';
-type W = Window & { gtag?: (...a: unknown[]) => void; dataLayer?: unknown[]; clarity?: (...a: unknown[]) => void };
+type W = Window & { gtag?: (...a: unknown[]) => void; dataLayer?: unknown[]; clarity?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
 
 function deny() {
   const w = window as W;
@@ -13,6 +13,8 @@ function deny() {
   const gtag = w.gtag || function () { (w.dataLayer as unknown[]).push(arguments); };
   gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   try { w.clarity?.('consent', false); } catch { /* */ }
+  // піксель Meta: далі нічого не шле; на наступних сторінках його не вантажить скрипт у layout
+  try { if (w.fbq) w.fbq('consent', 'revoke'); else w.fbq = () => {}; } catch { /* */ }
 }
 
 export default function CookieBar() {
