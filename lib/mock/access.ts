@@ -6,7 +6,7 @@ import { cookies } from 'next/headers';
 import { currentUser } from '@clerk/nextjs/server';
 import { db, dbReady } from '../db';
 import { orderByToken, type Order } from '../shop-server';
-import { OWNER_TEACHER_ID } from '../plans';
+import { isOwnerTeacher } from '../ai-check';
 import { PAID_SET } from './ids';
 
 export const NMT_COOKIE = 'murly_nmt';
@@ -17,7 +17,7 @@ export async function hasNmtSet(): Promise<boolean> {
   if (token && opensNmt(await orderByToken(token).catch(() => null))) return true;
   const u = await currentUser().catch(() => null);
   if (!u) return false;
-  if (OWNER_TEACHER_ID && u.id === OWNER_TEACHER_ID) return true;
+  if (await isOwnerTeacher(u.id).catch(() => false)) return true;
   if (!dbReady()) return false;
   for (const e of u.emailAddresses) {
     if (e.verification?.status !== 'verified') continue;
