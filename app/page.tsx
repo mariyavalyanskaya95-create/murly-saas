@@ -46,7 +46,7 @@ const ROLES: { id: string; kit: string; mod: string; who: T; line: T; link: { hr
   {
     id: 'nmt', kit: 'st-cat-cool', mod: 'hp-role--c',
     who: { uk: 'До НМТ і дорослим', ru: 'К НМТ и взрослым', en: 'NMT and adults' },
-    line: { uk: '20 пробних НМТ з розбором, граматика простими словами й тексти з аудіо.', ru: '20 пробных НМТ с разбором, грамматика простыми словами и тексты с аудио.', en: '20 NMT mock tests with explanations, simple grammar and texts with audio.' },
+    line: { uk: '10 пробних НМТ з розбором, граматика простими словами й тексти з аудіо.', ru: '10 пробных НМТ с разбором, грамматика простыми словами и тексты с аудио.', en: '10 NMT mock tests with explanations, simple grammar and texts with audio.' },
     link: { href: '/nmt', label: { uk: 'Готуватися до НМТ', ru: 'Готовиться к НМТ', en: 'Prepare for the NMT' } },
   },
 ];
@@ -68,7 +68,7 @@ const HOW: { img: string; title: T; text: T }[] = [
 const NUMS: { n: string; label: T }[] = [
   { n: '100+', label: { uk: 'готових уроків', ru: 'готовых уроков', en: 'ready lessons' } },
   { n: '67', label: { uk: 'тем граматики', ru: 'тем грамматики', en: 'grammar topics' } },
-  { n: '20', label: { uk: 'пробних НМТ', ru: 'пробных НМТ', en: 'NMT mock tests' } },
+  { n: '10', label: { uk: 'пробних НМТ', ru: 'пробных НМТ', en: 'NMT mock tests' } },
   { n: '80', label: { uk: 'книжок та історій з перекладом', ru: 'книг и историй с переводом', en: 'books and stories with translation' } },
 ];
 

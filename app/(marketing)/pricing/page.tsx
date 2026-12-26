@@ -7,6 +7,7 @@ import SiteFooter from '@/components/SiteFooter';
 import PricingSection from '@/components/PricingSection';
 import Faq from '@/components/Faq';
 import { tr } from '@/lib/i18n-server';
+import { PRICES } from '@/lib/plans';
 import { TOP_PRODUCTS } from '@/lib/shop';
 import type { T } from '@/lib/i18n';
 import Kit from '@/components/Kit';
@@ -16,9 +17,9 @@ export function generateMetadata(): Metadata {
   return {
     title: t({ uk: 'Тарифи Murly: від 0 ₴', ru: 'Тарифы Murly: от 0 ₴', en: 'Murly pricing: from 0 ₴' }),
     description: t({
-      uk: 'Зараз усе безкоштовно. Кабінет вчителя від 0 ₴, Учень Плюс 99 ₴ на місяць і міні-продукти від 50 ₴: чек-лист НМТ, граматика A1-B1, неправильні дієслова.',
-      ru: 'Сейчас всё бесплатно. Кабинет учителя от 0 ₴, Ученик Плюс 99 ₴ в месяц и мини-продукты от 50 ₴: чек-лист НМТ, грамматика A1-B1, неправильные глаголы.',
-      en: 'Everything is free right now. Teacher dashboard from 0 ₴, Student Plus 99 ₴ a month and mini products from 50 ₴: NMT checklist, A1-B1 grammar, irregular verbs.',
+      uk: `Зараз усе безкоштовно. Кабінет вчителя від 0 ₴, Учень Плюс ${PRICES.studentPlus} ₴ на місяць і міні-продукти від 50 ₴: чек-лист НМТ, граматика A1-B1, неправильні дієслова.`,
+      ru: `Сейчас всё бесплатно. Кабинет учителя от 0 ₴, Ученик Плюс ${PRICES.studentPlus} ₴ в месяц и мини-продукты от 50 ₴: чек-лист НМТ, грамматика A1-B1, неправильные глаголы.`,
+      en: `Everything is free right now. Teacher dashboard from 0 ₴, Student Plus ${PRICES.studentPlus} ₴ a month and mini products from 50 ₴: NMT checklist, A1-B1 grammar, irregular verbs.`,
     }),
   };
 }

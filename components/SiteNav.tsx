@@ -40,7 +40,7 @@ const MENU: { title: T; items: { href: string; icon: string; label: T; text: T; 
   {
     title: { uk: 'НМТ', ru: 'НМТ', en: 'NMT exam' },
     items: [
-      { href: '/nmt/mock', icon: 'e-trophy', label: { uk: 'Пробні НМТ', ru: 'Пробные НМТ', en: 'Mock NMT tests' }, text: { uk: '20 тестів як на іспиті, з розбором «Чому так?»', ru: '20 тестов как на экзамене, с разбором «Почему так?»', en: '20 exam-style tests with «Why?» explanations' } },
+      { href: '/nmt/mock', icon: 'e-trophy', label: { uk: 'Пробні НМТ', ru: 'Пробные НМТ', en: 'Mock NMT tests' }, text: { uk: '10 тестів як на іспиті, з розбором «Чому так?»', ru: '10 тестов как на экзамене, с разбором «Почему так?»', en: '10 exam-style tests with «Why?» explanations' } },
       { href: '/bonus/nmt-checklist', icon: 'e-pencil', label: { uk: 'НМТ: чек-листи', ru: 'НМТ: чек-листы', en: 'NMT checklists' }, text: { uk: 'План підготовки і безкоштовні вправи', ru: 'План подготовки и бесплатные упражнения', en: 'A prep plan and free drills' } },
     ],
   },

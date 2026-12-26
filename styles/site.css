@@ -7057,3 +7057,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 @media(max-width:620px){.mk-locked{grid-template-columns:1fr;padding:20px}.mk-locked__cat{width:140px;height:140px}}
 @media(max-width:620px){.shop-docs li{flex-wrap:wrap;gap:8px}.shop-docs li>div{flex:1 0 100%;min-width:0}}
 .mk-locked__have a{text-decoration:underline;font-weight:700}.mk-card--set{margin:0}.mu-section .mk-vars{margin-top:16px}
+
+/* Тарифи: 3 періоди оплати, перекреслена ціна зверху, подарунок */
+.lp-switch.pr-bill{grid-template-columns:repeat(3,auto)}
+.mu-price .mu-price__save{margin:0 0 2px;font-size:18px}
+.mu-price__save s{text-decoration-thickness:2px}
+.mu-price__gift{display:flex;gap:10px;align-items:flex-start;margin:-8px 0 20px;padding:10px 12px;border:2px dashed var(--mu-ink);border-radius:14px;background:#fff;color:var(--mu-ink);font-size:14px;line-height:1.4}
+.mu-price__gift svg{flex:none;width:20px;height:20px}
+.mu-price__gift s{opacity:.6}
+.pl-price__gift{display:inline-flex;gap:6px;align-items:center;justify-content:center;flex-basis:100%;font-size:14px}
+.pl-price__gift svg{width:18px;height:18px}
+@media(max-width:560px){.lp-switch.pr-bill{width:100%;grid-template-columns:repeat(3,1fr)}.pr-bill button{flex-direction:column;gap:3px}.pr-bill .pr-save{margin:0}}
+@media(max-width:760px){.pr .mu-price--featured{order:-1}}
+@media(max-width:760px){.pr .mu-pricing{padding-top:26px;margin-top:-26px}}
+.mu-price__gift s{white-space:nowrap}

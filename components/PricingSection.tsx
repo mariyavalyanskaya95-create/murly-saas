@@ -5,13 +5,14 @@ import { useState } from 'react';
 import Icon from './Icon';
 import { useT } from './LangProvider';
 import type { T } from '@/lib/i18n';
-import { PAID_ENABLED, PRICES } from '@/lib/plans';
+import { GIFTS, PAID_ENABLED, PRICES } from '@/lib/plans';
 
 type Plan = {
   more?: string;
   icon: string;
   name: T;
   month: number;
+  quarter?: number;
   year?: number;
   note: T;
   items: T[];
@@ -36,19 +37,20 @@ const TEACHER: Plan[] = [
     cta: { uk: 'Почати', ru: 'Начать', en: 'Start' }, href: '/sign-up?role=teacher',
   },
   {
-    more: 'pro', icon: 'd-rocket', name: { uk: 'Вчитель Pro', ru: 'Учитель Pro', en: 'Teacher Pro' }, month: PRICES.teacherPro, year: PRICES.teacherProYear, hit: true, paid: true,
+    more: 'pro', icon: 'd-rocket', name: { uk: 'Вчитель Pro', ru: 'Учитель Pro', en: 'Teacher Pro' }, month: PRICES.teacherPro, quarter: PRICES.teacherProQuarter, year: PRICES.teacherProYear, hit: true, paid: true,
     note: FREE_NOTE,
     items: [
       { uk: 'Скільки завгодно учнів', ru: 'Сколько угодно учеников', en: 'Any number of students' },
       { uk: 'Усі уроки, activities і тренажери', ru: 'Все уроки, activities и тренажёры', en: 'All lessons, activities and trainers' },
       { uk: 'Telegram-бот: оплати, уроки, домашка', ru: 'Telegram-бот: оплаты, уроки, домашка', en: 'Telegram bot: payments, lessons, homework' },
       { uk: 'Кімната уроку, дошка, групи', ru: 'Комната урока, доска, группы', en: 'Lesson room, whiteboard, groups' },
+      { uk: 'Твоя сторінка в каталозі вчителів', ru: 'Твоя страница в каталоге учителей', en: 'Your page in the teacher catalogue' },
       { uk: 'Сторінка успіхів для батьків', ru: 'Страница успехов для родителей', en: 'Progress page for parents' },
     ],
     cta: { uk: 'Спробувати місяць безкоштовно', ru: 'Попробовать месяц бесплатно', en: 'Try a month free' }, href: '/sign-up?role=teacher&plan=pro',
   },
   {
-    more: 'school', icon: 'd-team', name: { uk: 'Школа', ru: 'Школа', en: 'School' }, month: PRICES.school, year: PRICES.schoolYear, paid: true,
+    more: 'school', icon: 'd-team', name: { uk: 'Школа', ru: 'Школа', en: 'School' }, month: PRICES.school, quarter: PRICES.schoolQuarter, year: PRICES.schoolYear, paid: true,
     note: { uk: `До 5 вчителів, далі +${PRICES.schoolExtraTeacher} ₴ за кожного`, ru: `До 5 учителей, дальше +${PRICES.schoolExtraTeacher} ₴ за каждого`, en: `Up to 5 teachers, then +${PRICES.schoolExtraTeacher} ₴ each` },
     items: [
       { uk: 'Pro для кожного вчителя', ru: 'Pro для каждого учителя', en: 'Pro for every teacher' },
@@ -67,15 +69,16 @@ const STUDENT: Plan[] = [
       { uk: 'Граматика і неправильні дієслова', ru: 'Грамматика и неправильные глаголы', en: 'Grammar and irregular verbs' },
       { uk: 'Квіз щодня', ru: 'Квиз каждый день', en: 'A quiz every day' },
       { uk: 'Ігри з дієсловами', ru: 'Игры с глаголами', en: 'Verb games' },
-      { uk: 'Усі пробні НМТ з розбором', ru: 'Все пробные НМТ с разбором', en: 'All NMT mock tests explained' },
+      { uk: 'Пробні НМТ 1-10 з розбором', ru: 'Пробные НМТ 1-10 с разбором', en: 'NMT mock tests 1-10 explained' },
       { uk: 'Домашка від свого вчителя', ru: 'Домашка от своего учителя', en: 'Homework from your teacher' },
     ],
     cta: { uk: 'Почати', ru: 'Начать', en: 'Start' }, href: '/sign-up?role=student',
   },
   {
-    more: 'plus', icon: 'd-rocket', name: { uk: 'Учень Плюс', ru: 'Ученик Плюс', en: 'Student Plus' }, month: PRICES.studentPlus, year: PRICES.studentPlusYear, hit: true, paid: true,
+    more: 'plus', icon: 'd-rocket', name: { uk: 'Учень Плюс', ru: 'Ученик Плюс', en: 'Student Plus' }, month: PRICES.studentPlus, quarter: PRICES.studentPlusQuarter, year: PRICES.studentPlusYear, hit: true, paid: true,
     note: PLUS_NOTE,
     items: [
+      { uk: 'Закриті пробні НМТ 11-25', ru: 'Закрытые пробные НМТ 11-25', en: 'Closed NMT mock tests 11-25' },
       { uk: 'Усі тренажери на 100 завдань', ru: 'Все тренажёры на 100 заданий', en: 'All 100-task trainers' },
       { uk: 'Історії, аудіо й серіали без обмежень', ru: 'Истории, аудио и сериалы без ограничений', en: 'Unlimited stories, audio and series' },
       { uk: 'Повторення слів за розкладом', ru: 'Повторение слов по расписанию', en: 'Spaced word review' },
@@ -83,7 +86,7 @@ const STUDENT: Plan[] = [
     cta: { uk: 'Спробувати місяць безкоштовно', ru: 'Попробовать месяц бесплатно', en: 'Try a month free' }, href: '/sign-up?role=student&plan=plus',
   },
   {
-    more: 'family', icon: 'd-heart', name: { uk: "Сім'я", ru: 'Семья', en: 'Family' }, month: PRICES.family, year: PRICES.familyYear, paid: true,
+    more: 'family', icon: 'd-heart', name: { uk: "Сім'я", ru: 'Семья', en: 'Family' }, month: PRICES.family, quarter: PRICES.familyQuarter, year: PRICES.familyYear, paid: true,
     note: { uk: 'Для 2-3 дітей', ru: 'Для 2-3 детей', en: 'For 2-3 kids' },
     items: [
       { uk: 'Усе з «Учень Плюс» для кожної дитини', ru: 'Всё из «Ученик Плюс» для каждого ребёнка', en: 'Student Plus for every child' },
@@ -99,10 +102,11 @@ const fmt = (n: number) => n.toLocaleString('uk-UA').replace(/ /g, ' ');
 export default function PricingSection({ firstQuiz = '/sign-up?role=student', start = 'teacher' }: { firstQuiz?: string; start?: 'teacher' | 'student' }) {
   const t = useT();
   const [who, setWho] = useState<'teacher' | 'student'>(start);
-  const [yearly, setYearly] = useState(false);
+  const [term, setTerm] = useState<1 | 3 | 12>(3);
   const plans = who === 'teacher' ? TEACHER : STUDENT;
   const mo = t({ uk: '/міс', ru: '/мес', en: '/mo' });
   const yr = t({ uk: '/рік', ru: '/год', en: '/yr' });
+  const qr = t({ uk: '/3 міс', ru: '/3 мес', en: '/3 mo' });
 
   return (
     <div className="pr">
@@ -113,26 +117,30 @@ export default function PricingSection({ firstQuiz = '/sign-up?role=student', st
           <button role="tab" aria-selected={who === 'student'} className={who === 'student' ? 'is-on' : ''} onClick={() => setWho('student')}><Icon id="d-kid" />{t({ uk: 'Учням і батькам', ru: 'Ученикам и родителям', en: 'Students and parents' })}</button>
         </div>
         <div className="lp-switch pr-bill" role="tablist" aria-label={t({ uk: 'Період оплати', ru: 'Период оплаты', en: 'Billing period' })}>
-          <button role="tab" aria-selected={!yearly} className={!yearly ? 'is-on' : ''} onClick={() => setYearly(false)}>{t({ uk: 'Місяць', ru: 'Месяц', en: 'Monthly' })}</button>
-          <button role="tab" aria-selected={yearly} className={yearly ? 'is-on' : ''} onClick={() => setYearly(true)}>{t({ uk: 'Рік', ru: 'Год', en: 'Yearly' })} <span className="pr-save">{t({ uk: 'до −33%', ru: 'до −33%', en: 'up to −33%' })}</span></button>
+          {([[1, t({ uk: 'Місяць', ru: 'Месяц', en: 'Month' }), ''], [3, t({ uk: '3 місяці', ru: '3 месяца', en: '3 months' }), '−15%'], [12, t({ uk: 'Рік', ru: 'Год', en: 'Year' }), '−33%']] as const).map(([n, label, off]) => (
+            <button key={n} role="tab" aria-selected={term === n} className={term === n ? 'is-on' : ''} onClick={() => setTerm(n)}>{label}{off && <span className="pr-save">{t({ uk: 'до', ru: 'до', en: 'up to' })} {off}</span>}</button>
+          ))}
         </div>
       </div>
 
       <div className="mu-pricing">
         {plans.map((p) => {
-          const showYear = yearly && p.year;
-          const amount = p.month === 0 ? '0' : fmt(showYear ? p.year! : p.month);
+          const sum = term === 12 ? p.year : term === 3 ? p.quarter : undefined;
+          const full = p.month * term;
+          const gift = sum && p.more ? GIFTS[p.more]?.[term === 12 ? 'year' : 'quarter'] : undefined;
+          const amount = p.month === 0 ? '0' : fmt(sum ?? p.month);
           const href = p.month === 0 && who === 'student' ? firstQuiz : p.href;
           return (
             <div key={p.name.uk} className={`mu-price ${p.hit ? 'mu-price--featured' : ''}`} data-hit={t({ uk: 'Хіт', ru: 'Хит', en: 'Best pick' })}>
               <div className="mu-price__name"><Icon id={p.icon} />{t(p.name)}</div>
-              <div className={`mu-price__amount ${showYear ? 'is-year' : ''}`}>{amount} ₴{p.month > 0 && <span>{showYear ? yr : mo}</span>}</div>
-              {showYear && <div className="mu-price__save"><s>{fmt(p.month * 12)} ₴</s><b>−{Math.round((1 - p.year! / (p.month * 12)) * 100)}%</b></div>}
+              {sum && <div className="mu-price__save"><s>{fmt(full)} ₴</s><b>−{Math.round((1 - sum / full) * 100)}%</b></div>}
+              <div className={`mu-price__amount ${sum ? 'is-year' : ''}`}>{amount} ₴{p.month > 0 && <span>{!sum ? mo : term === 12 ? yr : qr}</span>}</div>
               <div className="mu-price__period">
-                {showYear
-                  ? t({ uk: `це ${fmt(Math.round(p.year! / 12))} ₴ на місяць, економія ${fmt(p.month * 12 - p.year!)} ₴`, ru: `это ${fmt(Math.round(p.year! / 12))} ₴ в месяц, экономия ${fmt(p.month * 12 - p.year!)} ₴`, en: `that’s ${fmt(Math.round(p.year! / 12))} ₴ a month, you save ${fmt(p.month * 12 - p.year!)} ₴` })
-                  : p.year ? <>{t(p.note)}<br /><span className="mu-price__hint">{t({ uk: `За рік: ${fmt(p.year)} ₴, економія ${fmt(p.month * 12 - p.year)} ₴`, ru: `За год: ${fmt(p.year)} ₴, экономия ${fmt(p.month * 12 - p.year)} ₴`, en: `Yearly: ${fmt(p.year)} ₴, save ${fmt(p.month * 12 - p.year)} ₴` })}</span></> : t(p.note)}
+                {sum
+                  ? t({ uk: `${fmt(Math.round(sum / term))} ₴ на місяць, економія ${fmt(full - sum)} ₴`, ru: `${fmt(Math.round(sum / term))} ₴ в месяц, экономия ${fmt(full - sum)} ₴`, en: `${fmt(Math.round(sum / term))} ₴ a month, you save ${fmt(full - sum)} ₴` })
+                  : t(p.note)}
               </div>
+              {gift && <p className="mu-price__gift"><Icon id="d-heart" /><span><b>{t({ uk: 'У подарунок:', ru: 'В подарок:', en: 'Gift:' })}</b> {t(gift.name)} <s>{gift.price} ₴</s></span></p>}
               <ul className="mu-price__list">{p.items.map((it) => <li key={it.uk}>{t(it)}</li>)}</ul>
               {p.more && <Link href={`/pricing/${p.more}`} className="mu-price__more">{t({ uk: 'Детальніше про тариф', ru: 'Подробнее о тарифе', en: 'More about this plan' })}<Icon id="e-arrow" /></Link>}
               <Link href={href} className={`mu-btn ${p.hit ? 'mu-btn--tomato' : ''}`}>

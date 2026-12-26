@@ -45,7 +45,7 @@ const Q_PRINT: Faq = {
 };
 const Q_FREE_NMT: Faq = {
   q: { uk: 'Чи можна підготуватися до НМТ безкоштовно?', ru: 'Можно ли подготовиться к НМТ бесплатно?', en: 'Can I prepare for the NMT for free?' },
-  a: { uk: 'Так. На Murly безкоштовно є 20 пробних НМТ з поясненнями (потрібна лише реєстрація), граматика з тренажерами, таблиця неправильних дієслів і ігри зі словами. Матеріал для друку додає готовий план і зручну роботу офлайн.', ru: 'Да. На Murly бесплатно есть 20 пробных НМТ с объяснениями (нужна только регистрация), грамматика с тренажёрами, таблица неправильных глаголов и игры со словами. Материал для печати добавляет готовый план и удобную работу офлайн.', en: 'Yes. Murly has 20 free mock NMT tests with explanations (you only need to sign up), grammar with trainers, an irregular verbs table and word games. The printable adds a ready plan and easy offline work.' },
+  a: { uk: 'Так. На Murly безкоштовно є 10 пробних НМТ з поясненнями (потрібна лише реєстрація), граматика з тренажерами, таблиця неправильних дієслів і ігри зі словами. Матеріал для друку додає готовий план і зручну роботу офлайн.', ru: 'Да. На Murly бесплатно есть 10 пробных НМТ с объяснениями (нужна только регистрация), грамматика с тренажёрами, таблица неправильных глаголов и игры со словами. Материал для печати добавляет готовый план и удобную работу офлайн.', en: 'Yes. Murly has 10 free mock NMT tests with explanations (you only need to sign up), grammar with trainers, an irregular verbs table and word games. The printable adds a ready plan and easy offline work.' },
 };
 const Q_FREE_GRAMMAR: Faq = {
   q: { uk: 'Чи є безкоштовна граматика онлайн?', ru: 'Есть ли бесплатная грамматика онлайн?', en: 'Is there free grammar practice online?' },

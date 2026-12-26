@@ -32,9 +32,9 @@ const withPhotos = (v: MockVariant): MockVariant => ({ ...v, tasks: v.tasks.map(
   const p = AD_PHOTOS[`${v.id}.${qi}`];
   return p ? { ...it, poster: { ...it.poster, photo: { l: p.l, alt: p.alt, url: `/img/nmt-pics/${v.id}-${qi}.webp` } } } : it;
 }) }) });
-export const MOCKS: MockVariant[] = [VARIANT_1, VARIANT_2, VARIANT_3, VARIANT_4, VARIANT_5, VARIANT_6, VARIANT_7, VARIANT_8, VARIANT_9, VARIANT_10, VARIANT_11, VARIANT_12, VARIANT_13, VARIANT_14, VARIANT_15, VARIANT_16, VARIANT_17, VARIANT_18, VARIANT_19, VARIANT_20].map(withPhotos);
+export const MOCKS: MockVariant[] = [VARIANT_1, VARIANT_2, VARIANT_3, VARIANT_4, VARIANT_5, VARIANT_6, VARIANT_7, VARIANT_8, VARIANT_9, VARIANT_10].map(withPhotos);
 // Лише для покупців набору: сторінки перевіряють доступ через hasNmtSet()
-export const PAID_MOCKS: MockVariant[] = [VARIANT_21, VARIANT_22, VARIANT_23, VARIANT_24, VARIANT_25].map(withPhotos);
+export const PAID_MOCKS: MockVariant[] = [VARIANT_11, VARIANT_12, VARIANT_13, VARIANT_14, VARIANT_15, VARIANT_16, VARIANT_17, VARIANT_18, VARIANT_19, VARIANT_20, VARIANT_21, VARIANT_22, VARIANT_23, VARIANT_24, VARIANT_25].map(withPhotos);
 // Безкоштовні для всіх учнів (спробувати формат). Решта: платний продукт «Пробний НМТ з розбором».
 // Вчителям на платному тарифі відкриті всі варіанти.
 export { FREE, MOCK_IDS, PAID_IDS, isPaidMock } from './ids';

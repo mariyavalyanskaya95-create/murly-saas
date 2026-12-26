@@ -11,7 +11,7 @@ import SiteFooter from '@/components/SiteFooter';
 import Faq from '@/components/Faq';
 import FreeMonthBanner from '@/components/FreeMonthBanner';
 import { tr } from '@/lib/i18n-server';
-import { PAID_ENABLED } from '@/lib/plans';
+import { GIFTS, PAID_ENABLED } from '@/lib/plans';
 import { PLAN_PAGES, planPage } from '@/lib/plan-pages';
 
 export function generateStaticParams() { return PLAN_PAGES.map((p) => ({ plan: p.slug })); }
@@ -76,13 +76,14 @@ export default async function PlanDetail(props: { params: Promise<{ plan: string
           <p>{t(p.lead)}</p>
           <div className="pl-price">
             <div className="pl-price__main"><b>{fmt(p.price.month)} ₴</b>{p.price.month > 0 && <span>{t({ uk: '/міс', ru: '/мес', en: '/mo' })}</span>}</div>
-            {p.price.year ? (
-              <div className="pl-price__year">
-                <span>{t({ uk: 'або', ru: 'или', en: 'or' })} <b>{fmt(p.price.year)} ₴ {t({ uk: 'за рік', ru: 'за год', en: 'a year' })}</b></span>
-                <s>{fmt(p.price.month * 12)} ₴</s>
-                <em>−{Math.round((1 - p.price.year / (p.price.month * 12)) * 100)}%, {t({ uk: 'економія', ru: 'экономия', en: 'save' })} {fmt(p.price.month * 12 - p.price.year)} ₴</em>
+            {([['quarter', 3, p.price.quarter], ['year', 12, p.price.year]] as const).map(([k, n, sum]) => sum ? (
+              <div key={k} className="pl-price__year">
+                <s>{fmt(p.price.month * n)} ₴</s>
+                <b>{fmt(sum)} ₴ {n === 3 ? t({ uk: 'за 3 місяці', ru: 'за 3 месяца', en: 'for 3 months' }) : t({ uk: 'за рік', ru: 'за год', en: 'a year' })}</b>
+                <em>−{Math.round((1 - sum / (p.price.month * n)) * 100)}%</em>
+                {GIFTS[p.slug] && <span className="pl-price__gift"><Icon id="d-heart" />{t({ uk: 'У подарунок:', ru: 'В подарок:', en: 'Gift:' })} {t(GIFTS[p.slug][k].name)}</span>}
               </div>
-            ) : null}
+            ) : null)}
             <small>{t(p.note)}</small>
           </div>
           <div className="mu-hero__cta">

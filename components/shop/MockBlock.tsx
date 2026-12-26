@@ -28,7 +28,7 @@ export default function MockBlock({ cta }: { cta: string }) {
           <p>{t({ uk: `Варіанти ${PAID_IDS[0]}-${PAID_IDS[PAID_IDS.length - 1]} відкриваються лише тим, хто має набір. Пишемо нові, вони додадуться до твого доступу без доплати.`, ru: `Варианты ${PAID_IDS[0]}-${PAID_IDS[PAID_IDS.length - 1]} открываются только тем, у кого есть набор. Пишем новые, они добавятся к твоему доступу без доплаты.`, en: `Tests ${PAID_IDS[0]}-${PAID_IDS[PAID_IDS.length - 1]} open only for set owners. We are writing more, and they will be added to your access at no extra cost.` })}</p>
         </div>
         <div className="nb-mock__go"><a href="#buy" className="mu-btn mu-btn--lime">{cta}</a><MockStart /></div>
-        <small className="nb-note">{t({ uk: 'Варіанти 1-20 безкоштовні для всіх, потрібна лише реєстрація на сайті.', ru: 'Варианты 1-20 бесплатны для всех, нужна только регистрация на сайте.', en: 'Tests 1-20 are free for everyone, you only need to sign up.' })}</small>
+        <small className="nb-note">{t({ uk: 'Варіанти 1-10 безкоштовні для всіх, потрібна лише реєстрація на сайті.', ru: 'Варианты 1-10 бесплатны для всех, нужна только регистрация на сайте.', en: 'Tests 1-10 are free for everyone, you only need to sign up.' })}</small>
       </div>
     </section>
   );

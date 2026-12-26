@@ -33,7 +33,7 @@ export default function MockListPage() {
           <Kit id="il-cat-exam" className="kit-hero" />
           <h1>{t({ uk: 'Як справжній НМТ,', ru: 'Как настоящий НМТ,', en: 'Like the real NMT,' })} <em>{t({ uk: 'але з поясненнями.', ru: 'но с объяснениями.', en: 'but with explanations.' })}</em></h1>
           <HeroTip>{t({ uk: '32 завдання, 6 частин, як на іспиті. Біля кожної відповіді кнопка «Чому так?»: розбираємо, чому правильний саме цей варіант і де пастки.', ru: '32 задания, 6 частей, как на экзамене. Возле каждого ответа кнопка «Почему так?»: разбираем, почему правильный именно этот вариант и где ловушки.', en: '32 questions in 6 parts, like the real exam. Every answer has a «Why?» button that explains the right choice and the traps.' })}</HeroTip>
-          <SeoNote free={{ uk: 'Варіанти 1-20 безкоштовні, потрібна лише реєстрація', ru: 'Варианты 1-20 бесплатны, нужна только регистрация', en: 'Tests 1-20 are free, you only need to sign up' }} sell={{ text: { uk: 'План підготовки на папері:', ru: 'План подготовки на бумаге:', en: 'A prep plan on paper:' }, links: [{ href: '/shop/nmt-start', label: { uk: 'Старт до НМТ: 3 в 1', ru: 'Старт к НМТ: 3 в 1', en: 'NMT starter: 3 in 1' } }, { href: '/shop/nmt-checklist', label: { uk: 'Чек-лист підготовки до НМТ', ru: 'Чек-лист подготовки к НМТ', en: 'NMT prep checklist' } }] }} />
+          <SeoNote free={{ uk: 'Варіанти 1-10 безкоштовні, потрібна лише реєстрація', ru: 'Варианты 1-10 бесплатны, нужна только регистрация', en: 'Tests 1-10 are free, you only need to sign up' }} sell={{ text: { uk: 'План підготовки на папері:', ru: 'План подготовки на бумаге:', en: 'A prep plan on paper:' }, links: [{ href: '/shop/nmt-start', label: { uk: 'Старт до НМТ: 3 в 1', ru: 'Старт к НМТ: 3 в 1', en: 'NMT starter: 3 in 1' } }, { href: '/shop/nmt-checklist', label: { uk: 'Чек-лист підготовки до НМТ', ru: 'Чек-лист подготовки к НМТ', en: 'NMT prep checklist' } }] }} />
         </div>
       </section>
       <section className="mu-section" style={{ paddingTop: 8 }}>
@@ -55,7 +55,7 @@ export default function MockListPage() {
       <section className="mu-section" style={{ paddingTop: 0 }}>
         <div className="mu-container">
           <h2>{t({ uk: 'Закриті тести для власників набору', ru: 'Закрытые тесты для владельцев набора', en: 'Closed tests for set owners' })}</h2>
-          <p>{t({ uk: 'Варіанти 1-20 безкоштовні. Ці відкриваються разом з набором «Усе для НМТ».', ru: 'Варианты 1-20 бесплатные. Эти открываются вместе с набором «Всё для НМТ».', en: 'Tests 1-20 are free. These ones come with the “Everything for the NMT” set.' })}</p>
+          <p>{t({ uk: 'Варіанти 1-10 безкоштовні. Ці відкриваються разом з набором «Усе для НМТ».', ru: 'Варианты 1-10 бесплатные. Эти открываются вместе с набором «Всё для НМТ».', en: 'Tests 1-10 are free. These ones come with the “Everything for the NMT” set.' })}</p>
           <div className="mk-vars">
           {PAID_IDS.map((id) => (
             <Link key={id} href={`/nmt/mock/${id}`} className="mk-card mk-card--set" style={{ textDecoration: 'none', color: 'inherit' }}>

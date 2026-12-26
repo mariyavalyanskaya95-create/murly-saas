@@ -9,7 +9,7 @@ export type PlanPage = {
   icon: string;
   kit: string;
   name: T;
-  price: { month: number; year?: number };
+  price: { month: number; quarter?: number; year?: number };
   note: T;
   title: T;
   em: T;
@@ -96,7 +96,7 @@ export const PLAN_PAGES: PlanPage[] = [
   {
     slug: 'pro', icon: 'd-rocket', kit: 'st-cat-coffee', paid: true, bot: 'teacher',
     name: { uk: 'Вчитель Pro', ru: 'Учитель Pro', en: 'Teacher Pro' },
-    price: { month: PRICES.teacherPro, year: PRICES.teacherProYear },
+    price: { month: PRICES.teacherPro, quarter: PRICES.teacherProQuarter, year: PRICES.teacherProYear },
     note: { uk: 'Зараз усе безкоштовно, без картки', ru: 'Сейчас всё бесплатно, без карты', en: 'Everything free right now, no card' },
     title: { uk: 'Усе для репетитора', ru: 'Всё для репетитора', en: 'Everything a tutor needs' },
     em: { uk: 'в одному місці.', ru: 'в одном месте.', en: 'in one place.' },
@@ -125,7 +125,7 @@ export const PLAN_PAGES: PlanPage[] = [
         text: { uk: 'Усе, що є на Старті, плюс:', ru: 'Всё, что есть на Старте, плюс:', en: 'Everything in Start, plus:' },
         points: [
           { uk: 'Скільки завгодно учнів і групи', ru: 'Сколько угодно учеников и группы', en: 'Any number of students, plus groups' },
-          { uk: 'Уся бібліотека уроків, activities, тренажерів і 20 пробних НМТ', ru: 'Вся библиотека уроков, activities, тренажёров и 20 пробных НМТ', en: 'The full library: lessons, activities, trainers and 20 NMT mocks' },
+          { uk: 'Уся бібліотека уроків, activities, тренажерів і 10 пробних НМТ', ru: 'Вся библиотека уроков, activities, тренажёров и 10 пробных НМТ', en: 'The full library: lessons, activities, trainers and 10 NMT mocks' },
           { uk: 'Перевірка домашки зі списком помилок', ru: 'Проверка домашки со списком ошибок', en: 'Homework review with a list of mistakes' },
           { uk: 'Словник учня з повторенням слів за розкладом', ru: 'Словарь ученика с повторением слов по расписанию', en: 'Student word lists with spaced review' },
           { uk: 'Командна гра-вікторина для груп і свої ігри', ru: 'Командная игра-викторина для групп и свои игры', en: 'A team quiz game for groups and your own games' },
@@ -153,7 +153,7 @@ export const PLAN_PAGES: PlanPage[] = [
   {
     slug: 'school', icon: 'd-team', kit: 'st-girl-bow', paid: true, bot: 'teacher',
     name: { uk: 'Школа', ru: 'Школа', en: 'School' },
-    price: { month: PRICES.school, year: PRICES.schoolYear },
+    price: { month: PRICES.school, quarter: PRICES.schoolQuarter, year: PRICES.schoolYear },
     note: { uk: `До 5 вчителів, далі +${PRICES.schoolExtraTeacher} ₴ за кожного`, ru: `До 5 учителей, дальше +${PRICES.schoolExtraTeacher} ₴ за каждого`, en: `Up to 5 teachers, then +${PRICES.schoolExtraTeacher} ₴ each` },
     title: { uk: 'Маленька школа', ru: 'Маленькая школа', en: 'A small school' },
     em: { uk: 'без хаосу.', ru: 'без хаоса.', en: 'without the chaos.' },
@@ -193,7 +193,7 @@ export const PLAN_PAGES: PlanPage[] = [
   {
     slug: 'plus', icon: 'd-rocket', kit: 'st-boy-cap', paid: true, bot: 'parent',
     name: { uk: 'Учень Плюс', ru: 'Ученик Плюс', en: 'Student Plus' },
-    price: { month: PRICES.studentPlus, year: PRICES.studentPlusYear },
+    price: { month: PRICES.studentPlus, quarter: PRICES.studentPlusQuarter, year: PRICES.studentPlusYear },
     note: { uk: 'Зараз усе безкоштовно', ru: 'Сейчас всё бесплатно', en: 'Everything is free right now' },
     title: { uk: 'Англійська щодня', ru: 'Английский каждый день', en: 'English every day' },
     em: { uk: 'за ціною кави.', ru: 'по цене кофе.', en: 'for the price of a coffee.' },
@@ -208,7 +208,7 @@ export const PLAN_PAGES: PlanPage[] = [
       { uk: 'Хочеш практику між уроками', ru: 'Хочешь практику между уроками', en: 'You want practice between lessons' },
     ],
     unique: [
-      { icon: 'e-cap', title: { uk: 'Теми для НМТ', ru: 'Темы для НМТ', en: 'NMT topics' }, text: { uk: 'Тренуєш граматику, у якій помилився на пробному НМТ. Самі пробні тести безкоштовні для всіх.', ru: 'Тренируешь грамматику, в которой ошибся на пробном НМТ. Сами пробные тесты бесплатны для всех.', en: 'Practise the grammar you got wrong in a mock NMT. The mock tests are free for everyone.' } },
+      { icon: 'e-cap', title: { uk: 'Теми для НМТ', ru: 'Темы для НМТ', en: 'NMT topics' }, text: { uk: 'Тренуєш граматику, у якій помилився на пробному НМТ. Пробні НМТ 11-25 теж відкриті.', ru: 'Тренируешь грамматику, в которой ошибся на пробном НМТ. Пробные НМТ 11-25 тоже открыты.', en: 'Practise the grammar you got wrong in a mock NMT. Mock tests 11-25 are open too.' } },
       { icon: 'e-abc', title: { uk: 'Тренажери на 100 завдань', ru: 'Тренажёры на 100 заданий', en: '100-task trainers' }, text: { uk: 'Граматика простими словами і практика, поки не стане легко.', ru: 'Грамматика простыми словами и практика, пока не станет легко.', en: 'Simple grammar and practice until it feels easy.' } },
       { icon: 'e-head', title: { uk: 'Слова не забуваються', ru: 'Слова не забываются', en: 'Words that stick' }, text: { uk: 'Повторення за розкладом: 5 хвилин на день замість зубріння.', ru: 'Повторение по расписанию: 5 минут в день вместо зубрёжки.', en: 'Spaced review: 5 minutes a day instead of cramming.' } },
       { icon: 'e-book', title: { uk: 'Історії й серіали', ru: 'Истории и сериалы', en: 'Stories and series' }, text: { uk: 'Аудіосеріали з живими голосами і короткі історії для читання.', ru: 'Аудиосериалы с живыми голосами и короткие истории для чтения.', en: 'Audio series with natural voices and short stories to read.' } },
@@ -222,7 +222,7 @@ export const PLAN_PAGES: PlanPage[] = [
       },
     ],
     faq: [
-      { q: { uk: 'Чим Плюс відрізняється від безкоштовного?', ru: 'Чем Плюс отличается от бесплатного?', en: 'How is Plus different from free?' }, a: { uk: 'Безкоштовно: граматика, неправильні дієслова, квіз дня, ігри й усі пробні НМТ. Плюс відкриває всі тренажери, серіали й повторення слів.', ru: 'Бесплатно: грамматика, неправильные глаголы, квиз дня, игры и все пробные НМТ. Плюс открывает все тренажёры, сериалы и повторение слов.', en: 'Free: grammar, irregular verbs, daily quiz, games and all NMT mocks. Plus unlocks all trainers, series and word review.' } },
+      { q: { uk: 'Чим Плюс відрізняється від безкоштовного?', ru: 'Чем Плюс отличается от бесплатного?', en: 'How is Plus different from free?' }, a: { uk: 'Безкоштовно: граматика, неправильні дієслова, квіз дня, ігри й пробні НМТ 1-10. Плюс відкриває пробні НМТ 11-25, усі тренажери, серіали й повторення слів.', ru: 'Бесплатно: грамматика, неправильные глаголы, квиз дня, игры и пробные НМТ 1-10. Плюс открывает пробные НМТ 11-25, все тренажёры, сериалы и повторение слов.', en: 'Free: grammar, irregular verbs, daily quiz, games and NMT mocks 1-10. Plus unlocks NMT mocks 11-25, all trainers, series and word review.' } },
       { q: { uk: 'Можна скасувати?', ru: 'Можно отменить?', en: 'Can I cancel?' }, a: { uk: 'Так, у будь-який момент. Прогрес нікуди не зникне.', ru: 'Да, в любой момент. Прогресс никуда не пропадёт.', en: 'Yes, any time. Your progress stays.' } },
     ],
     cta: { label: { uk: 'Спробувати місяць безкоштовно', ru: 'Попробовать месяц бесплатно', en: 'Try a month free' }, href: '/sign-up?role=student&plan=plus' },
@@ -230,7 +230,7 @@ export const PLAN_PAGES: PlanPage[] = [
   {
     slug: 'family', icon: 'd-heart', kit: 'st-girl-bow', paid: true, bot: 'parent',
     name: { uk: "Сім'я", ru: 'Семья', en: 'Family' },
-    price: { month: PRICES.family, year: PRICES.familyYear },
+    price: { month: PRICES.family, quarter: PRICES.familyQuarter, year: PRICES.familyYear },
     note: { uk: 'Для 2-3 дітей', ru: 'Для 2-3 детей', en: 'For 2-3 kids' },
     title: { uk: 'Один тариф', ru: 'Один тариф', en: 'One plan' },
     em: { uk: 'на всіх дітей.', ru: 'на всех детей.', en: 'for all your kids.' },
